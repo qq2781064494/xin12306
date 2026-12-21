@@ -1,0 +1,147 @@
+{
+  "validateMessagesShowId": "_validatorMessage",
+  "status": true,
+  "httpstatus": 200,
+  "data": {
+    "data": [
+      {
+        "station_name": "黄山北",
+        "is_start": "Y",
+        "start_station_name": "黄山北",
+        "station_train_code": "G7414",
+        "arrive_day_str": "当日到达",
+        "arrive_day_diff": "0",
+        "station_no": "01",
+        "arrive_time": "----",
+        "start_time": "07:04",
+        "train_class_name": "高速",
+        "service_type": "2",
+        "end_station_name": "宿州西",
+        "running_time": "00:00",
+        "wz_num": "--"
+      },
+      {
+        "station_name": "绩溪北",
+        "start_time": "07:20",
+        "station_train_code": "G7414",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:14",
+        "arrive_day_diff": "0",
+        "station_no": "02",
+        "wz_num": "--",
+        "arrive_time": "07:18"
+      },
+      {
+        "station_name": "旌德",
+        "start_time": "07:33",
+        "station_train_code": "G7414",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:27",
+        "arrive_day_diff": "0",
+        "station_no": "03",
+        "wz_num": "--",
+        "arrive_time": "07:31"
+      },
+      {
+        "station_name": "泾县",
+        "start_time": "07:49",
+        "station_train_code": "G7414",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:43",
+        "arrive_day_diff": "0",
+        "station_no": "04",
+        "wz_num": "--",
+        "arrive_time": "07:47"
+      },
+      {
+        "station_name": "南陵",
+        "start_time": "08:01",
+        "station_train_code": "G7414",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:55",
+        "arrive_day_diff": "0",
+        "station_no": "05",
+        "wz_num": "--",
+        "arrive_time": "07:59"
+      },
+      {
+        "station_name": "无为",
+        "start_time": "08:22",
+        "station_train_code": "G7414",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "01:16",
+        "arrive_day_diff": "0",
+        "station_no": "06",
+        "wz_num": "--",
+        "arrive_time": "08:20"
+      },
+      {
+        "station_name": "合肥南",
+        "start_time": "09:02",
+        "station_train_code": "G7414",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "01:48",
+        "arrive_day_diff": "0",
+        "station_no": "07",
+        "wz_num": "--",
+        "arrive_time": "08:52"
+      },
+      {
+        "station_name": "淮南东",
+        "start_time": "09:42",
+        "station_train_code": "G7414",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "02:36",
+        "arrive_day_diff": "0",
+        "station_no": "08",
+        "wz_num": "--",
+        "arrive_time": "09:40"
+      },
+      {
+        "station_name": "蚌埠南",
+        "start_time": "10:01",
+        "station_train_code": "G7414",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "02:55",
+        "arrive_day_diff": "0",
+        "station_no": "09",
+        "wz_num": "--",
+        "arrive_time": "09:59"
+      },
+      {
+        "station_name": "固镇南",
+        "start_time": "10:20",
+        "station_train_code": "G7414",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "03:14",
+        "arrive_day_diff": "0",
+        "station_no": "10",
+        "wz_num": "--",
+        "arrive_time": "10:18"
+      },
+      {
+        "station_name": "宿州西",
+        "start_time": "10:38",
+        "station_train_code": "G7414",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "03:34",
+        "arrive_day_diff": "0",
+        "station_no": "11",
+        "wz_num": "--",
+        "arrive_time": "10:38"
+      }
+    ]
+  },
+  "messages": [],
+  "validateMessages": {}
+}

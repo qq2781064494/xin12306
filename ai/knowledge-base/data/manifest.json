@@ -1,0 +1,61 @@
+{
+  "dataset_version": "0.1",
+  "as_of": "2026-12-11",
+  "original_railbench_downloaded": false,
+  "original_12306faq_downloaded": false,
+  "faq_count": 26,
+  "source_count": 4,
+  "source_counts": {
+    "CHILDREN": 4,
+    "REFUND": 7,
+    "CHANGE": 11,
+    "IDENTITY": 4
+  },
+  "evidence_chunk_count": 26,
+  "knowledge_link_count": 10,
+  "benchmark_count": 40,
+  "benchmark_category_counts": {
+    "adversarial": 2,
+    "clarification": 6,
+    "fact": 16,
+    "multi_hop": 6,
+    "tool": 6,
+    "unsupported": 4
+  },
+  "query_split_counts": {
+    "dev": 24,
+    "test": 16
+  },
+  "faq_with_review_flags": 10,
+  "published_faq_count": 0,
+  "status": "prepared_for_offline_development_pending_policy_review",
+  "checks": {
+    "source_checksums": "pass",
+    "html_faq_extraction_counts": "pass",
+    "faq_id_uniqueness": "pass",
+    "evidence_references": "pass",
+    "knowledge_links": "pass",
+    "scenario_group_split": "pass",
+    "evaluation_labels_outside_evidence": "pass"
+  },
+  "input_sha256": {
+    "data/sources.json": "a8663c26d3ce076b6e4f6393b0b18e632492b37fae2af2c411e39b76a10c0204",
+    "data/annotations.json": "0992dc901a3268f9996009a861181e6cf7dca458da38f1fa7eb826823566b830",
+    "data/benchmark-cases.json": "72a66fde9e5b87523f36ebb5e9e9b760a7f82d6851d99d1f2140a9e5264cc85f"
+  },
+  "artifact_sha256": {
+    "data/processed/official_faq.jsonl": "8ee1e49834bf99eea3744ec407c14de589fe1548acabdd8879a6a9f536dc7cfd",
+    "data/processed/evidence_chunks.jsonl": "b7d9abf1d8328121a920afe93dda3d9ae403944c8fbc96d698238424539678c0",
+    "data/processed/knowledge_links.jsonl": "5c9a2a6165330ae058780a24fe8d8ab541586ef4bc50a88cb6d434edb22b594a",
+    "data/evaluation/dev.jsonl": "03e7b5ea43933ddd86fe82269993361ee361168b9cfaaf693166822d8e0bb408",
+    "data/evaluation/test.jsonl": "75b03312268c71b3a097677c34d65434f7688cf28e32835493ad296320736a4e",
+    "data/processed/faq-preview.md": "c99fc700598ba693a22ba8f7aa8832dd6c8b22c51189238d2c2bab1cdff25ff8"
+  },
+  "limitations": [
+    "Not the original RailBench-12306 or 64,700-pair FAQ research dataset.",
+    "Retrieval dates are not policy effective dates.",
+    "Source extraction validation is not expert policy review.",
+    "Query splits are authored smoke tests, not independent benchmark results.",
+    "No realtime train, fare, inventory or personal order records are included."
+  ]
+}

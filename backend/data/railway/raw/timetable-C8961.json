@@ -1,0 +1,135 @@
+{
+  "validateMessagesShowId": "_validatorMessage",
+  "status": true,
+  "httpstatus": 200,
+  "data": {
+    "data": [
+      {
+        "station_name": "延安",
+        "is_start": "Y",
+        "start_station_name": "延安",
+        "station_train_code": "C8961",
+        "arrive_day_str": "当日到达",
+        "arrive_day_diff": "0",
+        "station_no": "01",
+        "arrive_time": "----",
+        "start_time": "11:55",
+        "train_class_name": "动车",
+        "service_type": "1",
+        "end_station_name": "安康西",
+        "running_time": "00:00",
+        "wz_num": "--"
+      },
+      {
+        "station_name": "富县北",
+        "start_time": "12:16",
+        "station_train_code": "C8961",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:19",
+        "arrive_day_diff": "0",
+        "station_no": "02",
+        "wz_num": "--",
+        "arrive_time": "12:14"
+      },
+      {
+        "station_name": "黄陵",
+        "start_time": "12:36",
+        "station_train_code": "C8961",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:39",
+        "arrive_day_diff": "0",
+        "station_no": "03",
+        "wz_num": "--",
+        "arrive_time": "12:34"
+      },
+      {
+        "station_name": "铜川",
+        "start_time": "13:02",
+        "station_train_code": "C8961",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "01:05",
+        "arrive_day_diff": "0",
+        "station_no": "04",
+        "wz_num": "--",
+        "arrive_time": "13:00"
+      },
+      {
+        "station_name": "富平南",
+        "start_time": "13:16",
+        "station_train_code": "C8961",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "01:19",
+        "arrive_day_diff": "0",
+        "station_no": "05",
+        "wz_num": "--",
+        "arrive_time": "13:14"
+      },
+      {
+        "station_name": "西安东",
+        "start_time": "13:42",
+        "station_train_code": "C8961",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "01:42",
+        "arrive_day_diff": "0",
+        "station_no": "06",
+        "wz_num": "--",
+        "arrive_time": "13:37"
+      },
+      {
+        "station_name": "牛背梁",
+        "start_time": "14:00",
+        "station_train_code": "C8961",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "02:03",
+        "arrive_day_diff": "0",
+        "station_no": "07",
+        "wz_num": "--",
+        "arrive_time": "13:58"
+      },
+      {
+        "station_name": "柞水西",
+        "start_time": "14:12",
+        "station_train_code": "C8961",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "02:15",
+        "arrive_day_diff": "0",
+        "station_no": "08",
+        "wz_num": "--",
+        "arrive_time": "14:10"
+      },
+      {
+        "station_name": "镇安西",
+        "start_time": "14:24",
+        "station_train_code": "C8961",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "02:27",
+        "arrive_day_diff": "0",
+        "station_no": "09",
+        "wz_num": "--",
+        "arrive_time": "14:22"
+      },
+      {
+        "station_name": "安康西",
+        "start_time": "14:48",
+        "station_train_code": "C8961",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "02:53",
+        "arrive_day_diff": "0",
+        "station_no": "10",
+        "wz_num": "--",
+        "arrive_time": "14:48"
+      }
+    ]
+  },
+  "messages": [],
+  "validateMessages": {}
+}

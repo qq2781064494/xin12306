@@ -1,0 +1,63 @@
+{
+  "validateMessagesShowId": "_validatorMessage",
+  "status": true,
+  "httpstatus": 200,
+  "data": {
+    "data": [
+      {
+        "station_name": "揭阳",
+        "is_start": "Y",
+        "start_station_name": "揭阳",
+        "station_train_code": "G6594",
+        "arrive_day_str": "当日到达",
+        "arrive_day_diff": "0",
+        "station_no": "01",
+        "arrive_time": "----",
+        "start_time": "16:10",
+        "train_class_name": "高速",
+        "service_type": "2",
+        "end_station_name": "广州",
+        "running_time": "00:00",
+        "wz_num": "--"
+      },
+      {
+        "station_name": "梅州西",
+        "start_time": "16:41",
+        "station_train_code": "G6591",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:27",
+        "arrive_day_diff": "0",
+        "station_no": "02",
+        "wz_num": "--",
+        "arrive_time": "16:37"
+      },
+      {
+        "station_name": "惠州北",
+        "start_time": "17:40",
+        "station_train_code": "G6591",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "01:28",
+        "arrive_day_diff": "0",
+        "station_no": "03",
+        "wz_num": "--",
+        "arrive_time": "17:38"
+      },
+      {
+        "station_name": "广州",
+        "start_time": "18:39",
+        "station_train_code": "G6591",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "02:29",
+        "arrive_day_diff": "0",
+        "station_no": "04",
+        "wz_num": "--",
+        "arrive_time": "18:39"
+      }
+    ]
+  },
+  "messages": [],
+  "validateMessages": {}
+}

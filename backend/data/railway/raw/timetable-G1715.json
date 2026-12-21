@@ -1,0 +1,123 @@
+{
+  "validateMessagesShowId": "_validatorMessage",
+  "status": true,
+  "httpstatus": 200,
+  "data": {
+    "data": [
+      {
+        "station_name": "驻马店西",
+        "is_start": "Y",
+        "start_station_name": "驻马店西",
+        "station_train_code": "G1715",
+        "arrive_day_str": "当日到达",
+        "arrive_day_diff": "0",
+        "station_no": "01",
+        "arrive_time": "----",
+        "start_time": "07:41",
+        "train_class_name": "高速",
+        "service_type": "2",
+        "end_station_name": "上海虹桥",
+        "running_time": "00:00",
+        "wz_num": "--"
+      },
+      {
+        "station_name": "信阳东",
+        "start_time": "08:08",
+        "station_train_code": "G1715",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:25",
+        "arrive_day_diff": "0",
+        "station_no": "02",
+        "wz_num": "--",
+        "arrive_time": "08:06"
+      },
+      {
+        "station_name": "汉口",
+        "start_time": "09:15",
+        "station_train_code": "G1718",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "01:16",
+        "arrive_day_diff": "0",
+        "station_no": "03",
+        "wz_num": "--",
+        "arrive_time": "08:57"
+      },
+      {
+        "station_name": "麻城北",
+        "start_time": "09:57",
+        "station_train_code": "G1718",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "02:14",
+        "arrive_day_diff": "0",
+        "station_no": "04",
+        "wz_num": "--",
+        "arrive_time": "09:55"
+      },
+      {
+        "station_name": "合肥南",
+        "start_time": "11:11",
+        "station_train_code": "G1718",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "03:25",
+        "arrive_day_diff": "0",
+        "station_no": "05",
+        "wz_num": "--",
+        "arrive_time": "11:06"
+      },
+      {
+        "station_name": "南京南",
+        "start_time": "12:06",
+        "station_train_code": "G1715",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "04:23",
+        "arrive_day_diff": "0",
+        "station_no": "06",
+        "wz_num": "--",
+        "arrive_time": "12:04"
+      },
+      {
+        "station_name": "无锡东",
+        "start_time": "12:53",
+        "station_train_code": "G1715",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "05:10",
+        "arrive_day_diff": "0",
+        "station_no": "07",
+        "wz_num": "--",
+        "arrive_time": "12:51"
+      },
+      {
+        "station_name": "苏州北",
+        "start_time": "13:05",
+        "station_train_code": "G1715",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "05:22",
+        "arrive_day_diff": "0",
+        "station_no": "08",
+        "wz_num": "--",
+        "arrive_time": "13:03"
+      },
+      {
+        "station_name": "上海虹桥",
+        "start_time": "13:29",
+        "station_train_code": "G1715",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "05:48",
+        "arrive_day_diff": "0",
+        "station_no": "09",
+        "wz_num": "--",
+        "arrive_time": "13:29"
+      }
+    ]
+  },
+  "messages": [],
+  "validateMessages": {}
+}

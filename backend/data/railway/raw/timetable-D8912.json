@@ -1,0 +1,63 @@
+{
+  "validateMessagesShowId": "_validatorMessage",
+  "status": true,
+  "httpstatus": 200,
+  "data": {
+    "data": [
+      {
+        "station_name": "兰州西",
+        "is_start": "Y",
+        "start_station_name": "兰州西",
+        "station_train_code": "D8912",
+        "arrive_day_str": "当日到达",
+        "arrive_day_diff": "0",
+        "station_no": "01",
+        "arrive_time": "----",
+        "start_time": "09:22",
+        "train_class_name": "动车",
+        "service_type": "2",
+        "end_station_name": "天水南",
+        "running_time": "00:00",
+        "wz_num": "--"
+      },
+      {
+        "station_name": "榆中",
+        "start_time": "09:42",
+        "station_train_code": "D8912",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:18",
+        "arrive_day_diff": "0",
+        "station_no": "02",
+        "wz_num": "--",
+        "arrive_time": "09:40"
+      },
+      {
+        "station_name": "定西北",
+        "start_time": "10:09",
+        "station_train_code": "D8912",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:36",
+        "arrive_day_diff": "0",
+        "station_no": "03",
+        "wz_num": "--",
+        "arrive_time": "09:58"
+      },
+      {
+        "station_name": "天水南",
+        "start_time": "10:59",
+        "station_train_code": "D8912",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "01:37",
+        "arrive_day_diff": "0",
+        "station_no": "06",
+        "wz_num": "--",
+        "arrive_time": "10:59"
+      }
+    ]
+  },
+  "messages": [],
+  "validateMessages": {}
+}

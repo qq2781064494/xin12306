@@ -1,0 +1,51 @@
+{
+  "validateMessagesShowId": "_validatorMessage",
+  "status": true,
+  "httpstatus": 200,
+  "data": {
+    "data": [
+      {
+        "station_name": "成都东",
+        "is_start": "Y",
+        "start_station_name": "成都东",
+        "station_train_code": "G8631",
+        "arrive_day_str": "当日到达",
+        "arrive_day_diff": "0",
+        "station_no": "01",
+        "arrive_time": "----",
+        "start_time": "18:57",
+        "train_class_name": "高速",
+        "service_type": "2",
+        "end_station_name": "綦江东",
+        "running_time": "00:00",
+        "wz_num": "--"
+      },
+      {
+        "station_name": "重庆西",
+        "start_time": "20:13",
+        "station_train_code": "G8631",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "01:08",
+        "arrive_day_diff": "0",
+        "station_no": "02",
+        "wz_num": "--",
+        "arrive_time": "20:05"
+      },
+      {
+        "station_name": "綦江东",
+        "start_time": "20:39",
+        "station_train_code": "G8631",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "01:42",
+        "arrive_day_diff": "0",
+        "station_no": "03",
+        "wz_num": "--",
+        "arrive_time": "20:39"
+      }
+    ]
+  },
+  "messages": [],
+  "validateMessages": {}
+}

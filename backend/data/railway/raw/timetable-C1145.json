@@ -1,0 +1,111 @@
+{
+  "validateMessagesShowId": "_validatorMessage",
+  "status": true,
+  "httpstatus": 200,
+  "data": {
+    "data": [
+      {
+        "station_name": "通辽",
+        "is_start": "Y",
+        "start_station_name": "通辽",
+        "station_train_code": "C1148",
+        "arrive_day_str": "当日到达",
+        "arrive_day_diff": "0",
+        "station_no": "01",
+        "arrive_time": "----",
+        "start_time": "12:19",
+        "train_class_name": "动车",
+        "service_type": "2",
+        "end_station_name": "丹东",
+        "running_time": "00:00",
+        "wz_num": "--"
+      },
+      {
+        "station_name": "甘旗卡",
+        "start_time": "12:47",
+        "station_train_code": "C1148",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:25",
+        "arrive_day_diff": "0",
+        "station_no": "02",
+        "wz_num": "--",
+        "arrive_time": "12:44"
+      },
+      {
+        "station_name": "彰武",
+        "start_time": "13:11",
+        "station_train_code": "C1148",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:50",
+        "arrive_day_diff": "0",
+        "station_no": "03",
+        "wz_num": "--",
+        "arrive_time": "13:09"
+      },
+      {
+        "station_name": "新民北",
+        "start_time": "13:37",
+        "station_train_code": "C1145",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "01:14",
+        "arrive_day_diff": "0",
+        "station_no": "04",
+        "wz_num": "--",
+        "arrive_time": "13:33"
+      },
+      {
+        "station_name": "沈阳",
+        "start_time": "14:08",
+        "station_train_code": "C1145",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "01:46",
+        "arrive_day_diff": "0",
+        "station_no": "05",
+        "wz_num": "--",
+        "arrive_time": "14:05"
+      },
+      {
+        "station_name": "本溪",
+        "start_time": "14:41",
+        "station_train_code": "C1145",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "02:20",
+        "arrive_day_diff": "0",
+        "station_no": "06",
+        "wz_num": "--",
+        "arrive_time": "14:39"
+      },
+      {
+        "station_name": "凤城东",
+        "start_time": "15:13",
+        "station_train_code": "C1145",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "02:52",
+        "arrive_day_diff": "0",
+        "station_no": "07",
+        "wz_num": "--",
+        "arrive_time": "15:11"
+      },
+      {
+        "station_name": "丹东",
+        "start_time": "15:30",
+        "station_train_code": "C1145",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "03:11",
+        "arrive_day_diff": "0",
+        "station_no": "08",
+        "wz_num": "--",
+        "arrive_time": "15:30"
+      }
+    ]
+  },
+  "messages": [],
+  "validateMessages": {}
+}

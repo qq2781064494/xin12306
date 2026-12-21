@@ -1,0 +1,147 @@
+{
+  "validateMessagesShowId": "_validatorMessage",
+  "status": true,
+  "httpstatus": 200,
+  "data": {
+    "data": [
+      {
+        "station_name": "青田",
+        "is_start": "Y",
+        "start_station_name": "青田",
+        "station_train_code": "G7602",
+        "arrive_day_str": "当日到达",
+        "arrive_day_diff": "0",
+        "station_no": "01",
+        "arrive_time": "----",
+        "start_time": "07:43",
+        "train_class_name": "高速",
+        "service_type": "2",
+        "end_station_name": "合肥南",
+        "running_time": "00:00",
+        "wz_num": "--"
+      },
+      {
+        "station_name": "丽水",
+        "start_time": "08:04",
+        "station_train_code": "G7602",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:19",
+        "arrive_day_diff": "0",
+        "station_no": "02",
+        "wz_num": "--",
+        "arrive_time": "08:02"
+      },
+      {
+        "station_name": "永康南",
+        "start_time": "08:27",
+        "station_train_code": "G7602",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:42",
+        "arrive_day_diff": "0",
+        "station_no": "03",
+        "wz_num": "--",
+        "arrive_time": "08:25"
+      },
+      {
+        "station_name": "武义北",
+        "start_time": "08:41",
+        "station_train_code": "G7602",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:56",
+        "arrive_day_diff": "0",
+        "station_no": "04",
+        "wz_num": "--",
+        "arrive_time": "08:39"
+      },
+      {
+        "station_name": "金华南",
+        "start_time": "08:55",
+        "station_train_code": "G7602",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "01:10",
+        "arrive_day_diff": "0",
+        "station_no": "05",
+        "wz_num": "--",
+        "arrive_time": "08:53"
+      },
+      {
+        "station_name": "义乌",
+        "start_time": "09:17",
+        "station_train_code": "G7602",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "01:32",
+        "arrive_day_diff": "0",
+        "station_no": "06",
+        "wz_num": "--",
+        "arrive_time": "09:15"
+      },
+      {
+        "station_name": "杭州东",
+        "start_time": "09:53",
+        "station_train_code": "G7602",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "02:08",
+        "arrive_day_diff": "0",
+        "station_no": "07",
+        "wz_num": "--",
+        "arrive_time": "09:51"
+      },
+      {
+        "station_name": "宜兴",
+        "start_time": "10:28",
+        "station_train_code": "G7602",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "02:43",
+        "arrive_day_diff": "0",
+        "station_no": "08",
+        "wz_num": "--",
+        "arrive_time": "10:26"
+      },
+      {
+        "station_name": "溧水",
+        "start_time": "10:52",
+        "station_train_code": "G7602",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "03:07",
+        "arrive_day_diff": "0",
+        "station_no": "09",
+        "wz_num": "--",
+        "arrive_time": "10:50"
+      },
+      {
+        "station_name": "南京南",
+        "start_time": "11:10",
+        "station_train_code": "G7603",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "03:24",
+        "arrive_day_diff": "0",
+        "station_no": "10",
+        "wz_num": "--",
+        "arrive_time": "11:07"
+      },
+      {
+        "station_name": "合肥南",
+        "start_time": "11:59",
+        "station_train_code": "G7603",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "04:16",
+        "arrive_day_diff": "0",
+        "station_no": "11",
+        "wz_num": "--",
+        "arrive_time": "11:59"
+      }
+    ]
+  },
+  "messages": [],
+  "validateMessages": {}
+}

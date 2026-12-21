@@ -1,0 +1,63 @@
+{
+  "validateMessagesShowId": "_validatorMessage",
+  "status": true,
+  "httpstatus": 200,
+  "data": {
+    "data": [
+      {
+        "station_name": "合川",
+        "is_start": "Y",
+        "start_station_name": "合川",
+        "station_train_code": "D5182",
+        "arrive_day_str": "当日到达",
+        "arrive_day_diff": "0",
+        "station_no": "01",
+        "arrive_time": "----",
+        "start_time": "08:46",
+        "train_class_name": "动车",
+        "service_type": "2",
+        "end_station_name": "涪陵北",
+        "running_time": "00:00",
+        "wz_num": "--"
+      },
+      {
+        "station_name": "重庆北",
+        "start_time": "09:33",
+        "station_train_code": "D5182",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:25",
+        "arrive_day_diff": "0",
+        "station_no": "02",
+        "wz_num": "--",
+        "arrive_time": "09:11"
+      },
+      {
+        "station_name": "长寿北",
+        "start_time": "10:05",
+        "station_train_code": "D5182",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "01:17",
+        "arrive_day_diff": "0",
+        "station_no": "03",
+        "wz_num": "--",
+        "arrive_time": "10:03"
+      },
+      {
+        "station_name": "涪陵北",
+        "start_time": "10:17",
+        "station_train_code": "D5182",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "01:31",
+        "arrive_day_diff": "0",
+        "station_no": "04",
+        "wz_num": "--",
+        "arrive_time": "10:17"
+      }
+    ]
+  },
+  "messages": [],
+  "validateMessages": {}
+}

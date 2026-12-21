@@ -1,0 +1,39 @@
+{
+  "validateMessagesShowId": "_validatorMessage",
+  "status": true,
+  "httpstatus": 200,
+  "data": {
+    "data": [
+      {
+        "station_name": "茂县",
+        "is_start": "Y",
+        "start_station_name": "茂县",
+        "station_train_code": "C773",
+        "arrive_day_str": "当日到达",
+        "arrive_day_diff": "0",
+        "station_no": "01",
+        "arrive_time": "----",
+        "start_time": "08:13",
+        "train_class_name": "动车",
+        "service_type": "2",
+        "end_station_name": "松潘",
+        "running_time": "00:00",
+        "wz_num": "--"
+      },
+      {
+        "station_name": "松潘",
+        "start_time": "09:05",
+        "station_train_code": "C773",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:52",
+        "arrive_day_diff": "0",
+        "station_no": "02",
+        "wz_num": "--",
+        "arrive_time": "09:05"
+      }
+    ]
+  },
+  "messages": [],
+  "validateMessages": {}
+}

@@ -1,0 +1,171 @@
+{
+  "validateMessagesShowId": "_validatorMessage",
+  "status": true,
+  "httpstatus": 200,
+  "data": {
+    "data": [
+      {
+        "station_name": "开封",
+        "is_start": "Y",
+        "start_station_name": "开封",
+        "station_train_code": "G3419",
+        "arrive_day_str": "当日到达",
+        "arrive_day_diff": "0",
+        "station_no": "01",
+        "arrive_time": "----",
+        "start_time": "07:33",
+        "train_class_name": "高速",
+        "service_type": "2",
+        "end_station_name": "宜宾",
+        "running_time": "00:00",
+        "wz_num": "--"
+      },
+      {
+        "station_name": "郑州东",
+        "start_time": "08:03",
+        "station_train_code": "G3419",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:25",
+        "arrive_day_diff": "0",
+        "station_no": "02",
+        "wz_num": "--",
+        "arrive_time": "07:58"
+      },
+      {
+        "station_name": "郑州航空港",
+        "start_time": "08:26",
+        "station_train_code": "G3419",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:50",
+        "arrive_day_diff": "0",
+        "station_no": "03",
+        "wz_num": "--",
+        "arrive_time": "08:23"
+      },
+      {
+        "station_name": "平顶山西",
+        "start_time": "09:02",
+        "station_train_code": "G3419",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "01:26",
+        "arrive_day_diff": "0",
+        "station_no": "04",
+        "wz_num": "--",
+        "arrive_time": "08:59"
+      },
+      {
+        "station_name": "南阳东",
+        "start_time": "09:36",
+        "station_train_code": "G3419",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "01:56",
+        "arrive_day_diff": "0",
+        "station_no": "05",
+        "wz_num": "--",
+        "arrive_time": "09:29"
+      },
+      {
+        "station_name": "邓州东",
+        "start_time": "10:01",
+        "station_train_code": "G3419",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "02:22",
+        "arrive_day_diff": "0",
+        "station_no": "06",
+        "wz_num": "--",
+        "arrive_time": "09:55"
+      },
+      {
+        "station_name": "襄阳东",
+        "start_time": "10:25",
+        "station_train_code": "G3419",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "02:48",
+        "arrive_day_diff": "0",
+        "station_no": "07",
+        "wz_num": "--",
+        "arrive_time": "10:21"
+      },
+      {
+        "station_name": "神农架",
+        "start_time": "11:06",
+        "station_train_code": "G3419",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "03:31",
+        "arrive_day_diff": "0",
+        "station_no": "08",
+        "wz_num": "--",
+        "arrive_time": "11:04"
+      },
+      {
+        "station_name": "万州北",
+        "start_time": "12:22",
+        "station_train_code": "G3419",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "04:45",
+        "arrive_day_diff": "0",
+        "station_no": "09",
+        "wz_num": "--",
+        "arrive_time": "12:18"
+      },
+      {
+        "station_name": "重庆北",
+        "start_time": "13:36",
+        "station_train_code": "G3419",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "05:58",
+        "arrive_day_diff": "0",
+        "station_no": "10",
+        "wz_num": "--",
+        "arrive_time": "13:31"
+      },
+      {
+        "station_name": "重庆西",
+        "start_time": "14:07",
+        "station_train_code": "G3419",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "06:29",
+        "arrive_day_diff": "0",
+        "station_no": "11",
+        "wz_num": "--",
+        "arrive_time": "14:02"
+      },
+      {
+        "station_name": "泸州",
+        "start_time": "14:46",
+        "station_train_code": "G3419",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "07:11",
+        "arrive_day_diff": "0",
+        "station_no": "12",
+        "wz_num": "--",
+        "arrive_time": "14:44"
+      },
+      {
+        "station_name": "宜宾",
+        "start_time": "15:13",
+        "station_train_code": "G3419",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "07:40",
+        "arrive_day_diff": "0",
+        "station_no": "13",
+        "wz_num": "--",
+        "arrive_time": "15:13"
+      }
+    ]
+  },
+  "messages": [],
+  "validateMessages": {}
+}

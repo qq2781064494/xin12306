@@ -1,0 +1,44 @@
+{
+  "description": "ICM运行时任务契约：声明匹配条件、布尔上下文和必要事实，不执行自然语言完成规则。",
+  "status": "implemented",
+  "contracts": [
+    {
+      "id": "free-child-separate-seat-purchase",
+      "scope": "ordinary_domestic_rail",
+      "goal": "解释符合免费携带条件的儿童要单独使用席位时，买什么票以及用谁的证件。",
+      "context_slots": ["eligible_for_free_travel", "separate_seat"],
+      "match_all": [["儿童", "孩子", "小孩"], ["单独坐", "独立座位", "单独占座", "单独座位", "单独使用席位"]],
+      "context_patterns": {
+        "eligible_for_free_travel": {"true": ["已符合免费携带条件", "符合免费乘车条件"], "false": ["不符合免费携带条件"]},
+        "separate_seat": {"true": ["单独坐", "单独使用席位", "独立座位", "单独占座", "单独座位"], "false": ["不单独坐", "不单独占座", "不需要独立座位"]}
+      },
+      "applicability": {"eligible_for_free_travel": true, "separate_seat": true},
+      "required_fact_keys": ["child.separate_seat.ticket_type", "child.ticket.identity_owner"],
+      "eligible_note_ids": ["K-CHILD-FREE-SEAT", "K-CHILD-IDENTITY"],
+      "missing_context_action": "ask_clarification",
+      "missing_evidence_action": "refuse_unsupported",
+      "completion_rule": "已确认上下文条件，且两个所需事实均有适用、有效、无冲突的证据。",
+      "evidence_only_demo_question": "孩子已符合免费携带条件，但想单独坐一个座位，买票要准备什么？"
+    },
+    {
+      "id": "changed-ticket-refund-guidance",
+      "scope": "ordinary_domestic_rail",
+      "goal": "解释已经改签的车票能否退，以及符合条件时到哪里办理。",
+      "context_slots": ["changed_before_original_departure", "before_current_departure", "unused", "purchased_on_12306"],
+      "match_all": [["改签", "改过"], ["退", "取消", "不想坐"]],
+      "context_patterns": {
+        "changed_before_original_departure": {"true": ["开车前改签", "发车前改签"], "false": ["开车后改签", "发车后改签"]},
+        "before_current_departure": {"true": ["还没开车", "还没发车", "仍未开车"], "false": ["现在已经开车", "现在已经发车"]},
+        "unused": {"true": ["没检票", "未检票", "没有检票"], "false": ["已经检票", "已检票使用"]},
+        "purchased_on_12306": {"true": ["网站买", "网上买", "12306买", "网站购票"], "false": ["不是网站买"]}
+      },
+      "applicability": {"before_current_departure": true, "unused": true, "purchased_on_12306": true},
+      "required_fact_keys": ["changed_ticket.refund.eligibility", "ticket.refund.channels"],
+      "eligible_note_ids": ["K-CHANGE-REFUND", "K-REFUND-CHANNEL"],
+      "missing_context_action": "ask_clarification",
+      "missing_evidence_action": "refuse_unsupported",
+      "completion_rule": "已确认改签与当前开车时点、使用状态和购票渠道；资格与渠道均有依据。",
+      "evidence_only_demo_question": "网站买的票在开车前改签过，现在还没开车也没检票，取消行程可以怎么办？"
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "validateMessagesShowId": "_validatorMessage",
+  "status": true,
+  "httpstatus": 200,
+  "data": {
+    "data": [
+      {
+        "station_name": "菏泽东",
+        "is_start": "Y",
+        "start_station_name": "菏泽东",
+        "station_train_code": "G5290",
+        "arrive_day_str": "当日到达",
+        "arrive_day_diff": "0",
+        "station_no": "01",
+        "arrive_time": "----",
+        "start_time": "06:33",
+        "train_class_name": "高速",
+        "service_type": "2",
+        "end_station_name": "济宁北",
+        "running_time": "00:00",
+        "wz_num": "--"
+      },
+      {
+        "station_name": "济宁北",
+        "start_time": "07:01",
+        "station_train_code": "G5290",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:28",
+        "arrive_day_diff": "0",
+        "station_no": "02",
+        "wz_num": "--",
+        "arrive_time": "07:01"
+      }
+    ]
+  },
+  "messages": [],
+  "validateMessages": {}
+}

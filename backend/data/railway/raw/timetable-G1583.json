@@ -1,0 +1,171 @@
+{
+  "validateMessagesShowId": "_validatorMessage",
+  "status": true,
+  "httpstatus": 200,
+  "data": {
+    "data": [
+      {
+        "station_name": "无锡东",
+        "is_start": "Y",
+        "start_station_name": "无锡东",
+        "station_train_code": "G1583",
+        "arrive_day_str": "当日到达",
+        "arrive_day_diff": "0",
+        "station_no": "01",
+        "arrive_time": "----",
+        "start_time": "15:28",
+        "train_class_name": "高速",
+        "service_type": "2",
+        "end_station_name": "南昌",
+        "running_time": "00:00",
+        "wz_num": "--"
+      },
+      {
+        "station_name": "苏州北",
+        "start_time": "15:40",
+        "station_train_code": "G1583",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:10",
+        "arrive_day_diff": "0",
+        "station_no": "02",
+        "wz_num": "--",
+        "arrive_time": "15:38"
+      },
+      {
+        "station_name": "昆山南",
+        "start_time": "15:57",
+        "station_train_code": "G1583",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:23",
+        "arrive_day_diff": "0",
+        "station_no": "03",
+        "wz_num": "--",
+        "arrive_time": "15:51"
+      },
+      {
+        "station_name": "上海虹桥",
+        "start_time": "16:32",
+        "station_train_code": "G1583",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:47",
+        "arrive_day_diff": "0",
+        "station_no": "04",
+        "wz_num": "--",
+        "arrive_time": "16:15"
+      },
+      {
+        "station_name": "嘉兴南",
+        "start_time": "17:01",
+        "station_train_code": "G1583",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "01:31",
+        "arrive_day_diff": "0",
+        "station_no": "05",
+        "wz_num": "--",
+        "arrive_time": "16:59"
+      },
+      {
+        "station_name": "杭州东",
+        "start_time": "17:28",
+        "station_train_code": "G1583",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "01:56",
+        "arrive_day_diff": "0",
+        "station_no": "06",
+        "wz_num": "--",
+        "arrive_time": "17:24"
+      },
+      {
+        "station_name": "义乌",
+        "start_time": "18:03",
+        "station_train_code": "G1583",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "02:33",
+        "arrive_day_diff": "0",
+        "station_no": "07",
+        "wz_num": "--",
+        "arrive_time": "18:01"
+      },
+      {
+        "station_name": "金华",
+        "start_time": "18:22",
+        "station_train_code": "G1583",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "02:52",
+        "arrive_day_diff": "0",
+        "station_no": "08",
+        "wz_num": "--",
+        "arrive_time": "18:20"
+      },
+      {
+        "station_name": "龙游",
+        "start_time": "18:39",
+        "station_train_code": "G1583",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "03:09",
+        "arrive_day_diff": "0",
+        "station_no": "09",
+        "wz_num": "--",
+        "arrive_time": "18:37"
+      },
+      {
+        "station_name": "衢州",
+        "start_time": "18:56",
+        "station_train_code": "G1583",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "03:22",
+        "arrive_day_diff": "0",
+        "station_no": "10",
+        "wz_num": "--",
+        "arrive_time": "18:50"
+      },
+      {
+        "station_name": "玉山南",
+        "start_time": "19:21",
+        "station_train_code": "G1583",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "03:48",
+        "arrive_day_diff": "0",
+        "station_no": "11",
+        "wz_num": "--",
+        "arrive_time": "19:16"
+      },
+      {
+        "station_name": "上饶",
+        "start_time": "19:35",
+        "station_train_code": "G1583",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "04:05",
+        "arrive_day_diff": "0",
+        "station_no": "12",
+        "wz_num": "--",
+        "arrive_time": "19:33"
+      },
+      {
+        "station_name": "南昌",
+        "start_time": "20:40",
+        "station_train_code": "G1583",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "05:12",
+        "arrive_day_diff": "0",
+        "station_no": "13",
+        "wz_num": "--",
+        "arrive_time": "20:40"
+      }
+    ]
+  },
+  "messages": [],
+  "validateMessages": {}
+}

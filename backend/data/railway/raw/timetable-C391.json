@@ -1,0 +1,51 @@
+{
+  "validateMessagesShowId": "_validatorMessage",
+  "status": true,
+  "httpstatus": 200,
+  "data": {
+    "data": [
+      {
+        "station_name": "普洱",
+        "is_start": "Y",
+        "start_station_name": "普洱",
+        "station_train_code": "C391",
+        "arrive_day_str": "当日到达",
+        "arrive_day_diff": "0",
+        "station_no": "01",
+        "arrive_time": "----",
+        "start_time": "08:50",
+        "train_class_name": "动车",
+        "service_type": "1",
+        "end_station_name": "西双版纳",
+        "running_time": "00:00",
+        "wz_num": "--"
+      },
+      {
+        "station_name": "野象谷",
+        "start_time": "09:27",
+        "station_train_code": "C391",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:33",
+        "arrive_day_diff": "0",
+        "station_no": "02",
+        "wz_num": "--",
+        "arrive_time": "09:23"
+      },
+      {
+        "station_name": "西双版纳",
+        "start_time": "09:39",
+        "station_train_code": "C391",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:49",
+        "arrive_day_diff": "0",
+        "station_no": "03",
+        "wz_num": "--",
+        "arrive_time": "09:39"
+      }
+    ]
+  },
+  "messages": [],
+  "validateMessages": {}
+}

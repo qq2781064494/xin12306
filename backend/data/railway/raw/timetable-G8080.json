@@ -1,0 +1,99 @@
+{
+  "validateMessagesShowId": "_validatorMessage",
+  "status": true,
+  "httpstatus": 200,
+  "data": {
+    "data": [
+      {
+        "station_name": "沈阳",
+        "is_start": "Y",
+        "start_station_name": "沈阳",
+        "station_train_code": "G8080",
+        "arrive_day_str": "当日到达",
+        "arrive_day_diff": "0",
+        "station_no": "01",
+        "arrive_time": "----",
+        "start_time": "05:54",
+        "train_class_name": "高速",
+        "service_type": "2",
+        "end_station_name": "赤峰",
+        "running_time": "00:00",
+        "wz_num": "--"
+      },
+      {
+        "station_name": "辽宁朝阳",
+        "start_time": "07:13",
+        "station_train_code": "G8080",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "01:16",
+        "arrive_day_diff": "0",
+        "station_no": "02",
+        "wz_num": "--",
+        "arrive_time": "07:10"
+      },
+      {
+        "station_name": "喀左",
+        "start_time": "07:35",
+        "station_train_code": "G8081",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "01:39",
+        "arrive_day_diff": "0",
+        "station_no": "03",
+        "wz_num": "--",
+        "arrive_time": "07:33"
+      },
+      {
+        "station_name": "建平",
+        "start_time": "07:53",
+        "station_train_code": "G8081",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "01:57",
+        "arrive_day_diff": "0",
+        "station_no": "04",
+        "wz_num": "--",
+        "arrive_time": "07:51"
+      },
+      {
+        "station_name": "宁城",
+        "start_time": "08:09",
+        "station_train_code": "G8081",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "02:13",
+        "arrive_day_diff": "0",
+        "station_no": "05",
+        "wz_num": "--",
+        "arrive_time": "08:07"
+      },
+      {
+        "station_name": "平庄",
+        "start_time": "08:26",
+        "station_train_code": "G8081",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "02:30",
+        "arrive_day_diff": "0",
+        "station_no": "06",
+        "wz_num": "--",
+        "arrive_time": "08:24"
+      },
+      {
+        "station_name": "赤峰",
+        "start_time": "08:46",
+        "station_train_code": "G8081",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "02:52",
+        "arrive_day_diff": "0",
+        "station_no": "07",
+        "wz_num": "--",
+        "arrive_time": "08:46"
+      }
+    ]
+  },
+  "messages": [],
+  "validateMessages": {}
+}

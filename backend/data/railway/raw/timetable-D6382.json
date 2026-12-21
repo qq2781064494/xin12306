@@ -1,0 +1,171 @@
+{
+  "validateMessagesShowId": "_validatorMessage",
+  "status": true,
+  "httpstatus": 200,
+  "data": {
+    "data": [
+      {
+        "station_name": "龙岩",
+        "is_start": "Y",
+        "start_station_name": "龙岩",
+        "station_train_code": "D6383",
+        "arrive_day_str": "当日到达",
+        "arrive_day_diff": "0",
+        "station_no": "01",
+        "arrive_time": "----",
+        "start_time": "07:04",
+        "train_class_name": "动车",
+        "service_type": "2",
+        "end_station_name": "福鼎",
+        "running_time": "00:00",
+        "wz_num": "--"
+      },
+      {
+        "station_name": "漳州",
+        "start_time": "07:48",
+        "station_train_code": "D6382",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:42",
+        "arrive_day_diff": "0",
+        "station_no": "02",
+        "wz_num": "--",
+        "arrive_time": "07:46"
+      },
+      {
+        "station_name": "角美",
+        "start_time": "08:01",
+        "station_train_code": "D6382",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:55",
+        "arrive_day_diff": "0",
+        "station_no": "03",
+        "wz_num": "--",
+        "arrive_time": "07:59"
+      },
+      {
+        "station_name": "厦门北",
+        "start_time": "08:17",
+        "station_train_code": "D6382",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "01:10",
+        "arrive_day_diff": "0",
+        "station_no": "04",
+        "wz_num": "--",
+        "arrive_time": "08:14"
+      },
+      {
+        "station_name": "晋江",
+        "start_time": "08:37",
+        "station_train_code": "D6382",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "01:31",
+        "arrive_day_diff": "0",
+        "station_no": "05",
+        "wz_num": "--",
+        "arrive_time": "08:35"
+      },
+      {
+        "station_name": "泉州",
+        "start_time": "08:51",
+        "station_train_code": "D6382",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "01:45",
+        "arrive_day_diff": "0",
+        "station_no": "06",
+        "wz_num": "--",
+        "arrive_time": "08:49"
+      },
+      {
+        "station_name": "仙游",
+        "start_time": "09:13",
+        "station_train_code": "D6382",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "02:07",
+        "arrive_day_diff": "0",
+        "station_no": "07",
+        "wz_num": "--",
+        "arrive_time": "09:11"
+      },
+      {
+        "station_name": "莆田",
+        "start_time": "09:26",
+        "station_train_code": "D6382",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "02:20",
+        "arrive_day_diff": "0",
+        "station_no": "08",
+        "wz_num": "--",
+        "arrive_time": "09:24"
+      },
+      {
+        "station_name": "涵江",
+        "start_time": "09:38",
+        "station_train_code": "D6382",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "02:32",
+        "arrive_day_diff": "0",
+        "station_no": "09",
+        "wz_num": "--",
+        "arrive_time": "09:36"
+      },
+      {
+        "station_name": "福州南",
+        "start_time": "10:08",
+        "station_train_code": "D6382",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "03:00",
+        "arrive_day_diff": "0",
+        "station_no": "10",
+        "wz_num": "--",
+        "arrive_time": "10:04"
+      },
+      {
+        "station_name": "宁德",
+        "start_time": "10:42",
+        "station_train_code": "D6382",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "03:36",
+        "arrive_day_diff": "0",
+        "station_no": "11",
+        "wz_num": "--",
+        "arrive_time": "10:40"
+      },
+      {
+        "station_name": "福安",
+        "start_time": "11:01",
+        "station_train_code": "D6382",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "03:50",
+        "arrive_day_diff": "0",
+        "station_no": "12",
+        "wz_num": "--",
+        "arrive_time": "10:54"
+      },
+      {
+        "station_name": "福鼎",
+        "start_time": "11:30",
+        "station_train_code": "D6382",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "04:26",
+        "arrive_day_diff": "0",
+        "station_no": "13",
+        "wz_num": "--",
+        "arrive_time": "11:30"
+      }
+    ]
+  },
+  "messages": [],
+  "validateMessages": {}
+}

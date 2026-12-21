@@ -1,0 +1,5 @@
+# 检索入口会校验语料、规程原文和来源快照，只排除可重建的分析表与问答。
+documents/*
+!documents/current-rules.txt
+structured/
+qa/

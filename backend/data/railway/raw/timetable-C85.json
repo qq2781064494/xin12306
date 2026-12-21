@@ -1,0 +1,51 @@
+{
+  "validateMessagesShowId": "_validatorMessage",
+  "status": true,
+  "httpstatus": 200,
+  "data": {
+    "data": [
+      {
+        "station_name": "香格里拉",
+        "is_start": "Y",
+        "start_station_name": "香格里拉",
+        "station_train_code": "C88",
+        "arrive_day_str": "当日到达",
+        "arrive_day_diff": "0",
+        "station_no": "01",
+        "arrive_time": "----",
+        "start_time": "17:25",
+        "train_class_name": "动车",
+        "service_type": "1",
+        "end_station_name": "昆明",
+        "running_time": "00:00",
+        "wz_num": "--"
+      },
+      {
+        "station_name": "丽江",
+        "start_time": "18:41",
+        "station_train_code": "C88",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "01:10",
+        "arrive_day_diff": "0",
+        "station_no": "02",
+        "wz_num": "--",
+        "arrive_time": "18:35"
+      },
+      {
+        "station_name": "昆明",
+        "start_time": "22:04",
+        "station_train_code": "C85",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "04:39",
+        "arrive_day_diff": "0",
+        "station_no": "03",
+        "wz_num": "--",
+        "arrive_time": "22:04"
+      }
+    ]
+  },
+  "messages": [],
+  "validateMessages": {}
+}

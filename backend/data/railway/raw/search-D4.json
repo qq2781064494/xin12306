@@ -1,0 +1,150 @@
+{
+  "data": [
+    {
+      "date": "20261220",
+      "from_station": "重庆北",
+      "station_train_code": "D4",
+      "to_station": "北京西",
+      "total_num": "10",
+      "train_no": "77000000D403"
+    },
+    {
+      "date": "20261220",
+      "from_station": "西安",
+      "station_train_code": "D40",
+      "to_station": "北京西",
+      "total_num": "9",
+      "train_no": "4100000D4000"
+    },
+    {
+      "date": "20261220",
+      "from_station": "北京西",
+      "station_train_code": "D41",
+      "to_station": "西安",
+      "total_num": "7",
+      "train_no": "2400000D410U"
+    },
+    {
+      "date": "20261220",
+      "from_station": "北京西",
+      "station_train_code": "D43",
+      "to_station": "西安",
+      "total_num": "4",
+      "train_no": "2400000D4301"
+    },
+    {
+      "date": "20261220",
+      "from_station": "西安",
+      "station_train_code": "D44",
+      "to_station": "北京西",
+      "total_num": "3",
+      "train_no": "4100000D4405"
+    },
+    {
+      "date": "20261220",
+      "from_station": "汉口",
+      "station_train_code": "D45",
+      "to_station": "杭州",
+      "total_num": "6",
+      "train_no": "3900000D4500"
+    },
+    {
+      "date": "20261220",
+      "from_station": "杭州",
+      "station_train_code": "D46",
+      "to_station": "汉口",
+      "total_num": "7",
+      "train_no": "5600000D4700"
+    },
+    {
+      "date": "20261220",
+      "from_station": "杭州",
+      "station_train_code": "D47",
+      "to_station": "汉口",
+      "total_num": "7",
+      "train_no": "5600000D4700"
+    },
+    {
+      "date": "20261220",
+      "from_station": "汉口",
+      "station_train_code": "D48",
+      "to_station": "杭州",
+      "total_num": "6",
+      "train_no": "3900000D4500"
+    },
+    {
+      "date": "20261220",
+      "from_station": "北京西",
+      "station_train_code": "D49",
+      "to_station": "成都东",
+      "total_num": "10",
+      "train_no": "2400000D4907"
+    },
+    {
+      "date": "20261220",
+      "from_station": "西安北",
+      "station_train_code": "D4039",
+      "to_station": "庆阳",
+      "total_num": "5",
+      "train_no": "4f000D40391B"
+    },
+    {
+      "date": "20261220",
+      "from_station": "庆阳",
+      "station_train_code": "D4040",
+      "to_station": "西安北",
+      "total_num": "4",
+      "train_no": "4t000D404010"
+    },
+    {
+      "date": "20261220",
+      "from_station": "西安北",
+      "station_train_code": "D4101",
+      "to_station": "庆阳",
+      "total_num": "4",
+      "train_no": "4f000D41012I"
+    },
+    {
+      "date": "20261220",
+      "from_station": "庆阳",
+      "station_train_code": "D4102",
+      "to_station": "西安北",
+      "total_num": "4",
+      "train_no": "4t000D410220"
+    },
+    {
+      "date": "20261220",
+      "from_station": "西安北",
+      "station_train_code": "D4337",
+      "to_station": "天水南",
+      "total_num": "4",
+      "train_no": "4f000D43370G"
+    },
+    {
+      "date": "20261220",
+      "from_station": "天水南",
+      "station_train_code": "D4338",
+      "to_station": "西安北",
+      "total_num": "5",
+      "train_no": "8d000D433800"
+    },
+    {
+      "date": "20261220",
+      "from_station": "运城北",
+      "station_train_code": "D4351",
+      "to_station": "西安北",
+      "total_num": "3",
+      "train_no": "27000D435103"
+    },
+    {
+      "date": "20261220",
+      "from_station": "西安北",
+      "station_train_code": "D4352",
+      "to_station": "运城北",
+      "total_num": "5",
+      "train_no": "4f000D435208"
+    }
+  ],
+  "status": true,
+  "errorMsg": ""
+}

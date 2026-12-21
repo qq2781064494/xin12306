@@ -1,0 +1,63 @@
+{
+  "dataset_id": "xin12306-official-faq-seed-v0.1",
+  "as_of": "2026-12-11",
+  "description": "从公开12306网页提取的小型FAQ语料，不是原版12306FAQ研究数据集。",
+  "sources": [
+    {
+      "source_id": "CHILDREN",
+      "title": "12306常见问题：儿童",
+      "url": "https://kyfw.12306.cn/otn/gonggao/children.html",
+      "snapshot": "data/raw/web/12306-children.html",
+      "sha256": "3caddb9cae32ef036f16875e014d8a9dc44a0c7ade93cae1ff4e08b3530d88a9",
+      "topic": "children",
+      "expected_faq_count": 4,
+      "retrieved_at": "2026-12-11",
+      "published_at": null,
+      "effective_from": null,
+      "effective_to": null,
+      "rights": "公开访问；本次未确认明确的数据再分发许可证。"
+    },
+    {
+      "source_id": "REFUND",
+      "title": "12306常见问题：互联网退票",
+      "url": "https://kyfw.12306.cn/otn/gonggao/onlineRefund.html",
+      "snapshot": "data/raw/web/12306-online-refund.html",
+      "sha256": "15a4964401c887fbdaa42131c07ab62a3778f48828a8fa5d8c248e2caab00045",
+      "topic": "refund",
+      "expected_faq_count": 7,
+      "retrieved_at": "2026-12-11",
+      "published_at": null,
+      "effective_from": null,
+      "effective_to": null,
+      "rights": "公开访问；本次未确认明确的数据再分发许可证。"
+    },
+    {
+      "source_id": "CHANGE",
+      "title": "12306常见问题：车票改签",
+      "url": "https://kyfw.12306.cn/otn/gonggao/windowEndorse.html",
+      "snapshot": "data/raw/web/12306-change.html",
+      "sha256": "930bf11c96ae3035e85049bc3ceb61be9db97273a4f29e0561d1b7c2414dfc1a",
+      "topic": "change",
+      "expected_faq_count": 11,
+      "retrieved_at": "2026-12-11",
+      "published_at": null,
+      "effective_from": null,
+      "effective_to": null,
+      "rights": "公开访问；本次未确认明确的数据再分发许可证。"
+    },
+    {
+      "source_id": "IDENTITY",
+      "title": "12306常见问题：车票实名制",
+      "url": "https://kyfw.12306.cn/otn/gonggao/realNameTicket.html",
+      "snapshot": "data/raw/web/12306-identity.html",
+      "sha256": "6a754f965e73b9f7586c071157cc838c4741c94fb1eb6c37f45b13b2ba168d90",
+      "topic": "identity",
+      "expected_faq_count": 4,
+      "retrieved_at": "2026-12-11",
+      "published_at": null,
+      "effective_from": null,
+      "effective_to": null,
+      "rights": "公开访问；本次未确认明确的数据再分发许可证。"
+    }
+  ]
+}

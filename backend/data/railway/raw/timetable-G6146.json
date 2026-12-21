@@ -1,0 +1,123 @@
+{
+  "validateMessagesShowId": "_validatorMessage",
+  "status": true,
+  "httpstatus": 200,
+  "data": {
+    "data": [
+      {
+        "station_name": "佛山",
+        "is_start": "Y",
+        "start_station_name": "佛山",
+        "station_train_code": "G6146",
+        "arrive_day_str": "当日到达",
+        "arrive_day_diff": "0",
+        "station_no": "01",
+        "arrive_time": "----",
+        "start_time": "14:43",
+        "train_class_name": "高速",
+        "service_type": "2",
+        "end_station_name": "永州",
+        "running_time": "00:00",
+        "wz_num": "--"
+      },
+      {
+        "station_name": "广州白云",
+        "start_time": "15:06",
+        "station_train_code": "G6146",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:20",
+        "arrive_day_diff": "0",
+        "station_no": "02",
+        "wz_num": "--",
+        "arrive_time": "15:03"
+      },
+      {
+        "station_name": "广州北",
+        "start_time": "15:32",
+        "station_train_code": "G6146",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:39",
+        "arrive_day_diff": "0",
+        "station_no": "03",
+        "wz_num": "--",
+        "arrive_time": "15:22"
+      },
+      {
+        "station_name": "清远",
+        "start_time": "15:47",
+        "station_train_code": "G6146",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "01:02",
+        "arrive_day_diff": "0",
+        "station_no": "04",
+        "wz_num": "--",
+        "arrive_time": "15:45"
+      },
+      {
+        "station_name": "韶关",
+        "start_time": "16:23",
+        "station_train_code": "G6146",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "01:34",
+        "arrive_day_diff": "0",
+        "station_no": "05",
+        "wz_num": "--",
+        "arrive_time": "16:17"
+      },
+      {
+        "station_name": "郴州西",
+        "start_time": "16:59",
+        "station_train_code": "G6146",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "02:11",
+        "arrive_day_diff": "0",
+        "station_no": "06",
+        "wz_num": "--",
+        "arrive_time": "16:54"
+      },
+      {
+        "station_name": "衡阳东",
+        "start_time": "17:49",
+        "station_train_code": "G6147",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "02:48",
+        "arrive_day_diff": "0",
+        "station_no": "07",
+        "wz_num": "--",
+        "arrive_time": "17:31"
+      },
+      {
+        "station_name": "祁阳",
+        "start_time": "18:30",
+        "station_train_code": "G6147",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "03:45",
+        "arrive_day_diff": "0",
+        "station_no": "08",
+        "wz_num": "--",
+        "arrive_time": "18:28"
+      },
+      {
+        "station_name": "永州",
+        "start_time": "18:47",
+        "station_train_code": "G6147",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "04:04",
+        "arrive_day_diff": "0",
+        "station_no": "09",
+        "wz_num": "--",
+        "arrive_time": "18:47"
+      }
+    ]
+  },
+  "messages": [],
+  "validateMessages": {}
+}

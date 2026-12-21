@@ -1,0 +1,135 @@
+{
+  "validateMessagesShowId": "_validatorMessage",
+  "status": true,
+  "httpstatus": 200,
+  "data": {
+    "data": [
+      {
+        "station_name": "昆明",
+        "is_start": "Y",
+        "start_station_name": "昆明",
+        "station_train_code": "D86",
+        "arrive_day_str": "当日到达",
+        "arrive_day_diff": "0",
+        "station_no": "01",
+        "arrive_time": "----",
+        "start_time": "10:55",
+        "train_class_name": "动车",
+        "service_type": "1",
+        "end_station_name": "万象",
+        "running_time": "00:00",
+        "wz_num": "--"
+      },
+      {
+        "station_name": "昆明南",
+        "start_time": "11:20",
+        "station_train_code": "D83",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:19",
+        "arrive_day_diff": "0",
+        "station_no": "02",
+        "wz_num": "--",
+        "arrive_time": "11:14"
+      },
+      {
+        "station_name": "普洱",
+        "start_time": "13:46",
+        "station_train_code": "D83",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "02:47",
+        "arrive_day_diff": "0",
+        "station_no": "03",
+        "wz_num": "--",
+        "arrive_time": "13:42"
+      },
+      {
+        "station_name": "西双版纳",
+        "start_time": "14:36",
+        "station_train_code": "D83",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "03:35",
+        "arrive_day_diff": "0",
+        "station_no": "04",
+        "wz_num": "--",
+        "arrive_time": "14:30"
+      },
+      {
+        "station_name": "磨憨",
+        "start_time": "16:42",
+        "station_train_code": "D83",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "04:55",
+        "arrive_day_diff": "0",
+        "station_no": "05",
+        "wz_num": "--",
+        "arrive_time": "15:50"
+      },
+      {
+        "station_name": "磨丁",
+        "start_time": "17:44",
+        "station_train_code": "D83",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "05:59",
+        "arrive_day_diff": "0",
+        "station_no": "06",
+        "wz_num": "--",
+        "arrive_time": "16:54"
+      },
+      {
+        "station_name": "孟赛",
+        "start_time": "18:18",
+        "station_train_code": "D83",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "07:20",
+        "arrive_day_diff": "0",
+        "station_no": "07",
+        "wz_num": "--",
+        "arrive_time": "18:15"
+      },
+      {
+        "station_name": "琅勃拉邦",
+        "start_time": "19:11",
+        "station_train_code": "D83",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "08:12",
+        "arrive_day_diff": "0",
+        "station_no": "08",
+        "wz_num": "--",
+        "arrive_time": "19:07"
+      },
+      {
+        "station_name": "万荣",
+        "start_time": "20:06",
+        "station_train_code": "D83",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "09:07",
+        "arrive_day_diff": "0",
+        "station_no": "09",
+        "wz_num": "--",
+        "arrive_time": "20:02"
+      },
+      {
+        "station_name": "万象",
+        "start_time": "20:59",
+        "station_train_code": "D83",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "10:04",
+        "arrive_day_diff": "0",
+        "station_no": "10",
+        "wz_num": "--",
+        "arrive_time": "20:59"
+      }
+    ]
+  },
+  "messages": [],
+  "validateMessages": {}
+}

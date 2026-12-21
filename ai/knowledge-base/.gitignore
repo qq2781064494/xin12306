@@ -1,0 +1,12 @@
+# Reference checkouts and source snapshots can be downloaded again from manifests.
+references/upstream/
+data/raw/external/
+# Indexes, evaluation outputs and bytecode are generated locally.
+runtime/
+# Local originals, the catalog and ICM working copies belong to the user.
+library/
+__pycache__/
+*.pyc
+# 本地历史数据及可从目录内容重建的分发压缩包。
+datasets/railway-large-v1/
+datasets/*.zip

@@ -1,0 +1,183 @@
+{
+  "validateMessagesShowId": "_validatorMessage",
+  "status": true,
+  "httpstatus": 200,
+  "data": {
+    "data": [
+      {
+        "station_name": "湖州",
+        "is_start": "Y",
+        "start_station_name": "湖州",
+        "station_train_code": "D3211",
+        "arrive_day_str": "当日到达",
+        "arrive_day_diff": "0",
+        "station_no": "01",
+        "arrive_time": "----",
+        "start_time": "06:26",
+        "train_class_name": "动车",
+        "service_type": "2",
+        "end_station_name": "厦门北",
+        "running_time": "00:00",
+        "wz_num": "--"
+      },
+      {
+        "station_name": "德清",
+        "start_time": "06:41",
+        "station_train_code": "D3211",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:13",
+        "arrive_day_diff": "0",
+        "station_no": "02",
+        "wz_num": "--",
+        "arrive_time": "06:39"
+      },
+      {
+        "station_name": "杭州东",
+        "start_time": "07:03",
+        "station_train_code": "D3211",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:29",
+        "arrive_day_diff": "0",
+        "station_no": "03",
+        "wz_num": "--",
+        "arrive_time": "06:55"
+      },
+      {
+        "station_name": "诸暨",
+        "start_time": "07:30",
+        "station_train_code": "D3211",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "01:02",
+        "arrive_day_diff": "0",
+        "station_no": "04",
+        "wz_num": "--",
+        "arrive_time": "07:28"
+      },
+      {
+        "station_name": "义乌",
+        "start_time": "07:47",
+        "station_train_code": "D3211",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "01:19",
+        "arrive_day_diff": "0",
+        "station_no": "05",
+        "wz_num": "--",
+        "arrive_time": "07:45"
+      },
+      {
+        "station_name": "永康南",
+        "start_time": "08:25",
+        "station_train_code": "D3211",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "01:57",
+        "arrive_day_diff": "0",
+        "station_no": "06",
+        "wz_num": "--",
+        "arrive_time": "08:23"
+      },
+      {
+        "station_name": "丽水",
+        "start_time": "08:47",
+        "station_train_code": "D3211",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "02:18",
+        "arrive_day_diff": "0",
+        "station_no": "07",
+        "wz_num": "--",
+        "arrive_time": "08:44"
+      },
+      {
+        "station_name": "温州南",
+        "start_time": "09:28",
+        "station_train_code": "D3211",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "02:58",
+        "arrive_day_diff": "0",
+        "station_no": "08",
+        "wz_num": "--",
+        "arrive_time": "09:24"
+      },
+      {
+        "station_name": "平阳",
+        "start_time": "09:49",
+        "station_train_code": "D3211",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "03:19",
+        "arrive_day_diff": "0",
+        "station_no": "09",
+        "wz_num": "--",
+        "arrive_time": "09:45"
+      },
+      {
+        "station_name": "宁德",
+        "start_time": "10:53",
+        "station_train_code": "D3211",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "04:21",
+        "arrive_day_diff": "0",
+        "station_no": "10",
+        "wz_num": "--",
+        "arrive_time": "10:47"
+      },
+      {
+        "station_name": "福州南",
+        "start_time": "11:34",
+        "station_train_code": "D3211",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "05:01",
+        "arrive_day_diff": "0",
+        "station_no": "11",
+        "wz_num": "--",
+        "arrive_time": "11:27"
+      },
+      {
+        "station_name": "莆田",
+        "start_time": "12:05",
+        "station_train_code": "D3211",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "05:37",
+        "arrive_day_diff": "0",
+        "station_no": "12",
+        "wz_num": "--",
+        "arrive_time": "12:03"
+      },
+      {
+        "station_name": "泉州",
+        "start_time": "12:33",
+        "station_train_code": "D3211",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "06:05",
+        "arrive_day_diff": "0",
+        "station_no": "13",
+        "wz_num": "--",
+        "arrive_time": "12:31"
+      },
+      {
+        "station_name": "厦门北",
+        "start_time": "12:59",
+        "station_train_code": "D3211",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "06:33",
+        "arrive_day_diff": "0",
+        "station_no": "14",
+        "wz_num": "--",
+        "arrive_time": "12:59"
+      }
+    ]
+  },
+  "messages": [],
+  "validateMessages": {}
+}

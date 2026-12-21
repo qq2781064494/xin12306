@@ -1,0 +1,111 @@
+{
+  "validateMessagesShowId": "_validatorMessage",
+  "status": true,
+  "httpstatus": 200,
+  "data": {
+    "data": [
+      {
+        "station_name": "绵阳",
+        "is_start": "Y",
+        "start_station_name": "绵阳",
+        "station_train_code": "G8685",
+        "arrive_day_str": "当日到达",
+        "arrive_day_diff": "0",
+        "station_no": "01",
+        "arrive_time": "----",
+        "start_time": "08:27",
+        "train_class_name": "高速",
+        "service_type": "2",
+        "end_station_name": "云阳",
+        "running_time": "00:00",
+        "wz_num": "--"
+      },
+      {
+        "station_name": "德阳",
+        "start_time": "08:46",
+        "station_train_code": "G8685",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:17",
+        "arrive_day_diff": "0",
+        "station_no": "02",
+        "wz_num": "--",
+        "arrive_time": "08:44"
+      },
+      {
+        "station_name": "成都东",
+        "start_time": "09:18",
+        "station_train_code": "G8685",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:45",
+        "arrive_day_diff": "0",
+        "station_no": "03",
+        "wz_num": "--",
+        "arrive_time": "09:12"
+      },
+      {
+        "station_name": "内江北",
+        "start_time": "10:01",
+        "station_train_code": "G8685",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "01:26",
+        "arrive_day_diff": "0",
+        "station_no": "04",
+        "wz_num": "--",
+        "arrive_time": "09:53"
+      },
+      {
+        "station_name": "永川东",
+        "start_time": "10:25",
+        "station_train_code": "G8685",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "01:56",
+        "arrive_day_diff": "0",
+        "station_no": "05",
+        "wz_num": "--",
+        "arrive_time": "10:23"
+      },
+      {
+        "station_name": "重庆北",
+        "start_time": "11:15",
+        "station_train_code": "G8688",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "02:32",
+        "arrive_day_diff": "0",
+        "station_no": "06",
+        "wz_num": "--",
+        "arrive_time": "10:59"
+      },
+      {
+        "station_name": "万州北",
+        "start_time": "12:30",
+        "station_train_code": "G8688",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "03:58",
+        "arrive_day_diff": "0",
+        "station_no": "07",
+        "wz_num": "--",
+        "arrive_time": "12:25"
+      },
+      {
+        "station_name": "云阳",
+        "start_time": "12:43",
+        "station_train_code": "G8688",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "04:16",
+        "arrive_day_diff": "0",
+        "station_no": "08",
+        "wz_num": "--",
+        "arrive_time": "12:43"
+      }
+    ]
+  },
+  "messages": [],
+  "validateMessages": {}
+}

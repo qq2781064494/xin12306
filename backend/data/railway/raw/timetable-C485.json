@@ -1,0 +1,51 @@
+{
+  "validateMessagesShowId": "_validatorMessage",
+  "status": true,
+  "httpstatus": 200,
+  "data": {
+    "data": [
+      {
+        "station_name": "呼和浩特东",
+        "is_start": "Y",
+        "start_station_name": "呼和浩特东",
+        "station_train_code": "C485",
+        "arrive_day_str": "当日到达",
+        "arrive_day_diff": "0",
+        "station_no": "01",
+        "arrive_time": "----",
+        "start_time": "07:42",
+        "train_class_name": "动车",
+        "service_type": "1",
+        "end_station_name": "鄂尔多斯",
+        "running_time": "00:00",
+        "wz_num": "--"
+      },
+      {
+        "station_name": "准格尔",
+        "start_time": "08:36",
+        "station_train_code": "C485",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:52",
+        "arrive_day_diff": "0",
+        "station_no": "02",
+        "wz_num": "--",
+        "arrive_time": "08:34"
+      },
+      {
+        "station_name": "鄂尔多斯",
+        "start_time": "09:39",
+        "station_train_code": "C485",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "01:57",
+        "arrive_day_diff": "0",
+        "station_no": "03",
+        "wz_num": "--",
+        "arrive_time": "09:39"
+      }
+    ]
+  },
+  "messages": [],
+  "validateMessages": {}
+}

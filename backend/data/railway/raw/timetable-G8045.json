@@ -1,0 +1,75 @@
+{
+  "validateMessagesShowId": "_validatorMessage",
+  "status": true,
+  "httpstatus": 200,
+  "data": {
+    "data": [
+      {
+        "station_name": "海城西",
+        "is_start": "Y",
+        "start_station_name": "海城西",
+        "station_train_code": "G8045",
+        "arrive_day_str": "当日到达",
+        "arrive_day_diff": "0",
+        "station_no": "01",
+        "arrive_time": "----",
+        "start_time": "06:24",
+        "train_class_name": "高速",
+        "service_type": "2",
+        "end_station_name": "沈阳",
+        "running_time": "00:00",
+        "wz_num": "--"
+      },
+      {
+        "station_name": "鞍山西",
+        "start_time": "06:38",
+        "station_train_code": "G8045",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:12",
+        "arrive_day_diff": "0",
+        "station_no": "02",
+        "wz_num": "--",
+        "arrive_time": "06:36"
+      },
+      {
+        "station_name": "辽阳",
+        "start_time": "06:51",
+        "station_train_code": "G8045",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:25",
+        "arrive_day_diff": "0",
+        "station_no": "03",
+        "wz_num": "--",
+        "arrive_time": "06:49"
+      },
+      {
+        "station_name": "沈阳南",
+        "start_time": "07:07",
+        "station_train_code": "G8045",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:41",
+        "arrive_day_diff": "0",
+        "station_no": "04",
+        "wz_num": "--",
+        "arrive_time": "07:05"
+      },
+      {
+        "station_name": "沈阳",
+        "start_time": "07:19",
+        "station_train_code": "G8045",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:55",
+        "arrive_day_diff": "0",
+        "station_no": "05",
+        "wz_num": "--",
+        "arrive_time": "07:19"
+      }
+    ]
+  },
+  "messages": [],
+  "validateMessages": {}
+}

@@ -1,0 +1,39 @@
+{
+  "validateMessagesShowId": "_validatorMessage",
+  "status": true,
+  "httpstatus": 200,
+  "data": {
+    "data": [
+      {
+        "station_name": "牡丹江",
+        "is_start": "Y",
+        "start_station_name": "牡丹江",
+        "station_train_code": "D7901",
+        "arrive_day_str": "当日到达",
+        "arrive_day_diff": "0",
+        "station_no": "01",
+        "arrive_time": "----",
+        "start_time": "05:10",
+        "train_class_name": "动车",
+        "service_type": "1",
+        "end_station_name": "七台河西",
+        "running_time": "00:00",
+        "wz_num": "--"
+      },
+      {
+        "station_name": "七台河西",
+        "start_time": "06:07",
+        "station_train_code": "D7901",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:57",
+        "arrive_day_diff": "0",
+        "station_no": "02",
+        "wz_num": "--",
+        "arrive_time": "06:07"
+      }
+    ]
+  },
+  "messages": [],
+  "validateMessages": {}
+}

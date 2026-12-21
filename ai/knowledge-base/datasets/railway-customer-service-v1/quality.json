@@ -1,0 +1,12 @@
+{
+  "check": "pass",
+  "all_factual_records_checked": 3801,
+  "all_qa_checked": 130395,
+  "rule_scenarios_checked": 43008,
+  "source_compositions_checked": 65935,
+  "historical_train_rows": 0,
+  "source_versions_and_references": "pass",
+  "question_uniqueness": "pass",
+  "scenario_group_split": "pass",
+  "policy_review": "pending"
+}

@@ -1,0 +1,85 @@
+# Maven 工程位于 backend/，保留随源码分发的 Wrapper。
+HELP.md
+target/
+!/backend/.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+
+### STS ###
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+
+### IntelliJ IDEA ###
+.idea
+*.iws
+*.iml
+*.ipr
+
+### NetBeans ###
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+build/
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+### VS Code ###
+.vscode/
+
+# 操作系统文件、运行日志和本地缓存
+.DS_Store
+Thumbs.db
+log/
+logs/
+*.log
+*.log.*
+*.hprof
+node_modules/
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+
+# 仅保留前端构建使用的公开接口地址及配置示例。
+.env
+.env.*
+!.env.example
+!/frontend/admin/.env.dev
+!/frontend/admin/.env.prod
+!/frontend/web/.env.dev
+!/frontend/web/.env.prod
+application-local.*
+bootstrap-local.*
+http-client.private.env.json
+http-client.cookies
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+
+# 本地教学课件和独立仓库。知识库中同名的 references 目录保留版本清单。
+/references/train/
+/references/ideaAgent
+
+# 仅保留压测结果目录顶层的说明和复盘，排除原始请求、账号及性能采样。
+/backend/load-tests/results/*
+!/backend/load-tests/results/*.md
+/backend/load-tests/**/users.csv
+/backend/load-tests/**/users.csv.gz
+*.jtl
+*.jtl.gz
+*.jfr
+
+# 保留可离线导入的固定运行图样本，排除本机备份、临时 SQL 和采集缓存。
+/backend/data/railway/backups/
+/backend/data/railway/import.sql
+/backend/data/railway/.collection-cache/

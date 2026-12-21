@@ -1,0 +1,135 @@
+{
+  "validateMessagesShowId": "_validatorMessage",
+  "status": true,
+  "httpstatus": 200,
+  "data": {
+    "data": [
+      {
+        "station_name": "湖州东",
+        "is_start": "Y",
+        "start_station_name": "湖州东",
+        "station_train_code": "C3796",
+        "arrive_day_str": "当日到达",
+        "arrive_day_diff": "0",
+        "station_no": "01",
+        "arrive_time": "----",
+        "start_time": "18:02",
+        "train_class_name": "动车",
+        "service_type": "2",
+        "end_station_name": "连云港",
+        "running_time": "00:00",
+        "wz_num": "--"
+      },
+      {
+        "station_name": "盛泽",
+        "start_time": "18:18",
+        "station_train_code": "C3796",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:14",
+        "arrive_day_diff": "0",
+        "station_no": "02",
+        "wz_num": "--",
+        "arrive_time": "18:16"
+      },
+      {
+        "station_name": "上海松江",
+        "start_time": "18:42",
+        "station_train_code": "C3796",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:38",
+        "arrive_day_diff": "0",
+        "station_no": "03",
+        "wz_num": "--",
+        "arrive_time": "18:40"
+      },
+      {
+        "station_name": "上海虹桥",
+        "start_time": "19:08",
+        "station_train_code": "C3796",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:59",
+        "arrive_day_diff": "0",
+        "station_no": "04",
+        "wz_num": "--",
+        "arrive_time": "19:01"
+      },
+      {
+        "station_name": "常熟",
+        "start_time": "19:55",
+        "station_train_code": "C3796",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "01:51",
+        "arrive_day_diff": "0",
+        "station_no": "05",
+        "wz_num": "--",
+        "arrive_time": "19:53"
+      },
+      {
+        "station_name": "南通西",
+        "start_time": "20:19",
+        "station_train_code": "C3796",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "02:15",
+        "arrive_day_diff": "0",
+        "station_no": "06",
+        "wz_num": "--",
+        "arrive_time": "20:17"
+      },
+      {
+        "station_name": "如皋南",
+        "start_time": "20:34",
+        "station_train_code": "C3796",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "02:30",
+        "arrive_day_diff": "0",
+        "station_no": "07",
+        "wz_num": "--",
+        "arrive_time": "20:32"
+      },
+      {
+        "station_name": "海安",
+        "start_time": "20:46",
+        "station_train_code": "C3796",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "02:42",
+        "arrive_day_diff": "0",
+        "station_no": "08",
+        "wz_num": "--",
+        "arrive_time": "20:44"
+      },
+      {
+        "station_name": "盐城",
+        "start_time": "21:18",
+        "station_train_code": "C3796",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "03:14",
+        "arrive_day_diff": "0",
+        "station_no": "09",
+        "wz_num": "--",
+        "arrive_time": "21:16"
+      },
+      {
+        "station_name": "连云港",
+        "start_time": "22:28",
+        "station_train_code": "C3796",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "04:26",
+        "arrive_day_diff": "0",
+        "station_no": "10",
+        "wz_num": "--",
+        "arrive_time": "22:28"
+      }
+    ]
+  },
+  "messages": [],
+  "validateMessages": {}
+}

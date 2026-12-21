@@ -1,0 +1,431 @@
+[
+  {
+    "id": "stations",
+    "url": "https://kyfw.12306.cn/otn/resources/js/framework/station_name.js",
+    "snapshot": "raw/stations.js",
+    "title": "stations",
+    "role": "data",
+    "retrieved_at": "2026-12-11",
+    "download_status": "cached",
+    "sha256": "e6de74dd48bdb2251b427a536aa0bdad3b92704c064a58e2f26a126c210c5d95",
+    "bytes": 170200
+  },
+  {
+    "id": "current-rules-page",
+    "url": "https://mobile.12306.cn/otsmobile/h5/otsbussiness/info/transportationRules.html",
+    "snapshot": "raw/current-rules.html",
+    "title": "current-rules-page",
+    "role": "index",
+    "retrieved_at": "2026-12-11",
+    "download_status": "cached",
+    "sha256": "c0b18983942c14c8683f33bbf3bb53d2026f1d87881d94db51dc4761f1dd2cce",
+    "bytes": 6787
+  },
+  {
+    "id": "current-rules",
+    "url": "https://mobile.12306.cn/otsmobile/h5/otsbussiness/info/js/transportationRules.0251405.js",
+    "snapshot": "raw/current-rules.js",
+    "title": "中国国家铁路集团有限公司铁路旅客运输规程（2026年6月1日起施行）",
+    "role": "current_policy_text",
+    "retrieved_at": "2026-12-11",
+    "download_status": "cached",
+    "sha256": "10cfb69cd240a430c429ce8abfa2c365f981c832a548ebe2e8639f7f0208bf36",
+    "bytes": 111869
+  },
+  {
+    "id": "faq-airconditionMalfunction",
+    "url": "https://kyfw.12306.cn/otn/gonggao/airconditionMalfunction.html",
+    "title": "空调故障",
+    "snapshot": "raw/faq/airconditionMalfunction.html",
+    "sha256": "eba969a570357dccb517f8f3cd612470edc4fa8177bd5bcd39498eff15f44e7f",
+    "retrieved_at": "2026-12-11",
+    "role": "official_faq"
+  },
+  {
+    "id": "faq-alternate",
+    "url": "https://kyfw.12306.cn/otn/gonggao/alternate.html",
+    "title": "候补购票",
+    "snapshot": "raw/faq/alternate.html",
+    "sha256": "587764ac1a9e3096ad3e16828ce2ad6ba8a426268fdf5c5af9fb913c540dfb2b",
+    "retrieved_at": "2026-12-11",
+    "role": "official_faq"
+  },
+  {
+    "id": "faq-buyTicket",
+    "url": "https://kyfw.12306.cn/otn/gonggao/buyTicket.html",
+    "title": "购票",
+    "snapshot": "raw/faq/buyTicket.html",
+    "sha256": "a7f2d7d6a981adcdff88860e2cad94436855714cc9296e79a2624abf97fe82ab",
+    "retrieved_at": "2026-12-11",
+    "role": "official_faq"
+  },
+  {
+    "id": "faq-changeOrDelay",
+    "url": "https://kyfw.12306.cn/otn/gonggao/changeOrDelay.html",
+    "title": "列车变更或延迟",
+    "snapshot": "raw/faq/changeOrDelay.html",
+    "sha256": "d136cc65eb9c8014c450b9a84d43968b021e1c86911cf8c2b8ee4f4973f1689f",
+    "retrieved_at": "2026-12-11",
+    "role": "official_faq"
+  },
+  {
+    "id": "faq-checkIdentity",
+    "url": "https://kyfw.12306.cn/otn/gonggao/checkIdentity.html",
+    "title": "身份核验",
+    "snapshot": "raw/faq/checkIdentity.html",
+    "sha256": "df3c93f51ceded9083afb29df1439e7cb3f9eb5bcb140b2e8c3ff8b826145d2b",
+    "retrieved_at": "2026-12-11",
+    "role": "official_faq"
+  },
+  {
+    "id": "faq-children",
+    "url": "https://kyfw.12306.cn/otn/gonggao/children.html",
+    "title": "儿童",
+    "snapshot": "raw/faq/children.html",
+    "sha256": "3caddb9cae32ef036f16875e014d8a9dc44a0c7ade93cae1ff4e08b3530d88a9",
+    "retrieved_at": "2026-12-11",
+    "role": "official_faq"
+  },
+  {
+    "id": "faq-compensation",
+    "url": "https://kyfw.12306.cn/otn/gonggao/compensation.html",
+    "title": "索赔",
+    "snapshot": "raw/faq/compensation.html",
+    "sha256": "76ef27b7028727db0a2fb9eaacb5c877c4a773e5853c5cff7a35746c792dedf0",
+    "retrieved_at": "2026-12-11",
+    "role": "official_faq"
+  },
+  {
+    "id": "faq-contactReserve",
+    "url": "https://kyfw.12306.cn/otn/gonggao/contactReserve.html",
+    "title": "联系方式预留",
+    "snapshot": "raw/faq/contactReserve.html",
+    "sha256": "60111331263e2dcf238b4d98088d7f180a7a15374493a25781d796f1cadb8519",
+    "retrieved_at": "2026-12-11",
+    "role": "official_faq"
+  },
+  {
+    "id": "faq-dining",
+    "url": "https://kyfw.12306.cn/otn/gonggao/dining.html",
+    "title": "餐饮",
+    "snapshot": "raw/faq/dining.html",
+    "sha256": "c2ab1e9e5994b2129dfb2daf9fa9cdc82204ff0a49a2f8769380962c96017526",
+    "retrieved_at": "2026-12-11",
+    "role": "official_faq"
+  },
+  {
+    "id": "faq-disabledPassenger",
+    "url": "https://kyfw.12306.cn/otn/gonggao/disabledPassenger.html",
+    "title": "残疾旅客",
+    "snapshot": "raw/faq/disabledPassenger.html",
+    "sha256": "cdfb477d08d1d94e84e995ecf2b41c25bc539c92111dcb8849526f1bb5ded842",
+    "retrieved_at": "2026-12-11",
+    "role": "official_faq"
+  },
+  {
+    "id": "faq-disabledSoldier",
+    "url": "https://kyfw.12306.cn/otn/gonggao/disabledSoldier.html",
+    "title": "残疾军人",
+    "snapshot": "raw/faq/disabledSoldier.html",
+    "sha256": "d53d67ba08571afd94e1bf3141422d035b5f401763fc133d8e3f21d0d331ec94",
+    "retrieved_at": "2026-12-11",
+    "role": "official_faq"
+  },
+  {
+    "id": "faq-enterAndExit",
+    "url": "https://kyfw.12306.cn/otn/gonggao/enterAndExit.html",
+    "title": "进出站",
+    "snapshot": "raw/faq/enterAndExit.html",
+    "sha256": "80b833e1ba410936a8cc35ea81973b535463856b063218d23988b73edf85b146",
+    "retrieved_at": "2026-12-11",
+    "role": "official_faq"
+  },
+  {
+    "id": "faq-gsgbg",
+    "url": "https://kyfw.12306.cn/otn/gonggao/gsgbg.html",
+    "title": "车票变更",
+    "snapshot": "raw/faq/gsgbg.html",
+    "sha256": "beb98cfe8de020cf4a73e9e3c1d19384fb5091534dadefd3d8d8a04356e8e043",
+    "retrieved_at": "2026-12-11",
+    "role": "official_faq"
+  },
+  {
+    "id": "faq-gsgcc",
+    "url": "https://kyfw.12306.cn/otn/gonggao/gsgcc.html",
+    "title": "进站乘车",
+    "snapshot": "raw/faq/gsgcc.html",
+    "sha256": "e291f0aed17a34e1bdb751eb437489201dfcb9a65f650ba4a17e08ead125d2f4",
+    "retrieved_at": "2026-12-11",
+    "role": "official_faq"
+  },
+  {
+    "id": "faq-gsggp",
+    "url": "https://kyfw.12306.cn/otn/gonggao/gsggp.html",
+    "title": "购票",
+    "snapshot": "raw/faq/gsggp.html",
+    "sha256": "9e40bb20714e7d8035e27557861ca9f9ada56745a2cea151022ad7f223391020",
+    "retrieved_at": "2026-12-11",
+    "role": "official_faq"
+  },
+  {
+    "id": "faq-gsglkfw",
+    "url": "https://kyfw.12306.cn/otn/gonggao/gsglkfw.html",
+    "title": "特殊旅客服务",
+    "snapshot": "raw/faq/gsglkfw.html",
+    "sha256": "97133a4e37c5c71c084c61c0935c5a89e70ae84b9779ca7de15ae0155cafb4f2",
+    "retrieved_at": "2026-12-11",
+    "role": "official_faq"
+  },
+  {
+    "id": "faq-gsgtsqk",
+    "url": "https://kyfw.12306.cn/otn/gonggao/gsgtsqk.html",
+    "title": "特殊情况",
+    "snapshot": "raw/faq/gsgtsqk.html",
+    "sha256": "4acd422c5e6a2f58336c92abcb3176c856afaa5dd8da1143929eb07640e95ec8",
+    "retrieved_at": "2026-12-11",
+    "role": "official_faq"
+  },
+  {
+    "id": "faq-gsgxdp",
+    "url": "https://kyfw.12306.cn/otn/gonggao/gsgxdp.html",
+    "title": "携带品和行李",
+    "snapshot": "raw/faq/gsgxdp.html",
+    "sha256": "6410db115621b925e691a6e033651a8fc3937b2993d6333e4010957cc526387f",
+    "retrieved_at": "2026-12-11",
+    "role": "official_faq"
+  },
+  {
+    "id": "faq-insuredTransportation",
+    "url": "https://kyfw.12306.cn/otn/gonggao/insuredTransportation.html",
+    "title": "保价运输",
+    "snapshot": "raw/faq/insuredTransportation.html",
+    "sha256": "857603a25b199f16e0c67b122b745fd01f27103d711247cb3794257299ba18ac",
+    "retrieved_at": "2026-12-11",
+    "role": "official_faq"
+  },
+  {
+    "id": "faq-lostItem",
+    "url": "https://kyfw.12306.cn/otn/gonggao/lostItem.html",
+    "title": "遗失物品",
+    "snapshot": "raw/faq/lostItem.html",
+    "sha256": "56161885fcdf8466d93ce4b8d1e8d9f1744416abf0d59329e6beb3c1cc90077b",
+    "retrieved_at": "2026-12-11",
+    "role": "official_faq"
+  },
+  {
+    "id": "faq-luggage",
+    "url": "https://kyfw.12306.cn/otn/gonggao/luggage.html",
+    "title": "随身携带品",
+    "snapshot": "raw/faq/luggage.html",
+    "sha256": "1fefc72a69d005242cc6d320e053c06c239649795de0b3a0a76c753ca6c2a0d0",
+    "retrieved_at": "2026-12-11",
+    "role": "official_faq"
+  },
+  {
+    "id": "faq-luggageTransportation",
+    "url": "https://kyfw.12306.cn/otn/gonggao/luggageTransportation.html",
+    "title": "行李托运",
+    "snapshot": "raw/faq/luggageTransportation.html",
+    "sha256": "72e53c88179474dfa279fd48b0700d994bb80898083590fca9374b67413b7f58",
+    "retrieved_at": "2026-12-11",
+    "role": "official_faq"
+  },
+  {
+    "id": "faq-onlineBooking",
+    "url": "https://kyfw.12306.cn/otn/gonggao/onlineBooking.html",
+    "title": "互联网购票",
+    "snapshot": "raw/faq/onlineBooking.html",
+    "sha256": "94897a5c7c19435b336c3fb22826ab648dad5bba63031362d28f2464fc600d56",
+    "retrieved_at": "2026-12-11",
+    "role": "official_faq"
+  },
+  {
+    "id": "faq-onlinePay",
+    "url": "https://kyfw.12306.cn/otn/gonggao/onlinePay.html",
+    "title": "在线支付",
+    "snapshot": "raw/faq/onlinePay.html",
+    "sha256": "ef329472b502fe79a6624fb2a8726ef1613b6398cf59ced48a8bf533ef286856",
+    "retrieved_at": "2026-12-11",
+    "role": "official_faq"
+  },
+  {
+    "id": "faq-onlineRefund",
+    "url": "https://kyfw.12306.cn/otn/gonggao/onlineRefund.html",
+    "title": "互联网退票",
+    "snapshot": "raw/faq/onlineRefund.html",
+    "sha256": "15a4964401c887fbdaa42131c07ab62a3778f48828a8fa5d8c248e2caab00045",
+    "retrieved_at": "2026-12-11",
+    "role": "official_faq"
+  },
+  {
+    "id": "faq-personalInjury",
+    "url": "https://kyfw.12306.cn/otn/gonggao/personalInjury.html",
+    "title": "人身伤害",
+    "snapshot": "raw/faq/personalInjury.html",
+    "sha256": "4fc48e9f75500e14e0ae6862fc545d89e9768ed14ce9abb2ee8cd83a44cddc34",
+    "retrieved_at": "2026-12-11",
+    "role": "official_faq"
+  },
+  {
+    "id": "faq-phoneBooking",
+    "url": "https://kyfw.12306.cn/otn/gonggao/phoneBooking.html",
+    "title": "电话订票",
+    "snapshot": "raw/faq/phoneBooking.html",
+    "sha256": "a80523717a0b924b6a9e56c63ae16484f2a013ec877d9d226f2c4679ab30f8d7",
+    "retrieved_at": "2026-12-11",
+    "role": "official_faq"
+  },
+  {
+    "id": "faq-railwayService",
+    "url": "https://kyfw.12306.cn/otn/gonggao/railwayService.html",
+    "title": "站车服务",
+    "snapshot": "raw/faq/railwayService.html",
+    "sha256": "d343bbab9eb375004b38be10dc9f0aecdfcb4f60b66a1c557da8acb55da3c4c3",
+    "retrieved_at": "2026-12-11",
+    "role": "official_faq"
+  },
+  {
+    "id": "faq-realNameTicket",
+    "url": "https://kyfw.12306.cn/otn/gonggao/realNameTicket.html",
+    "title": "实名制车票",
+    "snapshot": "raw/faq/realNameTicket.html",
+    "sha256": "6a754f965e73b9f7586c071157cc838c4741c94fb1eb6c37f45b13b2ba168d90",
+    "retrieved_at": "2026-12-11",
+    "role": "official_faq"
+  },
+  {
+    "id": "faq-register",
+    "url": "https://kyfw.12306.cn/otn/gonggao/register.html",
+    "title": "用户注册",
+    "snapshot": "raw/faq/register.html",
+    "sha256": "27bb0669dc2efe6be38b03d7f1efebda9d614e4a4ab284a8da048c6ca762f88c",
+    "retrieved_at": "2026-12-11",
+    "role": "official_faq"
+  },
+  {
+    "id": "faq-reimburseVoucher",
+    "url": "https://kyfw.12306.cn/otn/gonggao/reimburseVoucher.html",
+    "title": "报销凭证",
+    "snapshot": "raw/faq/reimburseVoucher.html",
+    "sha256": "4d7ca4904f2654019075ac6b7e1ff0372b47e97b345183182a323fec178ce286",
+    "retrieved_at": "2026-12-11",
+    "role": "official_faq"
+  },
+  {
+    "id": "faq-riding",
+    "url": "https://kyfw.12306.cn/otn/gonggao/riding.html",
+    "title": "乘车",
+    "snapshot": "raw/faq/riding.html",
+    "sha256": "dcb018c3d37766bd07d90a26857f49a8a2b19671876a3579880dca9f72a30dec",
+    "retrieved_at": "2026-12-11",
+    "role": "official_faq"
+  },
+  {
+    "id": "faq-sickOnTheTrain",
+    "url": "https://kyfw.12306.cn/otn/gonggao/sickOnTheTrain.html",
+    "title": "途中生病",
+    "snapshot": "raw/faq/sickOnTheTrain.html",
+    "sha256": "10e49978b4c80bf0bbfc602c85d2db1a8981b2beb53de03414fd141d4a4b3cff",
+    "retrieved_at": "2026-12-11",
+    "role": "official_faq"
+  },
+  {
+    "id": "faq-soldByMistake",
+    "url": "https://kyfw.12306.cn/otn/gonggao/soldByMistake.html",
+    "title": "误售误购",
+    "snapshot": "raw/faq/soldByMistake.html",
+    "sha256": "23e2a2204c938823063b7c39320ad5e741b8f8aa31ca63e4f9359ef13ad83a5e",
+    "retrieved_at": "2026-12-11",
+    "role": "official_faq"
+  },
+  {
+    "id": "faq-specialKeyPassengers",
+    "url": "https://kyfw.12306.cn/otn/gonggao/specialKeyPassengers.html",
+    "title": "特殊重点旅客",
+    "snapshot": "raw/faq/specialKeyPassengers.html",
+    "sha256": "8255ec32e48904d901358169112500cb7558a93d5038f2c6f44abc6a3079b089",
+    "retrieved_at": "2026-12-11",
+    "role": "official_faq"
+  },
+  {
+    "id": "faq-specialLine",
+    "url": "https://kyfw.12306.cn/otn/gonggao/specialLine.html",
+    "title": "特殊线路",
+    "snapshot": "raw/faq/specialLine.html",
+    "sha256": "87846e1b3699dfc5f1c2abe62af80e8a41dae0a28c81456d745e8454eb3a5e8a",
+    "retrieved_at": "2026-12-11",
+    "role": "official_faq"
+  },
+  {
+    "id": "faq-student",
+    "url": "https://kyfw.12306.cn/otn/gonggao/student.html",
+    "title": "学生",
+    "snapshot": "raw/faq/student.html",
+    "sha256": "95014836371c76578b2dbee3defd891e329cbbedcb0927cf7ac0ff17f61d7ebd",
+    "retrieved_at": "2026-12-11",
+    "role": "official_faq"
+  },
+  {
+    "id": "faq-ticketLost",
+    "url": "https://kyfw.12306.cn/otn/gonggao/ticketLost.html",
+    "title": "丢失购票时使用的有效身份证件",
+    "snapshot": "raw/faq/ticketLost.html",
+    "sha256": "332dc44d205bae906988d5bced04ac0762500db22739538cf8991b81e5938a50",
+    "retrieved_at": "2026-12-11",
+    "role": "official_faq"
+  },
+  {
+    "id": "faq-ticketType",
+    "url": "https://kyfw.12306.cn/otn/gonggao/ticketType.html",
+    "title": "车票的种类",
+    "snapshot": "raw/faq/ticketType.html",
+    "sha256": "4a71f198e779d0372793643818a0250bd653213a0f35c3afaeb803f56a1009b4",
+    "retrieved_at": "2026-12-11",
+    "role": "official_faq"
+  },
+  {
+    "id": "faq-ticketVendor",
+    "url": "https://kyfw.12306.cn/otn/gonggao/ticketVendor.html",
+    "title": "自动售票机购票",
+    "snapshot": "raw/faq/ticketVendor.html",
+    "sha256": "2a5af6696c8838937790c3849556b234774e6e129937f2a8d12e4867ed57555f",
+    "retrieved_at": "2026-12-11",
+    "role": "official_faq"
+  },
+  {
+    "id": "faq-ticketWindow",
+    "url": "https://kyfw.12306.cn/otn/gonggao/ticketWindow.html",
+    "title": "售票窗口购票",
+    "snapshot": "raw/faq/ticketWindow.html",
+    "sha256": "21e39ab7627c0632440f330dcf82af92c667bb0423e251d9413501059e4850ff",
+    "retrieved_at": "2026-12-11",
+    "role": "official_faq"
+  },
+  {
+    "id": "faq-trafficSuspension",
+    "url": "https://kyfw.12306.cn/otn/gonggao/trafficSuspension.html",
+    "title": "运输中断",
+    "snapshot": "raw/faq/trafficSuspension.html",
+    "sha256": "0a06124e4bfbcd4aa8292f3bf928c6f50303aa3a224ea958375791c8cb13ef77",
+    "retrieved_at": "2026-12-11",
+    "role": "official_faq"
+  },
+  {
+    "id": "faq-windowEndorse",
+    "url": "https://kyfw.12306.cn/otn/gonggao/windowEndorse.html",
+    "title": "改签",
+    "snapshot": "raw/faq/windowEndorse.html",
+    "sha256": "930bf11c96ae3035e85049bc3ceb61be9db97273a4f29e0561d1b7c2414dfc1a",
+    "retrieved_at": "2026-12-11",
+    "role": "official_faq"
+  },
+  {
+    "id": "faq-windowRefund",
+    "url": "https://kyfw.12306.cn/otn/gonggao/windowRefund.html",
+    "title": "售票窗口退票",
+    "snapshot": "raw/faq/windowRefund.html",
+    "sha256": "2284033ef5ec5336a1a82a93e4425c84268c6c03ca4dec399a313bc56debe780",
+    "retrieved_at": "2026-12-11",
+    "role": "official_faq"
+  }
+]

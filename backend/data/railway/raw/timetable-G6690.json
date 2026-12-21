@@ -1,0 +1,99 @@
+{
+  "validateMessagesShowId": "_validatorMessage",
+  "status": true,
+  "httpstatus": 200,
+  "data": {
+    "data": [
+      {
+        "station_name": "三门峡南",
+        "is_start": "Y",
+        "start_station_name": "三门峡南",
+        "station_train_code": "G6690",
+        "arrive_day_str": "当日到达",
+        "arrive_day_diff": "0",
+        "station_no": "01",
+        "arrive_time": "----",
+        "start_time": "16:58",
+        "train_class_name": "高速",
+        "service_type": "2",
+        "end_station_name": "南乐",
+        "running_time": "00:00",
+        "wz_num": "--"
+      },
+      {
+        "station_name": "洛阳龙门",
+        "start_time": "17:30",
+        "station_train_code": "G6690",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:30",
+        "arrive_day_diff": "0",
+        "station_no": "02",
+        "wz_num": "--",
+        "arrive_time": "17:28"
+      },
+      {
+        "station_name": "巩义南",
+        "start_time": "17:50",
+        "station_train_code": "G6690",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:46",
+        "arrive_day_diff": "0",
+        "station_no": "03",
+        "wz_num": "--",
+        "arrive_time": "17:44"
+      },
+      {
+        "station_name": "郑州东",
+        "start_time": "18:35",
+        "station_train_code": "G6690",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "01:21",
+        "arrive_day_diff": "0",
+        "station_no": "04",
+        "wz_num": "--",
+        "arrive_time": "18:19"
+      },
+      {
+        "station_name": "卫辉南",
+        "start_time": "19:06",
+        "station_train_code": "G6690",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "02:06",
+        "arrive_day_diff": "0",
+        "station_no": "05",
+        "wz_num": "--",
+        "arrive_time": "19:04"
+      },
+      {
+        "station_name": "濮阳东",
+        "start_time": "19:38",
+        "station_train_code": "G6690",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "02:36",
+        "arrive_day_diff": "0",
+        "station_no": "06",
+        "wz_num": "--",
+        "arrive_time": "19:34"
+      },
+      {
+        "station_name": "南乐",
+        "start_time": "19:51",
+        "station_train_code": "G6690",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "02:53",
+        "arrive_day_diff": "0",
+        "station_no": "07",
+        "wz_num": "--",
+        "arrive_time": "19:51"
+      }
+    ]
+  },
+  "messages": [],
+  "validateMessages": {}
+}

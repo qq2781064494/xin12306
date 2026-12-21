@@ -1,0 +1,51 @@
+{
+  "validateMessagesShowId": "_validatorMessage",
+  "status": true,
+  "httpstatus": 200,
+  "data": {
+    "data": [
+      {
+        "station_name": "忻州西",
+        "is_start": "Y",
+        "start_station_name": "忻州西",
+        "station_train_code": "D5305",
+        "arrive_day_str": "当日到达",
+        "arrive_day_diff": "0",
+        "station_no": "01",
+        "arrive_time": "----",
+        "start_time": "18:22",
+        "train_class_name": "动车",
+        "service_type": "1",
+        "end_station_name": "太原南",
+        "running_time": "00:00",
+        "wz_num": "--"
+      },
+      {
+        "station_name": "阳曲西",
+        "start_time": "18:40",
+        "station_train_code": "D5305",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:16",
+        "arrive_day_diff": "0",
+        "station_no": "02",
+        "wz_num": "--",
+        "arrive_time": "18:38"
+      },
+      {
+        "station_name": "太原南",
+        "start_time": "19:05",
+        "station_train_code": "D5305",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:43",
+        "arrive_day_diff": "0",
+        "station_no": "03",
+        "wz_num": "--",
+        "arrive_time": "19:05"
+      }
+    ]
+  },
+  "messages": [],
+  "validateMessages": {}
+}

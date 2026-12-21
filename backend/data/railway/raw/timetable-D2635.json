@@ -1,0 +1,147 @@
+{
+  "validateMessagesShowId": "_validatorMessage",
+  "status": true,
+  "httpstatus": 200,
+  "data": {
+    "data": [
+      {
+        "station_name": "华山北",
+        "is_start": "Y",
+        "start_station_name": "华山北",
+        "station_train_code": "D2635",
+        "arrive_day_str": "当日到达",
+        "arrive_day_diff": "0",
+        "station_no": "01",
+        "arrive_time": "----",
+        "start_time": "08:07",
+        "train_class_name": "动车",
+        "service_type": "2",
+        "end_station_name": "武威东",
+        "running_time": "00:00",
+        "wz_num": "--"
+      },
+      {
+        "station_name": "渭南北",
+        "start_time": "08:28",
+        "station_train_code": "D2635",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:19",
+        "arrive_day_diff": "0",
+        "station_no": "02",
+        "wz_num": "--",
+        "arrive_time": "08:26"
+      },
+      {
+        "station_name": "西安北",
+        "start_time": "08:54",
+        "station_train_code": "D2635",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:41",
+        "arrive_day_diff": "0",
+        "station_no": "03",
+        "wz_num": "--",
+        "arrive_time": "08:48"
+      },
+      {
+        "station_name": "宝鸡南",
+        "start_time": "09:50",
+        "station_train_code": "D2635",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "01:36",
+        "arrive_day_diff": "0",
+        "station_no": "04",
+        "wz_num": "--",
+        "arrive_time": "09:43"
+      },
+      {
+        "station_name": "天水南",
+        "start_time": "10:41",
+        "station_train_code": "D2635",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "02:26",
+        "arrive_day_diff": "0",
+        "station_no": "05",
+        "wz_num": "--",
+        "arrive_time": "10:33"
+      },
+      {
+        "station_name": "兰州西",
+        "start_time": "12:03",
+        "station_train_code": "D2635",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "03:50",
+        "arrive_day_diff": "0",
+        "station_no": "06",
+        "wz_num": "--",
+        "arrive_time": "11:57"
+      },
+      {
+        "station_name": "中川机场东",
+        "start_time": "12:46",
+        "station_train_code": "D2635",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "04:37",
+        "arrive_day_diff": "0",
+        "station_no": "07",
+        "wz_num": "--",
+        "arrive_time": "12:44"
+      },
+      {
+        "station_name": "永登北",
+        "start_time": "13:06",
+        "station_train_code": "D2635",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "04:57",
+        "arrive_day_diff": "0",
+        "station_no": "08",
+        "wz_num": "--",
+        "arrive_time": "13:04"
+      },
+      {
+        "station_name": "天祝西",
+        "start_time": "13:22",
+        "station_train_code": "D2635",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "05:13",
+        "arrive_day_diff": "0",
+        "station_no": "09",
+        "wz_num": "--",
+        "arrive_time": "13:20"
+      },
+      {
+        "station_name": "古浪北",
+        "start_time": "13:46",
+        "station_train_code": "D2635",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "05:37",
+        "arrive_day_diff": "0",
+        "station_no": "10",
+        "wz_num": "--",
+        "arrive_time": "13:44"
+      },
+      {
+        "station_name": "武威东",
+        "start_time": "14:04",
+        "station_train_code": "D2635",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "05:57",
+        "arrive_day_diff": "0",
+        "station_no": "11",
+        "wz_num": "--",
+        "arrive_time": "14:04"
+      }
+    ]
+  },
+  "messages": [],
+  "validateMessages": {}
+}

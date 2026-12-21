@@ -1,0 +1,183 @@
+{
+  "validateMessagesShowId": "_validatorMessage",
+  "status": true,
+  "httpstatus": 200,
+  "data": {
+    "data": [
+      {
+        "station_name": "广元",
+        "is_start": "Y",
+        "start_station_name": "广元",
+        "station_train_code": "C5667",
+        "arrive_day_str": "当日到达",
+        "arrive_day_diff": "0",
+        "station_no": "01",
+        "arrive_time": "----",
+        "start_time": "15:21",
+        "train_class_name": "动车",
+        "service_type": "2",
+        "end_station_name": "峨眉山",
+        "running_time": "00:00",
+        "wz_num": "--"
+      },
+      {
+        "station_name": "青川",
+        "start_time": "15:48",
+        "station_train_code": "C5667",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:19",
+        "arrive_day_diff": "0",
+        "station_no": "02",
+        "wz_num": "--",
+        "arrive_time": "15:40"
+      },
+      {
+        "station_name": "江油北",
+        "start_time": "16:22",
+        "station_train_code": "C5667",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:41",
+        "arrive_day_diff": "0",
+        "station_no": "03",
+        "wz_num": "--",
+        "arrive_time": "16:02"
+      },
+      {
+        "station_name": "江油",
+        "start_time": "16:44",
+        "station_train_code": "C5667",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "01:15",
+        "arrive_day_diff": "0",
+        "station_no": "04",
+        "wz_num": "--",
+        "arrive_time": "16:36"
+      },
+      {
+        "station_name": "青莲",
+        "start_time": "17:00",
+        "station_train_code": "C5667",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "01:32",
+        "arrive_day_diff": "0",
+        "station_no": "05",
+        "wz_num": "--",
+        "arrive_time": "16:53"
+      },
+      {
+        "station_name": "绵阳",
+        "start_time": "17:14",
+        "station_train_code": "C5667",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "01:51",
+        "arrive_day_diff": "0",
+        "station_no": "06",
+        "wz_num": "--",
+        "arrive_time": "17:12"
+      },
+      {
+        "station_name": "罗江东",
+        "start_time": "17:28",
+        "station_train_code": "C5667",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "02:05",
+        "arrive_day_diff": "0",
+        "station_no": "07",
+        "wz_num": "--",
+        "arrive_time": "17:26"
+      },
+      {
+        "station_name": "德阳",
+        "start_time": "17:40",
+        "station_train_code": "C5667",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "02:16",
+        "arrive_day_diff": "0",
+        "station_no": "08",
+        "wz_num": "--",
+        "arrive_time": "17:37"
+      },
+      {
+        "station_name": "青白江东",
+        "start_time": "17:56",
+        "station_train_code": "C5667",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "02:33",
+        "arrive_day_diff": "0",
+        "station_no": "09",
+        "wz_num": "--",
+        "arrive_time": "17:54"
+      },
+      {
+        "station_name": "成都东",
+        "start_time": "18:15",
+        "station_train_code": "C5667",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "02:50",
+        "arrive_day_diff": "0",
+        "station_no": "10",
+        "wz_num": "--",
+        "arrive_time": "18:11"
+      },
+      {
+        "station_name": "双流机场",
+        "start_time": "18:41",
+        "station_train_code": "C5667",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "03:09",
+        "arrive_day_diff": "0",
+        "station_no": "11",
+        "wz_num": "--",
+        "arrive_time": "18:30"
+      },
+      {
+        "station_name": "乐山",
+        "start_time": "19:18",
+        "station_train_code": "C5667",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "03:55",
+        "arrive_day_diff": "0",
+        "station_no": "12",
+        "wz_num": "--",
+        "arrive_time": "19:16"
+      },
+      {
+        "station_name": "峨眉",
+        "start_time": "19:32",
+        "station_train_code": "C5667",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "04:09",
+        "arrive_day_diff": "0",
+        "station_no": "13",
+        "wz_num": "--",
+        "arrive_time": "19:30"
+      },
+      {
+        "station_name": "峨眉山",
+        "start_time": "19:40",
+        "station_train_code": "C5667",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "04:19",
+        "arrive_day_diff": "0",
+        "station_no": "14",
+        "wz_num": "--",
+        "arrive_time": "19:40"
+      }
+    ]
+  },
+  "messages": [],
+  "validateMessages": {}
+}

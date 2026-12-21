@@ -1,0 +1,147 @@
+{
+  "validateMessagesShowId": "_validatorMessage",
+  "status": true,
+  "httpstatus": 200,
+  "data": {
+    "data": [
+      {
+        "station_name": "宜宾",
+        "is_start": "Y",
+        "start_station_name": "宜宾",
+        "station_train_code": "G5794",
+        "arrive_day_str": "当日到达",
+        "arrive_day_diff": "0",
+        "station_no": "01",
+        "arrive_time": "----",
+        "start_time": "17:57",
+        "train_class_name": "高速",
+        "service_type": "2",
+        "end_station_name": "巫山",
+        "running_time": "00:00",
+        "wz_num": "--"
+      },
+      {
+        "station_name": "南溪",
+        "start_time": "18:13",
+        "station_train_code": "G5794",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:14",
+        "arrive_day_diff": "0",
+        "station_no": "02",
+        "wz_num": "--",
+        "arrive_time": "18:11"
+      },
+      {
+        "station_name": "泸州",
+        "start_time": "18:30",
+        "station_train_code": "G5794",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:31",
+        "arrive_day_diff": "0",
+        "station_no": "03",
+        "wz_num": "--",
+        "arrive_time": "18:28"
+      },
+      {
+        "station_name": "泸州东",
+        "start_time": "18:47",
+        "station_train_code": "G5794",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:43",
+        "arrive_day_diff": "0",
+        "station_no": "04",
+        "wz_num": "--",
+        "arrive_time": "18:40"
+      },
+      {
+        "station_name": "永川南",
+        "start_time": "19:04",
+        "station_train_code": "G5794",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "01:04",
+        "arrive_day_diff": "0",
+        "station_no": "05",
+        "wz_num": "--",
+        "arrive_time": "19:01"
+      },
+      {
+        "station_name": "江津北",
+        "start_time": "19:19",
+        "station_train_code": "G5794",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "01:20",
+        "arrive_day_diff": "0",
+        "station_no": "06",
+        "wz_num": "--",
+        "arrive_time": "19:17"
+      },
+      {
+        "station_name": "重庆西",
+        "start_time": "19:46",
+        "station_train_code": "G5794",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "01:36",
+        "arrive_day_diff": "0",
+        "station_no": "07",
+        "wz_num": "--",
+        "arrive_time": "19:33"
+      },
+      {
+        "station_name": "重庆北",
+        "start_time": "20:20",
+        "station_train_code": "G5794",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "02:18",
+        "arrive_day_diff": "0",
+        "station_no": "08",
+        "wz_num": "--",
+        "arrive_time": "20:15"
+      },
+      {
+        "station_name": "万州北",
+        "start_time": "21:34",
+        "station_train_code": "G5794",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "03:33",
+        "arrive_day_diff": "0",
+        "station_no": "09",
+        "wz_num": "--",
+        "arrive_time": "21:30"
+      },
+      {
+        "station_name": "云阳",
+        "start_time": "21:58",
+        "station_train_code": "G5794",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "03:50",
+        "arrive_day_diff": "0",
+        "station_no": "10",
+        "wz_num": "--",
+        "arrive_time": "21:47"
+      },
+      {
+        "station_name": "巫山",
+        "start_time": "22:31",
+        "station_train_code": "G5794",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "04:34",
+        "arrive_day_diff": "0",
+        "station_no": "11",
+        "wz_num": "--",
+        "arrive_time": "22:31"
+      }
+    ]
+  },
+  "messages": [],
+  "validateMessages": {}
+}

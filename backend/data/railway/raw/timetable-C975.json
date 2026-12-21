@@ -1,0 +1,51 @@
+{
+  "validateMessagesShowId": "_validatorMessage",
+  "status": true,
+  "httpstatus": 200,
+  "data": {
+    "data": [
+      {
+        "station_name": "锡林浩特",
+        "is_start": "Y",
+        "start_station_name": "锡林浩特",
+        "station_train_code": "C978",
+        "arrive_day_str": "当日到达",
+        "arrive_day_diff": "0",
+        "station_no": "01",
+        "arrive_time": "----",
+        "start_time": "08:44",
+        "train_class_name": "动车",
+        "service_type": "1",
+        "end_station_name": "呼和浩特东",
+        "running_time": "00:00",
+        "wz_num": "--"
+      },
+      {
+        "station_name": "商都",
+        "start_time": "12:47",
+        "station_train_code": "C978",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "03:58",
+        "arrive_day_diff": "0",
+        "station_no": "02",
+        "wz_num": "--",
+        "arrive_time": "12:42"
+      },
+      {
+        "station_name": "呼和浩特东",
+        "start_time": "14:40",
+        "station_train_code": "C975",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "05:56",
+        "arrive_day_diff": "0",
+        "station_no": "03",
+        "wz_num": "--",
+        "arrive_time": "14:40"
+      }
+    ]
+  },
+  "messages": [],
+  "validateMessages": {}
+}

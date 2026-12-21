@@ -1,0 +1,96 @@
+# All application requests in measured tests stay within this dedicated Linux network.
+name: xin-reliability-linux
+services:
+  namesrv:
+    image: docker.m.daocloud.io/apache/rocketmq:5.3.2
+    entrypoint: ["sh", "mqnamesrv"]
+    environment:
+      JAVA_OPT_EXT: "-Xms64m -Xmx128m -Xmn64m"
+    mem_limit: 384m
+    networks: [test]
+    healthcheck:
+      test: ["CMD", "bash", "-c", "echo > /dev/tcp/127.0.0.1/9876"]
+      interval: 2s
+      timeout: 2s
+      retries: 30
+  broker:
+    image: docker.m.daocloud.io/apache/rocketmq:5.3.2
+    entrypoint: ["sh", "mqbroker", "-n", "namesrv:9876", "-c", "/etc/rocketmq/broker.conf"]
+    environment:
+      JAVA_OPT_EXT: "-Xms128m -Xmx256m -Xmn128m"
+    mem_limit: 768m
+    volumes: ["${XIN_BENCH_BROKER_CONFIG:-./linux-broker.conf}:/etc/rocketmq/broker.conf:ro"]
+    networks:
+      test:
+        ipv4_address: 172.30.233.11
+    depends_on:
+      namesrv:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "bash", "-c", "echo > /dev/tcp/127.0.0.1/10911"]
+      interval: 2s
+      timeout: 2s
+      retries: 30
+  member:
+    image: neo4j:5.26.0
+    entrypoint: ["java", "-Xms64m", "-Xmx384m", "-Duser.timezone=Asia/Shanghai", "-jar", "/app/member.jar"]
+    mem_limit: 768m
+    volumes: ["../member/target/member-0.0.1-SNAPSHOT.jar:/app/member.jar:ro"]
+    ports: ["127.0.0.1:18001:8001"]
+    environment: &app_env
+      TZ: Asia/Shanghai
+      INTERNAL_SERVICE_KEY: ${INTERNAL_SERVICE_KEY:?Set a fresh test credential}
+      JWT_SECRET: ${JWT_SECRET:?Set a shared signing key for this run}
+      SPRING_DATASOURCE_URL: "jdbc:mysql://host.docker.internal:3306/xin_loadtest_20261201_member?characterEncoding=UTF-8&useUnicode=true&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true"
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: ${MYSQL_PWD:?Set MYSQL_PWD}
+      SPRING_DATA_REDIS_PASSWORD: ${REDIS_PASSWORD:?Set REDIS_PASSWORD}
+      SPRING_DATA_REDIS_HOST: host.docker.internal
+      SPRING_DATA_REDIS_DATABASE: "15"
+      SPRING_CLOUD_NACOS_DISCOVERY_ENABLED: "false"
+      SPRING_CLOUD_NACOS_CONFIG_ENABLED: "false"
+      SPRING_CLOUD_BOOTSTRAP_ENABLED: "false"
+      LOGGING_LEVEL_COM_WEI: WARN
+    networks: [test]
+  business:
+    image: neo4j:5.26.0
+    entrypoint: ["java", "-Xms64m", "-Xmx512m", "-Duser.timezone=Asia/Shanghai", "-jar", "/app/business.jar"]
+    mem_limit: 1g
+    volumes: ["../business/target/dist/business.jar:/app/business.jar:ro"]
+    ports: ["127.0.0.1:18002:8002"]
+    environment:
+      <<: *app_env
+      SPRING_DATASOURCE_URL: "jdbc:mysql://host.docker.internal:3306/xin_loadtest_20261201_business?characterEncoding=UTF-8&useUnicode=true&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true"
+      MEMBER_SERVICE_URL: http://member:8001
+      ROCKETMQ_NAME_SERVER: namesrv:9876
+      ROCKETMQ_PRODUCER_GROUP: xin-linux-reliability-producer
+      ORDERS_TOPIC: XIN_LINUX_RELIABILITY
+      ORDERS_CONSUMER_GROUP: xin-linux-reliability-consumer
+      # Enable the local pool probe only for instrumented benchmarks; no JMX port is published.
+      SPRING_DATASOURCE_HIKARI_REGISTER_MBEANS: ${XIN_BENCH_HIKARI_JMX:-false}
+      # Vary only the Business pool limit in the isolated sizing benchmark.
+      SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE: ${XIN_BENCH_HIKARI_POOL_SIZE:-10}
+      ORDERS_PROFILE_ADMISSION: ${XIN_BENCH_ADMISSION_PROFILE:-false}
+      ORDERS_QUEUE_ENABLED: ${XIN_BENCH_ORDER_QUEUE:-false}
+      ORDERS_QUEUE_CONSUMER_GROUP: ${XIN_BENCH_ORDER_QUEUE_GROUP:-xin-queued-admission}
+      # Allow the full 2,000-client burst to wait while Tomcat accepts connections.
+      SERVER_TOMCAT_ACCEPT_COUNT: ${XIN_BENCH_TOMCAT_ACCEPT_COUNT:-2048}
+      # Optional ingress timings use only synthetic request IDs and millisecond timestamps.
+      SERVER_TOMCAT_THREADS_MAX: ${XIN_BENCH_TOMCAT_THREADS:-200}
+      SERVER_TOMCAT_MBEANREGISTRY_ENABLED: ${XIN_BENCH_INGRESS:-false}
+      SERVER_TOMCAT_ACCESSLOG_ENABLED: ${XIN_BENCH_INGRESS:-false}
+      SERVER_TOMCAT_ACCESSLOG_DIRECTORY: /tmp/xin-ingress
+      SERVER_TOMCAT_ACCESSLOG_ROTATE: 'false'
+      SERVER_TOMCAT_ACCESSLOG_PATTERN: '%{X-Bench-Request}i %{begin:msec}t %{end:msec}t %D %s %{queuedRequestId}r %F %X %B'
+    depends_on:
+      broker:
+        condition: service_healthy
+      member:
+        condition: service_started
+    networks: [test]
+networks:
+  test:
+    name: xin-reliability-linux
+    ipam:
+      config:
+        - subnet: 172.30.233.0/24

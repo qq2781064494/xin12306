@@ -1,0 +1,123 @@
+{
+  "validateMessagesShowId": "_validatorMessage",
+  "status": true,
+  "httpstatus": 200,
+  "data": {
+    "data": [
+      {
+        "station_name": "珠海",
+        "is_start": "Y",
+        "start_station_name": "珠海",
+        "station_train_code": "G3876",
+        "arrive_day_str": "当日到达",
+        "arrive_day_diff": "0",
+        "station_no": "01",
+        "arrive_time": "----",
+        "start_time": "11:30",
+        "train_class_name": "高速",
+        "service_type": "1",
+        "end_station_name": "柳州",
+        "running_time": "00:00",
+        "wz_num": "--"
+      },
+      {
+        "station_name": "中山",
+        "start_time": "11:56",
+        "station_train_code": "G3876",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:24",
+        "arrive_day_diff": "0",
+        "station_no": "02",
+        "wz_num": "--",
+        "arrive_time": "11:54"
+      },
+      {
+        "station_name": "广州南",
+        "start_time": "12:43",
+        "station_train_code": "G3876",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:57",
+        "arrive_day_diff": "0",
+        "station_no": "03",
+        "wz_num": "--",
+        "arrive_time": "12:27"
+      },
+      {
+        "station_name": "佛山西",
+        "start_time": "13:03",
+        "station_train_code": "G3876",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "01:31",
+        "arrive_day_diff": "0",
+        "station_no": "04",
+        "wz_num": "--",
+        "arrive_time": "13:01"
+      },
+      {
+        "station_name": "贺州",
+        "start_time": "14:06",
+        "station_train_code": "G3876",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "02:34",
+        "arrive_day_diff": "0",
+        "station_no": "05",
+        "wz_num": "--",
+        "arrive_time": "14:04"
+      },
+      {
+        "station_name": "钟山西",
+        "start_time": "14:23",
+        "station_train_code": "G3876",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "02:47",
+        "arrive_day_diff": "0",
+        "station_no": "06",
+        "wz_num": "--",
+        "arrive_time": "14:17"
+      },
+      {
+        "station_name": "阳朔",
+        "start_time": "14:57",
+        "station_train_code": "G3876",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "03:20",
+        "arrive_day_diff": "0",
+        "station_no": "07",
+        "wz_num": "--",
+        "arrive_time": "14:50"
+      },
+      {
+        "station_name": "桂林北",
+        "start_time": "15:24",
+        "station_train_code": "G3877",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "03:50",
+        "arrive_day_diff": "0",
+        "station_no": "08",
+        "wz_num": "--",
+        "arrive_time": "15:20"
+      },
+      {
+        "station_name": "柳州",
+        "start_time": "16:30",
+        "station_train_code": "G3877",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "05:00",
+        "arrive_day_diff": "0",
+        "station_no": "09",
+        "wz_num": "--",
+        "arrive_time": "16:30"
+      }
+    ]
+  },
+  "messages": [],
+  "validateMessages": {}
+}

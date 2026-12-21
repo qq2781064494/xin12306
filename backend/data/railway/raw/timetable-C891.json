@@ -1,0 +1,87 @@
+{
+  "validateMessagesShowId": "_validatorMessage",
+  "status": true,
+  "httpstatus": 200,
+  "data": {
+    "data": [
+      {
+        "station_name": "西宁",
+        "is_start": "Y",
+        "start_station_name": "西宁",
+        "station_train_code": "C891",
+        "arrive_day_str": "当日到达",
+        "arrive_day_diff": "0",
+        "station_no": "01",
+        "arrive_time": "----",
+        "start_time": "07:10",
+        "train_class_name": "动车",
+        "service_type": "1",
+        "end_station_name": "格尔木",
+        "running_time": "00:00",
+        "wz_num": "--"
+      },
+      {
+        "station_name": "湟源",
+        "start_time": "07:45",
+        "station_train_code": "C891",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:33",
+        "arrive_day_diff": "0",
+        "station_no": "02",
+        "wz_num": "--",
+        "arrive_time": "07:43"
+      },
+      {
+        "station_name": "海晏",
+        "start_time": "08:04",
+        "station_train_code": "C891",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:52",
+        "arrive_day_diff": "0",
+        "station_no": "03",
+        "wz_num": "--",
+        "arrive_time": "08:02"
+      },
+      {
+        "station_name": "乌兰",
+        "start_time": "10:28",
+        "station_train_code": "C891",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "03:16",
+        "arrive_day_diff": "0",
+        "station_no": "04",
+        "wz_num": "--",
+        "arrive_time": "10:26"
+      },
+      {
+        "station_name": "德令哈",
+        "start_time": "11:20",
+        "station_train_code": "C891",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "04:08",
+        "arrive_day_diff": "0",
+        "station_no": "05",
+        "wz_num": "--",
+        "arrive_time": "11:18"
+      },
+      {
+        "station_name": "格尔木",
+        "start_time": "13:36",
+        "station_train_code": "C891",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "06:26",
+        "arrive_day_diff": "0",
+        "station_no": "07",
+        "wz_num": "--",
+        "arrive_time": "13:36"
+      }
+    ]
+  },
+  "messages": [],
+  "validateMessages": {}
+}

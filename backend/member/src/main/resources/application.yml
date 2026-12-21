@@ -1,0 +1,64 @@
+server:
+  port: 8001
+  servlet:
+    context-path: /member
+
+# 本地会员车票管理页面使用独立的 /admin/ 接口免登录查询。
+admin:
+  anonymous-enabled: true
+
+spring:
+  application:
+    name: member
+  cloud:
+    nacos:
+      discovery:
+        server-addr: 127.0.0.1:8848
+        enabled: true
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    # Explicit UTF-8 is required for real station and passenger names on the local MySQL 5.7 server.
+    url: jdbc:mysql://localhost:3306/train12306_member?characterEncoding=UTF8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
+    username: root
+    password: ${MYSQL_PWD:}
+    type: com.alibaba.druid.pool.DruidDataSource
+    druid:
+      # Align SQL timestamps with serverTimezone=Asia/Shanghai in the JDBC URL.
+      connection-init-sqls:
+        - SET time_zone = '+08:00'
+      # 下面为连接池的补充设置，应用到上面所有数据源中
+      # 初始化大小，最小，最大
+      initial-size: 5
+      min-idle: 5
+      max-active: 20
+      # 配置获取连接等待超时的时间
+      max-wait: 60000
+      # 配置间隔多久才进行一次检测，检测需要关闭的空闲连接，单位是毫秒
+      time-between-eviction-runs-millis: 60000
+      # 配置一个连接在池中最小生存的时间，单位是毫秒
+      min-evictable-idle-time-millis: 300000
+      validation-query: SELECT 1 FROM DUAL
+      test-while-idle: true
+      test-on-borrow: false
+      test-on-return: false
+      # 打开PSCache，并且指定每个连接上PSCache的大小
+      pool-prepared-statements: true
+      #   配置监控统计拦截的filters，去掉后监控界面sql无法统计，'wall'用于防火墙
+      max-pool-prepared-statement-per-connection-size: 20
+      filters: stat,wall,slf4j
+      use-global-data-source-stat: true
+      # 通过connectProperties属性来打开mergeSql功能；慢SQL记录
+      connect-properties: druid.stat.mergeSql=true;druid.stat.slowSqlMillis=5000
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      password: ${REDIS_PASSWORD:}
+      database: 6
+logging:
+  level:
+    com.wei.xin12306.member.mapper: trace
+#    com.alibaba.druid.pool.DruidDataSource: DEBUG
+#    com.alibaba.druid.filter: DEBUG
+#    com.alibaba.druid.filter.stat: DEBUG
+#    com.alibaba.druid.filter.logging: DEBUG

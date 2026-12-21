@@ -1,0 +1,1606 @@
+{
+  "data": [
+    {
+      "date": "20261220",
+      "from_station": "北京南",
+      "station_train_code": "G3",
+      "to_station": "上海",
+      "total_num": "5",
+      "train_no": "24000000G320"
+    },
+    {
+      "date": "20261220",
+      "from_station": "上海虹桥",
+      "station_train_code": "G30",
+      "to_station": "北京南",
+      "total_num": "4",
+      "train_no": "5l00000G3000"
+    },
+    {
+      "date": "20261220",
+      "from_station": "北京南",
+      "station_train_code": "G31",
+      "to_station": "上海虹桥",
+      "total_num": "7",
+      "train_no": "2400000G3130"
+    },
+    {
+      "date": "20261220",
+      "from_station": "上海虹桥",
+      "station_train_code": "G32",
+      "to_station": "北京南",
+      "total_num": "4",
+      "train_no": "5l00000G3200"
+    },
+    {
+      "date": "20261220",
+      "from_station": "北京南",
+      "station_train_code": "G33",
+      "to_station": "上海",
+      "total_num": "5",
+      "train_no": "2400000G3340"
+    },
+    {
+      "date": "20261220",
+      "from_station": "北京南",
+      "station_train_code": "G35",
+      "to_station": "上海虹桥",
+      "total_num": "4",
+      "train_no": "2400000G3530"
+    },
+    {
+      "date": "20261220",
+      "from_station": "北京南",
+      "station_train_code": "G37",
+      "to_station": "杭州东",
+      "total_num": "7",
+      "train_no": "2400000G3730"
+    },
+    {
+      "date": "20261220",
+      "from_station": "杭州东",
+      "station_train_code": "G38",
+      "to_station": "北京南",
+      "total_num": "5",
+      "train_no": "5600000G3840"
+    },
+    {
+      "date": "20261220",
+      "from_station": "北京南",
+      "station_train_code": "G39",
+      "to_station": "杭州东",
+      "total_num": "5",
+      "train_no": "2400000G390D"
+    },
+    {
+      "date": "20261220",
+      "from_station": "北京",
+      "station_train_code": "G301",
+      "to_station": "广州南",
+      "total_num": "9",
+      "train_no": "240000G30140"
+    },
+    {
+      "date": "20261220",
+      "from_station": "深圳北",
+      "station_train_code": "G302",
+      "to_station": "北京西",
+      "total_num": "11",
+      "train_no": "6i0000G30201"
+    },
+    {
+      "date": "20261220",
+      "from_station": "北京西",
+      "station_train_code": "G305",
+      "to_station": "深圳北",
+      "total_num": "10",
+      "train_no": "240000G30500"
+    },
+    {
+      "date": "20261220",
+      "from_station": "广州南",
+      "station_train_code": "G306",
+      "to_station": "北京",
+      "total_num": "9",
+      "train_no": "6c0000G3060Q"
+    },
+    {
+      "date": "20261220",
+      "from_station": "北京西",
+      "station_train_code": "G307",
+      "to_station": "昆明南",
+      "total_num": "9",
+      "train_no": "240000G30710"
+    },
+    {
+      "date": "20261220",
+      "from_station": "昆明南",
+      "station_train_code": "G308",
+      "to_station": "北京西",
+      "total_num": "8",
+      "train_no": "800000G30800"
+    },
+    {
+      "date": "20261220",
+      "from_station": "北京西",
+      "station_train_code": "G309",
+      "to_station": "南宁东",
+      "total_num": "10",
+      "train_no": "240000G30920"
+    },
+    {
+      "date": "20261220",
+      "from_station": "南宁东",
+      "station_train_code": "G310",
+      "to_station": "北京西",
+      "total_num": "9",
+      "train_no": "710000G31000"
+    },
+    {
+      "date": "20261220",
+      "from_station": "北京西",
+      "station_train_code": "G311",
+      "to_station": "南宁东",
+      "total_num": "9",
+      "train_no": "240000G31100"
+    },
+    {
+      "date": "20261220",
+      "from_station": "南宁东",
+      "station_train_code": "G312",
+      "to_station": "北京西",
+      "total_num": "11",
+      "train_no": "710000G31200"
+    },
+    {
+      "date": "20261220",
+      "from_station": "北京西",
+      "station_train_code": "G315",
+      "to_station": "邵阳",
+      "total_num": "9",
+      "train_no": "240000G31501"
+    },
+    {
+      "date": "20261220",
+      "from_station": "邵阳",
+      "station_train_code": "G316",
+      "to_station": "北京西",
+      "total_num": "9",
+      "train_no": "620000G31602"
+    },
+    {
+      "date": "20261220",
+      "from_station": "北京西",
+      "station_train_code": "G317",
+      "to_station": "长沙南",
+      "total_num": "7",
+      "train_no": "240000G31701"
+    },
+    {
+      "date": "20261220",
+      "from_station": "长沙南",
+      "station_train_code": "G318",
+      "to_station": "北京西",
+      "total_num": "8",
+      "train_no": "6c0000G31801"
+    },
+    {
+      "date": "20261220",
+      "from_station": "北京西",
+      "station_train_code": "G319",
+      "to_station": "贵阳北",
+      "total_num": "8",
+      "train_no": "240000G31900"
+    },
+    {
+      "date": "20261220",
+      "from_station": "贵阳北",
+      "station_train_code": "G320",
+      "to_station": "北京西",
+      "total_num": "8",
+      "train_no": "780000G32000"
+    },
+    {
+      "date": "20261220",
+      "from_station": "北京西",
+      "station_train_code": "G321",
+      "to_station": "成都东",
+      "total_num": "6",
+      "train_no": "240000G32120"
+    },
+    {
+      "date": "20261220",
+      "from_station": "成都东",
+      "station_train_code": "G322",
+      "to_station": "北京西",
+      "total_num": "6",
+      "train_no": "760000G32201"
+    },
+    {
+      "date": "20261220",
+      "from_station": "北京西",
+      "station_train_code": "G323",
+      "to_station": "成都东",
+      "total_num": "6",
+      "train_no": "240000G3230X"
+    },
+    {
+      "date": "20261220",
+      "from_station": "成都东",
+      "station_train_code": "G324",
+      "to_station": "北京西",
+      "total_num": "6",
+      "train_no": "760000G32400"
+    },
+    {
+      "date": "20261220",
+      "from_station": "北京西",
+      "station_train_code": "G329",
+      "to_station": "重庆北",
+      "total_num": "6",
+      "train_no": "240000G32901"
+    },
+    {
+      "date": "20261220",
+      "from_station": "重庆北",
+      "station_train_code": "G330",
+      "to_station": "北京西",
+      "total_num": "7",
+      "train_no": "770000G33001"
+    },
+    {
+      "date": "20261220",
+      "from_station": "北京西",
+      "station_train_code": "G331",
+      "to_station": "重庆北",
+      "total_num": "6",
+      "train_no": "240000G3310M"
+    },
+    {
+      "date": "20261220",
+      "from_station": "重庆北",
+      "station_train_code": "G332",
+      "to_station": "北京西",
+      "total_num": "7",
+      "train_no": "770000G33200"
+    },
+    {
+      "date": "20261220",
+      "from_station": "北京西",
+      "station_train_code": "G333",
+      "to_station": "南昌西",
+      "total_num": "8",
+      "train_no": "240000G33320"
+    },
+    {
+      "date": "20261220",
+      "from_station": "南昌西",
+      "station_train_code": "G334",
+      "to_station": "北京西",
+      "total_num": "7",
+      "train_no": "5u0000G33400"
+    },
+    {
+      "date": "20261220",
+      "from_station": "北京西",
+      "station_train_code": "G335",
+      "to_station": "南昌西",
+      "total_num": "6",
+      "train_no": "240000G33520"
+    },
+    {
+      "date": "20261220",
+      "from_station": "南昌西",
+      "station_train_code": "G336",
+      "to_station": "北京西",
+      "total_num": "6",
+      "train_no": "5u0000G33600"
+    },
+    {
+      "date": "20261220",
+      "from_station": "北京西",
+      "station_train_code": "G337",
+      "to_station": "南昌西",
+      "total_num": "7",
+      "train_no": "240000G33720"
+    },
+    {
+      "date": "20261220",
+      "from_station": "南昌西",
+      "station_train_code": "G338",
+      "to_station": "北京西",
+      "total_num": "8",
+      "train_no": "5u0000G33800"
+    },
+    {
+      "date": "20261220",
+      "from_station": "北京",
+      "station_train_code": "G339",
+      "to_station": "武汉",
+      "total_num": "4",
+      "train_no": "240000G33930"
+    },
+    {
+      "date": "20261220",
+      "from_station": "武汉",
+      "station_train_code": "G340",
+      "to_station": "北京西",
+      "total_num": "4",
+      "train_no": "4e0000G34000"
+    },
+    {
+      "date": "20261220",
+      "from_station": "北京西",
+      "station_train_code": "G341",
+      "to_station": "武汉",
+      "total_num": "4",
+      "train_no": "240000G34110"
+    },
+    {
+      "date": "20261220",
+      "from_station": "荆州",
+      "station_train_code": "G342",
+      "to_station": "北京西",
+      "total_num": "6",
+      "train_no": "3h0000G34201"
+    },
+    {
+      "date": "20261220",
+      "from_station": "北京西",
+      "station_train_code": "G343",
+      "to_station": "宜昌东",
+      "total_num": "7",
+      "train_no": "240000G34300"
+    },
+    {
+      "date": "20261220",
+      "from_station": "武汉",
+      "station_train_code": "G344",
+      "to_station": "北京西",
+      "total_num": "3",
+      "train_no": "4e0000G34403"
+    },
+    {
+      "date": "20261220",
+      "from_station": "北京西",
+      "station_train_code": "G345",
+      "to_station": "荆州",
+      "total_num": "10",
+      "train_no": "240000G34504"
+    },
+    {
+      "date": "20261220",
+      "from_station": "宜昌东",
+      "station_train_code": "G346",
+      "to_station": "北京西",
+      "total_num": "7",
+      "train_no": "420000G34600"
+    },
+    {
+      "date": "20261220",
+      "from_station": "北京西",
+      "station_train_code": "G347",
+      "to_station": "武汉",
+      "total_num": "4",
+      "train_no": "240000G34700"
+    },
+    {
+      "date": "20261220",
+      "from_station": "武汉",
+      "station_train_code": "G348",
+      "to_station": "北京西",
+      "total_num": "3",
+      "train_no": "4e0000G34800"
+    },
+    {
+      "date": "20261220",
+      "from_station": "北京西",
+      "station_train_code": "G349",
+      "to_station": "武汉",
+      "total_num": "5",
+      "train_no": "240000G34909"
+    },
+    {
+      "date": "20261220",
+      "from_station": "武汉",
+      "station_train_code": "G350",
+      "to_station": "北京西",
+      "total_num": "5",
+      "train_no": "4e0000G35000"
+    },
+    {
+      "date": "20261220",
+      "from_station": "北京西",
+      "station_train_code": "G351",
+      "to_station": "兰州西",
+      "total_num": "5",
+      "train_no": "240000G35140"
+    },
+    {
+      "date": "20261220",
+      "from_station": "兰州西",
+      "station_train_code": "G352",
+      "to_station": "北京西",
+      "total_num": "5",
+      "train_no": "8d0000G35200"
+    },
+    {
+      "date": "20261220",
+      "from_station": "北京西",
+      "station_train_code": "G353",
+      "to_station": "银川",
+      "total_num": "7",
+      "train_no": "240000G35301"
+    },
+    {
+      "date": "20261220",
+      "from_station": "银川",
+      "station_train_code": "G354",
+      "to_station": "北京西",
+      "total_num": "9",
+      "train_no": "870000G35500"
+    },
+    {
+      "date": "20261220",
+      "from_station": "银川",
+      "station_train_code": "G355",
+      "to_station": "北京西",
+      "total_num": "9",
+      "train_no": "870000G35500"
+    },
+    {
+      "date": "20261220",
+      "from_station": "北京西",
+      "station_train_code": "G356",
+      "to_station": "银川",
+      "total_num": "7",
+      "train_no": "240000G35301"
+    },
+    {
+      "date": "20261220",
+      "from_station": "北京西",
+      "station_train_code": "G357",
+      "to_station": "延安",
+      "total_num": "6",
+      "train_no": "240000G35700"
+    },
+    {
+      "date": "20261220",
+      "from_station": "延安",
+      "station_train_code": "G358",
+      "to_station": "北京西",
+      "total_num": "6",
+      "train_no": "4a0000G35900"
+    },
+    {
+      "date": "20261220",
+      "from_station": "延安",
+      "station_train_code": "G359",
+      "to_station": "北京西",
+      "total_num": "6",
+      "train_no": "4a0000G35900"
+    },
+    {
+      "date": "20261220",
+      "from_station": "北京西",
+      "station_train_code": "G360",
+      "to_station": "延安",
+      "total_num": "6",
+      "train_no": "240000G35700"
+    },
+    {
+      "date": "20261220",
+      "from_station": "北京西",
+      "station_train_code": "G361",
+      "to_station": "延安",
+      "total_num": "6",
+      "train_no": "240000G36100"
+    },
+    {
+      "date": "20261220",
+      "from_station": "延安",
+      "station_train_code": "G362",
+      "to_station": "北京西",
+      "total_num": "7",
+      "train_no": "4a0000G36300"
+    },
+    {
+      "date": "20261220",
+      "from_station": "延安",
+      "station_train_code": "G363",
+      "to_station": "北京西",
+      "total_num": "7",
+      "train_no": "4a0000G36300"
+    },
+    {
+      "date": "20261220",
+      "from_station": "北京西",
+      "station_train_code": "G364",
+      "to_station": "延安",
+      "total_num": "6",
+      "train_no": "240000G36100"
+    },
+    {
+      "date": "20261220",
+      "from_station": "北京西",
+      "station_train_code": "G365",
+      "to_station": "西安北",
+      "total_num": "4",
+      "train_no": "240000G36500"
+    },
+    {
+      "date": "20261220",
+      "from_station": "西安北",
+      "station_train_code": "G366",
+      "to_station": "北京西",
+      "total_num": "5",
+      "train_no": "4f0000G36600"
+    },
+    {
+      "date": "20261220",
+      "from_station": "北京西",
+      "station_train_code": "G367",
+      "to_station": "西安北",
+      "total_num": "6",
+      "train_no": "240000G36700"
+    },
+    {
+      "date": "20261220",
+      "from_station": "西安北",
+      "station_train_code": "G368",
+      "to_station": "北京西",
+      "total_num": "4",
+      "train_no": "4f0000G36800"
+    },
+    {
+      "date": "20261220",
+      "from_station": "北京西",
+      "station_train_code": "G369",
+      "to_station": "西安北",
+      "total_num": "4",
+      "train_no": "240000G36910"
+    },
+    {
+      "date": "20261220",
+      "from_station": "西安北",
+      "station_train_code": "G370",
+      "to_station": "北京西",
+      "total_num": "5",
+      "train_no": "4f0000G37001"
+    },
+    {
+      "date": "20261220",
+      "from_station": "北京西",
+      "station_train_code": "G371",
+      "to_station": "郑州东",
+      "total_num": "3",
+      "train_no": "240000G37120"
+    },
+    {
+      "date": "20261220",
+      "from_station": "郑州",
+      "station_train_code": "G372",
+      "to_station": "北京西",
+      "total_num": "3",
+      "train_no": "380000G37200"
+    },
+    {
+      "date": "20261220",
+      "from_station": "北京西",
+      "station_train_code": "G373",
+      "to_station": "洛阳龙门",
+      "total_num": "4",
+      "train_no": "240000G37300"
+    },
+    {
+      "date": "20261220",
+      "from_station": "洛阳龙门",
+      "station_train_code": "G374",
+      "to_station": "北京西",
+      "total_num": "5",
+      "train_no": "3b0000G37400"
+    },
+    {
+      "date": "20261220",
+      "from_station": "北京西",
+      "station_train_code": "G375",
+      "to_station": "洛阳龙门",
+      "total_num": "4",
+      "train_no": "240000G37500"
+    },
+    {
+      "date": "20261220",
+      "from_station": "郑州东",
+      "station_train_code": "G376",
+      "to_station": "北京西",
+      "total_num": "2",
+      "train_no": "380000G37600"
+    },
+    {
+      "date": "20261220",
+      "from_station": "北京西",
+      "station_train_code": "G377",
+      "to_station": "郑州东",
+      "total_num": "2",
+      "train_no": "240000G37700"
+    },
+    {
+      "date": "20261220",
+      "from_station": "洛阳龙门",
+      "station_train_code": "G378",
+      "to_station": "北京西",
+      "total_num": "4",
+      "train_no": "3b0000G37800"
+    },
+    {
+      "date": "20261220",
+      "from_station": "北京丰台",
+      "station_train_code": "G379",
+      "to_station": "运城北",
+      "total_num": "6",
+      "train_no": "240000G37940"
+    },
+    {
+      "date": "20261220",
+      "from_station": "太原",
+      "station_train_code": "G380",
+      "to_station": "北京西",
+      "total_num": "2",
+      "train_no": "270000G38000"
+    },
+    {
+      "date": "20261220",
+      "from_station": "北京西",
+      "station_train_code": "G381",
+      "to_station": "香港西九龙",
+      "total_num": "8",
+      "train_no": "240000G38120"
+    },
+    {
+      "date": "20261220",
+      "from_station": "香港西九龙",
+      "station_train_code": "G382",
+      "to_station": "北京西",
+      "total_num": "8",
+      "train_no": "6x0000G38200"
+    },
+    {
+      "date": "20261220",
+      "from_station": "香港西九龙",
+      "station_train_code": "G383",
+      "to_station": "上海虹桥",
+      "total_num": "11",
+      "train_no": "6x0000G38603"
+    },
+    {
+      "date": "20261220",
+      "from_station": "上海虹桥",
+      "station_train_code": "G384",
+      "to_station": "香港西九龙",
+      "total_num": "11",
+      "train_no": "5l0000G38400"
+    },
+    {
+      "date": "20261220",
+      "from_station": "上海虹桥",
+      "station_train_code": "G385",
+      "to_station": "香港西九龙",
+      "total_num": "11",
+      "train_no": "5l0000G38400"
+    },
+    {
+      "date": "20261220",
+      "from_station": "香港西九龙",
+      "station_train_code": "G386",
+      "to_station": "上海虹桥",
+      "total_num": "11",
+      "train_no": "6x0000G38603"
+    },
+    {
+      "date": "20261220",
+      "from_station": "武汉",
+      "station_train_code": "G387",
+      "to_station": "香港西九龙",
+      "total_num": "6",
+      "train_no": "4e0000G38701"
+    },
+    {
+      "date": "20261220",
+      "from_station": "香港西九龙",
+      "station_train_code": "G388",
+      "to_station": "武汉",
+      "total_num": "8",
+      "train_no": "6x0000G38802"
+    },
+    {
+      "date": "20261220",
+      "from_station": "武汉",
+      "station_train_code": "G389",
+      "to_station": "深圳北",
+      "total_num": "6",
+      "train_no": "4e0000G38900"
+    },
+    {
+      "date": "20261220",
+      "from_station": "深圳北",
+      "station_train_code": "G390",
+      "to_station": "武汉",
+      "total_num": "6",
+      "train_no": "6i0000G39000"
+    },
+    {
+      "date": "20261220",
+      "from_station": "武汉",
+      "station_train_code": "G391",
+      "to_station": "深圳北",
+      "total_num": "4",
+      "train_no": "4e0000G39100"
+    },
+    {
+      "date": "20261220",
+      "from_station": "深圳北",
+      "station_train_code": "G392",
+      "to_station": "武汉",
+      "total_num": "4",
+      "train_no": "6i0000G39201"
+    },
+    {
+      "date": "20261220",
+      "from_station": "武汉",
+      "station_train_code": "G393",
+      "to_station": "珠海",
+      "total_num": "6",
+      "train_no": "4e0000G39300"
+    },
+    {
+      "date": "20261220",
+      "from_station": "深圳北",
+      "station_train_code": "G394",
+      "to_station": "武汉",
+      "total_num": "5",
+      "train_no": "6i0000G39400"
+    },
+    {
+      "date": "20261220",
+      "from_station": "武汉",
+      "station_train_code": "G395",
+      "to_station": "深圳北",
+      "total_num": "5",
+      "train_no": "4e0000G39500"
+    },
+    {
+      "date": "20261220",
+      "from_station": "深圳北",
+      "station_train_code": "G396",
+      "to_station": "武汉",
+      "total_num": "6",
+      "train_no": "6i0000G39600"
+    },
+    {
+      "date": "20261220",
+      "from_station": "武汉",
+      "station_train_code": "G397",
+      "to_station": "深圳北",
+      "total_num": "6",
+      "train_no": "4e0000G39701"
+    },
+    {
+      "date": "20261220",
+      "from_station": "珠海",
+      "station_train_code": "G398",
+      "to_station": "武汉",
+      "total_num": "6",
+      "train_no": "6e0000G39800"
+    },
+    {
+      "date": "20261220",
+      "from_station": "武汉",
+      "station_train_code": "G399",
+      "to_station": "深圳北",
+      "total_num": "7",
+      "train_no": "4e0000G39900"
+    },
+    {
+      "date": "20261220",
+      "from_station": "青岛",
+      "station_train_code": "G3001",
+      "to_station": "合肥南",
+      "total_num": "13",
+      "train_no": "49000G300401"
+    },
+    {
+      "date": "20261220",
+      "from_station": "合肥南",
+      "station_train_code": "G3002",
+      "to_station": "青岛",
+      "total_num": "12",
+      "train_no": "5i000G300201"
+    },
+    {
+      "date": "20261220",
+      "from_station": "合肥南",
+      "station_train_code": "G3003",
+      "to_station": "青岛",
+      "total_num": "12",
+      "train_no": "5i000G300201"
+    },
+    {
+      "date": "20261220",
+      "from_station": "青岛",
+      "station_train_code": "G3004",
+      "to_station": "合肥南",
+      "total_num": "13",
+      "train_no": "49000G300401"
+    },
+    {
+      "date": "20261220",
+      "from_station": "青岛",
+      "station_train_code": "G3005",
+      "to_station": "杭州西",
+      "total_num": "11",
+      "train_no": "49000G300801"
+    },
+    {
+      "date": "20261220",
+      "from_station": "杭州西",
+      "station_train_code": "G3006",
+      "to_station": "青岛",
+      "total_num": "13",
+      "train_no": "56000G300601"
+    },
+    {
+      "date": "20261220",
+      "from_station": "杭州西",
+      "station_train_code": "G3007",
+      "to_station": "青岛",
+      "total_num": "13",
+      "train_no": "56000G300601"
+    },
+    {
+      "date": "20261220",
+      "from_station": "青岛",
+      "station_train_code": "G3008",
+      "to_station": "杭州西",
+      "total_num": "11",
+      "train_no": "49000G300801"
+    },
+    {
+      "date": "20261220",
+      "from_station": "青岛",
+      "station_train_code": "G3009",
+      "to_station": "武汉",
+      "total_num": "18",
+      "train_no": "49000G301200"
+    },
+    {
+      "date": "20261220",
+      "from_station": "青岛",
+      "station_train_code": "G3012",
+      "to_station": "武汉",
+      "total_num": "18",
+      "train_no": "49000G301200"
+    },
+    {
+      "date": "20261220",
+      "from_station": "广州南",
+      "station_train_code": "G3017",
+      "to_station": "义乌",
+      "total_num": "17",
+      "train_no": "6c000G301700"
+    },
+    {
+      "date": "20261220",
+      "from_station": "义乌",
+      "station_train_code": "G3018",
+      "to_station": "广州南",
+      "total_num": "14",
+      "train_no": "56000G301900"
+    },
+    {
+      "date": "20261220",
+      "from_station": "义乌",
+      "station_train_code": "G3019",
+      "to_station": "广州南",
+      "total_num": "14",
+      "train_no": "56000G301900"
+    },
+    {
+      "date": "20261220",
+      "from_station": "广州南",
+      "station_train_code": "G3020",
+      "to_station": "义乌",
+      "total_num": "17",
+      "train_no": "6c000G301700"
+    },
+    {
+      "date": "20261220",
+      "from_station": "杭州东",
+      "station_train_code": "G3021",
+      "to_station": "深圳北",
+      "total_num": "24",
+      "train_no": "56000G302101"
+    },
+    {
+      "date": "20261220",
+      "from_station": "深圳北",
+      "station_train_code": "G3022",
+      "to_station": "杭州东",
+      "total_num": "22",
+      "train_no": "6i000G302202"
+    },
+    {
+      "date": "20261220",
+      "from_station": "南京南",
+      "station_train_code": "G3023",
+      "to_station": "梅州西",
+      "total_num": "32",
+      "train_no": "5l000G302302"
+    },
+    {
+      "date": "20261220",
+      "from_station": "梅州西",
+      "station_train_code": "G3024",
+      "to_station": "南京南",
+      "total_num": "38",
+      "train_no": "6z000G302502"
+    },
+    {
+      "date": "20261220",
+      "from_station": "梅州西",
+      "station_train_code": "G3025",
+      "to_station": "南京南",
+      "total_num": "38",
+      "train_no": "6z000G302502"
+    },
+    {
+      "date": "20261220",
+      "from_station": "南京南",
+      "station_train_code": "G3026",
+      "to_station": "梅州西",
+      "total_num": "32",
+      "train_no": "5l000G302302"
+    },
+    {
+      "date": "20261220",
+      "from_station": "南京南",
+      "station_train_code": "G3027",
+      "to_station": "厦门北",
+      "total_num": "15",
+      "train_no": "5l000G302701"
+    },
+    {
+      "date": "20261220",
+      "from_station": "厦门北",
+      "station_train_code": "G3028",
+      "to_station": "南京南",
+      "total_num": "13",
+      "train_no": "5n000G302801"
+    },
+    {
+      "date": "20261220",
+      "from_station": "商丘",
+      "station_train_code": "G3029",
+      "to_station": "温州南",
+      "total_num": "15",
+      "train_no": "38000G302910"
+    },
+    {
+      "date": "20261220",
+      "from_station": "温州南",
+      "station_train_code": "G3030",
+      "to_station": "商丘",
+      "total_num": "18",
+      "train_no": "5j000G303001"
+    },
+    {
+      "date": "20261220",
+      "from_station": "温州南",
+      "station_train_code": "G3031",
+      "to_station": "商丘",
+      "total_num": "18",
+      "train_no": "5j000G303001"
+    },
+    {
+      "date": "20261220",
+      "from_station": "商丘",
+      "station_train_code": "G3032",
+      "to_station": "温州南",
+      "total_num": "15",
+      "train_no": "38000G302910"
+    },
+    {
+      "date": "20261220",
+      "from_station": "杭州西",
+      "station_train_code": "G3033",
+      "to_station": "汕头",
+      "total_num": "14",
+      "train_no": "56000G303304"
+    },
+    {
+      "date": "20261220",
+      "from_station": "汕头",
+      "station_train_code": "G3034",
+      "to_station": "杭州西",
+      "total_num": "14",
+      "train_no": "67000G303404"
+    },
+    {
+      "date": "20261220",
+      "from_station": "汕头",
+      "station_train_code": "G3035",
+      "to_station": "杭州西",
+      "total_num": "14",
+      "train_no": "67000G303404"
+    },
+    {
+      "date": "20261220",
+      "from_station": "杭州西",
+      "station_train_code": "G3036",
+      "to_station": "汕头",
+      "total_num": "14",
+      "train_no": "56000G303304"
+    },
+    {
+      "date": "20261220",
+      "from_station": "南宁东",
+      "station_train_code": "G3037",
+      "to_station": "福州",
+      "total_num": "24",
+      "train_no": "71000G303701"
+    },
+    {
+      "date": "20261220",
+      "from_station": "福州",
+      "station_train_code": "G3038",
+      "to_station": "南宁东",
+      "total_num": "23",
+      "train_no": "58000G303901"
+    },
+    {
+      "date": "20261220",
+      "from_station": "福州",
+      "station_train_code": "G3039",
+      "to_station": "南宁东",
+      "total_num": "23",
+      "train_no": "58000G303901"
+    },
+    {
+      "date": "20261220",
+      "from_station": "南宁东",
+      "station_train_code": "G3040",
+      "to_station": "福州",
+      "total_num": "24",
+      "train_no": "71000G303701"
+    },
+    {
+      "date": "20261220",
+      "from_station": "福州南",
+      "station_train_code": "G3041",
+      "to_station": "广州东",
+      "total_num": "11",
+      "train_no": "5n000G304105"
+    },
+    {
+      "date": "20261220",
+      "from_station": "广州东",
+      "station_train_code": "G3042",
+      "to_station": "龙岩",
+      "total_num": "9",
+      "train_no": "65000G304205"
+    },
+    {
+      "date": "20261220",
+      "from_station": "福州南",
+      "station_train_code": "G3043",
+      "to_station": "广州东",
+      "total_num": "8",
+      "train_no": "5n000G304308"
+    },
+    {
+      "date": "20261220",
+      "from_station": "广州东",
+      "station_train_code": "G3044",
+      "to_station": "福州南",
+      "total_num": "8",
+      "train_no": "65000G304402"
+    },
+    {
+      "date": "20261220",
+      "from_station": "龙岩",
+      "station_train_code": "G3045",
+      "to_station": "广州东",
+      "total_num": "7",
+      "train_no": "5c000G30450A"
+    },
+    {
+      "date": "20261220",
+      "from_station": "广州东",
+      "station_train_code": "G3046",
+      "to_station": "福州南",
+      "total_num": "9",
+      "train_no": "65000G304604"
+    },
+    {
+      "date": "20261220",
+      "from_station": "福州南",
+      "station_train_code": "G3047",
+      "to_station": "广州东",
+      "total_num": "10",
+      "train_no": "5n000G304705"
+    },
+    {
+      "date": "20261220",
+      "from_station": "广州东",
+      "station_train_code": "G3048",
+      "to_station": "福州南",
+      "total_num": "8",
+      "train_no": "65000G304803"
+    },
+    {
+      "date": "20261220",
+      "from_station": "福州南",
+      "station_train_code": "G3049",
+      "to_station": "广州东",
+      "total_num": "10",
+      "train_no": "5n000G304903"
+    },
+    {
+      "date": "20261220",
+      "from_station": "广州东",
+      "station_train_code": "G3050",
+      "to_station": "福州南",
+      "total_num": "13",
+      "train_no": "65000G305007"
+    },
+    {
+      "date": "20261220",
+      "from_station": "福州南",
+      "station_train_code": "G3051",
+      "to_station": "广州东",
+      "total_num": "11",
+      "train_no": "5n000G30510B"
+    },
+    {
+      "date": "20261220",
+      "from_station": "广州东",
+      "station_train_code": "G3052",
+      "to_station": "福州南",
+      "total_num": "12",
+      "train_no": "65000G305202"
+    },
+    {
+      "date": "20261220",
+      "from_station": "吉安西",
+      "station_train_code": "G3053",
+      "to_station": "上海",
+      "total_num": "17",
+      "train_no": "57000G305605"
+    },
+    {
+      "date": "20261220",
+      "from_station": "上海",
+      "station_train_code": "G3054",
+      "to_station": "吉安西",
+      "total_num": "21",
+      "train_no": "55000G305405"
+    },
+    {
+      "date": "20261220",
+      "from_station": "上海",
+      "station_train_code": "G3055",
+      "to_station": "吉安西",
+      "total_num": "21",
+      "train_no": "55000G305405"
+    },
+    {
+      "date": "20261220",
+      "from_station": "吉安西",
+      "station_train_code": "G3056",
+      "to_station": "上海",
+      "total_num": "17",
+      "train_no": "57000G305605"
+    },
+    {
+      "date": "20261220",
+      "from_station": "南京南",
+      "station_train_code": "G3057",
+      "to_station": "南昌东",
+      "total_num": "8",
+      "train_no": "5l000G305702"
+    },
+    {
+      "date": "20261220",
+      "from_station": "南昌东",
+      "station_train_code": "G3058",
+      "to_station": "南京南",
+      "total_num": "12",
+      "train_no": "57000G305803"
+    },
+    {
+      "date": "20261220",
+      "from_station": "南京南",
+      "station_train_code": "G3059",
+      "to_station": "厦门北",
+      "total_num": "20",
+      "train_no": "5l000G305901"
+    },
+    {
+      "date": "20261220",
+      "from_station": "厦门北",
+      "station_train_code": "G3060",
+      "to_station": "南京南",
+      "total_num": "19",
+      "train_no": "5n000G306003"
+    },
+    {
+      "date": "20261220",
+      "from_station": "南昌东",
+      "station_train_code": "G3061",
+      "to_station": "广州东",
+      "total_num": "9",
+      "train_no": "57000G306110"
+    },
+    {
+      "date": "20261220",
+      "from_station": "广州东",
+      "station_train_code": "G3062",
+      "to_station": "九江",
+      "total_num": "10",
+      "train_no": "65000G306205"
+    },
+    {
+      "date": "20261220",
+      "from_station": "南昌",
+      "station_train_code": "G3063",
+      "to_station": "广州东",
+      "total_num": "12",
+      "train_no": "57000G306304"
+    },
+    {
+      "date": "20261220",
+      "from_station": "广州东",
+      "station_train_code": "G3064",
+      "to_station": "南昌",
+      "total_num": "11",
+      "train_no": "65000G306405"
+    },
+    {
+      "date": "20261220",
+      "from_station": "南昌西",
+      "station_train_code": "G3065",
+      "to_station": "广州东",
+      "total_num": "12",
+      "train_no": "5u000G306505"
+    },
+    {
+      "date": "20261220",
+      "from_station": "广州东",
+      "station_train_code": "G3066",
+      "to_station": "合肥南",
+      "total_num": "17",
+      "train_no": "65000G306606"
+    },
+    {
+      "date": "20261220",
+      "from_station": "佛山",
+      "station_train_code": "G3068",
+      "to_station": "上海南",
+      "total_num": "13",
+      "train_no": "6u000G306801"
+    },
+    {
+      "date": "20261220",
+      "from_station": "合肥南",
+      "station_train_code": "G3069",
+      "to_station": "广州东",
+      "total_num": "13",
+      "train_no": "5i000G306905"
+    },
+    {
+      "date": "20261220",
+      "from_station": "广州东",
+      "station_train_code": "G3070",
+      "to_station": "南昌",
+      "total_num": "11",
+      "train_no": "65000G307005"
+    },
+    {
+      "date": "20261220",
+      "from_station": "南昌西",
+      "station_train_code": "G3071",
+      "to_station": "广州东",
+      "total_num": "7",
+      "train_no": "5u000G307106"
+    },
+    {
+      "date": "20261220",
+      "from_station": "广州东",
+      "station_train_code": "G3072",
+      "to_station": "南京南",
+      "total_num": "25",
+      "train_no": "65000G307206"
+    },
+    {
+      "date": "20261220",
+      "from_station": "上海虹桥",
+      "station_train_code": "G3073",
+      "to_station": "广州东",
+      "total_num": "16",
+      "train_no": "5l000G307303"
+    },
+    {
+      "date": "20261220",
+      "from_station": "广州东",
+      "station_train_code": "G3074",
+      "to_station": "南昌南",
+      "total_num": "15",
+      "train_no": "65000G307403"
+    },
+    {
+      "date": "20261220",
+      "from_station": "南京南",
+      "station_train_code": "G3075",
+      "to_station": "广州东",
+      "total_num": "22",
+      "train_no": "5l000G307505"
+    },
+    {
+      "date": "20261220",
+      "from_station": "广州东",
+      "station_train_code": "G3076",
+      "to_station": "南昌东",
+      "total_num": "7",
+      "train_no": "65000G307606"
+    },
+    {
+      "date": "20261220",
+      "from_station": "南昌",
+      "station_train_code": "G3077",
+      "to_station": "广州东",
+      "total_num": "13",
+      "train_no": "57000G307707"
+    },
+    {
+      "date": "20261220",
+      "from_station": "广州东",
+      "station_train_code": "G3078",
+      "to_station": "上海虹桥",
+      "total_num": "12",
+      "train_no": "65000G307802"
+    },
+    {
+      "date": "20261220",
+      "from_station": "九江",
+      "station_train_code": "G3079",
+      "to_station": "广州东",
+      "total_num": "8",
+      "train_no": "57000G307905"
+    },
+    {
+      "date": "20261220",
+      "from_station": "广州东",
+      "station_train_code": "G3080",
+      "to_station": "南昌西",
+      "total_num": "10",
+      "train_no": "65000G308004"
+    },
+    {
+      "date": "20261220",
+      "from_station": "南昌",
+      "station_train_code": "G3081",
+      "to_station": "广州东",
+      "total_num": "14",
+      "train_no": "57000G308107"
+    },
+    {
+      "date": "20261220",
+      "from_station": "广州东",
+      "station_train_code": "G3082",
+      "to_station": "合肥南",
+      "total_num": "14",
+      "train_no": "65000G308204"
+    },
+    {
+      "date": "20261220",
+      "from_station": "合肥南",
+      "station_train_code": "G3083",
+      "to_station": "广州东",
+      "total_num": "11",
+      "train_no": "5i000G308305"
+    },
+    {
+      "date": "20261220",
+      "from_station": "广州东",
+      "station_train_code": "G3084",
+      "to_station": "南昌西",
+      "total_num": "7",
+      "train_no": "65000G308402"
+    },
+    {
+      "date": "20261220",
+      "from_station": "南昌南",
+      "station_train_code": "G3085",
+      "to_station": "广州东",
+      "total_num": "8",
+      "train_no": "57000G308506"
+    },
+    {
+      "date": "20261220",
+      "from_station": "广州东",
+      "station_train_code": "G3086",
+      "to_station": "南昌东",
+      "total_num": "9",
+      "train_no": "65000G308604"
+    },
+    {
+      "date": "20261220",
+      "from_station": "上海南",
+      "station_train_code": "G3087",
+      "to_station": "佛山",
+      "total_num": "13",
+      "train_no": "55000G308710"
+    },
+    {
+      "date": "20261220",
+      "from_station": "广州东",
+      "station_train_code": "G3088",
+      "to_station": "南昌东",
+      "total_num": "8",
+      "train_no": "65000G308805"
+    },
+    {
+      "date": "20261220",
+      "from_station": "南京南",
+      "station_train_code": "G3089",
+      "to_station": "厦门北",
+      "total_num": "14",
+      "train_no": "5l000G308911"
+    },
+    {
+      "date": "20261220",
+      "from_station": "厦门北",
+      "station_train_code": "G3090",
+      "to_station": "南京南",
+      "total_num": "14",
+      "train_no": "5n000G309005"
+    },
+    {
+      "date": "20261220",
+      "from_station": "上海虹桥",
+      "station_train_code": "G3091",
+      "to_station": "厦门北",
+      "total_num": "19",
+      "train_no": "5l000G309102"
+    },
+    {
+      "date": "20261220",
+      "from_station": "厦门北",
+      "station_train_code": "G3092",
+      "to_station": "上海虹桥",
+      "total_num": "15",
+      "train_no": "5n000G309207"
+    },
+    {
+      "date": "20261220",
+      "from_station": "武汉",
+      "station_train_code": "G3095",
+      "to_station": "厦门北",
+      "total_num": "17",
+      "train_no": "4e000G309506"
+    },
+    {
+      "date": "20261220",
+      "from_station": "厦门北",
+      "station_train_code": "G3096",
+      "to_station": "武汉",
+      "total_num": "13",
+      "train_no": "5n000G309606"
+    },
+    {
+      "date": "20261220",
+      "from_station": "厦门北",
+      "station_train_code": "G3097",
+      "to_station": "武汉",
+      "total_num": "13",
+      "train_no": "5n000G309606"
+    },
+    {
+      "date": "20261220",
+      "from_station": "武汉",
+      "station_train_code": "G3098",
+      "to_station": "厦门北",
+      "total_num": "17",
+      "train_no": "4e000G309506"
+    },
+    {
+      "date": "20261220",
+      "from_station": "郑州东",
+      "station_train_code": "G3101",
+      "to_station": "南京南",
+      "total_num": "10",
+      "train_no": "38000G310106"
+    },
+    {
+      "date": "20261220",
+      "from_station": "南京南",
+      "station_train_code": "G3102",
+      "to_station": "郑州东",
+      "total_num": "12",
+      "train_no": "5l000G310300"
+    },
+    {
+      "date": "20261220",
+      "from_station": "南京南",
+      "station_train_code": "G3103",
+      "to_station": "郑州东",
+      "total_num": "12",
+      "train_no": "5l000G310300"
+    },
+    {
+      "date": "20261220",
+      "from_station": "郑州东",
+      "station_train_code": "G3104",
+      "to_station": "南京南",
+      "total_num": "10",
+      "train_no": "38000G310106"
+    },
+    {
+      "date": "20261220",
+      "from_station": "新乡东",
+      "station_train_code": "G3105",
+      "to_station": "杭州东",
+      "total_num": "14",
+      "train_no": "38000G31050A"
+    },
+    {
+      "date": "20261220",
+      "from_station": "杭州东",
+      "station_train_code": "G3106",
+      "to_station": "新乡东",
+      "total_num": "15",
+      "train_no": "56000G310607"
+    },
+    {
+      "date": "20261220",
+      "from_station": "杭州东",
+      "station_train_code": "G3107",
+      "to_station": "新乡东",
+      "total_num": "15",
+      "train_no": "56000G310607"
+    },
+    {
+      "date": "20261220",
+      "from_station": "新乡东",
+      "station_train_code": "G3108",
+      "to_station": "杭州东",
+      "total_num": "14",
+      "train_no": "38000G31050A"
+    },
+    {
+      "date": "20261220",
+      "from_station": "郑州东",
+      "station_train_code": "G3109",
+      "to_station": "杭州西",
+      "total_num": "16",
+      "train_no": "38000G310908"
+    },
+    {
+      "date": "20261220",
+      "from_station": "杭州西",
+      "station_train_code": "G3110",
+      "to_station": "郑州东",
+      "total_num": "13",
+      "train_no": "56000G311000"
+    },
+    {
+      "date": "20261220",
+      "from_station": "杭州西",
+      "station_train_code": "G3111",
+      "to_station": "郑州东",
+      "total_num": "13",
+      "train_no": "56000G311000"
+    }
+  ],
+  "status": true,
+  "errorMsg": ""
+}

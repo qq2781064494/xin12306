@@ -1,0 +1,111 @@
+{
+  "validateMessagesShowId": "_validatorMessage",
+  "status": true,
+  "httpstatus": 200,
+  "data": {
+    "data": [
+      {
+        "station_name": "大冶北",
+        "is_start": "Y",
+        "start_station_name": "大冶北",
+        "station_train_code": "D5786",
+        "arrive_day_str": "当日到达",
+        "arrive_day_diff": "0",
+        "station_no": "01",
+        "arrive_time": "----",
+        "start_time": "07:34",
+        "train_class_name": "动车",
+        "service_type": "2",
+        "end_station_name": "宜昌东",
+        "running_time": "00:00",
+        "wz_num": "--"
+      },
+      {
+        "station_name": "黄石北",
+        "start_time": "07:43",
+        "station_train_code": "D5786",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:07",
+        "arrive_day_diff": "0",
+        "station_no": "02",
+        "wz_num": "--",
+        "arrive_time": "07:41"
+      },
+      {
+        "station_name": "武汉",
+        "start_time": "08:26",
+        "station_train_code": "D5786",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:40",
+        "arrive_day_diff": "0",
+        "station_no": "03",
+        "wz_num": "--",
+        "arrive_time": "08:14"
+      },
+      {
+        "station_name": "汉口",
+        "start_time": "08:57",
+        "station_train_code": "D5787",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "01:14",
+        "arrive_day_diff": "0",
+        "station_no": "04",
+        "wz_num": "--",
+        "arrive_time": "08:48"
+      },
+      {
+        "station_name": "汉川",
+        "start_time": "09:22",
+        "station_train_code": "D5787",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "01:46",
+        "arrive_day_diff": "0",
+        "station_no": "05",
+        "wz_num": "--",
+        "arrive_time": "09:20"
+      },
+      {
+        "station_name": "潜江",
+        "start_time": "09:56",
+        "station_train_code": "D5787",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "02:20",
+        "arrive_day_diff": "0",
+        "station_no": "06",
+        "wz_num": "--",
+        "arrive_time": "09:54"
+      },
+      {
+        "station_name": "荆州",
+        "start_time": "10:24",
+        "station_train_code": "D5787",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "02:48",
+        "arrive_day_diff": "0",
+        "station_no": "07",
+        "wz_num": "--",
+        "arrive_time": "10:22"
+      },
+      {
+        "station_name": "宜昌东",
+        "start_time": "10:58",
+        "station_train_code": "D5787",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "03:24",
+        "arrive_day_diff": "0",
+        "station_no": "08",
+        "wz_num": "--",
+        "arrive_time": "10:58"
+      }
+    ]
+  },
+  "messages": [],
+  "validateMessages": {}
+}

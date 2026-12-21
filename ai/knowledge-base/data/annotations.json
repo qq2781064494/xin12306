@@ -1,0 +1,29 @@
+{
+  "description": "项目自行编写的边界标记与候选知识链接，不属于官方网页原文。",
+  "global_status": "draft",
+  "default_review_note": "已核对来源和抽取结果；尚未由铁路业务人员审核，不作为现行规则已确认的声明。",
+  "review_flags": {
+    "FAQ-CHILDREN-04": ["price_rule_requires_current_policy_review"],
+    "FAQ-REFUND-04": ["paper_receipt_or_cash_workflow_requires_review"],
+    "FAQ-REFUND-05": ["paper_receipt_or_cash_workflow_requires_review"],
+    "FAQ-REFUND-06": ["paper_receipt_or_cash_workflow_requires_review"],
+    "FAQ-REFUND-07": ["paper_receipt_or_cash_workflow_requires_review"],
+    "FAQ-CHANGE-02": ["paper_receipt_or_cash_workflow_requires_review"],
+    "FAQ-CHANGE-06": ["payment_workflow_requires_review"],
+    "FAQ-CHANGE-09": ["price_rule_requires_current_policy_review"],
+    "FAQ-CHANGE-10": ["paper_receipt_or_cash_workflow_requires_review"],
+    "FAQ-CHANGE-11": ["paper_receipt_or_cash_workflow_requires_review"]
+  },
+  "links": [
+    {"from": "FAQ-CHILDREN-02", "to": "FAQ-CHILDREN-03", "relation": "requires", "reason": "购票年龄规则需要补充儿童本人证件要求。"},
+    {"from": "FAQ-CHILDREN-03", "to": "FAQ-IDENTITY-02", "relation": "explained_by", "reason": "有效身份证件类型另见实名制说明。"},
+    {"from": "FAQ-IDENTITY-02", "to": "FAQ-IDENTITY-03", "relation": "related", "reason": "不同证件对应不同进站核验方式。"},
+    {"from": "FAQ-IDENTITY-04", "to": "FAQ-IDENTITY-02", "relation": "related", "reason": "临时乘车身份证明属于有效证件说明的一部分。"},
+    {"from": "FAQ-CHANGE-01", "to": "FAQ-CHANGE-03", "relation": "explained_by", "reason": "改签定义需要补充按开车时间区分的办理条件。"},
+    {"from": "FAQ-CHANGE-03", "to": "FAQ-CHANGE-08", "relation": "requires", "reason": "时间条件中的开车时间有专门定义。"},
+    {"from": "FAQ-CHANGE-03", "to": "FAQ-CHANGE-09", "relation": "related", "reason": "部分改签情形需要补查费用规则；该目标尚待政策复核。"},
+    {"from": "FAQ-CHANGE-05", "to": "FAQ-REFUND-01", "relation": "related", "reason": "改签后取消行程还需查普通退票办理条件。"},
+    {"from": "FAQ-REFUND-02", "to": "FAQ-REFUND-03", "relation": "related", "reason": "退款去向与查询是否到账是两个问题。"},
+    {"from": "FAQ-CHANGE-06", "to": "FAQ-CHANGE-07", "relation": "related", "reason": "支付差额处理与银行实际到账时间应分别说明。"}
+  ]
+}

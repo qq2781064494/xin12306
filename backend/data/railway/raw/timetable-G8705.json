@@ -1,0 +1,111 @@
+{
+  "validateMessagesShowId": "_validatorMessage",
+  "status": true,
+  "httpstatus": 200,
+  "data": {
+    "data": [
+      {
+        "station_name": "六盘水",
+        "is_start": "Y",
+        "start_station_name": "六盘水",
+        "station_train_code": "G8708",
+        "arrive_day_str": "当日到达",
+        "arrive_day_diff": "0",
+        "station_no": "01",
+        "arrive_time": "----",
+        "start_time": "17:22",
+        "train_class_name": "高速",
+        "service_type": "2",
+        "end_station_name": "荔波",
+        "running_time": "00:00",
+        "wz_num": "--"
+      },
+      {
+        "station_name": "六盘水东",
+        "start_time": "17:38",
+        "station_train_code": "G8708",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:14",
+        "arrive_day_diff": "0",
+        "station_no": "02",
+        "wz_num": "--",
+        "arrive_time": "17:36"
+      },
+      {
+        "station_name": "六枝南",
+        "start_time": "18:07",
+        "station_train_code": "G8708",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:38",
+        "arrive_day_diff": "0",
+        "station_no": "03",
+        "wz_num": "--",
+        "arrive_time": "18:00"
+      },
+      {
+        "station_name": "安顺西",
+        "start_time": "18:34",
+        "station_train_code": "G8708",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "01:08",
+        "arrive_day_diff": "0",
+        "station_no": "04",
+        "wz_num": "--",
+        "arrive_time": "18:30"
+      },
+      {
+        "station_name": "贵阳北",
+        "start_time": "19:10",
+        "station_train_code": "G8705",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "01:43",
+        "arrive_day_diff": "0",
+        "station_no": "05",
+        "wz_num": "--",
+        "arrive_time": "19:05"
+      },
+      {
+        "station_name": "龙洞堡",
+        "start_time": "19:28",
+        "station_train_code": "G8705",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "02:04",
+        "arrive_day_diff": "0",
+        "station_no": "06",
+        "wz_num": "--",
+        "arrive_time": "19:26"
+      },
+      {
+        "station_name": "都匀东",
+        "start_time": "20:02",
+        "station_train_code": "G8705",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "02:38",
+        "arrive_day_diff": "0",
+        "station_no": "07",
+        "wz_num": "--",
+        "arrive_time": "20:00"
+      },
+      {
+        "station_name": "荔波",
+        "start_time": "20:29",
+        "station_train_code": "G8705",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "03:07",
+        "arrive_day_diff": "0",
+        "station_no": "08",
+        "wz_num": "--",
+        "arrive_time": "20:29"
+      }
+    ]
+  },
+  "messages": [],
+  "validateMessages": {}
+}

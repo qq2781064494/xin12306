@@ -1,0 +1,123 @@
+{
+  "validateMessagesShowId": "_validatorMessage",
+  "status": true,
+  "httpstatus": 200,
+  "data": {
+    "data": [
+      {
+        "station_name": "齐齐哈尔南",
+        "is_start": "Y",
+        "start_station_name": "齐齐哈尔南",
+        "station_train_code": "D528",
+        "arrive_day_str": "当日到达",
+        "arrive_day_diff": "0",
+        "station_no": "01",
+        "arrive_time": "----",
+        "start_time": "17:43",
+        "train_class_name": "动车",
+        "service_type": "1",
+        "end_station_name": "吉林",
+        "running_time": "00:00",
+        "wz_num": "--"
+      },
+      {
+        "station_name": "大庆东",
+        "start_time": "18:23",
+        "station_train_code": "D528",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:38",
+        "arrive_day_diff": "0",
+        "station_no": "02",
+        "wz_num": "--",
+        "arrive_time": "18:21"
+      },
+      {
+        "station_name": "哈尔滨",
+        "start_time": "19:10",
+        "station_train_code": "D528",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "01:24",
+        "arrive_day_diff": "0",
+        "station_no": "03",
+        "wz_num": "--",
+        "arrive_time": "19:07"
+      },
+      {
+        "station_name": "哈尔滨西",
+        "start_time": "19:26",
+        "station_train_code": "D528",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "01:37",
+        "arrive_day_diff": "0",
+        "station_no": "04",
+        "wz_num": "--",
+        "arrive_time": "19:20"
+      },
+      {
+        "station_name": "双城北",
+        "start_time": "19:45",
+        "station_train_code": "D528",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "01:59",
+        "arrive_day_diff": "0",
+        "station_no": "05",
+        "wz_num": "--",
+        "arrive_time": "19:42"
+      },
+      {
+        "station_name": "扶余北",
+        "start_time": "20:04",
+        "station_train_code": "D528",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "02:19",
+        "arrive_day_diff": "0",
+        "station_no": "06",
+        "wz_num": "--",
+        "arrive_time": "20:02"
+      },
+      {
+        "station_name": "德惠西",
+        "start_time": "20:25",
+        "station_train_code": "D528",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "02:40",
+        "arrive_day_diff": "0",
+        "station_no": "07",
+        "wz_num": "--",
+        "arrive_time": "20:23"
+      },
+      {
+        "station_name": "长春",
+        "start_time": "20:58",
+        "station_train_code": "D529",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "03:10",
+        "arrive_day_diff": "0",
+        "station_no": "08",
+        "wz_num": "--",
+        "arrive_time": "20:53"
+      },
+      {
+        "station_name": "吉林",
+        "start_time": "21:38",
+        "station_train_code": "D529",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "03:55",
+        "arrive_day_diff": "0",
+        "station_no": "09",
+        "wz_num": "--",
+        "arrive_time": "21:38"
+      }
+    ]
+  },
+  "messages": [],
+  "validateMessages": {}
+}

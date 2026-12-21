@@ -1,0 +1,135 @@
+{
+  "validateMessagesShowId": "_validatorMessage",
+  "status": true,
+  "httpstatus": 200,
+  "data": {
+    "data": [
+      {
+        "station_name": "武穴北",
+        "is_start": "Y",
+        "start_station_name": "武穴北",
+        "station_train_code": "D5886",
+        "arrive_day_str": "当日到达",
+        "arrive_day_diff": "0",
+        "station_no": "01",
+        "arrive_time": "----",
+        "start_time": "09:30",
+        "train_class_name": "动车",
+        "service_type": "2",
+        "end_station_name": "仙桃",
+        "running_time": "00:00",
+        "wz_num": "--"
+      },
+      {
+        "station_name": "蕲春南",
+        "start_time": "09:47",
+        "station_train_code": "D5886",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:13",
+        "arrive_day_diff": "0",
+        "station_no": "02",
+        "wz_num": "--",
+        "arrive_time": "09:43"
+      },
+      {
+        "station_name": "浠水南",
+        "start_time": "10:02",
+        "station_train_code": "D5886",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:28",
+        "arrive_day_diff": "0",
+        "station_no": "03",
+        "wz_num": "--",
+        "arrive_time": "09:58"
+      },
+      {
+        "station_name": "黄冈东",
+        "start_time": "10:19",
+        "station_train_code": "D5886",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:46",
+        "arrive_day_diff": "0",
+        "station_no": "04",
+        "wz_num": "--",
+        "arrive_time": "10:16"
+      },
+      {
+        "station_name": "黄冈西",
+        "start_time": "10:32",
+        "station_train_code": "D5886",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:58",
+        "arrive_day_diff": "0",
+        "station_no": "05",
+        "wz_num": "--",
+        "arrive_time": "10:28"
+      },
+      {
+        "station_name": "葛店南",
+        "start_time": "10:49",
+        "station_train_code": "D5886",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "01:15",
+        "arrive_day_diff": "0",
+        "station_no": "06",
+        "wz_num": "--",
+        "arrive_time": "10:45"
+      },
+      {
+        "station_name": "武汉东",
+        "start_time": "11:12",
+        "station_train_code": "D5886",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "01:33",
+        "arrive_day_diff": "0",
+        "station_no": "07",
+        "wz_num": "--",
+        "arrive_time": "11:03"
+      },
+      {
+        "station_name": "南湖东",
+        "start_time": "11:24",
+        "station_train_code": "D5886",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "01:51",
+        "arrive_day_diff": "0",
+        "station_no": "08",
+        "wz_num": "--",
+        "arrive_time": "11:21"
+      },
+      {
+        "station_name": "武昌",
+        "start_time": "11:44",
+        "station_train_code": "D5886",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "02:07",
+        "arrive_day_diff": "0",
+        "station_no": "09",
+        "wz_num": "--",
+        "arrive_time": "11:37"
+      },
+      {
+        "station_name": "仙桃",
+        "start_time": "12:38",
+        "station_train_code": "D5887",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "03:08",
+        "arrive_day_diff": "0",
+        "station_no": "10",
+        "wz_num": "--",
+        "arrive_time": "12:38"
+      }
+    ]
+  },
+  "messages": [],
+  "validateMessages": {}
+}

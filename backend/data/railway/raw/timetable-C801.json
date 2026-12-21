@@ -1,0 +1,63 @@
+{
+  "validateMessagesShowId": "_validatorMessage",
+  "status": true,
+  "httpstatus": 200,
+  "data": {
+    "data": [
+      {
+        "station_name": "库尔勒",
+        "is_start": "Y",
+        "start_station_name": "库尔勒",
+        "station_train_code": "C804",
+        "arrive_day_str": "当日到达",
+        "arrive_day_diff": "0",
+        "station_no": "01",
+        "arrive_time": "----",
+        "start_time": "08:45",
+        "train_class_name": "动车",
+        "service_type": "2",
+        "end_station_name": "乌鲁木齐",
+        "running_time": "00:00",
+        "wz_num": "--"
+      },
+      {
+        "station_name": "焉耆",
+        "start_time": "09:17",
+        "station_train_code": "C804",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:30",
+        "arrive_day_diff": "0",
+        "station_no": "02",
+        "wz_num": "--",
+        "arrive_time": "09:15"
+      },
+      {
+        "station_name": "马兰",
+        "start_time": "09:58",
+        "station_train_code": "C804",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "01:11",
+        "arrive_day_diff": "0",
+        "station_no": "03",
+        "wz_num": "--",
+        "arrive_time": "09:56"
+      },
+      {
+        "station_name": "乌鲁木齐",
+        "start_time": "12:40",
+        "station_train_code": "C801",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "03:55",
+        "arrive_day_diff": "0",
+        "station_no": "05",
+        "wz_num": "--",
+        "arrive_time": "12:38"
+      }
+    ]
+  },
+  "messages": [],
+  "validateMessages": {}
+}

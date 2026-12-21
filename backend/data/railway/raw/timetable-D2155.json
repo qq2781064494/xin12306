@@ -1,0 +1,171 @@
+{
+  "validateMessagesShowId": "_validatorMessage",
+  "status": true,
+  "httpstatus": 200,
+  "data": {
+    "data": [
+      {
+        "station_name": "平原东",
+        "is_start": "Y",
+        "start_station_name": "平原东",
+        "station_train_code": "D2155",
+        "arrive_day_str": "当日到达",
+        "arrive_day_diff": "0",
+        "station_no": "01",
+        "arrive_time": "----",
+        "start_time": "13:19",
+        "train_class_name": "动车",
+        "service_type": "2",
+        "end_station_name": "泰州",
+        "running_time": "00:00",
+        "wz_num": "--"
+      },
+      {
+        "station_name": "齐河",
+        "start_time": "13:44",
+        "station_train_code": "D2155",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:18",
+        "arrive_day_diff": "0",
+        "station_no": "02",
+        "wz_num": "--",
+        "arrive_time": "13:37"
+      },
+      {
+        "station_name": "济南西",
+        "start_time": "14:06",
+        "station_train_code": "D2155",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:40",
+        "arrive_day_diff": "0",
+        "station_no": "03",
+        "wz_num": "--",
+        "arrive_time": "13:59"
+      },
+      {
+        "station_name": "济南",
+        "start_time": "14:26",
+        "station_train_code": "D2155",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "01:04",
+        "arrive_day_diff": "0",
+        "station_no": "04",
+        "wz_num": "--",
+        "arrive_time": "14:23"
+      },
+      {
+        "station_name": "淄博",
+        "start_time": "15:10",
+        "station_train_code": "D2155",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "01:49",
+        "arrive_day_diff": "0",
+        "station_no": "05",
+        "wz_num": "--",
+        "arrive_time": "15:08"
+      },
+      {
+        "station_name": "潍坊",
+        "start_time": "15:47",
+        "station_train_code": "D2155",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "02:26",
+        "arrive_day_diff": "0",
+        "station_no": "06",
+        "wz_num": "--",
+        "arrive_time": "15:45"
+      },
+      {
+        "station_name": "青岛西",
+        "start_time": "16:59",
+        "station_train_code": "D2155",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "03:31",
+        "arrive_day_diff": "0",
+        "station_no": "07",
+        "wz_num": "--",
+        "arrive_time": "16:50"
+      },
+      {
+        "station_name": "连云港",
+        "start_time": "18:10",
+        "station_train_code": "D2155",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "04:47",
+        "arrive_day_diff": "0",
+        "station_no": "08",
+        "wz_num": "--",
+        "arrive_time": "18:06"
+      },
+      {
+        "station_name": "涟水",
+        "start_time": "18:49",
+        "station_train_code": "D2155",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "05:28",
+        "arrive_day_diff": "0",
+        "station_no": "09",
+        "wz_num": "--",
+        "arrive_time": "18:47"
+      },
+      {
+        "station_name": "淮安东",
+        "start_time": "19:03",
+        "station_train_code": "D2155",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "05:42",
+        "arrive_day_diff": "0",
+        "station_no": "10",
+        "wz_num": "--",
+        "arrive_time": "19:01"
+      },
+      {
+        "station_name": "高邮",
+        "start_time": "19:34",
+        "station_train_code": "D2155",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "06:12",
+        "arrive_day_diff": "0",
+        "station_no": "11",
+        "wz_num": "--",
+        "arrive_time": "19:31"
+      },
+      {
+        "station_name": "江都",
+        "start_time": "19:55",
+        "station_train_code": "D2155",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "06:33",
+        "arrive_day_diff": "0",
+        "station_no": "12",
+        "wz_num": "--",
+        "arrive_time": "19:52"
+      },
+      {
+        "station_name": "泰州",
+        "start_time": "20:17",
+        "station_train_code": "D2155",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "06:58",
+        "arrive_day_diff": "0",
+        "station_no": "13",
+        "wz_num": "--",
+        "arrive_time": "20:17"
+      }
+    ]
+  },
+  "messages": [],
+  "validateMessages": {}
+}

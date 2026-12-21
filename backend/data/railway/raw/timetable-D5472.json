@@ -1,0 +1,147 @@
+{
+  "validateMessagesShowId": "_validatorMessage",
+  "status": true,
+  "httpstatus": 200,
+  "data": {
+    "data": [
+      {
+        "station_name": "芜湖",
+        "is_start": "Y",
+        "start_station_name": "芜湖",
+        "station_train_code": "D5472",
+        "arrive_day_str": "当日到达",
+        "arrive_day_diff": "0",
+        "station_no": "01",
+        "arrive_time": "----",
+        "start_time": "07:29",
+        "train_class_name": "动车",
+        "service_type": "2",
+        "end_station_name": "宿迁",
+        "running_time": "00:00",
+        "wz_num": "--"
+      },
+      {
+        "station_name": "当涂东",
+        "start_time": "07:44",
+        "station_train_code": "D5472",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:13",
+        "arrive_day_diff": "0",
+        "station_no": "02",
+        "wz_num": "--",
+        "arrive_time": "07:42"
+      },
+      {
+        "station_name": "马鞍山东",
+        "start_time": "08:00",
+        "station_train_code": "D5472",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:23",
+        "arrive_day_diff": "0",
+        "station_no": "03",
+        "wz_num": "--",
+        "arrive_time": "07:52"
+      },
+      {
+        "station_name": "南京南",
+        "start_time": "08:21",
+        "station_train_code": "D5473",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:48",
+        "arrive_day_diff": "0",
+        "station_no": "04",
+        "wz_num": "--",
+        "arrive_time": "08:17"
+      },
+      {
+        "station_name": "镇江",
+        "start_time": "08:51",
+        "station_train_code": "D5472",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "01:20",
+        "arrive_day_diff": "0",
+        "station_no": "05",
+        "wz_num": "--",
+        "arrive_time": "08:49"
+      },
+      {
+        "station_name": "大港南",
+        "start_time": "09:14",
+        "station_train_code": "D5472",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "01:38",
+        "arrive_day_diff": "0",
+        "station_no": "06",
+        "wz_num": "--",
+        "arrive_time": "09:07"
+      },
+      {
+        "station_name": "扬州东",
+        "start_time": "09:33",
+        "station_train_code": "D5472",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "02:02",
+        "arrive_day_diff": "0",
+        "station_no": "07",
+        "wz_num": "--",
+        "arrive_time": "09:31"
+      },
+      {
+        "station_name": "高邮北",
+        "start_time": "09:57",
+        "station_train_code": "D5472",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "02:26",
+        "arrive_day_diff": "0",
+        "station_no": "08",
+        "wz_num": "--",
+        "arrive_time": "09:55"
+      },
+      {
+        "station_name": "淮安东",
+        "start_time": "10:20",
+        "station_train_code": "D5472",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "02:49",
+        "arrive_day_diff": "0",
+        "station_no": "09",
+        "wz_num": "--",
+        "arrive_time": "10:18"
+      },
+      {
+        "station_name": "泗阳",
+        "start_time": "10:45",
+        "station_train_code": "D5472",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "03:09",
+        "arrive_day_diff": "0",
+        "station_no": "10",
+        "wz_num": "--",
+        "arrive_time": "10:38"
+      },
+      {
+        "station_name": "宿迁",
+        "start_time": "11:00",
+        "station_train_code": "D5472",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "03:31",
+        "arrive_day_diff": "0",
+        "station_no": "11",
+        "wz_num": "--",
+        "arrive_time": "11:00"
+      }
+    ]
+  },
+  "messages": [],
+  "validateMessages": {}
+}

@@ -1,0 +1,147 @@
+{
+  "validateMessagesShowId": "_validatorMessage",
+  "status": true,
+  "httpstatus": 200,
+  "data": {
+    "data": [
+      {
+        "station_name": "攀枝花南",
+        "is_start": "Y",
+        "start_station_name": "攀枝花南",
+        "station_train_code": "C60",
+        "arrive_day_str": "当日到达",
+        "arrive_day_diff": "0",
+        "station_no": "01",
+        "arrive_time": "----",
+        "start_time": "06:01",
+        "train_class_name": "动车",
+        "service_type": "2",
+        "end_station_name": "巴中",
+        "running_time": "00:00",
+        "wz_num": "--"
+      },
+      {
+        "station_name": "西昌西",
+        "start_time": "07:25",
+        "station_train_code": "C60",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "01:20",
+        "arrive_day_diff": "0",
+        "station_no": "02",
+        "wz_num": "--",
+        "arrive_time": "07:21"
+      },
+      {
+        "station_name": "成都南",
+        "start_time": "10:21",
+        "station_train_code": "C60",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "04:18",
+        "arrive_day_diff": "0",
+        "station_no": "03",
+        "wz_num": "--",
+        "arrive_time": "10:19"
+      },
+      {
+        "station_name": "成都东",
+        "start_time": "10:38",
+        "station_train_code": "C60",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "04:30",
+        "arrive_day_diff": "0",
+        "station_no": "04",
+        "wz_num": "--",
+        "arrive_time": "10:31"
+      },
+      {
+        "station_name": "大英东",
+        "start_time": "11:36",
+        "station_train_code": "C60",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "05:29",
+        "arrive_day_diff": "0",
+        "station_no": "05",
+        "wz_num": "--",
+        "arrive_time": "11:30"
+      },
+      {
+        "station_name": "遂宁",
+        "start_time": "11:56",
+        "station_train_code": "C60",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "05:52",
+        "arrive_day_diff": "0",
+        "station_no": "06",
+        "wz_num": "--",
+        "arrive_time": "11:53"
+      },
+      {
+        "station_name": "南充",
+        "start_time": "12:33",
+        "station_train_code": "C60",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "06:29",
+        "arrive_day_diff": "0",
+        "station_no": "07",
+        "wz_num": "--",
+        "arrive_time": "12:30"
+      },
+      {
+        "station_name": "土溪",
+        "start_time": "13:23",
+        "station_train_code": "C60",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "07:19",
+        "arrive_day_diff": "0",
+        "station_no": "08",
+        "wz_num": "--",
+        "arrive_time": "13:20"
+      },
+      {
+        "station_name": "达州",
+        "start_time": "14:12",
+        "station_train_code": "C61",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "07:51",
+        "arrive_day_diff": "0",
+        "station_no": "09",
+        "wz_num": "--",
+        "arrive_time": "13:52"
+      },
+      {
+        "station_name": "平昌",
+        "start_time": "15:14",
+        "station_train_code": "C60",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "09:11",
+        "arrive_day_diff": "0",
+        "station_no": "10",
+        "wz_num": "--",
+        "arrive_time": "15:12"
+      },
+      {
+        "station_name": "巴中",
+        "start_time": "15:47",
+        "station_train_code": "C60",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "09:46",
+        "arrive_day_diff": "0",
+        "station_no": "11",
+        "wz_num": "--",
+        "arrive_time": "15:47"
+      }
+    ]
+  },
+  "messages": [],
+  "validateMessages": {}
+}

@@ -1,0 +1,135 @@
+{
+  "validateMessagesShowId": "_validatorMessage",
+  "status": true,
+  "httpstatus": 200,
+  "data": {
+    "data": [
+      {
+        "station_name": "乌兰察布",
+        "is_start": "Y",
+        "start_station_name": "乌兰察布",
+        "station_train_code": "D6773",
+        "arrive_day_str": "当日到达",
+        "arrive_day_diff": "0",
+        "station_no": "01",
+        "arrive_time": "----",
+        "start_time": "14:23",
+        "train_class_name": "动车",
+        "service_type": "1",
+        "end_station_name": "乌海",
+        "running_time": "00:00",
+        "wz_num": "--"
+      },
+      {
+        "station_name": "呼和浩特东",
+        "start_time": "15:06",
+        "station_train_code": "D6773",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:38",
+        "arrive_day_diff": "0",
+        "station_no": "02",
+        "wz_num": "--",
+        "arrive_time": "15:01"
+      },
+      {
+        "station_name": "呼和浩特",
+        "start_time": "15:18",
+        "station_train_code": "D6773",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:52",
+        "arrive_day_diff": "0",
+        "station_no": "03",
+        "wz_num": "--",
+        "arrive_time": "15:15"
+      },
+      {
+        "station_name": "萨拉齐",
+        "start_time": "15:59",
+        "station_train_code": "D6773",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "01:33",
+        "arrive_day_diff": "0",
+        "station_no": "04",
+        "wz_num": "--",
+        "arrive_time": "15:56"
+      },
+      {
+        "station_name": "包头东",
+        "start_time": "16:20",
+        "station_train_code": "D6773",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "01:54",
+        "arrive_day_diff": "0",
+        "station_no": "05",
+        "wz_num": "--",
+        "arrive_time": "16:17"
+      },
+      {
+        "station_name": "包头",
+        "start_time": "16:36",
+        "station_train_code": "D6773",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "02:10",
+        "arrive_day_diff": "0",
+        "station_no": "06",
+        "wz_num": "--",
+        "arrive_time": "16:33"
+      },
+      {
+        "station_name": "乌拉特前旗",
+        "start_time": "17:11",
+        "station_train_code": "D6773",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "02:46",
+        "arrive_day_diff": "0",
+        "station_no": "07",
+        "wz_num": "--",
+        "arrive_time": "17:09"
+      },
+      {
+        "station_name": "巴彦淖尔",
+        "start_time": "17:47",
+        "station_train_code": "D6773",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "03:22",
+        "arrive_day_diff": "0",
+        "station_no": "08",
+        "wz_num": "--",
+        "arrive_time": "17:45"
+      },
+      {
+        "station_name": "碱柜",
+        "start_time": "18:23",
+        "station_train_code": "D6773",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "03:58",
+        "arrive_day_diff": "0",
+        "station_no": "09",
+        "wz_num": "--",
+        "arrive_time": "18:21"
+      },
+      {
+        "station_name": "乌海",
+        "start_time": "18:34",
+        "station_train_code": "D6773",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "04:11",
+        "arrive_day_diff": "0",
+        "station_no": "10",
+        "wz_num": "--",
+        "arrive_time": "18:34"
+      }
+    ]
+  },
+  "messages": [],
+  "validateMessages": {}
+}

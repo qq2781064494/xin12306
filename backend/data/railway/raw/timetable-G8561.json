@@ -1,0 +1,159 @@
+{
+  "validateMessagesShowId": "_validatorMessage",
+  "status": true,
+  "httpstatus": 200,
+  "data": {
+    "data": [
+      {
+        "station_name": "泸州",
+        "is_start": "Y",
+        "start_station_name": "泸州",
+        "station_train_code": "G8564",
+        "arrive_day_str": "当日到达",
+        "arrive_day_diff": "0",
+        "station_no": "01",
+        "arrive_time": "----",
+        "start_time": "14:54",
+        "train_class_name": "高速",
+        "service_type": "2",
+        "end_station_name": "峨眉山",
+        "running_time": "00:00",
+        "wz_num": "--"
+      },
+      {
+        "station_name": "泸县",
+        "start_time": "15:12",
+        "station_train_code": "G8564",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:16",
+        "arrive_day_diff": "0",
+        "station_no": "02",
+        "wz_num": "--",
+        "arrive_time": "15:10"
+      },
+      {
+        "station_name": "富顺",
+        "start_time": "15:25",
+        "station_train_code": "G8564",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:29",
+        "arrive_day_diff": "0",
+        "station_no": "03",
+        "wz_num": "--",
+        "arrive_time": "15:23"
+      },
+      {
+        "station_name": "自贡",
+        "start_time": "15:37",
+        "station_train_code": "G8564",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:41",
+        "arrive_day_diff": "0",
+        "station_no": "04",
+        "wz_num": "--",
+        "arrive_time": "15:35"
+      },
+      {
+        "station_name": "资阳西",
+        "start_time": "16:04",
+        "station_train_code": "G8564",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "01:08",
+        "arrive_day_diff": "0",
+        "station_no": "05",
+        "wz_num": "--",
+        "arrive_time": "16:02"
+      },
+      {
+        "station_name": "天府机场",
+        "start_time": "16:16",
+        "station_train_code": "G8564",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "01:20",
+        "arrive_day_diff": "0",
+        "station_no": "06",
+        "wz_num": "--",
+        "arrive_time": "16:14"
+      },
+      {
+        "station_name": "成都南",
+        "start_time": "16:53",
+        "station_train_code": "G8561",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "01:52",
+        "arrive_day_diff": "0",
+        "station_no": "07",
+        "wz_num": "--",
+        "arrive_time": "16:46"
+      },
+      {
+        "station_name": "双流机场",
+        "start_time": "17:05",
+        "station_train_code": "G8561",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "02:09",
+        "arrive_day_diff": "0",
+        "station_no": "08",
+        "wz_num": "--",
+        "arrive_time": "17:03"
+      },
+      {
+        "station_name": "彭山北",
+        "start_time": "17:24",
+        "station_train_code": "G8561",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "02:28",
+        "arrive_day_diff": "0",
+        "station_no": "09",
+        "wz_num": "--",
+        "arrive_time": "17:22"
+      },
+      {
+        "station_name": "眉山东",
+        "start_time": "17:34",
+        "station_train_code": "G8561",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "02:38",
+        "arrive_day_diff": "0",
+        "station_no": "10",
+        "wz_num": "--",
+        "arrive_time": "17:32"
+      },
+      {
+        "station_name": "乐山",
+        "start_time": "17:54",
+        "station_train_code": "G8561",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "02:58",
+        "arrive_day_diff": "0",
+        "station_no": "11",
+        "wz_num": "--",
+        "arrive_time": "17:52"
+      },
+      {
+        "station_name": "峨眉山",
+        "start_time": "18:09",
+        "station_train_code": "G8561",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "03:15",
+        "arrive_day_diff": "0",
+        "station_no": "12",
+        "wz_num": "--",
+        "arrive_time": "18:09"
+      }
+    ]
+  },
+  "messages": [],
+  "validateMessages": {}
+}

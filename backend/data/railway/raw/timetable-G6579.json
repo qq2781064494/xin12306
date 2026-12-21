@@ -1,0 +1,123 @@
+{
+  "validateMessagesShowId": "_validatorMessage",
+  "status": true,
+  "httpstatus": 200,
+  "data": {
+    "data": [
+      {
+        "station_name": "肇庆东",
+        "is_start": "Y",
+        "start_station_name": "肇庆东",
+        "station_train_code": "G6579",
+        "arrive_day_str": "当日到达",
+        "arrive_day_diff": "0",
+        "station_no": "01",
+        "arrive_time": "----",
+        "start_time": "08:10",
+        "train_class_name": "高速",
+        "service_type": "1",
+        "end_station_name": "香港西九龙",
+        "running_time": "00:00",
+        "wz_num": "--"
+      },
+      {
+        "station_name": "三水南",
+        "start_time": "08:24",
+        "station_train_code": "G6579",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:12",
+        "arrive_day_diff": "0",
+        "station_no": "02",
+        "wz_num": "--",
+        "arrive_time": "08:22"
+      },
+      {
+        "station_name": "佛山西",
+        "start_time": "08:37",
+        "station_train_code": "G6579",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:25",
+        "arrive_day_diff": "0",
+        "station_no": "03",
+        "wz_num": "--",
+        "arrive_time": "08:35"
+      },
+      {
+        "station_name": "广州南",
+        "start_time": "09:00",
+        "station_train_code": "G6579",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:47",
+        "arrive_day_diff": "0",
+        "station_no": "04",
+        "wz_num": "--",
+        "arrive_time": "08:57"
+      },
+      {
+        "station_name": "虎门",
+        "start_time": "09:19",
+        "station_train_code": "G6579",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "01:07",
+        "arrive_day_diff": "0",
+        "station_no": "05",
+        "wz_num": "--",
+        "arrive_time": "09:17"
+      },
+      {
+        "station_name": "光明城",
+        "start_time": "09:36",
+        "station_train_code": "G6579",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "01:22",
+        "arrive_day_diff": "0",
+        "station_no": "06",
+        "wz_num": "--",
+        "arrive_time": "09:32"
+      },
+      {
+        "station_name": "深圳北",
+        "start_time": "09:51",
+        "station_train_code": "G6579",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "01:36",
+        "arrive_day_diff": "0",
+        "station_no": "07",
+        "wz_num": "--",
+        "arrive_time": "09:46"
+      },
+      {
+        "station_name": "福田",
+        "start_time": "10:01",
+        "station_train_code": "G6579",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "01:49",
+        "arrive_day_diff": "0",
+        "station_no": "08",
+        "wz_num": "--",
+        "arrive_time": "09:59"
+      },
+      {
+        "station_name": "香港西九龙",
+        "start_time": "10:15",
+        "station_train_code": "G6579",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "02:05",
+        "arrive_day_diff": "0",
+        "station_no": "09",
+        "wz_num": "--",
+        "arrive_time": "10:15"
+      }
+    ]
+  },
+  "messages": [],
+  "validateMessages": {}
+}

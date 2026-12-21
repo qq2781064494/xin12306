@@ -1,0 +1,147 @@
+{
+  "validateMessagesShowId": "_validatorMessage",
+  "status": true,
+  "httpstatus": 200,
+  "data": {
+    "data": [
+      {
+        "station_name": "凭祥东",
+        "is_start": "Y",
+        "start_station_name": "凭祥东",
+        "station_train_code": "D8366",
+        "arrive_day_str": "当日到达",
+        "arrive_day_diff": "0",
+        "station_no": "01",
+        "arrive_time": "----",
+        "start_time": "10:16",
+        "train_class_name": "动车",
+        "service_type": "2",
+        "end_station_name": "北海",
+        "running_time": "00:00",
+        "wz_num": "--"
+      },
+      {
+        "station_name": "龙州",
+        "start_time": "10:30",
+        "station_train_code": "D8366",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:12",
+        "arrive_day_diff": "0",
+        "station_no": "02",
+        "wz_num": "--",
+        "arrive_time": "10:28"
+      },
+      {
+        "station_name": "宁明东",
+        "start_time": "10:45",
+        "station_train_code": "D8366",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:27",
+        "arrive_day_diff": "0",
+        "station_no": "03",
+        "wz_num": "--",
+        "arrive_time": "10:43"
+      },
+      {
+        "station_name": "崇左南",
+        "start_time": "10:58",
+        "station_train_code": "D8366",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:39",
+        "arrive_day_diff": "0",
+        "station_no": "04",
+        "wz_num": "--",
+        "arrive_time": "10:55"
+      },
+      {
+        "station_name": "扶绥南",
+        "start_time": "11:21",
+        "station_train_code": "D8366",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "01:03",
+        "arrive_day_diff": "0",
+        "station_no": "05",
+        "wz_num": "--",
+        "arrive_time": "11:19"
+      },
+      {
+        "station_name": "吴圩机场",
+        "start_time": "11:35",
+        "station_train_code": "D8366",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "01:17",
+        "arrive_day_diff": "0",
+        "station_no": "06",
+        "wz_num": "--",
+        "arrive_time": "11:33"
+      },
+      {
+        "station_name": "南宁",
+        "start_time": "11:55",
+        "station_train_code": "D8367",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "01:35",
+        "arrive_day_diff": "0",
+        "station_no": "07",
+        "wz_num": "--",
+        "arrive_time": "11:51"
+      },
+      {
+        "station_name": "南宁东",
+        "start_time": "12:09",
+        "station_train_code": "D8367",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "01:50",
+        "arrive_day_diff": "0",
+        "station_no": "08",
+        "wz_num": "--",
+        "arrive_time": "12:06"
+      },
+      {
+        "station_name": "钦州东",
+        "start_time": "12:49",
+        "station_train_code": "D8367",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "02:27",
+        "arrive_day_diff": "0",
+        "station_no": "09",
+        "wz_num": "--",
+        "arrive_time": "12:43"
+      },
+      {
+        "station_name": "合浦",
+        "start_time": "13:20",
+        "station_train_code": "D8367",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "02:57",
+        "arrive_day_diff": "0",
+        "station_no": "10",
+        "wz_num": "--",
+        "arrive_time": "13:13"
+      },
+      {
+        "station_name": "北海",
+        "start_time": "13:35",
+        "station_train_code": "D8367",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "03:19",
+        "arrive_day_diff": "0",
+        "station_no": "11",
+        "wz_num": "--",
+        "arrive_time": "13:35"
+      }
+    ]
+  },
+  "messages": [],
+  "validateMessages": {}
+}

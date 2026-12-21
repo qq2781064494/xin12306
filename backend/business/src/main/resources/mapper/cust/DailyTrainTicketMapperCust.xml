@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.wei.xin12306.business.mapper.cust.DailyTrainTicketMapperCust">
+
+  <!-- 事务内按主键顺序锁住受影响区间，并读取当前席别库存。 -->
+  <select id="lockAffected" resultType="java.lang.Integer">
+    select
+    <choose>
+      <when test="seatTypeCode == '1'.toString()">ydz</when>
+      <when test="seatTypeCode == '2'.toString()">edz</when>
+      <when test="seatTypeCode == '3'.toString()">rw</when>
+      <when test="seatTypeCode == '4'.toString()">yw</when>
+      <when test="seatTypeCode == '5'.toString()">yz</when>
+      <otherwise>NULL</otherwise>
+    </choose>
+    from daily_train_ticket
+    where `date` = #{date} and train_code = #{trainCode}
+      and start_index &gt;= #{minStartIndex} and start_index &lt;= #{maxStartIndex}
+      and end_index &gt;= #{minEndIndex} and end_index &lt;= #{maxEndIndex}
+    order by id for update
+  </select>
+
+  <!-- 统一使用 XML；非法席别不生成合法 SQL，避免静默空更新。 -->
+  <update id="updateCountBySell">
+    update daily_train_ticket set
+    <if test="seatTypeCode == '1'.toString()">
+      ydz = ydz - 1
+    </if>
+    <if test="seatTypeCode == '2'.toString()">
+      edz = edz - 1
+    </if>
+    <if test="seatTypeCode == '3'.toString()">
+      rw = rw - 1
+    </if>
+    <if test="seatTypeCode == '4'.toString()">
+      yw = yw - 1
+    </if>
+    <if test="seatTypeCode == '5'.toString()">
+      yz = yz - 1
+    </if>
+    where `date` = #{date}
+    and train_code = #{trainCode}
+    and start_index &gt;= #{minStartIndex}
+    and start_index &lt;= #{maxStartIndex}
+    and end_index &gt;= #{minEndIndex}
+    and end_index &lt;= #{maxEndIndex}
+    and ((#{seatTypeCode} = '1' and ydz &gt; 0)
+      or (#{seatTypeCode} = '2' and edz &gt; 0)
+      or (#{seatTypeCode} = '3' and rw &gt; 0)
+      or (#{seatTypeCode} = '4' and yw &gt; 0)
+      or (#{seatTypeCode} = '5' and yz &gt; 0))
+  </update>
+</mapper>

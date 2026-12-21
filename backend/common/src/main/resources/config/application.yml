@@ -1,0 +1,16 @@
+mybatis-plus:
+  # 递归加载各业务模块的 Mapper XML，包括 mapper/cust 下的自定义映射。
+  mapper-locations: classpath*:/mapper/**/*.xml
+  typeAliasesPackage: com.wei.**.entity
+  global-config:
+    banner: false
+    db-config:
+      id-type: input
+      insert-strategy: not_null
+      update-strategy: not_null
+      table-underline: true
+      Logic-delete-value: 1
+      logic-not-delete-value: 0
+      Logic-delete-field: isDeleted
+
+

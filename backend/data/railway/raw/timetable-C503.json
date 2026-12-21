@@ -1,0 +1,135 @@
+{
+  "validateMessagesShowId": "_validatorMessage",
+  "status": true,
+  "httpstatus": 200,
+  "data": {
+    "data": [
+      {
+        "station_name": "长春",
+        "is_start": "Y",
+        "start_station_name": "长春",
+        "station_train_code": "C503",
+        "arrive_day_str": "当日到达",
+        "arrive_day_diff": "0",
+        "station_no": "01",
+        "arrive_time": "----",
+        "start_time": "07:04",
+        "train_class_name": "动车",
+        "service_type": "2",
+        "end_station_name": "乌兰浩特",
+        "running_time": "00:00",
+        "wz_num": "--"
+      },
+      {
+        "station_name": "农安",
+        "start_time": "07:45",
+        "station_train_code": "C503",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:38",
+        "arrive_day_diff": "0",
+        "station_no": "02",
+        "wz_num": "--",
+        "arrive_time": "07:42"
+      },
+      {
+        "station_name": "松原",
+        "start_time": "08:26",
+        "station_train_code": "C503",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "01:19",
+        "arrive_day_diff": "0",
+        "station_no": "03",
+        "wz_num": "--",
+        "arrive_time": "08:23"
+      },
+      {
+        "station_name": "长山屯",
+        "start_time": "08:57",
+        "station_train_code": "C503",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "01:44",
+        "arrive_day_diff": "0",
+        "station_no": "05",
+        "wz_num": "--",
+        "arrive_time": "08:48"
+      },
+      {
+        "station_name": "大安",
+        "start_time": "09:13",
+        "station_train_code": "C503",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "02:06",
+        "arrive_day_diff": "0",
+        "station_no": "06",
+        "wz_num": "--",
+        "arrive_time": "09:10"
+      },
+      {
+        "station_name": "安广",
+        "start_time": "09:36",
+        "station_train_code": "C503",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "02:29",
+        "arrive_day_diff": "0",
+        "station_no": "07",
+        "wz_num": "--",
+        "arrive_time": "09:33"
+      },
+      {
+        "station_name": "到保",
+        "start_time": "10:03",
+        "station_train_code": "C503",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "02:56",
+        "arrive_day_diff": "0",
+        "station_no": "08",
+        "wz_num": "--",
+        "arrive_time": "10:00"
+      },
+      {
+        "station_name": "白城",
+        "start_time": "10:29",
+        "station_train_code": "C503",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "03:19",
+        "arrive_day_diff": "0",
+        "station_no": "09",
+        "wz_num": "--",
+        "arrive_time": "10:23"
+      },
+      {
+        "station_name": "平台",
+        "start_time": "10:50",
+        "station_train_code": "C503",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "03:43",
+        "arrive_day_diff": "0",
+        "station_no": "10",
+        "wz_num": "--",
+        "arrive_time": "10:47"
+      },
+      {
+        "station_name": "乌兰浩特",
+        "start_time": "11:20",
+        "station_train_code": "C503",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "04:16",
+        "arrive_day_diff": "0",
+        "station_no": "12",
+        "wz_num": "--",
+        "arrive_time": "11:20"
+      }
+    ]
+  },
+  "messages": [],
+  "validateMessages": {}
+}

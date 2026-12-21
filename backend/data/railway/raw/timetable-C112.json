@@ -1,0 +1,39 @@
+{
+  "validateMessagesShowId": "_validatorMessage",
+  "status": true,
+  "httpstatus": 200,
+  "data": {
+    "data": [
+      {
+        "station_name": "鹤岗",
+        "is_start": "Y",
+        "start_station_name": "鹤岗",
+        "station_train_code": "C112",
+        "arrive_day_str": "当日到达",
+        "arrive_day_diff": "0",
+        "station_no": "01",
+        "arrive_time": "----",
+        "start_time": "20:05",
+        "train_class_name": "动车",
+        "service_type": "1",
+        "end_station_name": "佳木斯",
+        "running_time": "00:00",
+        "wz_num": "--"
+      },
+      {
+        "station_name": "佳木斯",
+        "start_time": "20:51",
+        "station_train_code": "C112",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:46",
+        "arrive_day_diff": "0",
+        "station_no": "03",
+        "wz_num": "--",
+        "arrive_time": "20:51"
+      }
+    ]
+  },
+  "messages": [],
+  "validateMessages": {}
+}

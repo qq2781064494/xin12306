@@ -1,0 +1,123 @@
+{
+  "validateMessagesShowId": "_validatorMessage",
+  "status": true,
+  "httpstatus": 200,
+  "data": {
+    "data": [
+      {
+        "station_name": "佛山西",
+        "is_start": "Y",
+        "start_station_name": "佛山西",
+        "station_train_code": "C6907",
+        "arrive_day_str": "当日到达",
+        "arrive_day_diff": "0",
+        "station_no": "01",
+        "arrive_time": "----",
+        "start_time": "07:10",
+        "train_class_name": "动车",
+        "service_type": "2",
+        "end_station_name": "茂名",
+        "running_time": "00:00",
+        "wz_num": "--"
+      },
+      {
+        "station_name": "广州南",
+        "start_time": "07:32",
+        "station_train_code": "C6907",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:18",
+        "arrive_day_diff": "0",
+        "station_no": "02",
+        "wz_num": "--",
+        "arrive_time": "07:28"
+      },
+      {
+        "station_name": "小榄",
+        "start_time": "07:55",
+        "station_train_code": "C6907",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:43",
+        "arrive_day_diff": "0",
+        "station_no": "03",
+        "wz_num": "--",
+        "arrive_time": "07:53"
+      },
+      {
+        "station_name": "江门东",
+        "start_time": "08:06",
+        "station_train_code": "C6907",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:54",
+        "arrive_day_diff": "0",
+        "station_no": "04",
+        "wz_num": "--",
+        "arrive_time": "08:04"
+      },
+      {
+        "station_name": "江门",
+        "start_time": "08:16",
+        "station_train_code": "C6907",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "01:04",
+        "arrive_day_diff": "0",
+        "station_no": "05",
+        "wz_num": "--",
+        "arrive_time": "08:14"
+      },
+      {
+        "station_name": "台山",
+        "start_time": "08:36",
+        "station_train_code": "C6907",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "01:24",
+        "arrive_day_diff": "0",
+        "station_no": "06",
+        "wz_num": "--",
+        "arrive_time": "08:34"
+      },
+      {
+        "station_name": "开平南",
+        "start_time": "08:47",
+        "station_train_code": "C6907",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "01:35",
+        "arrive_day_diff": "0",
+        "station_no": "07",
+        "wz_num": "--",
+        "arrive_time": "08:45"
+      },
+      {
+        "station_name": "恩平",
+        "start_time": "09:03",
+        "station_train_code": "C6907",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "01:51",
+        "arrive_day_diff": "0",
+        "station_no": "08",
+        "wz_num": "--",
+        "arrive_time": "09:01"
+      },
+      {
+        "station_name": "茂名",
+        "start_time": "10:04",
+        "station_train_code": "C6907",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "02:54",
+        "arrive_day_diff": "0",
+        "station_no": "09",
+        "wz_num": "--",
+        "arrive_time": "10:04"
+      }
+    ]
+  },
+  "messages": [],
+  "validateMessages": {}
+}

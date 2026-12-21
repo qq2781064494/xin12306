@@ -1,0 +1,183 @@
+{
+  "validateMessagesShowId": "_validatorMessage",
+  "status": true,
+  "httpstatus": 200,
+  "data": {
+    "data": [
+      {
+        "station_name": "敦煌",
+        "is_start": "Y",
+        "start_station_name": "敦煌",
+        "station_train_code": "D2759",
+        "arrive_day_str": "当日到达",
+        "arrive_day_diff": "0",
+        "station_no": "01",
+        "arrive_time": "----",
+        "start_time": "07:30",
+        "train_class_name": "动车",
+        "service_type": "2",
+        "end_station_name": "银川",
+        "running_time": "00:00",
+        "wz_num": "--"
+      },
+      {
+        "station_name": "瓜州",
+        "start_time": "08:21",
+        "station_train_code": "D2759",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:46",
+        "arrive_day_diff": "0",
+        "station_no": "02",
+        "wz_num": "--",
+        "arrive_time": "08:16"
+      },
+      {
+        "station_name": "玉门",
+        "start_time": "09:19",
+        "station_train_code": "D2758",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "01:45",
+        "arrive_day_diff": "0",
+        "station_no": "03",
+        "wz_num": "--",
+        "arrive_time": "09:15"
+      },
+      {
+        "station_name": "嘉峪关南",
+        "start_time": "10:12",
+        "station_train_code": "D2758",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "02:36",
+        "arrive_day_diff": "0",
+        "station_no": "04",
+        "wz_num": "--",
+        "arrive_time": "10:06"
+      },
+      {
+        "station_name": "酒泉南",
+        "start_time": "10:27",
+        "station_train_code": "D2758",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "02:54",
+        "arrive_day_diff": "0",
+        "station_no": "05",
+        "wz_num": "--",
+        "arrive_time": "10:24"
+      },
+      {
+        "station_name": "张掖西",
+        "start_time": "11:38",
+        "station_train_code": "D2758",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "04:04",
+        "arrive_day_diff": "0",
+        "station_no": "06",
+        "wz_num": "--",
+        "arrive_time": "11:34"
+      },
+      {
+        "station_name": "西宁",
+        "start_time": "13:45",
+        "station_train_code": "D2758",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "05:53",
+        "arrive_day_diff": "0",
+        "station_no": "07",
+        "wz_num": "--",
+        "arrive_time": "13:23"
+      },
+      {
+        "station_name": "兰州西",
+        "start_time": "15:08",
+        "station_train_code": "D2759",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "07:18",
+        "arrive_day_diff": "0",
+        "station_no": "08",
+        "wz_num": "--",
+        "arrive_time": "14:48"
+      },
+      {
+        "station_name": "白银南",
+        "start_time": "15:58",
+        "station_train_code": "D2758",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "08:26",
+        "arrive_day_diff": "0",
+        "station_no": "09",
+        "wz_num": "--",
+        "arrive_time": "15:56"
+      },
+      {
+        "station_name": "平川西",
+        "start_time": "16:22",
+        "station_train_code": "D2758",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "08:50",
+        "arrive_day_diff": "0",
+        "station_no": "10",
+        "wz_num": "--",
+        "arrive_time": "16:20"
+      },
+      {
+        "station_name": "中卫南",
+        "start_time": "16:56",
+        "station_train_code": "D2758",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "09:24",
+        "arrive_day_diff": "0",
+        "station_no": "11",
+        "wz_num": "--",
+        "arrive_time": "16:54"
+      },
+      {
+        "station_name": "中宁东",
+        "start_time": "17:15",
+        "station_train_code": "D2758",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "09:43",
+        "arrive_day_diff": "0",
+        "station_no": "12",
+        "wz_num": "--",
+        "arrive_time": "17:13"
+      },
+      {
+        "station_name": "河东机场",
+        "start_time": "17:57",
+        "station_train_code": "D2758",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "10:25",
+        "arrive_day_diff": "0",
+        "station_no": "13",
+        "wz_num": "--",
+        "arrive_time": "17:55"
+      },
+      {
+        "station_name": "银川",
+        "start_time": "18:16",
+        "station_train_code": "D2758",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "10:46",
+        "arrive_day_diff": "0",
+        "station_no": "14",
+        "wz_num": "--",
+        "arrive_time": "18:16"
+      }
+    ]
+  },
+  "messages": [],
+  "validateMessages": {}
+}

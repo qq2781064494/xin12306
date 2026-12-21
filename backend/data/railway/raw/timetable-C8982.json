@@ -1,0 +1,123 @@
+{
+  "validateMessagesShowId": "_validatorMessage",
+  "status": true,
+  "httpstatus": 200,
+  "data": {
+    "data": [
+      {
+        "station_name": "宁强南",
+        "is_start": "Y",
+        "start_station_name": "宁强南",
+        "station_train_code": "C8982",
+        "arrive_day_str": "当日到达",
+        "arrive_day_diff": "0",
+        "station_no": "01",
+        "arrive_time": "----",
+        "start_time": "13:04",
+        "train_class_name": "动车",
+        "service_type": "1",
+        "end_station_name": "漫川关",
+        "running_time": "00:00",
+        "wz_num": "--"
+      },
+      {
+        "station_name": "汉中",
+        "start_time": "13:32",
+        "station_train_code": "C8982",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:26",
+        "arrive_day_diff": "0",
+        "station_no": "02",
+        "wz_num": "--",
+        "arrive_time": "13:30"
+      },
+      {
+        "station_name": "鄠邑",
+        "start_time": "14:33",
+        "station_train_code": "C8982",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "01:27",
+        "arrive_day_diff": "0",
+        "station_no": "03",
+        "wz_num": "--",
+        "arrive_time": "14:31"
+      },
+      {
+        "station_name": "西安北",
+        "start_time": "15:00",
+        "station_train_code": "C8982",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "01:50",
+        "arrive_day_diff": "0",
+        "station_no": "04",
+        "wz_num": "--",
+        "arrive_time": "14:54"
+      },
+      {
+        "station_name": "西安东",
+        "start_time": "15:29",
+        "station_train_code": "C8982",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "02:18",
+        "arrive_day_diff": "0",
+        "station_no": "05",
+        "wz_num": "--",
+        "arrive_time": "15:22"
+      },
+      {
+        "station_name": "蓝田",
+        "start_time": "15:46",
+        "station_train_code": "C8982",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "02:35",
+        "arrive_day_diff": "0",
+        "station_no": "06",
+        "wz_num": "--",
+        "arrive_time": "15:39"
+      },
+      {
+        "station_name": "商洛西",
+        "start_time": "16:07",
+        "station_train_code": "C8982",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "03:01",
+        "arrive_day_diff": "0",
+        "station_no": "07",
+        "wz_num": "--",
+        "arrive_time": "16:05"
+      },
+      {
+        "station_name": "山阳",
+        "start_time": "16:24",
+        "station_train_code": "C8982",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "03:18",
+        "arrive_day_diff": "0",
+        "station_no": "08",
+        "wz_num": "--",
+        "arrive_time": "16:22"
+      },
+      {
+        "station_name": "漫川关",
+        "start_time": "16:36",
+        "station_train_code": "C8982",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "03:32",
+        "arrive_day_diff": "0",
+        "station_no": "09",
+        "wz_num": "--",
+        "arrive_time": "16:36"
+      }
+    ]
+  },
+  "messages": [],
+  "validateMessages": {}
+}

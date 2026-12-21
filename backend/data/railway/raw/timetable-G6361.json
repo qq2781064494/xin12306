@@ -1,0 +1,183 @@
+{
+  "validateMessagesShowId": "_validatorMessage",
+  "status": true,
+  "httpstatus": 200,
+  "data": {
+    "data": [
+      {
+        "station_name": "衡阳东",
+        "is_start": "Y",
+        "start_station_name": "衡阳东",
+        "station_train_code": "G6361",
+        "arrive_day_str": "当日到达",
+        "arrive_day_diff": "0",
+        "station_no": "01",
+        "arrive_time": "----",
+        "start_time": "08:46",
+        "train_class_name": "高速",
+        "service_type": "2",
+        "end_station_name": "汕头",
+        "running_time": "00:00",
+        "wz_num": "--"
+      },
+      {
+        "station_name": "郴州西",
+        "start_time": "09:19",
+        "station_train_code": "G6361",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:31",
+        "arrive_day_diff": "0",
+        "station_no": "02",
+        "wz_num": "--",
+        "arrive_time": "09:17"
+      },
+      {
+        "station_name": "韶关",
+        "start_time": "09:52",
+        "station_train_code": "G6361",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "01:04",
+        "arrive_day_diff": "0",
+        "station_no": "03",
+        "wz_num": "--",
+        "arrive_time": "09:50"
+      },
+      {
+        "station_name": "英德西",
+        "start_time": "10:13",
+        "station_train_code": "G6361",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "01:25",
+        "arrive_day_diff": "0",
+        "station_no": "04",
+        "wz_num": "--",
+        "arrive_time": "10:11"
+      },
+      {
+        "station_name": "广州南",
+        "start_time": "10:58",
+        "station_train_code": "G6361",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "02:03",
+        "arrive_day_diff": "0",
+        "station_no": "05",
+        "wz_num": "--",
+        "arrive_time": "10:49"
+      },
+      {
+        "station_name": "南沙北",
+        "start_time": "11:12",
+        "station_train_code": "G6361",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "02:25",
+        "arrive_day_diff": "0",
+        "station_no": "06",
+        "wz_num": "--",
+        "arrive_time": "11:11"
+      },
+      {
+        "station_name": "深圳北",
+        "start_time": "11:37",
+        "station_train_code": "G6364",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "02:47",
+        "arrive_day_diff": "0",
+        "station_no": "07",
+        "wz_num": "--",
+        "arrive_time": "11:33"
+      },
+      {
+        "station_name": "深圳坪山",
+        "start_time": "12:00",
+        "station_train_code": "G6364",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "03:08",
+        "arrive_day_diff": "0",
+        "station_no": "08",
+        "wz_num": "--",
+        "arrive_time": "11:54"
+      },
+      {
+        "station_name": "惠阳",
+        "start_time": "12:12",
+        "station_train_code": "G6364",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "03:24",
+        "arrive_day_diff": "0",
+        "station_no": "09",
+        "wz_num": "--",
+        "arrive_time": "12:10"
+      },
+      {
+        "station_name": "汕尾",
+        "start_time": "12:43",
+        "station_train_code": "G6364",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "03:55",
+        "arrive_day_diff": "0",
+        "station_no": "10",
+        "wz_num": "--",
+        "arrive_time": "12:41"
+      },
+      {
+        "station_name": "普宁",
+        "start_time": "13:14",
+        "station_train_code": "G6364",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "04:26",
+        "arrive_day_diff": "0",
+        "station_no": "11",
+        "wz_num": "--",
+        "arrive_time": "13:12"
+      },
+      {
+        "station_name": "潮阳",
+        "start_time": "13:27",
+        "station_train_code": "G6364",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "04:39",
+        "arrive_day_diff": "0",
+        "station_no": "12",
+        "wz_num": "--",
+        "arrive_time": "13:25"
+      },
+      {
+        "station_name": "潮汕",
+        "start_time": "13:42",
+        "station_train_code": "G6361",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "04:54",
+        "arrive_day_diff": "0",
+        "station_no": "13",
+        "wz_num": "--",
+        "arrive_time": "13:40"
+      },
+      {
+        "station_name": "汕头",
+        "start_time": "14:06",
+        "station_train_code": "G6361",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "05:20",
+        "arrive_day_diff": "0",
+        "station_no": "14",
+        "wz_num": "--",
+        "arrive_time": "14:06"
+      }
+    ]
+  },
+  "messages": [],
+  "validateMessages": {}
+}

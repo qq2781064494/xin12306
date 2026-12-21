@@ -1,0 +1,51 @@
+{
+  "validateMessagesShowId": "_validatorMessage",
+  "status": true,
+  "httpstatus": 200,
+  "data": {
+    "data": [
+      {
+        "station_name": "哈尔滨",
+        "is_start": "Y",
+        "start_station_name": "哈尔滨",
+        "station_train_code": "D7251",
+        "arrive_day_str": "当日到达",
+        "arrive_day_diff": "0",
+        "station_no": "01",
+        "arrive_time": "----",
+        "start_time": "06:50",
+        "train_class_name": "动车",
+        "service_type": "1",
+        "end_station_name": "绥化南",
+        "running_time": "00:00",
+        "wz_num": "--"
+      },
+      {
+        "station_name": "兴隆镇西",
+        "start_time": "07:27",
+        "station_train_code": "D7251",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:35",
+        "arrive_day_diff": "0",
+        "station_no": "02",
+        "wz_num": "--",
+        "arrive_time": "07:25"
+      },
+      {
+        "station_name": "绥化南",
+        "start_time": "07:38",
+        "station_train_code": "D7251",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:48",
+        "arrive_day_diff": "0",
+        "station_no": "03",
+        "wz_num": "--",
+        "arrive_time": "07:38"
+      }
+    ]
+  },
+  "messages": [],
+  "validateMessages": {}
+}

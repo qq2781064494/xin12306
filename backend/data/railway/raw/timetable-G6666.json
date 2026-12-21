@@ -1,0 +1,63 @@
+{
+  "validateMessagesShowId": "_validatorMessage",
+  "status": true,
+  "httpstatus": 200,
+  "data": {
+    "data": [
+      {
+        "station_name": "南阳东",
+        "is_start": "Y",
+        "start_station_name": "南阳东",
+        "station_train_code": "G6666",
+        "arrive_day_str": "当日到达",
+        "arrive_day_diff": "0",
+        "station_no": "01",
+        "arrive_time": "----",
+        "start_time": "07:11",
+        "train_class_name": "高速",
+        "service_type": "2",
+        "end_station_name": "新乡东",
+        "running_time": "00:00",
+        "wz_num": "--"
+      },
+      {
+        "station_name": "平顶山西",
+        "start_time": "07:42",
+        "station_train_code": "G6666",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:29",
+        "arrive_day_diff": "0",
+        "station_no": "02",
+        "wz_num": "--",
+        "arrive_time": "07:40"
+      },
+      {
+        "station_name": "郑州东",
+        "start_time": "08:32",
+        "station_train_code": "G6666",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "01:17",
+        "arrive_day_diff": "0",
+        "station_no": "03",
+        "wz_num": "--",
+        "arrive_time": "08:28"
+      },
+      {
+        "station_name": "新乡东",
+        "start_time": "08:57",
+        "station_train_code": "G6666",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "01:46",
+        "arrive_day_diff": "0",
+        "station_no": "04",
+        "wz_num": "--",
+        "arrive_time": "08:57"
+      }
+    ]
+  },
+  "messages": [],
+  "validateMessages": {}
+}

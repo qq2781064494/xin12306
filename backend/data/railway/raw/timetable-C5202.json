@@ -1,0 +1,39 @@
+{
+  "validateMessagesShowId": "_validatorMessage",
+  "status": true,
+  "httpstatus": 200,
+  "data": {
+    "data": [
+      {
+        "station_name": "泉州",
+        "is_start": "Y",
+        "start_station_name": "泉州",
+        "station_train_code": "C5202",
+        "arrive_day_str": "当日到达",
+        "arrive_day_diff": "0",
+        "station_no": "01",
+        "arrive_time": "----",
+        "start_time": "21:47",
+        "train_class_name": "动车",
+        "service_type": "2",
+        "end_station_name": "莆田",
+        "running_time": "00:00",
+        "wz_num": "--"
+      },
+      {
+        "station_name": "莆田",
+        "start_time": "22:14",
+        "station_train_code": "C5202",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:27",
+        "arrive_day_diff": "0",
+        "station_no": "02",
+        "wz_num": "--",
+        "arrive_time": "22:14"
+      }
+    ]
+  },
+  "messages": [],
+  "validateMessages": {}
+}

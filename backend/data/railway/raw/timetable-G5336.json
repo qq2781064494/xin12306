@@ -1,0 +1,147 @@
+{
+  "validateMessagesShowId": "_validatorMessage",
+  "status": true,
+  "httpstatus": 200,
+  "data": {
+    "data": [
+      {
+        "station_name": "威海",
+        "is_start": "Y",
+        "start_station_name": "威海",
+        "station_train_code": "G5336",
+        "arrive_day_str": "当日到达",
+        "arrive_day_diff": "0",
+        "station_no": "01",
+        "arrive_time": "----",
+        "start_time": "09:54",
+        "train_class_name": "高速",
+        "service_type": "2",
+        "end_station_name": "聊城西",
+        "running_time": "00:00",
+        "wz_num": "--"
+      },
+      {
+        "station_name": "荣成",
+        "start_time": "10:13",
+        "station_train_code": "G5336",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:17",
+        "arrive_day_diff": "0",
+        "station_no": "02",
+        "wz_num": "--",
+        "arrive_time": "10:11"
+      },
+      {
+        "station_name": "海阳",
+        "start_time": "10:48",
+        "station_train_code": "G5336",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:52",
+        "arrive_day_diff": "0",
+        "station_no": "03",
+        "wz_num": "--",
+        "arrive_time": "10:46"
+      },
+      {
+        "station_name": "莱西",
+        "start_time": "11:12",
+        "station_train_code": "G5336",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "01:16",
+        "arrive_day_diff": "0",
+        "station_no": "04",
+        "wz_num": "--",
+        "arrive_time": "11:10"
+      },
+      {
+        "station_name": "平度",
+        "start_time": "11:31",
+        "station_train_code": "G5336",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "01:35",
+        "arrive_day_diff": "0",
+        "station_no": "05",
+        "wz_num": "--",
+        "arrive_time": "11:29"
+      },
+      {
+        "station_name": "昌邑",
+        "start_time": "11:54",
+        "station_train_code": "G5336",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "01:51",
+        "arrive_day_diff": "0",
+        "station_no": "06",
+        "wz_num": "--",
+        "arrive_time": "11:45"
+      },
+      {
+        "station_name": "潍坊北",
+        "start_time": "12:08",
+        "station_train_code": "G5336",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "02:12",
+        "arrive_day_diff": "0",
+        "station_no": "07",
+        "wz_num": "--",
+        "arrive_time": "12:06"
+      },
+      {
+        "station_name": "济南东",
+        "start_time": "12:57",
+        "station_train_code": "G5336",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "02:59",
+        "arrive_day_diff": "0",
+        "station_no": "08",
+        "wz_num": "--",
+        "arrive_time": "12:53"
+      },
+      {
+        "station_name": "济南西",
+        "start_time": "13:23",
+        "station_train_code": "G5337",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "03:26",
+        "arrive_day_diff": "0",
+        "station_no": "09",
+        "wz_num": "--",
+        "arrive_time": "13:20"
+      },
+      {
+        "station_name": "茌平南",
+        "start_time": "13:49",
+        "station_train_code": "G5337",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "03:53",
+        "arrive_day_diff": "0",
+        "station_no": "10",
+        "wz_num": "--",
+        "arrive_time": "13:47"
+      },
+      {
+        "station_name": "聊城西",
+        "start_time": "14:04",
+        "station_train_code": "G5337",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "04:10",
+        "arrive_day_diff": "0",
+        "station_no": "11",
+        "wz_num": "--",
+        "arrive_time": "14:04"
+      }
+    ]
+  },
+  "messages": [],
+  "validateMessages": {}
+}

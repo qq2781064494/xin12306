@@ -1,0 +1,111 @@
+{
+  "validateMessagesShowId": "_validatorMessage",
+  "status": true,
+  "httpstatus": 200,
+  "data": {
+    "data": [
+      {
+        "station_name": "雅安",
+        "is_start": "Y",
+        "start_station_name": "雅安",
+        "station_train_code": "C6132",
+        "arrive_day_str": "当日到达",
+        "arrive_day_diff": "0",
+        "station_no": "01",
+        "arrive_time": "----",
+        "start_time": "15:06",
+        "train_class_name": "动车",
+        "service_type": "2",
+        "end_station_name": "泸州",
+        "running_time": "00:00",
+        "wz_num": "--"
+      },
+      {
+        "station_name": "朝阳湖",
+        "start_time": "15:28",
+        "station_train_code": "C6132",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:20",
+        "arrive_day_diff": "0",
+        "station_no": "02",
+        "wz_num": "--",
+        "arrive_time": "15:26"
+      },
+      {
+        "station_name": "邛崃",
+        "start_time": "15:44",
+        "station_train_code": "C6132",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:36",
+        "arrive_day_diff": "0",
+        "station_no": "03",
+        "wz_num": "--",
+        "arrive_time": "15:42"
+      },
+      {
+        "station_name": "崇州",
+        "start_time": "16:02",
+        "station_train_code": "C6132",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:53",
+        "arrive_day_diff": "0",
+        "station_no": "04",
+        "wz_num": "--",
+        "arrive_time": "15:59"
+      },
+      {
+        "station_name": "成都东",
+        "start_time": "16:45",
+        "station_train_code": "C6133",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "01:26",
+        "arrive_day_diff": "0",
+        "station_no": "05",
+        "wz_num": "--",
+        "arrive_time": "16:32"
+      },
+      {
+        "station_name": "自贡",
+        "start_time": "17:56",
+        "station_train_code": "C6133",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "02:45",
+        "arrive_day_diff": "0",
+        "station_no": "06",
+        "wz_num": "--",
+        "arrive_time": "17:51"
+      },
+      {
+        "station_name": "富顺",
+        "start_time": "18:09",
+        "station_train_code": "C6133",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "03:01",
+        "arrive_day_diff": "0",
+        "station_no": "07",
+        "wz_num": "--",
+        "arrive_time": "18:07"
+      },
+      {
+        "station_name": "泸州",
+        "start_time": "18:34",
+        "station_train_code": "C6133",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "03:28",
+        "arrive_day_diff": "0",
+        "station_no": "08",
+        "wz_num": "--",
+        "arrive_time": "18:34"
+      }
+    ]
+  },
+  "messages": [],
+  "validateMessages": {}
+}

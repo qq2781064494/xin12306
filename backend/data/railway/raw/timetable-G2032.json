@@ -1,0 +1,111 @@
+{
+  "validateMessagesShowId": "_validatorMessage",
+  "status": true,
+  "httpstatus": 200,
+  "data": {
+    "data": [
+      {
+        "station_name": "宜昌东",
+        "is_start": "Y",
+        "start_station_name": "宜昌东",
+        "station_train_code": "G2032",
+        "arrive_day_str": "当日到达",
+        "arrive_day_diff": "0",
+        "station_no": "01",
+        "arrive_time": "----",
+        "start_time": "13:54",
+        "train_class_name": "高速",
+        "service_type": "2",
+        "end_station_name": "新乡东",
+        "running_time": "00:00",
+        "wz_num": "--"
+      },
+      {
+        "station_name": "荆州",
+        "start_time": "14:36",
+        "station_train_code": "G2032",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:35",
+        "arrive_day_diff": "0",
+        "station_no": "02",
+        "wz_num": "--",
+        "arrive_time": "14:29"
+      },
+      {
+        "station_name": "仙桃西",
+        "start_time": "15:10",
+        "station_train_code": "G2032",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "01:14",
+        "arrive_day_diff": "0",
+        "station_no": "03",
+        "wz_num": "--",
+        "arrive_time": "15:08"
+      },
+      {
+        "station_name": "汉口",
+        "start_time": "16:00",
+        "station_train_code": "G2032",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "02:01",
+        "arrive_day_diff": "0",
+        "station_no": "04",
+        "wz_num": "--",
+        "arrive_time": "15:55"
+      },
+      {
+        "station_name": "信阳东",
+        "start_time": "16:52",
+        "station_train_code": "G2032",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "02:56",
+        "arrive_day_diff": "0",
+        "station_no": "05",
+        "wz_num": "--",
+        "arrive_time": "16:50"
+      },
+      {
+        "station_name": "漯河西",
+        "start_time": "17:35",
+        "station_train_code": "G2032",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "03:39",
+        "arrive_day_diff": "0",
+        "station_no": "06",
+        "wz_num": "--",
+        "arrive_time": "17:33"
+      },
+      {
+        "station_name": "郑州东",
+        "start_time": "18:23",
+        "station_train_code": "G2032",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "04:15",
+        "arrive_day_diff": "0",
+        "station_no": "07",
+        "wz_num": "--",
+        "arrive_time": "18:09"
+      },
+      {
+        "station_name": "新乡东",
+        "start_time": "18:48",
+        "station_train_code": "G2032",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "04:54",
+        "arrive_day_diff": "0",
+        "station_no": "08",
+        "wz_num": "--",
+        "arrive_time": "18:48"
+      }
+    ]
+  },
+  "messages": [],
+  "validateMessages": {}
+}

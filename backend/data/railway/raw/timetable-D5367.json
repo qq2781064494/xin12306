@@ -1,0 +1,135 @@
+{
+  "validateMessagesShowId": "_validatorMessage",
+  "status": true,
+  "httpstatus": 200,
+  "data": {
+    "data": [
+      {
+        "station_name": "天镇",
+        "is_start": "Y",
+        "start_station_name": "天镇",
+        "station_train_code": "D5367",
+        "arrive_day_str": "当日到达",
+        "arrive_day_diff": "0",
+        "station_no": "01",
+        "arrive_time": "----",
+        "start_time": "12:39",
+        "train_class_name": "动车",
+        "service_type": "1",
+        "end_station_name": "临汾西",
+        "running_time": "00:00",
+        "wz_num": "--"
+      },
+      {
+        "station_name": "大同南",
+        "start_time": "13:14",
+        "station_train_code": "D5367",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:27",
+        "arrive_day_diff": "0",
+        "station_no": "02",
+        "wz_num": "--",
+        "arrive_time": "13:06"
+      },
+      {
+        "station_name": "忻州西",
+        "start_time": "14:16",
+        "station_train_code": "D5367",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "01:34",
+        "arrive_day_diff": "0",
+        "station_no": "03",
+        "wz_num": "--",
+        "arrive_time": "14:13"
+      },
+      {
+        "station_name": "阳曲西",
+        "start_time": "14:35",
+        "station_train_code": "D5367",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "01:53",
+        "arrive_day_diff": "0",
+        "station_no": "04",
+        "wz_num": "--",
+        "arrive_time": "14:32"
+      },
+      {
+        "station_name": "太原",
+        "start_time": "15:03",
+        "station_train_code": "D5367",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "02:13",
+        "arrive_day_diff": "0",
+        "station_no": "05",
+        "wz_num": "--",
+        "arrive_time": "14:52"
+      },
+      {
+        "station_name": "太原南",
+        "start_time": "15:25",
+        "station_train_code": "D5367",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "02:35",
+        "arrive_day_diff": "0",
+        "station_no": "06",
+        "wz_num": "--",
+        "arrive_time": "15:14"
+      },
+      {
+        "station_name": "平遥古城",
+        "start_time": "16:04",
+        "station_train_code": "D5367",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "03:17",
+        "arrive_day_diff": "0",
+        "station_no": "07",
+        "wz_num": "--",
+        "arrive_time": "15:56"
+      },
+      {
+        "station_name": "灵石东",
+        "start_time": "16:22",
+        "station_train_code": "D5367",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "03:41",
+        "arrive_day_diff": "0",
+        "station_no": "08",
+        "wz_num": "--",
+        "arrive_time": "16:20"
+      },
+      {
+        "station_name": "霍州东",
+        "start_time": "16:50",
+        "station_train_code": "D5367",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "03:59",
+        "arrive_day_diff": "0",
+        "station_no": "09",
+        "wz_num": "--",
+        "arrive_time": "16:38"
+      },
+      {
+        "station_name": "临汾西",
+        "start_time": "17:15",
+        "station_train_code": "D5367",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "04:36",
+        "arrive_day_diff": "0",
+        "station_no": "10",
+        "wz_num": "--",
+        "arrive_time": "17:15"
+      }
+    ]
+  },
+  "messages": [],
+  "validateMessages": {}
+}

@@ -1,0 +1,216 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" ></meta>
+<title>中国铁路12306网站</title>
+<script src="../resources/js/framework/jquery-1.9.1.js" type="text/javascript"></script>
+<!-- js i18n -->
+<script src="../resources/js/i18n/messages_zh_CN.js" type="text/javascript"></script>
+<script src="../resources/js/rich/dhtmlxcommon.js"></script>
+<script src="../resources/js/rich/windows/dhtmlxwindows.js" type="text/javascript"></script>
+<script src="../resources/js/rich/dhtmlxcontainer.js" type="text/javascript"></script>
+<script src="../resources/js/framework/baseInit.js" type="text/javascript"></script>
+<script script="javascript">
+/*<![CDATA[*/
+ var ctx="";
+ /*]]>*/
+</script>
+<script src="../resources/js/help/header_footer.js"></script>
+<script src="../resources/js/common.js" type="text/javascript"></script>
+<link href="../resources/css/common.css" rel="stylesheet" />
+<link href="../resources/css/help.css"  rel="stylesheet"  type="text/css" />
+<script src="../resources/js/help/help.js"></script>
+
+
+<script type="text/javascript">
+	$(function(){
+        $.sidebar_init(41);
+        // $.sidebar_init(40);
+    });
+</script>
+<style>
+	table,td,tr,th{font-size:12px;}
+	table {
+		border-collapse: collapse;
+		border-spacing: 0;
+	}
+	tbody.w_tbody>tr>th,
+	tbody.w_tbody>tr>td{
+		border: 1px solid #333;
+	}
+</style>
+</head>
+<body>
+<!--header start-->
+<div class="header">
+</div>
+<!--header end-->
+
+<!--页面主体  开始-->
+<div class="content clearfix">
+	<!--当前位置 开始-->
+    <div class="crumbs">
+    	您现在的位置：<a href="../gonggao/help.html">出行指南</a>&nbsp;>&nbsp;<a href="#nogo" >常见问题</a>&nbsp;>&nbsp;<strong>站车服务</strong>
+    </div>
+    <!--当前位置 结束-->
+    
+	<!--左侧导航 开始-->
+    <div class="sidebar">
+            <div class="layout my">
+                <div class="lay-hd">常见问题</div>
+                <div class="lay-bd">
+                    <div class="nav-label" style="top:59px;"><span></span></div>
+                    <dl>
+                        <dt><a href="#nogo">车票</a><b></b></dt>
+                        <dd id="help1_1"><a id="ticketType" href="#nogo">车票的种类</a></dd>
+                        <dd id="help1_2"><a id="realNameTicket" href="#nogo">实名制车票</a></dd>
+                        <dd id="help1_3"><a id="reimburseVoucher" href="#nogo">报销凭证</a></dd>
+                    </dl>
+                    <dl>
+                        <dt><a href="#nogo">购票</a><b></b></dt>
+                        <dd id="help2_1"><a id="ticketWindow" href="#nogo">售票窗口购票</a></dd>
+                        <dd id="help2_2"><a id="ticketVendor" href="#nogo">自动售票机购票</a></dd>
+                        <dd id="help2_3"><a id="phoneBooking" href="#nogo">电话订票</a></dd>
+                        <dd id="help2_4"><a id="onlineBooking" href="#nogo">互联网购票</a></dd>
+                        <dd id="help2_5"><a id="alternate" href="#nogo">候补购票</a></dd>
+                        <dd id="help2_6"><a id="contactReserve" href="#nogo">联系方式预留</a></dd>
+                    </dl>
+                    <dl>
+                        <dt><a href="#nogo">改签</a><b></b></dt>
+                        <dd id="help3_1"><a id="windowEndorse" href="#nogo">改签</a></dd>
+                        <dd id="help3_3"><a id="changeOrDelay" href="#nogo">列车变更或延迟</a></dd>
+                    </dl>
+                    <dl>
+                        <dt><a href="#nogo">退票</a><b></b></dt>
+                        <dd id="help4_1"><a id="windowRefund" href="#nogo">售票窗口退票</a></dd>
+                        <dd id="help4_2"><a id="onlineRefund" href="#nogo">互联网退票</a></dd>
+                    </dl>
+                    <dl>
+                        <dt><a href="#nogo">特殊旅客服务</a><b></b></dt>
+                        <dd id="help5_1"><a id="children" href="#nogo">儿童</a></dd>
+                        <dd id="help5_2"><a id="student" href="#nogo">学生</a></dd>
+                        <dd id="help5_3"><a id="disabledSoldier" href="#nogo">残疾军人</a></dd>
+                        <dd id="help5_4"><a id="disabledPassenger" href="#nogo">残疾旅客</a></dd>
+                        <dd id="help5_5"><a id="specialKeyPassengers" href="#nogo">特殊重点旅客</a></dd>
+                    </dl>
+                    <dl>
+                        <dt><a href="#nogo">携带品和行李</a><b></b></dt>
+                        <dd id="help6_1"><a id="luggage" href="#nogo">随身携带品</a></dd>
+                        <dd id="help6_2"><a id="luggageTransportation" href="#nogo">行李托运</a></dd>
+                        <dd id="help6_3"><a id="insuredTransportation" href="#nogo">保价运输</a></dd>
+                        <dd id="help6_4"><a id="compensation" href="#nogo">索赔</a></dd>
+                    </dl>
+                    <dl>
+                        <dt><a href="#nogo">进站乘车</a><b></b></dt>
+                        <dd id="help7_1"><a id="enterAndExit" href="#nogo">进出站</a></dd>
+                        <dd id="help7_2"><a id="riding" href="#nogo">乘车</a></dd>
+                    </dl>
+                    <dl class="on">
+                        <dt><a href="#nogo">特殊情况 </a><b></b></dt>
+                        <dd id="help8_1"><a id="soldByMistake" href="#nogo">误售误购</a></dd>
+                        <dd id="help8_2"><a id="ticketLost" href="#nogo">丢失购票时使用的有效身份证件</a></dd>
+                        <dd id="help8_3"><a id="sickOnTheTrain" href="#nogo">途中生病</a></dd>
+                        <dd id="help8_4"><a id="personalInjury" href="#nogo">人身伤害</a></dd>
+                        <dd id="help8_5"><a id="lostItem" href="#nogo">遗失物品</a></dd>
+                        <dd id="help8_6" class="cur"><a id="airconditionMalfunction" href="#nogo">空调故障</a></dd>
+                        <dd id="help8_7"><a id="trafficSuspension" href="#nogo">运输中断</a></dd>
+                        <dd id="help8_8"><a id="specialLine" href="#nogo">特殊线路</a></dd>
+                    </dl>
+                    <dl>
+                        <dt><a href="#nogo">客运服务</a><b></b></dt>
+                        <dd id="help9_1"><a id="railwayService" href="#nogo">站车服务</a></dd>
+                        <dd id="help9_2"><a id="dining" href="#nogo">餐饮</a></dd>
+                    </dl>
+                    <dl>
+                        <dt><a href="#nogo">互联网售票</a><b></b></dt>
+                        <dd id="help10_1"><a id="checkIdentity" href="#nogo">身份核验</a></dd>
+                        <dd id="help10_2"><a id="register" href="#nogo">用户注册</a></dd>
+                        <dd id="help10_3"><a id="buyTicket" href="#nogo">购票</a></dd>
+                        <dd id="help10_4"><a id="onlinePay" href="#nogo">在线支付</a></dd>
+                    </dl>
+					<dl>
+                    <dt><a href="#nogo">广深港跨境列车</a><b></b></dt>
+	                    <!-- <dd id="help11_1"><a id="gsgcp" href="#nogo">车票</a></dd> -->
+	                    <dd id="help11_2"><a id="gsggp" href="#nogo">购票</a></dd>
+	                    <dd id="help11_3"><a id="gsgbg" href="#nogo">车票变更</a></dd>
+	                    <dd id="help11_4"><a id="gsglkfw" href="#nogo">特殊旅客服务</a></dd>
+	                    <dd id="help11_5"><a id="gsgxdp" href="#nogo">携带品和行李</a></dd>
+	                    <dd id="help11_6"><a id="gsgcc" href="#nogo">进站乘车</a></dd>
+	                    <dd id="help11_7"><a id="gsgtsqk" href="#nogo">特殊情况</a></dd>
+	                </dl>
+                    <!--点击后DL添加样式on后下拉项DD会自动下限-->
+                </div>
+            </div>
+        </div>
+    <!--左侧导航 结束-->
+    
+    <!-- 右侧主体开始 -->
+    <div class="main">
+    	<ul class="q-list">
+    		<li class="on">
+            	<dt>1. 铁路旅客文明出行公约包括哪些内容？</dt>
+                <dd>
+            &nbsp;&nbsp;&nbsp;&nbsp; （一）.遵守站车秩序。持有效凭证进站乘车，听从工作人员指引，不闯口、不插队、不越席、不越站、不霸座、不喧哗，看护好随行儿童，不影响他人候车乘车。<br/>
+            &nbsp;&nbsp;&nbsp;&nbsp; （二）.维护公共安全。不携带禁止限制物品进站上车，不扒阻车门，不在动车组列车和其他禁烟区吸烟，不擅自开启列车车门和操纵列车紧急设施。<br/>
+            &nbsp;&nbsp;&nbsp;&nbsp; （三）.保持环境卫生。不随地吐痰，不乱扔垃圾，不随地坐卧，不乱扔烟头，乘车期间不食用有异味的食物。<br/>
+            &nbsp;&nbsp;&nbsp;&nbsp; （四）.爱护设备设施。正确使用车站和列车服务设备，不损坏公共设施，节约用水用纸。<br/>
+            &nbsp;&nbsp;&nbsp;&nbsp; （五）.讲究以礼待人。注意个人言行，文明用语，尊老爱幼，相互礼让；公共环境衣着整洁得体。<br/>
+                </dd>
+            </li>
+            <li>
+            	<dt>2. 动车组和旅客列车内的电源，在使用中有什么要求？</dt>
+                <dd>
+            &nbsp;&nbsp;&nbsp;&nbsp; 为保障动车组和旅客列车运行安全，车内的电源仅满足旅客为手机、平板电脑和笔记本电脑等小型电子产品充电使用，请勿使用电水壶等较大功率电器。<br/>
+                </dd>
+            </li>
+            <li>
+            	<dt>3. 旅客在站台候车期间，需要注意什么？</dt>
+                <dd>
+            &nbsp;&nbsp;&nbsp;&nbsp; 旅客在站台候车期间，请看管好自己的行李物品，特别是带有滑轮的拉杆箱，以免坠入站台股道；您在站台行走过程中，请不要越过安全线；携带儿童出行的旅客，务必看护好随行儿童，避免在站台上奔跑。在站台上吸烟的旅客，请将烟头熄灭后，投入站台上的灭烟处或垃圾箱中，不要随地丢弃。<br/>
+                </dd>
+            </li>
+            <li>
+            	<dt>4. 旅客在乘车期间，有哪些安全注意事项？</dt>
+                <dd>
+            &nbsp;&nbsp;&nbsp;&nbsp; 旅客在列车行李架上放置行李物品时，行李箱、背包、手提袋等应封闭良好并摆放平稳，尖角利器、沉重物品和杆状物品请放置在大件行李处或座椅下部。旅客接打开水时，不要接的过满，请及时拧紧杯盖。携带儿童出行的旅客，请看护好随行儿童，不要让孩子在车厢内奔跑、攀爬，不要触碰电茶炉和列车制动等安全设施。乘坐卧铺的旅客，在上下卧铺时，请扶稳抓牢。乘车期间，请随时关注列车广播，以避免坐过站。<br/>
+                </dd>
+            </li>
+        	<li>
+            	<dt>5. 列车上是否允许吸烟？</dt>
+                <dd>
+            &nbsp;&nbsp;&nbsp;&nbsp; 动车组列车全程各部位严禁吸烟。普通旅客列车车厢内严禁吸烟，目前部分列车在车门或车厢连接处设有吸烟点。依据《铁路安全管理条例》（国务院令第639号）有关规定，在动车组列车上吸烟或者在其他列车的禁烟区域吸烟的，由公安机关责令改正，处500元以上2000元以下的罚款。<br/>
+                </dd>
+            </li>
+            <li>
+            	<dt>6. 动车组商务、一等座旅客享受什么服务？</dt>
+                <dd>
+             &nbsp;&nbsp;&nbsp;&nbsp; 目前，部分高铁动车组列车对一等座及以上的旅客提供饮品、小食品等免费服务。逢中晚餐时，为商务座旅客提供免费餐食服务。详情请咨询列车工作人员。<br/>
+                </dd>
+            </li>
+            <li>
+            	<dt>7. 车站有商务候车区或软席候车室吗？ </dt>
+                <dd>
+            &nbsp;&nbsp;&nbsp;&nbsp; 省会城市等大型高铁车站设有独立的商务候车区，为动车组商务座旅客在站内候车提供相关服务。部分普速车站设有软席候车室（区），为持软卧车票的旅客在站内候车提供相关服务。详情请咨询乘车站。<br/>
+                </dd>
+            </li>
+            <li>
+            	<dt>8. 商务座旅客在车站可以享受什么服务？ </dt>
+                <dd>
+            &nbsp;&nbsp;&nbsp;&nbsp; 在直辖市、省会城市和计划单列市所在地的主要高铁车站，向商务座旅客提供协助引导服务，优先取票、安检、验证服务和商务座专区候车服务。商务座候车专区免费提供饮品、食品、报刊、影视服务，以及列车到开时刻、检票口、站台等信息服务。详情请咨询车站工作人员。<br/>
+                </dd>
+            </li>
+        </ul>
+	</div>
+ 	<!-- 右侧主体结束 -->	  
+</div>
+<!--页面主体  结束-->
+
+<!--页面底部  开始-->
+<div class="footer">
+</div>
+<!--页面底部  结束-->
+
+</body>
+</html>
+	
+	

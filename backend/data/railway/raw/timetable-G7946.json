@@ -1,0 +1,147 @@
+{
+  "validateMessagesShowId": "_validatorMessage",
+  "status": true,
+  "httpstatus": 200,
+  "data": {
+    "data": [
+      {
+        "station_name": "沈丘北",
+        "is_start": "Y",
+        "start_station_name": "沈丘北",
+        "station_train_code": "G7946",
+        "arrive_day_str": "当日到达",
+        "arrive_day_diff": "0",
+        "station_no": "01",
+        "arrive_time": "----",
+        "start_time": "16:55",
+        "train_class_name": "高速",
+        "service_type": "2",
+        "end_station_name": "三门峡南",
+        "running_time": "00:00",
+        "wz_num": "--"
+      },
+      {
+        "station_name": "淮阳南",
+        "start_time": "17:11",
+        "station_train_code": "G7946",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:09",
+        "arrive_day_diff": "0",
+        "station_no": "02",
+        "wz_num": "--",
+        "arrive_time": "17:04"
+      },
+      {
+        "station_name": "周口东",
+        "start_time": "17:23",
+        "station_train_code": "G7946",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:26",
+        "arrive_day_diff": "0",
+        "station_no": "03",
+        "wz_num": "--",
+        "arrive_time": "17:21"
+      },
+      {
+        "station_name": "扶沟南",
+        "start_time": "17:42",
+        "station_train_code": "G7946",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:45",
+        "arrive_day_diff": "0",
+        "station_no": "04",
+        "wz_num": "--",
+        "arrive_time": "17:40"
+      },
+      {
+        "station_name": "鄢陵",
+        "start_time": "17:59",
+        "station_train_code": "G7946",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:58",
+        "arrive_day_diff": "0",
+        "station_no": "05",
+        "wz_num": "--",
+        "arrive_time": "17:53"
+      },
+      {
+        "station_name": "许昌北",
+        "start_time": "18:11",
+        "station_train_code": "G7946",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "01:14",
+        "arrive_day_diff": "0",
+        "station_no": "06",
+        "wz_num": "--",
+        "arrive_time": "18:09"
+      },
+      {
+        "station_name": "郑州航空港",
+        "start_time": "18:28",
+        "station_train_code": "G7946",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "01:31",
+        "arrive_day_diff": "0",
+        "station_no": "07",
+        "wz_num": "--",
+        "arrive_time": "18:26"
+      },
+      {
+        "station_name": "新郑机场",
+        "start_time": "18:39",
+        "station_train_code": "G7946",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "01:42",
+        "arrive_day_diff": "0",
+        "station_no": "08",
+        "wz_num": "--",
+        "arrive_time": "18:37"
+      },
+      {
+        "station_name": "郑州",
+        "start_time": "19:07",
+        "station_train_code": "G7947",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "02:09",
+        "arrive_day_diff": "0",
+        "station_no": "09",
+        "wz_num": "--",
+        "arrive_time": "19:04"
+      },
+      {
+        "station_name": "洛阳龙门",
+        "start_time": "19:46",
+        "station_train_code": "G7947",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "02:49",
+        "arrive_day_diff": "0",
+        "station_no": "10",
+        "wz_num": "--",
+        "arrive_time": "19:44"
+      },
+      {
+        "station_name": "三门峡南",
+        "start_time": "20:17",
+        "station_train_code": "G7947",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "03:22",
+        "arrive_day_diff": "0",
+        "station_no": "11",
+        "wz_num": "--",
+        "arrive_time": "20:17"
+      }
+    ]
+  },
+  "messages": [],
+  "validateMessages": {}
+}

@@ -1,0 +1,41 @@
+{
+  "dataset_id": "xin12306-customer-service-large-v1",
+  "profile": "customer_service_only",
+  "as_of": "2026-12-11",
+  "sources": [
+    {
+      "id": "stations",
+      "url": "https://kyfw.12306.cn/otn/resources/js/framework/station_name.js",
+      "snapshot": "raw/stations.js",
+      "title": "stations",
+      "role": "data",
+      "retrieved_at": "2026-12-11",
+      "download_status": "cached",
+      "sha256": "e6de74dd48bdb2251b427a536aa0bdad3b92704c064a58e2f26a126c210c5d95",
+      "bytes": 170200
+    },
+    {
+      "id": "current-rules-page",
+      "url": "https://mobile.12306.cn/otsmobile/h5/otsbussiness/info/transportationRules.html",
+      "snapshot": "raw/current-rules.html",
+      "title": "current-rules-page",
+      "role": "index",
+      "retrieved_at": "2026-12-11",
+      "download_status": "cached",
+      "sha256": "c0b18983942c14c8683f33bbf3bb53d2026f1d87881d94db51dc4761f1dd2cce",
+      "bytes": 6787
+    },
+    {
+      "id": "current-rules",
+      "url": "https://mobile.12306.cn/otsmobile/h5/otsbussiness/info/js/transportationRules.0251405.js",
+      "snapshot": "raw/current-rules.js",
+      "title": "中国国家铁路集团有限公司铁路旅客运输规程（2026年6月1日起施行）",
+      "role": "current_policy_text",
+      "retrieved_at": "2026-12-11",
+      "download_status": "cached",
+      "sha256": "10cfb69cd240a430c429ce8abfa2c365f981c832a548ebe2e8639f7f0208bf36",
+      "bytes": 111869
+    }
+  ],
+  "failed_sources": []
+}

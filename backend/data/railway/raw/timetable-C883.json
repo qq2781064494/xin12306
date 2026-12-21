@@ -1,0 +1,39 @@
+{
+  "validateMessagesShowId": "_validatorMessage",
+  "status": true,
+  "httpstatus": 200,
+  "data": {
+    "data": [
+      {
+        "station_name": "拉萨",
+        "is_start": "Y",
+        "start_station_name": "拉萨",
+        "station_train_code": "C883",
+        "arrive_day_str": "当日到达",
+        "arrive_day_diff": "0",
+        "station_no": "01",
+        "arrive_time": "----",
+        "start_time": "17:00",
+        "train_class_name": "动车",
+        "service_type": "1",
+        "end_station_name": "日喀则",
+        "running_time": "00:00",
+        "wz_num": "--"
+      },
+      {
+        "station_name": "日喀则",
+        "start_time": "18:57",
+        "station_train_code": "C883",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "02:17",
+        "arrive_day_diff": "0",
+        "station_no": "02",
+        "wz_num": "--",
+        "arrive_time": "19:17"
+      }
+    ]
+  },
+  "messages": [],
+  "validateMessages": {}
+}

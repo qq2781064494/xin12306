@@ -1,0 +1,147 @@
+{
+  "validateMessagesShowId": "_validatorMessage",
+  "status": true,
+  "httpstatus": 200,
+  "data": {
+    "data": [
+      {
+        "station_name": "红河",
+        "is_start": "Y",
+        "start_station_name": "红河",
+        "station_train_code": "D8634",
+        "arrive_day_str": "当日到达",
+        "arrive_day_diff": "0",
+        "station_no": "01",
+        "arrive_time": "----",
+        "start_time": "19:27",
+        "train_class_name": "动车",
+        "service_type": "1",
+        "end_station_name": "楚雄",
+        "running_time": "00:00",
+        "wz_num": "--"
+      },
+      {
+        "station_name": "开远南",
+        "start_time": "19:43",
+        "station_train_code": "D8634",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:14",
+        "arrive_day_diff": "0",
+        "station_no": "02",
+        "wz_num": "--",
+        "arrive_time": "19:41"
+      },
+      {
+        "station_name": "朋普",
+        "start_time": "19:59",
+        "station_train_code": "D8634",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:30",
+        "arrive_day_diff": "0",
+        "station_no": "03",
+        "wz_num": "--",
+        "arrive_time": "19:57"
+      },
+      {
+        "station_name": "竹园",
+        "start_time": "20:11",
+        "station_train_code": "D8634",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:42",
+        "arrive_day_diff": "0",
+        "station_no": "04",
+        "wz_num": "--",
+        "arrive_time": "20:09"
+      },
+      {
+        "station_name": "弥勒",
+        "start_time": "20:29",
+        "station_train_code": "D8635",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "01:00",
+        "arrive_day_diff": "0",
+        "station_no": "05",
+        "wz_num": "--",
+        "arrive_time": "20:27"
+      },
+      {
+        "station_name": "石林西",
+        "start_time": "20:50",
+        "station_train_code": "D8635",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "01:20",
+        "arrive_day_diff": "0",
+        "station_no": "06",
+        "wz_num": "--",
+        "arrive_time": "20:47"
+      },
+      {
+        "station_name": "昆明南",
+        "start_time": "21:31",
+        "station_train_code": "D8635",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "01:49",
+        "arrive_day_diff": "0",
+        "station_no": "07",
+        "wz_num": "--",
+        "arrive_time": "21:16"
+      },
+      {
+        "station_name": "昆明",
+        "start_time": "21:55",
+        "station_train_code": "D8634",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "02:23",
+        "arrive_day_diff": "0",
+        "station_no": "08",
+        "wz_num": "--",
+        "arrive_time": "21:50"
+      },
+      {
+        "station_name": "禄丰南",
+        "start_time": "22:37",
+        "station_train_code": "D8634",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "03:08",
+        "arrive_day_diff": "0",
+        "station_no": "09",
+        "wz_num": "--",
+        "arrive_time": "22:35"
+      },
+      {
+        "station_name": "广通北",
+        "start_time": "22:55",
+        "station_train_code": "D8635",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "03:26",
+        "arrive_day_diff": "0",
+        "station_no": "10",
+        "wz_num": "--",
+        "arrive_time": "22:53"
+      },
+      {
+        "station_name": "楚雄",
+        "start_time": "23:10",
+        "station_train_code": "D8635",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "03:43",
+        "arrive_day_diff": "0",
+        "station_no": "11",
+        "wz_num": "--",
+        "arrive_time": "23:10"
+      }
+    ]
+  },
+  "messages": [],
+  "validateMessages": {}
+}

@@ -1,0 +1,75 @@
+{
+  "validateMessagesShowId": "_validatorMessage",
+  "status": true,
+  "httpstatus": 200,
+  "data": {
+    "data": [
+      {
+        "station_name": "巴东",
+        "is_start": "Y",
+        "start_station_name": "巴东",
+        "station_train_code": "G9370",
+        "arrive_day_str": "当日到达",
+        "arrive_day_diff": "0",
+        "station_no": "01",
+        "arrive_time": "----",
+        "start_time": "19:14",
+        "train_class_name": "高速",
+        "service_type": "2",
+        "end_station_name": "襄阳东",
+        "running_time": "00:00",
+        "wz_num": "--"
+      },
+      {
+        "station_name": "兴山",
+        "start_time": "19:32",
+        "station_train_code": "G9370",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:16",
+        "arrive_day_diff": "0",
+        "station_no": "02",
+        "wz_num": "--",
+        "arrive_time": "19:30"
+      },
+      {
+        "station_name": "神农架",
+        "start_time": "19:48",
+        "station_train_code": "G9370",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:32",
+        "arrive_day_diff": "0",
+        "station_no": "03",
+        "wz_num": "--",
+        "arrive_time": "19:46"
+      },
+      {
+        "station_name": "保康县",
+        "start_time": "20:10",
+        "station_train_code": "G9370",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:48",
+        "arrive_day_diff": "0",
+        "station_no": "04",
+        "wz_num": "--",
+        "arrive_time": "20:02"
+      },
+      {
+        "station_name": "襄阳东",
+        "start_time": "20:40",
+        "station_train_code": "G9370",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "01:26",
+        "arrive_day_diff": "0",
+        "station_no": "05",
+        "wz_num": "--",
+        "arrive_time": "20:40"
+      }
+    ]
+  },
+  "messages": [],
+  "validateMessages": {}
+}

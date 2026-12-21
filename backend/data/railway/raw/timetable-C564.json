@@ -1,0 +1,135 @@
+{
+  "validateMessagesShowId": "_validatorMessage",
+  "status": true,
+  "httpstatus": 200,
+  "data": {
+    "data": [
+      {
+        "station_name": "河口北",
+        "is_start": "Y",
+        "start_station_name": "河口北",
+        "station_train_code": "C564",
+        "arrive_day_str": "当日到达",
+        "arrive_day_diff": "0",
+        "station_no": "01",
+        "arrive_time": "----",
+        "start_time": "08:30",
+        "train_class_name": "动车",
+        "service_type": "1",
+        "end_station_name": "曲靖",
+        "running_time": "00:00",
+        "wz_num": "--"
+      },
+      {
+        "station_name": "屏边",
+        "start_time": "09:15",
+        "station_train_code": "C564",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:41",
+        "arrive_day_diff": "0",
+        "station_no": "02",
+        "wz_num": "--",
+        "arrive_time": "09:11"
+      },
+      {
+        "station_name": "蒙自",
+        "start_time": "09:49",
+        "station_train_code": "C564",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "01:14",
+        "arrive_day_diff": "0",
+        "station_no": "03",
+        "wz_num": "--",
+        "arrive_time": "09:44"
+      },
+      {
+        "station_name": "红河",
+        "start_time": "10:13",
+        "station_train_code": "C564",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "01:38",
+        "arrive_day_diff": "0",
+        "station_no": "04",
+        "wz_num": "--",
+        "arrive_time": "10:08"
+      },
+      {
+        "station_name": "个旧",
+        "start_time": "10:32",
+        "station_train_code": "C564",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "01:58",
+        "arrive_day_diff": "0",
+        "station_no": "05",
+        "wz_num": "--",
+        "arrive_time": "10:28"
+      },
+      {
+        "station_name": "建水",
+        "start_time": "11:11",
+        "station_train_code": "C564",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "02:38",
+        "arrive_day_diff": "0",
+        "station_no": "06",
+        "wz_num": "--",
+        "arrive_time": "11:08"
+      },
+      {
+        "station_name": "玉溪",
+        "start_time": "12:15",
+        "station_train_code": "C564",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "03:42",
+        "arrive_day_diff": "0",
+        "station_no": "07",
+        "wz_num": "--",
+        "arrive_time": "12:12"
+      },
+      {
+        "station_name": "昆阳",
+        "start_time": "12:41",
+        "station_train_code": "C564",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "04:08",
+        "arrive_day_diff": "0",
+        "station_no": "08",
+        "wz_num": "--",
+        "arrive_time": "12:38"
+      },
+      {
+        "station_name": "昆明",
+        "start_time": "13:32",
+        "station_train_code": "C564",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "04:56",
+        "arrive_day_diff": "0",
+        "station_no": "09",
+        "wz_num": "--",
+        "arrive_time": "13:26"
+      },
+      {
+        "station_name": "曲靖",
+        "start_time": "14:46",
+        "station_train_code": "C564",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "06:16",
+        "arrive_day_diff": "0",
+        "station_no": "10",
+        "wz_num": "--",
+        "arrive_time": "14:46"
+      }
+    ]
+  },
+  "messages": [],
+  "validateMessages": {}
+}

@@ -1,0 +1,123 @@
+{
+  "validateMessagesShowId": "_validatorMessage",
+  "status": true,
+  "httpstatus": 200,
+  "data": {
+    "data": [
+      {
+        "station_name": "晋城东",
+        "is_start": "Y",
+        "start_station_name": "晋城东",
+        "station_train_code": "D3322",
+        "arrive_day_str": "当日到达",
+        "arrive_day_diff": "0",
+        "station_no": "01",
+        "arrive_time": "----",
+        "start_time": "09:44",
+        "train_class_name": "动车",
+        "service_type": "1",
+        "end_station_name": "大同南",
+        "running_time": "00:00",
+        "wz_num": "--"
+      },
+      {
+        "station_name": "长治东",
+        "start_time": "10:16",
+        "station_train_code": "D3322",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:30",
+        "arrive_day_diff": "0",
+        "station_no": "02",
+        "wz_num": "--",
+        "arrive_time": "10:14"
+      },
+      {
+        "station_name": "武乡",
+        "start_time": "10:47",
+        "station_train_code": "D3322",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "01:01",
+        "arrive_day_diff": "0",
+        "station_no": "03",
+        "wz_num": "--",
+        "arrive_time": "10:45"
+      },
+      {
+        "station_name": "太谷东",
+        "start_time": "11:13",
+        "station_train_code": "D3322",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "01:27",
+        "arrive_day_diff": "0",
+        "station_no": "04",
+        "wz_num": "--",
+        "arrive_time": "11:11"
+      },
+      {
+        "station_name": "太原",
+        "start_time": "11:47",
+        "station_train_code": "D3322",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "01:57",
+        "arrive_day_diff": "0",
+        "station_no": "05",
+        "wz_num": "--",
+        "arrive_time": "11:41"
+      },
+      {
+        "station_name": "朔州东",
+        "start_time": "12:46",
+        "station_train_code": "D3322",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "02:59",
+        "arrive_day_diff": "0",
+        "station_no": "06",
+        "wz_num": "--",
+        "arrive_time": "12:43"
+      },
+      {
+        "station_name": "应县西",
+        "start_time": "13:07",
+        "station_train_code": "D3322",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "03:20",
+        "arrive_day_diff": "0",
+        "station_no": "07",
+        "wz_num": "--",
+        "arrive_time": "13:04"
+      },
+      {
+        "station_name": "怀仁东",
+        "start_time": "13:21",
+        "station_train_code": "D3322",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "03:34",
+        "arrive_day_diff": "0",
+        "station_no": "08",
+        "wz_num": "--",
+        "arrive_time": "13:18"
+      },
+      {
+        "station_name": "大同南",
+        "start_time": "13:35",
+        "station_train_code": "D3322",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "03:51",
+        "arrive_day_diff": "0",
+        "station_no": "09",
+        "wz_num": "--",
+        "arrive_time": "13:35"
+      }
+    ]
+  },
+  "messages": [],
+  "validateMessages": {}
+}

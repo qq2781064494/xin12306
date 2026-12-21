@@ -1,0 +1,63 @@
+{
+  "validateMessagesShowId": "_validatorMessage",
+  "status": true,
+  "httpstatus": 200,
+  "data": {
+    "data": [
+      {
+        "station_name": "遵义",
+        "is_start": "Y",
+        "start_station_name": "遵义",
+        "station_train_code": "C5859",
+        "arrive_day_str": "当日到达",
+        "arrive_day_diff": "0",
+        "station_no": "01",
+        "arrive_time": "----",
+        "start_time": "12:13",
+        "train_class_name": "动车",
+        "service_type": "2",
+        "end_station_name": "荔波",
+        "running_time": "00:00",
+        "wz_num": "--"
+      },
+      {
+        "station_name": "贵阳北",
+        "start_time": "13:02",
+        "station_train_code": "C5859",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:45",
+        "arrive_day_diff": "0",
+        "station_no": "02",
+        "wz_num": "--",
+        "arrive_time": "12:58"
+      },
+      {
+        "station_name": "贵阳",
+        "start_time": "13:15",
+        "station_train_code": "C5859",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "01:00",
+        "arrive_day_diff": "0",
+        "station_no": "03",
+        "wz_num": "--",
+        "arrive_time": "13:13"
+      },
+      {
+        "station_name": "荔波",
+        "start_time": "14:30",
+        "station_train_code": "C5859",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "02:17",
+        "arrive_day_diff": "0",
+        "station_no": "04",
+        "wz_num": "--",
+        "arrive_time": "14:30"
+      }
+    ]
+  },
+  "messages": [],
+  "validateMessages": {}
+}

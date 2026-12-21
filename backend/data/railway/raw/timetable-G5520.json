@@ -1,0 +1,63 @@
+{
+  "validateMessagesShowId": "_validatorMessage",
+  "status": true,
+  "httpstatus": 200,
+  "data": {
+    "data": [
+      {
+        "station_name": "南宁东",
+        "is_start": "Y",
+        "start_station_name": "南宁东",
+        "station_train_code": "G5520",
+        "arrive_day_str": "当日到达",
+        "arrive_day_diff": "0",
+        "station_no": "01",
+        "arrive_time": "----",
+        "start_time": "20:00",
+        "train_class_name": "高速",
+        "service_type": "2",
+        "end_station_name": "河池西",
+        "running_time": "00:00",
+        "wz_num": "--"
+      },
+      {
+        "station_name": "南宁北",
+        "start_time": "20:20",
+        "station_train_code": "G5520",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:18",
+        "arrive_day_diff": "0",
+        "station_no": "02",
+        "wz_num": "--",
+        "arrive_time": "20:18"
+      },
+      {
+        "station_name": "都安",
+        "start_time": "20:46",
+        "station_train_code": "G5520",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:44",
+        "arrive_day_diff": "0",
+        "station_no": "03",
+        "wz_num": "--",
+        "arrive_time": "20:44"
+      },
+      {
+        "station_name": "河池西",
+        "start_time": "21:11",
+        "station_train_code": "G5520",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "01:11",
+        "arrive_day_diff": "0",
+        "station_no": "04",
+        "wz_num": "--",
+        "arrive_time": "21:11"
+      }
+    ]
+  },
+  "messages": [],
+  "validateMessages": {}
+}

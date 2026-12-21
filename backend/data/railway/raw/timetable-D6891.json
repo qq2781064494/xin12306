@@ -1,0 +1,39 @@
+{
+  "validateMessagesShowId": "_validatorMessage",
+  "status": true,
+  "httpstatus": 200,
+  "data": {
+    "data": [
+      {
+        "station_name": "汉中",
+        "is_start": "Y",
+        "start_station_name": "汉中",
+        "station_train_code": "D6891",
+        "arrive_day_str": "当日到达",
+        "arrive_day_diff": "0",
+        "station_no": "01",
+        "arrive_time": "----",
+        "start_time": "06:44",
+        "train_class_name": "动车",
+        "service_type": "2",
+        "end_station_name": "宁强南",
+        "running_time": "00:00",
+        "wz_num": "--"
+      },
+      {
+        "station_name": "宁强南",
+        "start_time": "07:10",
+        "station_train_code": "D6891",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:26",
+        "arrive_day_diff": "0",
+        "station_no": "02",
+        "wz_num": "--",
+        "arrive_time": "07:10"
+      }
+    ]
+  },
+  "messages": [],
+  "validateMessages": {}
+}

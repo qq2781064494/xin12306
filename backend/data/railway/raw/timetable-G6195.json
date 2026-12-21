@@ -1,0 +1,99 @@
+{
+  "validateMessagesShowId": "_validatorMessage",
+  "status": true,
+  "httpstatus": 200,
+  "data": {
+    "data": [
+      {
+        "station_name": "岳阳东",
+        "is_start": "Y",
+        "start_station_name": "岳阳东",
+        "station_train_code": "G6195",
+        "arrive_day_str": "当日到达",
+        "arrive_day_diff": "0",
+        "station_no": "01",
+        "arrive_time": "----",
+        "start_time": "19:34",
+        "train_class_name": "高速",
+        "service_type": "2",
+        "end_station_name": "惠州北",
+        "running_time": "00:00",
+        "wz_num": "--"
+      },
+      {
+        "station_name": "长沙南",
+        "start_time": "20:18",
+        "station_train_code": "G6195",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:32",
+        "arrive_day_diff": "0",
+        "station_no": "02",
+        "wz_num": "--",
+        "arrive_time": "20:06"
+      },
+      {
+        "station_name": "株洲西",
+        "start_time": "20:34",
+        "station_train_code": "G6195",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:57",
+        "arrive_day_diff": "0",
+        "station_no": "03",
+        "wz_num": "--",
+        "arrive_time": "20:31"
+      },
+      {
+        "station_name": "广州白云",
+        "start_time": "22:31",
+        "station_train_code": "G6198",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "02:54",
+        "arrive_day_diff": "0",
+        "station_no": "04",
+        "wz_num": "--",
+        "arrive_time": "22:28"
+      },
+      {
+        "station_name": "广州",
+        "start_time": "22:42",
+        "station_train_code": "G6198",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "03:06",
+        "arrive_day_diff": "0",
+        "station_no": "05",
+        "wz_num": "--",
+        "arrive_time": "22:40"
+      },
+      {
+        "station_name": "广州新塘",
+        "start_time": "23:15",
+        "station_train_code": "G6198",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "03:39",
+        "arrive_day_diff": "0",
+        "station_no": "06",
+        "wz_num": "--",
+        "arrive_time": "23:13"
+      },
+      {
+        "station_name": "惠州北",
+        "start_time": "23:44",
+        "station_train_code": "G6198",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "04:10",
+        "arrive_day_diff": "0",
+        "station_no": "07",
+        "wz_num": "--",
+        "arrive_time": "23:44"
+      }
+    ]
+  },
+  "messages": [],
+  "validateMessages": {}
+}

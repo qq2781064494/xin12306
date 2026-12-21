@@ -1,0 +1,54 @@
+{
+  "dataset_id": "xin12306-customer-service-large-v1",
+  "as_of": "2026-12-11",
+  "profile": "customer_service_only",
+  "factual_records": 3801,
+  "station_records": 3423,
+  "business_rule_and_faq_records": 378,
+  "official_faq": 263,
+  "declared_2026_rule_articles": 115,
+  "derived_qa_count": 130395,
+  "qa_partitions": {
+    "train": 103573,
+    "dev": 13039,
+    "test": 13783
+  },
+  "qa_origin_counts": {
+    "source_template": 21452,
+    "source_composition": 65935,
+    "rule_simulation": 43008
+  },
+  "qa_task_counts": {
+    "ambiguous_station_abbreviation": 536,
+    "baggage_rule_simulation": 9312,
+    "child_ticket_rule_simulation": 33696,
+    "faq_multi_evidence_composition": 65935,
+    "official_faq": 263,
+    "policy_source_reading": 115,
+    "station_abbreviation": 3423,
+    "station_pinyin": 3423,
+    "station_record": 3423,
+    "station_source_city": 3423,
+    "station_telecode": 3423,
+    "telecode_station": 3423
+  },
+  "raw_source_files": 47,
+  "historical_train_rows": 0,
+  "archival_policy_records": 0,
+  "policy_review": "pending",
+  "source_disjoint_evaluation": false,
+  "scenario_group_disjoint": true,
+  "artifact_sha256": {
+    "acquisition.json": "e3c742b0e88ebb25cc979c6a68a9378288b450ccad9c7e7f0476489210e9fd15",
+    "corpus.jsonl": "8e02b46aa8ae987b023f5c9a38f9784f6848bf9af937d0e765702bc372b6aec8",
+    "documents/current-rules.txt": "a66f831602f64c0da27bdee0afc4bebe0538d2ee7715e2aafc0aa702ebad3234",
+    "documents/index.json": "efc58143df4ff84aeac570938b18f85c12173acc587a79a60694db5c2dc2e9ea",
+    "qa/dev.jsonl": "cdb3130300ecf489f367293dd5aa37e66ca0b17e6883147d346e69d73e28d57c",
+    "qa/test.jsonl": "7aab521599693a7fe693055fad03c017ac1a3c0d3031b42f4cafab992d890553",
+    "qa/train.jsonl": "c71e9ba4b457dbff71131f94b494fd665a06b17e3019d45cdf9dcb856a42542f",
+    "sources.json": "70eee897f17bcd15c52a1a9a742a895ac554c642fdf2dc090100ee384716053e",
+    "structured/official_faq.jsonl": "ef47d180d17a217e429f832a83f8cadec52cfa3900b4bc039bf0eecbf7bcfc77",
+    "structured/policy_passages.jsonl": "528aee2e407ceb0b4660315137ab32f7ea8c2292a460ac7a34088902b98351d6",
+    "structured/stations.jsonl": "4237c620a7944eba03b13c7a47c22010ca41ab81403e9f14091e22e7a236e963"
+  }
+}

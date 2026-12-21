@@ -1,0 +1,183 @@
+{
+  "validateMessagesShowId": "_validatorMessage",
+  "status": true,
+  "httpstatus": 200,
+  "data": {
+    "data": [
+      {
+        "station_name": "徐州东",
+        "is_start": "Y",
+        "start_station_name": "徐州东",
+        "station_train_code": "D5515",
+        "arrive_day_str": "当日到达",
+        "arrive_day_diff": "0",
+        "station_no": "01",
+        "arrive_time": "----",
+        "start_time": "13:54",
+        "train_class_name": "动车",
+        "service_type": "2",
+        "end_station_name": "安庆",
+        "running_time": "00:00",
+        "wz_num": "--"
+      },
+      {
+        "station_name": "观音机场",
+        "start_time": "14:16",
+        "station_train_code": "D5515",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:15",
+        "arrive_day_diff": "0",
+        "station_no": "02",
+        "wz_num": "--",
+        "arrive_time": "14:09"
+      },
+      {
+        "station_name": "睢宁",
+        "start_time": "14:31",
+        "station_train_code": "D5515",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:35",
+        "arrive_day_diff": "0",
+        "station_no": "03",
+        "wz_num": "--",
+        "arrive_time": "14:29"
+      },
+      {
+        "station_name": "泗阳",
+        "start_time": "14:57",
+        "station_train_code": "D5515",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "01:00",
+        "arrive_day_diff": "0",
+        "station_no": "04",
+        "wz_num": "--",
+        "arrive_time": "14:54"
+      },
+      {
+        "station_name": "淮安东",
+        "start_time": "15:17",
+        "station_train_code": "D5515",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "01:20",
+        "arrive_day_diff": "0",
+        "station_no": "05",
+        "wz_num": "--",
+        "arrive_time": "15:14"
+      },
+      {
+        "station_name": "高邮",
+        "start_time": "15:48",
+        "station_train_code": "D5515",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "01:52",
+        "arrive_day_diff": "0",
+        "station_no": "06",
+        "wz_num": "--",
+        "arrive_time": "15:46"
+      },
+      {
+        "station_name": "扬州东",
+        "start_time": "16:05",
+        "station_train_code": "D5515",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "02:09",
+        "arrive_day_diff": "0",
+        "station_no": "07",
+        "wz_num": "--",
+        "arrive_time": "16:03"
+      },
+      {
+        "station_name": "大港南",
+        "start_time": "16:24",
+        "station_train_code": "D5515",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "02:28",
+        "arrive_day_diff": "0",
+        "station_no": "08",
+        "wz_num": "--",
+        "arrive_time": "16:22"
+      },
+      {
+        "station_name": "南京南",
+        "start_time": "17:09",
+        "station_train_code": "D5515",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "03:11",
+        "arrive_day_diff": "0",
+        "station_no": "09",
+        "wz_num": "--",
+        "arrive_time": "17:05"
+      },
+      {
+        "station_name": "马鞍山东",
+        "start_time": "17:27",
+        "station_train_code": "D5515",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "03:31",
+        "arrive_day_diff": "0",
+        "station_no": "10",
+        "wz_num": "--",
+        "arrive_time": "17:25"
+      },
+      {
+        "station_name": "芜湖",
+        "start_time": "17:46",
+        "station_train_code": "D5515",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "03:50",
+        "arrive_day_diff": "0",
+        "station_no": "11",
+        "wz_num": "--",
+        "arrive_time": "17:44"
+      },
+      {
+        "station_name": "铜陵",
+        "start_time": "18:16",
+        "station_train_code": "D5515",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "04:20",
+        "arrive_day_diff": "0",
+        "station_no": "12",
+        "wz_num": "--",
+        "arrive_time": "18:14"
+      },
+      {
+        "station_name": "池州",
+        "start_time": "18:36",
+        "station_train_code": "D5515",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "04:40",
+        "arrive_day_diff": "0",
+        "station_no": "13",
+        "wz_num": "--",
+        "arrive_time": "18:34"
+      },
+      {
+        "station_name": "安庆",
+        "start_time": "18:53",
+        "station_train_code": "D5515",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "04:59",
+        "arrive_day_diff": "0",
+        "station_no": "14",
+        "wz_num": "--",
+        "arrive_time": "18:53"
+      }
+    ]
+  },
+  "messages": [],
+  "validateMessages": {}
+}

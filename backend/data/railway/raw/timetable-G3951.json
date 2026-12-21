@@ -1,0 +1,159 @@
+{
+  "validateMessagesShowId": "_validatorMessage",
+  "status": true,
+  "httpstatus": 200,
+  "data": {
+    "data": [
+      {
+        "station_name": "青岛北",
+        "is_start": "Y",
+        "start_station_name": "青岛北",
+        "station_train_code": "G3954",
+        "arrive_day_str": "当日到达",
+        "arrive_day_diff": "0",
+        "station_no": "01",
+        "arrive_time": "----",
+        "start_time": "10:15",
+        "train_class_name": "高速",
+        "service_type": "2",
+        "end_station_name": "商丘",
+        "running_time": "00:00",
+        "wz_num": "--"
+      },
+      {
+        "station_name": "潍坊",
+        "start_time": "11:12",
+        "station_train_code": "G3954",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:54",
+        "arrive_day_diff": "0",
+        "station_no": "02",
+        "wz_num": "--",
+        "arrive_time": "11:09"
+      },
+      {
+        "station_name": "青州市",
+        "start_time": "11:36",
+        "station_train_code": "G3954",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "01:19",
+        "arrive_day_diff": "0",
+        "station_no": "03",
+        "wz_num": "--",
+        "arrive_time": "11:34"
+      },
+      {
+        "station_name": "淄博",
+        "start_time": "11:57",
+        "station_train_code": "G3954",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "01:39",
+        "arrive_day_diff": "0",
+        "station_no": "04",
+        "wz_num": "--",
+        "arrive_time": "11:54"
+      },
+      {
+        "station_name": "章丘",
+        "start_time": "12:23",
+        "station_train_code": "G3954",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "02:06",
+        "arrive_day_diff": "0",
+        "station_no": "05",
+        "wz_num": "--",
+        "arrive_time": "12:21"
+      },
+      {
+        "station_name": "济南",
+        "start_time": "12:52",
+        "station_train_code": "G3951",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "02:33",
+        "arrive_day_diff": "0",
+        "station_no": "06",
+        "wz_num": "--",
+        "arrive_time": "12:48"
+      },
+      {
+        "station_name": "长清",
+        "start_time": "13:18",
+        "station_train_code": "G3951",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "02:57",
+        "arrive_day_diff": "0",
+        "station_no": "07",
+        "wz_num": "--",
+        "arrive_time": "13:12"
+      },
+      {
+        "station_name": "聊城西",
+        "start_time": "13:44",
+        "station_train_code": "G3951",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "03:27",
+        "arrive_day_diff": "0",
+        "station_no": "08",
+        "wz_num": "--",
+        "arrive_time": "13:42"
+      },
+      {
+        "station_name": "郓城",
+        "start_time": "14:11",
+        "station_train_code": "G3951",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "03:54",
+        "arrive_day_diff": "0",
+        "station_no": "09",
+        "wz_num": "--",
+        "arrive_time": "14:09"
+      },
+      {
+        "station_name": "菏泽东",
+        "start_time": "14:31",
+        "station_train_code": "G3951",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "04:13",
+        "arrive_day_diff": "0",
+        "station_no": "10",
+        "wz_num": "--",
+        "arrive_time": "14:28"
+      },
+      {
+        "station_name": "曹县西",
+        "start_time": "14:47",
+        "station_train_code": "G3951",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "04:30",
+        "arrive_day_diff": "0",
+        "station_no": "11",
+        "wz_num": "--",
+        "arrive_time": "14:45"
+      },
+      {
+        "station_name": "商丘",
+        "start_time": "15:03",
+        "station_train_code": "G3951",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "04:48",
+        "arrive_day_diff": "0",
+        "station_no": "12",
+        "wz_num": "--",
+        "arrive_time": "15:03"
+      }
+    ]
+  },
+  "messages": [],
+  "validateMessages": {}
+}

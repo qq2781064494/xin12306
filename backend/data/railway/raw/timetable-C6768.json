@@ -1,0 +1,123 @@
+{
+  "validateMessagesShowId": "_validatorMessage",
+  "status": true,
+  "httpstatus": 200,
+  "data": {
+    "data": [
+      {
+        "station_name": "潮汕",
+        "is_start": "Y",
+        "start_station_name": "潮汕",
+        "station_train_code": "C6769",
+        "arrive_day_str": "当日到达",
+        "arrive_day_diff": "0",
+        "station_no": "01",
+        "arrive_time": "----",
+        "start_time": "19:34",
+        "train_class_name": "高速",
+        "service_type": "1",
+        "end_station_name": "韶关",
+        "running_time": "00:00",
+        "wz_num": "--"
+      },
+      {
+        "station_name": "普宁",
+        "start_time": "19:53",
+        "station_train_code": "C6769",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:17",
+        "arrive_day_diff": "0",
+        "station_no": "02",
+        "wz_num": "--",
+        "arrive_time": "19:51"
+      },
+      {
+        "station_name": "陆丰",
+        "start_time": "20:20",
+        "station_train_code": "C6769",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:39",
+        "arrive_day_diff": "0",
+        "station_no": "03",
+        "wz_num": "--",
+        "arrive_time": "20:13"
+      },
+      {
+        "station_name": "汕尾",
+        "start_time": "20:35",
+        "station_train_code": "C6769",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:59",
+        "arrive_day_diff": "0",
+        "station_no": "04",
+        "wz_num": "--",
+        "arrive_time": "20:33"
+      },
+      {
+        "station_name": "惠阳",
+        "start_time": "21:06",
+        "station_train_code": "C6769",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "01:30",
+        "arrive_day_diff": "0",
+        "station_no": "05",
+        "wz_num": "--",
+        "arrive_time": "21:04"
+      },
+      {
+        "station_name": "深圳北",
+        "start_time": "21:36",
+        "station_train_code": "C6768",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "01:58",
+        "arrive_day_diff": "0",
+        "station_no": "06",
+        "wz_num": "--",
+        "arrive_time": "21:32"
+      },
+      {
+        "station_name": "虎门",
+        "start_time": "21:55",
+        "station_train_code": "C6768",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "02:19",
+        "arrive_day_diff": "0",
+        "station_no": "07",
+        "wz_num": "--",
+        "arrive_time": "21:53"
+      },
+      {
+        "station_name": "广州南",
+        "start_time": "22:23",
+        "station_train_code": "C6768",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "02:38",
+        "arrive_day_diff": "0",
+        "station_no": "08",
+        "wz_num": "--",
+        "arrive_time": "22:12"
+      },
+      {
+        "station_name": "韶关",
+        "start_time": "23:14",
+        "station_train_code": "C6768",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "03:40",
+        "arrive_day_diff": "0",
+        "station_no": "09",
+        "wz_num": "--",
+        "arrive_time": "23:14"
+      }
+    ]
+  },
+  "messages": [],
+  "validateMessages": {}
+}

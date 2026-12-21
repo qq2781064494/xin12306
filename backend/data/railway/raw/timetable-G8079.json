@@ -1,0 +1,99 @@
+{
+  "validateMessagesShowId": "_validatorMessage",
+  "status": true,
+  "httpstatus": 200,
+  "data": {
+    "data": [
+      {
+        "station_name": "赤峰",
+        "is_start": "Y",
+        "start_station_name": "赤峰",
+        "station_train_code": "G8082",
+        "arrive_day_str": "当日到达",
+        "arrive_day_diff": "0",
+        "station_no": "01",
+        "arrive_time": "----",
+        "start_time": "19:21",
+        "train_class_name": "高速",
+        "service_type": "2",
+        "end_station_name": "沈阳",
+        "running_time": "00:00",
+        "wz_num": "--"
+      },
+      {
+        "station_name": "平庄",
+        "start_time": "19:43",
+        "station_train_code": "G8082",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:20",
+        "arrive_day_diff": "0",
+        "station_no": "02",
+        "wz_num": "--",
+        "arrive_time": "19:41"
+      },
+      {
+        "station_name": "宁城",
+        "start_time": "20:00",
+        "station_train_code": "G8082",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:37",
+        "arrive_day_diff": "0",
+        "station_no": "03",
+        "wz_num": "--",
+        "arrive_time": "19:58"
+      },
+      {
+        "station_name": "建平",
+        "start_time": "20:15",
+        "station_train_code": "G8082",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:52",
+        "arrive_day_diff": "0",
+        "station_no": "04",
+        "wz_num": "--",
+        "arrive_time": "20:13"
+      },
+      {
+        "station_name": "辽宁朝阳",
+        "start_time": "20:47",
+        "station_train_code": "G8079",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "01:24",
+        "arrive_day_diff": "0",
+        "station_no": "05",
+        "wz_num": "--",
+        "arrive_time": "20:45"
+      },
+      {
+        "station_name": "阜新",
+        "start_time": "21:21",
+        "station_train_code": "G8079",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "01:58",
+        "arrive_day_diff": "0",
+        "station_no": "06",
+        "wz_num": "--",
+        "arrive_time": "21:19"
+      },
+      {
+        "station_name": "沈阳",
+        "start_time": "22:08",
+        "station_train_code": "G8079",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "02:47",
+        "arrive_day_diff": "0",
+        "station_no": "07",
+        "wz_num": "--",
+        "arrive_time": "22:08"
+      }
+    ]
+  },
+  "messages": [],
+  "validateMessages": {}
+}

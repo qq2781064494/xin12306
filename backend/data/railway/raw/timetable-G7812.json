@@ -1,0 +1,147 @@
+{
+  "validateMessagesShowId": "_validatorMessage",
+  "status": true,
+  "httpstatus": 200,
+  "data": {
+    "data": [
+      {
+        "station_name": "平泉北",
+        "is_start": "Y",
+        "start_station_name": "平泉北",
+        "station_train_code": "G7812",
+        "arrive_day_str": "当日到达",
+        "arrive_day_diff": "0",
+        "station_no": "01",
+        "arrive_time": "----",
+        "start_time": "07:14",
+        "train_class_name": "高速",
+        "service_type": "1",
+        "end_station_name": "邯郸东",
+        "running_time": "00:00",
+        "wz_num": "--"
+      },
+      {
+        "station_name": "承德南",
+        "start_time": "07:36",
+        "station_train_code": "G7812",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:19",
+        "arrive_day_diff": "0",
+        "station_no": "02",
+        "wz_num": "--",
+        "arrive_time": "07:33"
+      },
+      {
+        "station_name": "兴隆县西",
+        "start_time": "07:57",
+        "station_train_code": "G7812",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:41",
+        "arrive_day_diff": "0",
+        "station_no": "03",
+        "wz_num": "--",
+        "arrive_time": "07:55"
+      },
+      {
+        "station_name": "北京朝阳",
+        "start_time": "08:36",
+        "station_train_code": "G7812",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "01:20",
+        "arrive_day_diff": "0",
+        "station_no": "04",
+        "wz_num": "--",
+        "arrive_time": "08:34"
+      },
+      {
+        "station_name": "北京",
+        "start_time": "08:59",
+        "station_train_code": "G7813",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "01:42",
+        "arrive_day_diff": "0",
+        "station_no": "05",
+        "wz_num": "--",
+        "arrive_time": "08:56"
+      },
+      {
+        "station_name": "北京西",
+        "start_time": "09:30",
+        "station_train_code": "G7813",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "01:59",
+        "arrive_day_diff": "0",
+        "station_no": "06",
+        "wz_num": "--",
+        "arrive_time": "09:13"
+      },
+      {
+        "station_name": "保定东",
+        "start_time": "10:13",
+        "station_train_code": "G7813",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "02:57",
+        "arrive_day_diff": "0",
+        "station_no": "07",
+        "wz_num": "--",
+        "arrive_time": "10:11"
+      },
+      {
+        "station_name": "正定机场",
+        "start_time": "10:57",
+        "station_train_code": "G7813",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "03:26",
+        "arrive_day_diff": "0",
+        "station_no": "08",
+        "wz_num": "--",
+        "arrive_time": "10:40"
+      },
+      {
+        "station_name": "石家庄",
+        "start_time": "11:16",
+        "station_train_code": "G7813",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "03:57",
+        "arrive_day_diff": "0",
+        "station_no": "09",
+        "wz_num": "--",
+        "arrive_time": "11:11"
+      },
+      {
+        "station_name": "邢台东",
+        "start_time": "11:45",
+        "station_train_code": "G7813",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "04:29",
+        "arrive_day_diff": "0",
+        "station_no": "10",
+        "wz_num": "--",
+        "arrive_time": "11:43"
+      },
+      {
+        "station_name": "邯郸东",
+        "start_time": "12:01",
+        "station_train_code": "G7813",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "04:47",
+        "arrive_day_diff": "0",
+        "station_no": "11",
+        "wz_num": "--",
+        "arrive_time": "12:01"
+      }
+    ]
+  },
+  "messages": [],
+  "validateMessages": {}
+}

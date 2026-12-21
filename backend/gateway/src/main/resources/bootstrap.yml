@@ -1,0 +1,8 @@
+spring:
+  cloud:
+    nacos:
+      config:
+        # 本地复现不依赖远程配置，服务发现仍由 discovery 配置负责。
+        enabled: false
+      discovery:
+        server-addr: 127.0.0.1:8848

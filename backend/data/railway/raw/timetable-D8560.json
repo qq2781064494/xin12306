@@ -1,0 +1,99 @@
+{
+  "validateMessagesShowId": "_validatorMessage",
+  "status": true,
+  "httpstatus": 200,
+  "data": {
+    "data": [
+      {
+        "station_name": "泸州",
+        "is_start": "Y",
+        "start_station_name": "泸州",
+        "station_train_code": "D8560",
+        "arrive_day_str": "当日到达",
+        "arrive_day_diff": "0",
+        "station_no": "01",
+        "arrive_time": "----",
+        "start_time": "16:30",
+        "train_class_name": "动车",
+        "service_type": "2",
+        "end_station_name": "万州北",
+        "running_time": "00:00",
+        "wz_num": "--"
+      },
+      {
+        "station_name": "永川南",
+        "start_time": "16:58",
+        "station_train_code": "D8560",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:21",
+        "arrive_day_diff": "0",
+        "station_no": "02",
+        "wz_num": "--",
+        "arrive_time": "16:51"
+      },
+      {
+        "station_name": "江津北",
+        "start_time": "17:12",
+        "station_train_code": "D8560",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:40",
+        "arrive_day_diff": "0",
+        "station_no": "03",
+        "wz_num": "--",
+        "arrive_time": "17:10"
+      },
+      {
+        "station_name": "重庆西",
+        "start_time": "17:37",
+        "station_train_code": "D8560",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:57",
+        "arrive_day_diff": "0",
+        "station_no": "04",
+        "wz_num": "--",
+        "arrive_time": "17:27"
+      },
+      {
+        "station_name": "重庆北",
+        "start_time": "18:08",
+        "station_train_code": "D8560",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "01:34",
+        "arrive_day_diff": "0",
+        "station_no": "05",
+        "wz_num": "--",
+        "arrive_time": "18:04"
+      },
+      {
+        "station_name": "梁平南",
+        "start_time": "19:02",
+        "station_train_code": "D8560",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "02:30",
+        "arrive_day_diff": "0",
+        "station_no": "06",
+        "wz_num": "--",
+        "arrive_time": "19:00"
+      },
+      {
+        "station_name": "万州北",
+        "start_time": "19:24",
+        "station_train_code": "D8560",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "02:54",
+        "arrive_day_diff": "0",
+        "station_no": "07",
+        "wz_num": "--",
+        "arrive_time": "19:24"
+      }
+    ]
+  },
+  "messages": [],
+  "validateMessages": {}
+}

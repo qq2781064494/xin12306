@@ -1,0 +1,135 @@
+{
+  "validateMessagesShowId": "_validatorMessage",
+  "status": true,
+  "httpstatus": 200,
+  "data": {
+    "data": [
+      {
+        "station_name": "铜陵",
+        "is_start": "Y",
+        "start_station_name": "铜陵",
+        "station_train_code": "G7130",
+        "arrive_day_str": "当日到达",
+        "arrive_day_diff": "0",
+        "station_no": "01",
+        "arrive_time": "----",
+        "start_time": "13:35",
+        "train_class_name": "高速",
+        "service_type": "2",
+        "end_station_name": "上海松江",
+        "running_time": "00:00",
+        "wz_num": "--"
+      },
+      {
+        "station_name": "繁昌西",
+        "start_time": "13:51",
+        "station_train_code": "G7130",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:14",
+        "arrive_day_diff": "0",
+        "station_no": "02",
+        "wz_num": "--",
+        "arrive_time": "13:49"
+      },
+      {
+        "station_name": "芜湖",
+        "start_time": "14:11",
+        "station_train_code": "G7130",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:34",
+        "arrive_day_diff": "0",
+        "station_no": "03",
+        "wz_num": "--",
+        "arrive_time": "14:09"
+      },
+      {
+        "station_name": "南京南",
+        "start_time": "14:43",
+        "station_train_code": "G7127",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "01:06",
+        "arrive_day_diff": "0",
+        "station_no": "04",
+        "wz_num": "--",
+        "arrive_time": "14:41"
+      },
+      {
+        "station_name": "金坛",
+        "start_time": "15:11",
+        "station_train_code": "G7127",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "01:34",
+        "arrive_day_diff": "0",
+        "station_no": "05",
+        "wz_num": "--",
+        "arrive_time": "15:09"
+      },
+      {
+        "station_name": "江阴",
+        "start_time": "15:35",
+        "station_train_code": "G7127",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "01:58",
+        "arrive_day_diff": "0",
+        "station_no": "06",
+        "wz_num": "--",
+        "arrive_time": "15:33"
+      },
+      {
+        "station_name": "常熟",
+        "start_time": "15:55",
+        "station_train_code": "G7127",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "02:18",
+        "arrive_day_diff": "0",
+        "station_no": "07",
+        "wz_num": "--",
+        "arrive_time": "15:53"
+      },
+      {
+        "station_name": "太仓",
+        "start_time": "16:16",
+        "station_train_code": "G7127",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "02:36",
+        "arrive_day_diff": "0",
+        "station_no": "08",
+        "wz_num": "--",
+        "arrive_time": "16:11"
+      },
+      {
+        "station_name": "上海虹桥",
+        "start_time": "16:54",
+        "station_train_code": "G7127",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "03:14",
+        "arrive_day_diff": "0",
+        "station_no": "09",
+        "wz_num": "--",
+        "arrive_time": "16:49"
+      },
+      {
+        "station_name": "上海松江",
+        "start_time": "17:11",
+        "station_train_code": "G7127",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "03:36",
+        "arrive_day_diff": "0",
+        "station_no": "10",
+        "wz_num": "--",
+        "arrive_time": "17:11"
+      }
+    ]
+  },
+  "messages": [],
+  "validateMessages": {}
+}

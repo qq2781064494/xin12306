@@ -1,0 +1,183 @@
+{
+  "validateMessagesShowId": "_validatorMessage",
+  "status": true,
+  "httpstatus": 200,
+  "data": {
+    "data": [
+      {
+        "station_name": "通辽",
+        "is_start": "Y",
+        "start_station_name": "通辽",
+        "station_train_code": "G3660",
+        "arrive_day_str": "当日到达",
+        "arrive_day_diff": "0",
+        "station_no": "01",
+        "arrive_time": "----",
+        "start_time": "06:49",
+        "train_class_name": "高速",
+        "service_type": "2",
+        "end_station_name": "佳木斯",
+        "running_time": "00:00",
+        "wz_num": "--"
+      },
+      {
+        "station_name": "甘旗卡",
+        "start_time": "07:15",
+        "station_train_code": "G3660",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:24",
+        "arrive_day_diff": "0",
+        "station_no": "02",
+        "wz_num": "--",
+        "arrive_time": "07:13"
+      },
+      {
+        "station_name": "彰武",
+        "start_time": "07:38",
+        "station_train_code": "G3660",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:47",
+        "arrive_day_diff": "0",
+        "station_no": "03",
+        "wz_num": "--",
+        "arrive_time": "07:36"
+      },
+      {
+        "station_name": "沈阳北",
+        "start_time": "08:23",
+        "station_train_code": "G3657",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "01:30",
+        "arrive_day_diff": "0",
+        "station_no": "04",
+        "wz_num": "--",
+        "arrive_time": "08:19"
+      },
+      {
+        "station_name": "昌图西",
+        "start_time": "08:56",
+        "station_train_code": "G3657",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "02:05",
+        "arrive_day_diff": "0",
+        "station_no": "05",
+        "wz_num": "--",
+        "arrive_time": "08:54"
+      },
+      {
+        "station_name": "长春西",
+        "start_time": "09:37",
+        "station_train_code": "G3657",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "02:45",
+        "arrive_day_diff": "0",
+        "station_no": "06",
+        "wz_num": "--",
+        "arrive_time": "09:34"
+      },
+      {
+        "station_name": "扶余北",
+        "start_time": "10:17",
+        "station_train_code": "G3657",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "03:22",
+        "arrive_day_diff": "0",
+        "station_no": "07",
+        "wz_num": "--",
+        "arrive_time": "10:11"
+      },
+      {
+        "station_name": "双城北",
+        "start_time": "10:35",
+        "station_train_code": "G3657",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "03:44",
+        "arrive_day_diff": "0",
+        "station_no": "08",
+        "wz_num": "--",
+        "arrive_time": "10:33"
+      },
+      {
+        "station_name": "哈尔滨西",
+        "start_time": "10:56",
+        "station_train_code": "G3657",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "04:02",
+        "arrive_day_diff": "0",
+        "station_no": "09",
+        "wz_num": "--",
+        "arrive_time": "10:51"
+      },
+      {
+        "station_name": "宾州",
+        "start_time": "11:34",
+        "station_train_code": "G3657",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "04:42",
+        "arrive_day_diff": "0",
+        "station_no": "10",
+        "wz_num": "--",
+        "arrive_time": "11:31"
+      },
+      {
+        "station_name": "胜利镇",
+        "start_time": "11:54",
+        "station_train_code": "G3657",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "05:02",
+        "arrive_day_diff": "0",
+        "station_no": "11",
+        "wz_num": "--",
+        "arrive_time": "11:51"
+      },
+      {
+        "station_name": "高楞",
+        "start_time": "12:34",
+        "station_train_code": "G3657",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "05:42",
+        "arrive_day_diff": "0",
+        "station_no": "12",
+        "wz_num": "--",
+        "arrive_time": "12:31"
+      },
+      {
+        "station_name": "依兰",
+        "start_time": "12:54",
+        "station_train_code": "G3657",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "06:02",
+        "arrive_day_diff": "0",
+        "station_no": "13",
+        "wz_num": "--",
+        "arrive_time": "12:51"
+      },
+      {
+        "station_name": "佳木斯",
+        "start_time": "13:28",
+        "station_train_code": "G3657",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "06:39",
+        "arrive_day_diff": "0",
+        "station_no": "14",
+        "wz_num": "--",
+        "arrive_time": "13:28"
+      }
+    ]
+  },
+  "messages": [],
+  "validateMessages": {}
+}

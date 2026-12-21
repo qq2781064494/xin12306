@@ -1,0 +1,159 @@
+{
+  "validateMessagesShowId": "_validatorMessage",
+  "status": true,
+  "httpstatus": 200,
+  "data": {
+    "data": [
+      {
+        "station_name": "宣威",
+        "is_start": "Y",
+        "start_station_name": "宣威",
+        "station_train_code": "C563",
+        "arrive_day_str": "当日到达",
+        "arrive_day_diff": "0",
+        "station_no": "01",
+        "arrive_time": "----",
+        "start_time": "10:40",
+        "train_class_name": "动车",
+        "service_type": "2",
+        "end_station_name": "河口北",
+        "running_time": "00:00",
+        "wz_num": "--"
+      },
+      {
+        "station_name": "曲靖",
+        "start_time": "11:28",
+        "station_train_code": "C563",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:44",
+        "arrive_day_diff": "0",
+        "station_no": "02",
+        "wz_num": "--",
+        "arrive_time": "11:24"
+      },
+      {
+        "station_name": "昆明",
+        "start_time": "12:52",
+        "station_train_code": "C562",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "02:03",
+        "arrive_day_diff": "0",
+        "station_no": "03",
+        "wz_num": "--",
+        "arrive_time": "12:43"
+      },
+      {
+        "station_name": "昆阳",
+        "start_time": "13:38",
+        "station_train_code": "C563",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "02:55",
+        "arrive_day_diff": "0",
+        "station_no": "04",
+        "wz_num": "--",
+        "arrive_time": "13:35"
+      },
+      {
+        "station_name": "玉溪",
+        "start_time": "14:03",
+        "station_train_code": "C563",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "03:20",
+        "arrive_day_diff": "0",
+        "station_no": "05",
+        "wz_num": "--",
+        "arrive_time": "14:00"
+      },
+      {
+        "station_name": "通海",
+        "start_time": "14:29",
+        "station_train_code": "C563",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "03:45",
+        "arrive_day_diff": "0",
+        "station_no": "06",
+        "wz_num": "--",
+        "arrive_time": "14:25"
+      },
+      {
+        "station_name": "建水",
+        "start_time": "15:11",
+        "station_train_code": "C563",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "04:27",
+        "arrive_day_diff": "0",
+        "station_no": "07",
+        "wz_num": "--",
+        "arrive_time": "15:07"
+      },
+      {
+        "station_name": "个旧",
+        "start_time": "15:50",
+        "station_train_code": "C563",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "05:06",
+        "arrive_day_diff": "0",
+        "station_no": "08",
+        "wz_num": "--",
+        "arrive_time": "15:46"
+      },
+      {
+        "station_name": "红河",
+        "start_time": "16:09",
+        "station_train_code": "C563",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "05:25",
+        "arrive_day_diff": "0",
+        "station_no": "09",
+        "wz_num": "--",
+        "arrive_time": "16:05"
+      },
+      {
+        "station_name": "蒙自",
+        "start_time": "16:32",
+        "station_train_code": "C563",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "05:48",
+        "arrive_day_diff": "0",
+        "station_no": "10",
+        "wz_num": "--",
+        "arrive_time": "16:28"
+      },
+      {
+        "station_name": "屏边",
+        "start_time": "17:06",
+        "station_train_code": "C563",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "06:23",
+        "arrive_day_diff": "0",
+        "station_no": "11",
+        "wz_num": "--",
+        "arrive_time": "17:03"
+      },
+      {
+        "station_name": "河口北",
+        "start_time": "17:49",
+        "station_train_code": "C563",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "07:09",
+        "arrive_day_diff": "0",
+        "station_no": "12",
+        "wz_num": "--",
+        "arrive_time": "17:49"
+      }
+    ]
+  },
+  "messages": [],
+  "validateMessages": {}
+}

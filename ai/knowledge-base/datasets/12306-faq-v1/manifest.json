@@ -1,0 +1,52 @@
+{
+  "dataset_id": "xin12306-official-faq-v1",
+  "version": "1.0",
+  "as_of": "2026-12-11",
+  "faq_count": 263,
+  "raw_qa_pair_count": 265,
+  "exact_duplicates_merged": 2,
+  "advertised_pages": 44,
+  "downloaded_pages": 44,
+  "faq_pages": 44,
+  "failed_or_unparsed_pages": [],
+  "category_counts": {
+    "互联网售票": 62,
+    "客运服务": 12,
+    "广深港跨境列车": 28,
+    "携带品和行李": 19,
+    "改签": 14,
+    "特殊情况": 14,
+    "特殊旅客服务": 36,
+    "购票": 41,
+    "车票": 14,
+    "进站乘车": 10,
+    "退票": 13
+  },
+  "scope_counts": {
+    "cross_border_rail": 28,
+    "ordinary_domestic_rail": 235
+  },
+  "potential_answer_variant_records": 2,
+  "generated_answer_count": 0,
+  "original_railbench": false,
+  "original_64700_pair_faq": false,
+  "review_status": "source_extracted_policy_unreviewed",
+  "checks": {
+    "raw_snapshot_hashes": "pass",
+    "source_locations": "pass",
+    "unique_ids": "pass",
+    "exact_qa_deduplication": "pass",
+    "domestic_cross_border_separation": "pass"
+  },
+  "artifact_sha256": {
+    "faq.jsonl": "ef47d180d17a217e429f832a83f8cadec52cfa3900b4bc039bf0eecbf7bcfc77",
+    "sources.json": "1be63ad76b9eb7f5522fc7b6febcfb973699ee1a43cff6f23d963f11d9dde2c9",
+    "faq.md": "f9a44af9d0b5698c171b53ba576e8f5c1e8e7c66496a8d1e362cc12939d1e40b"
+  },
+  "limitations": [
+    "Publication and effective dates are unknown; retrieval date is not an effective date.",
+    "Public access does not establish an open redistribution licence.",
+    "This is an independently collected corpus, not the RailBench benchmark.",
+    "No live inventory, price, order or personal records are included."
+  ]
+}

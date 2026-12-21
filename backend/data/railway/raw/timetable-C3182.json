@@ -1,0 +1,75 @@
+{
+  "validateMessagesShowId": "_validatorMessage",
+  "status": true,
+  "httpstatus": 200,
+  "data": {
+    "data": [
+      {
+        "station_name": "马鞍山南",
+        "is_start": "Y",
+        "start_station_name": "马鞍山南",
+        "station_train_code": "C3182",
+        "arrive_day_str": "当日到达",
+        "arrive_day_diff": "0",
+        "station_no": "01",
+        "arrive_time": "----",
+        "start_time": "08:08",
+        "train_class_name": "高速",
+        "service_type": "2",
+        "end_station_name": "合肥",
+        "running_time": "00:00",
+        "wz_num": "--"
+      },
+      {
+        "station_name": "郑蒲港",
+        "start_time": "08:19",
+        "station_train_code": "C3182",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:09",
+        "arrive_day_diff": "0",
+        "station_no": "02",
+        "wz_num": "--",
+        "arrive_time": "08:17"
+      },
+      {
+        "station_name": "含山",
+        "start_time": "08:31",
+        "station_train_code": "C3182",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:21",
+        "arrive_day_diff": "0",
+        "station_no": "03",
+        "wz_num": "--",
+        "arrive_time": "08:29"
+      },
+      {
+        "station_name": "巢湖东",
+        "start_time": "08:43",
+        "station_train_code": "C3182",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:33",
+        "arrive_day_diff": "0",
+        "station_no": "04",
+        "wz_num": "--",
+        "arrive_time": "08:41"
+      },
+      {
+        "station_name": "合肥",
+        "start_time": "09:12",
+        "station_train_code": "C3183",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "01:04",
+        "arrive_day_diff": "0",
+        "station_no": "05",
+        "wz_num": "--",
+        "arrive_time": "09:12"
+      }
+    ]
+  },
+  "messages": [],
+  "validateMessages": {}
+}

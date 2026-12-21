@@ -1,0 +1,135 @@
+{
+  "validateMessagesShowId": "_validatorMessage",
+  "status": true,
+  "httpstatus": 200,
+  "data": {
+    "data": [
+      {
+        "station_name": "通化",
+        "is_start": "Y",
+        "start_station_name": "通化",
+        "station_train_code": "D547",
+        "arrive_day_str": "当日到达",
+        "arrive_day_diff": "0",
+        "station_no": "01",
+        "arrive_time": "----",
+        "start_time": "11:56",
+        "train_class_name": "动车",
+        "service_type": "1",
+        "end_station_name": "哈尔滨西",
+        "running_time": "00:00",
+        "wz_num": "--"
+      },
+      {
+        "station_name": "白山东",
+        "start_time": "12:17",
+        "station_train_code": "D547",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:19",
+        "arrive_day_diff": "0",
+        "station_no": "02",
+        "wz_num": "--",
+        "arrive_time": "12:15"
+      },
+      {
+        "station_name": "江源东",
+        "start_time": "12:34",
+        "station_train_code": "D547",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:36",
+        "arrive_day_diff": "0",
+        "station_no": "03",
+        "wz_num": "--",
+        "arrive_time": "12:32"
+      },
+      {
+        "station_name": "长白山西",
+        "start_time": "12:53",
+        "station_train_code": "D547",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:55",
+        "arrive_day_diff": "0",
+        "station_no": "04",
+        "wz_num": "--",
+        "arrive_time": "12:51"
+      },
+      {
+        "station_name": "长白山",
+        "start_time": "13:18",
+        "station_train_code": "D547",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "01:19",
+        "arrive_day_diff": "0",
+        "station_no": "05",
+        "wz_num": "--",
+        "arrive_time": "13:15"
+      },
+      {
+        "station_name": "敦化",
+        "start_time": "13:57",
+        "station_train_code": "D550",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "01:59",
+        "arrive_day_diff": "0",
+        "station_no": "06",
+        "wz_num": "--",
+        "arrive_time": "13:55"
+      },
+      {
+        "station_name": "蛟河西",
+        "start_time": "14:31",
+        "station_train_code": "D550",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "02:33",
+        "arrive_day_diff": "0",
+        "station_no": "07",
+        "wz_num": "--",
+        "arrive_time": "14:29"
+      },
+      {
+        "station_name": "吉林",
+        "start_time": "15:01",
+        "station_train_code": "D550",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "03:02",
+        "arrive_day_diff": "0",
+        "station_no": "08",
+        "wz_num": "--",
+        "arrive_time": "14:58"
+      },
+      {
+        "station_name": "长春",
+        "start_time": "15:46",
+        "station_train_code": "D547",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "03:45",
+        "arrive_day_diff": "0",
+        "station_no": "09",
+        "wz_num": "--",
+        "arrive_time": "15:41"
+      },
+      {
+        "station_name": "哈尔滨西",
+        "start_time": "16:54",
+        "station_train_code": "D547",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "04:58",
+        "arrive_day_diff": "0",
+        "station_no": "10",
+        "wz_num": "--",
+        "arrive_time": "16:54"
+      }
+    ]
+  },
+  "messages": [],
+  "validateMessages": {}
+}

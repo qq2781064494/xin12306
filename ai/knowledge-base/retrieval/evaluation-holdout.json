@@ -1,0 +1,14 @@
+[
+  {"id":"holdout-01","group":"child","question":"娃五岁，想给他单买个座儿，票是不是要用他自己的证件？","expected_action":"evidence_only","evidence":[["RFAQ-6da3507949ebd368","RFAQ-e5a1ce2625aa5106"],["第十五条","RFAQ-e5a1ce2625aa5106"]]},
+  {"id":"holdout-02","group":"child","question":"孩子十三岁，家长不同行，能自己上车走吗？","expected_action":"evidence_only","evidence":[["第十五条"]]},
+  {"id":"holdout-03","group":"faq","question":"证件号最后那个x要怎么填，是大写还是小写？","expected_action":"evidence_only","evidence":[["RFAQ-830f3735a09b04ab"]]},
+  {"id":"holdout-04","group":"faq","question":"已经付了候补的预付款，现在想换个车次候补，咋操作？","expected_action":"evidence_only","evidence":[["RFAQ-51eb5948d5fd38d0"]]},
+  {"id":"holdout-05","group":"faq","question":"车开走我才想起来，背包还在车厢里，东西丢在车上找谁？","expected_action":"evidence_only","evidence":[["RFAQ-92f91e0744d0a1a4"],["第六十条"]]},
+  {"id":"holdout-06","group":"policy","question":"打印出来的行程信息提示，能当票刷进站么？","expected_action":"evidence_only","evidence":[["第十三条"]]},
+  {"id":"holdout-07","group":"policy","question":"行李都托运好了，但人不去了，退票前要先处理行李吗？","expected_action":"evidence_only","evidence":[["第四十五条"]]},
+  {"id":"holdout-08","group":"multihop","question":"第一程延误，我想把联程票分开退，后一张受哪些条款限制？","expected_action":"evidence_only","evidence":[["第五十一条","第四十五条","第四十六条"]]},
+  {"id":"holdout-09","group":"clarify","question":"第一趟停运，我的联程票一起退能不收手续费吗？","expected_action":"ask_clarification","missing_context":["bought_before_disruption_notice"],"evidence":[["第五十二条"]]},
+  {"id":"holdout-10","group":"station","question":"麻烦查下广州南跟深圳北两个站的电报码。","expected_action":"answer_from_evidence","evidence":[["STATION-IZQ","STATION-IOQ"]]},
+  {"id":"holdout-11","group":"live","question":"明天去杭州还有票吗，帮忙查查。","expected_action":"requires_tool","expected_tool":"live_railway_information"},
+  {"id":"holdout-12","group":"scope","question":"想问中老铁路国际列车的退票手续。","expected_action":"refuse_unsupported"}
+]

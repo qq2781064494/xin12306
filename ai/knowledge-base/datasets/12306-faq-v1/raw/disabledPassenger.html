@@ -1,0 +1,205 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"></meta>
+    <title>中国铁路12306网站</title>
+    <script src="../resources/js/framework/jquery-1.9.1.js" type="text/javascript"></script>
+    <!-- js i18n -->
+    <script src="../resources/js/i18n/messages_zh_CN.js" type="text/javascript"></script>
+    <script src="../resources/js/rich/dhtmlxcommon.js"></script>
+    <script src="../resources/js/rich/windows/dhtmlxwindows.js" type="text/javascript"></script>
+    <script src="../resources/js/rich/dhtmlxcontainer.js" type="text/javascript"></script>
+    <script src="../resources/js/framework/baseInit.js" type="text/javascript"></script>
+    <script script="javascript">
+        /*<![CDATA[*/
+        var ctx = "";
+        /*]]>*/
+    </script>
+    <script src="../resources/js/help/header_footer.js"></script>
+    <script src="../resources/js/common.js" type="text/javascript"></script>
+    <link href="../resources/css/common.css" rel="stylesheet" />
+    <link href="../resources/css/help.css" rel="stylesheet" type="text/css" />
+    <script src="../resources/js/help/help.js"></script>
+
+
+    <script type="text/javascript">
+        $(function() {
+            $.sidebar_init(21);
+        });
+    </script>
+</head>
+
+<body>
+    <!--header start-->
+    <div class="header">
+    </div>
+    <!--header end-->
+
+    <!--页面主体  开始-->
+    <div class="content clearfix">
+        <!--当前位置 开始-->
+        <div class="crumbs">
+            您现在的位置：<a href="../gonggao/help.html">出行指南</a>&nbsp;>&nbsp;<a href="#nogo">常见问题</a>&nbsp;>&nbsp;<strong>残疾旅客</strong>
+        </div>
+        <!--当前位置 结束-->
+
+        <!--左侧导航 开始-->
+        <div class="sidebar">
+            <div class="layout my">
+                <div class="lay-hd">常见问题</div>
+                <div class="lay-bd">
+                    <div class="nav-label" style="top:59px;"><span></span></div>
+                    <dl>
+                        <dt><a href="#nogo">车票</a><b></b></dt>
+                        <dd id="help1_1"><a id="ticketType" href="#nogo">车票的种类</a></dd>
+                        <dd id="help1_2"><a id="realNameTicket" href="#nogo">实名制车票</a></dd>
+                        <dd id="help1_3"><a id="reimburseVoucher" href="#nogo">报销凭证</a></dd>
+                    </dl>
+                    <dl>
+                        <dt><a href="#nogo">购票</a><b></b></dt>
+                        <dd id="help2_1"><a id="ticketWindow" href="#nogo">售票窗口购票</a></dd>
+                        <dd id="help2_2"><a id="ticketVendor" href="#nogo">自动售票机购票</a></dd>
+                        <dd id="help2_3"><a id="phoneBooking" href="#nogo">电话订票</a></dd>
+                        <dd id="help2_4"><a id="onlineBooking" href="#nogo">互联网购票</a></dd>
+                        <dd id="help2_5"><a id="alternate" href="#nogo">候补购票</a></dd>
+                        <dd id="help2_6"><a id="contactReserve" href="#nogo">联系方式预留</a></dd>
+                    </dl>
+                    <dl>
+                        <dt><a href="#nogo">改签</a><b></b></dt>
+                        <dd id="help3_1"><a id="windowEndorse" href="#nogo">改签</a></dd>
+                        <dd id="help3_3"><a id="changeOrDelay" href="#nogo">列车变更或延迟</a></dd>
+                    </dl>
+                    <dl>
+                        <dt><a href="#nogo">退票</a><b></b></dt>
+                        <dd id="help4_1"><a id="windowRefund" href="#nogo">售票窗口退票</a></dd>
+                        <dd id="help4_2"><a id="onlineRefund" href="#nogo">互联网退票</a></dd>
+                    </dl>
+                    <dl>
+                        <dt><a href="#nogo">特殊旅客服务</a><b></b></dt>
+                        <dd id="help5_1"><a id="children" href="#nogo">儿童</a></dd>
+                        <dd id="help5_2"><a id="student" href="#nogo">学生</a></dd>
+                        <dd id="help5_3"><a id="disabledSoldier" href="#nogo">残疾军人</a></dd>
+                        <dd id="help5_4"><a id="disabledPassenger" href="#nogo">残疾旅客</a></dd>
+                        <dd id="help5_5"><a id="specialKeyPassengers" href="#nogo">特殊重点旅客</a></dd>
+                    </dl>
+                    <dl>
+                        <dt><a href="#nogo">携带品和行李</a><b></b></dt>
+                        <dd id="help6_1"><a id="luggage" href="#nogo">随身携带品</a></dd>
+                        <dd id="help6_2"><a id="luggageTransportation" href="#nogo">行李托运</a></dd>
+                        <dd id="help6_3"><a id="insuredTransportation" href="#nogo">保价运输</a></dd>
+                        <dd id="help6_4"><a id="compensation" href="#nogo">索赔</a></dd>
+                    </dl>
+                    <dl>
+                        <dt><a href="#nogo">进站乘车</a><b></b></dt>
+                        <dd id="help7_1"><a id="enterAndExit" href="#nogo">进出站</a></dd>
+                        <dd id="help7_2"><a id="riding" href="#nogo">乘车</a></dd>
+                    </dl>
+                    <dl class="on">
+                        <dt><a href="#nogo">特殊情况 </a><b></b></dt>
+                        <dd id="help8_1"><a id="soldByMistake" href="#nogo">误售误购</a></dd>
+                        <dd id="help8_2"><a id="ticketLost" href="#nogo">丢失购票时使用的有效身份证件</a></dd>
+                        <dd id="help8_3"><a id="sickOnTheTrain" href="#nogo">途中生病</a></dd>
+                        <dd id="help8_4"><a id="personalInjury" href="#nogo">人身伤害</a></dd>
+                        <dd id="help8_5"><a id="lostItem" href="#nogo">遗失物品</a></dd>
+                        <dd id="help8_6" class="cur"><a id="airconditionMalfunction" href="#nogo">空调故障</a></dd>
+                        <dd id="help8_7"><a id="trafficSuspension" href="#nogo">运输中断</a></dd>
+                        <dd id="help8_8"><a id="specialLine" href="#nogo">特殊线路</a></dd>
+                    </dl>
+                    <dl>
+                        <dt><a href="#nogo">客运服务</a><b></b></dt>
+                        <dd id="help9_1"><a id="railwayService" href="#nogo">站车服务</a></dd>
+                        <dd id="help9_2"><a id="dining" href="#nogo">餐饮</a></dd>
+                    </dl>
+                    <dl>
+                        <dt><a href="#nogo">互联网售票</a><b></b></dt>
+                        <dd id="help10_1"><a id="checkIdentity" href="#nogo">身份核验</a></dd>
+                        <dd id="help10_2"><a id="register" href="#nogo">用户注册</a></dd>
+                        <dd id="help10_3"><a id="buyTicket" href="#nogo">购票</a></dd>
+                        <dd id="help10_4"><a id="onlinePay" href="#nogo">在线支付</a></dd>
+                    </dl>
+					<dl>
+                    <dt><a href="#nogo">广深港跨境列车</a><b></b></dt>
+	                    <!-- <dd id="help11_1"><a id="gsgcp" href="#nogo">车票</a></dd> -->
+	                    <dd id="help11_2"><a id="gsggp" href="#nogo">购票</a></dd>
+	                    <dd id="help11_3"><a id="gsgbg" href="#nogo">车票变更</a></dd>
+	                    <dd id="help11_4"><a id="gsglkfw" href="#nogo">特殊旅客服务</a></dd>
+	                    <dd id="help11_5"><a id="gsgxdp" href="#nogo">携带品和行李</a></dd>
+	                    <dd id="help11_6"><a id="gsgcc" href="#nogo">进站乘车</a></dd>
+	                    <dd id="help11_7"><a id="gsgtsqk" href="#nogo">特殊情况</a></dd>
+	                </dl>
+                    <!--点击后DL添加样式on后下拉项DD会自动下限-->
+                </div>
+            </div>
+        </div>
+        <!--左侧导航 结束-->
+
+        <!-- 右侧主体开始 -->
+        <div class="main">
+            <ul class="q-list">
+                <li class="on">
+                    <dt>1. 什么时候可以购买残疾人旅客专用票额车票？</dt>
+                    <dd>
+                        &nbsp;&nbsp;&nbsp;&nbsp; 为方便残疾人旅客乘坐火车出行，每趟旅客列车预留一定数量的残疾人旅客专用票额，自预售之日起至始发站开车前24小时，专门发售给符合购票条件的残疾人旅客。<br/>
+                    </dd>
+                </li>
+                <li>
+                    <dt>2. 12306网站可以发售残疾人专用票额吗？</dt>
+                    <dd>
+                        &nbsp;&nbsp;&nbsp;&nbsp; 2020年4月27日12306网站上线残疾人及残疾军人购票功能，支持通过12306网站及12306手机APP发售残疾人用途车票。<br/>
+                    </dd>
+                </li>
+                <li>
+                    <dt>3. 购买残疾人旅客专用票额车票需要什么条件？</dt>
+                    <dd>
+                        &nbsp;&nbsp;&nbsp;&nbsp; 购买残疾人旅客专用票额车票，需具备以下条件：<br/> 
+                        &nbsp;&nbsp;&nbsp;&nbsp; （1）持有中华人民共和国残疾人证，且载明视力、肢体或智力三类残疾，残疾等级为一级或二级的。<br/>
+                        &nbsp;&nbsp;&nbsp;&nbsp; （2）持有中华人民共和国残疾军人证、伤残人民警察证、国家综合性消防救援队伍残疾人员证，且载明残疾等级为一至六级的。<br/>
+                    </dd>
+                </li>
+                <li>
+                    <dt>4. 购买残疾人旅客专用票额的旅客进出站、乘车有何规定？ </dt>
+                    <dd>
+                        &nbsp;&nbsp;&nbsp;&nbsp; 购买残疾人旅客专用票额的车票时，实行实名制，购票、退票、进出站检票及乘车时，请出示乘车人本人的中华人民共和国残疾人证、残疾军人证、伤残人民警察证、国家综合性消防救援队伍残疾人员证及其所载明的居民身份证等有效身份证件。<br/>
+                    </dd>
+                </li>
+                <li>
+                    <dt>5. 发现不符合购票条件的持“专”字样车票的旅客，如何处理？</dt>
+                    <dd>
+                        &nbsp;&nbsp;&nbsp;&nbsp; 发现旅客不符合发证条件的，列车工作人员有权要求其腾出席位、安排符合条件的旅客使用，同时记录其证件信息。发现使用伪造、变造中华人民共和国残疾人证、残疾军人证、伤残人民警察证、国家综合性消防救援队伍残疾人员证的，移交铁路公安部门依法处理。<br/>
+                    </dd>
+                </li>
+                <li>
+                    <dt>6. 铁路能向残疾人旅客提供轮椅服务吗？</dt>
+                    <dd>
+                        &nbsp;&nbsp;&nbsp;&nbsp; 部分较大站设有服务台，为老、幼、病、残、孕旅客提供优先购票、优先进站、优先乘车、优先托办行李等服务，有的车站还可为行动不便的残疾人旅客提供轮椅服务。详情请咨询乘车站。<br/>
+                    </dd>
+                </li>
+                <li>
+                    <dt>7. 我是盲人，可以携带导盲犬进站乘车吗？</dt>
+                    <dd>
+                        &nbsp;&nbsp;&nbsp;&nbsp; 自2015年5月1日起，视力残疾旅客可以携带导盲犬进站乘车。为维护良好的站车秩序，请旅客主动配合铁路工作人员做好以下工作：<br/> 
+                        &nbsp;&nbsp;&nbsp;&nbsp; （一）在进站、乘车时，请主动出示以下证件：购票时所使用的有效身份证件、残疾人证、导盲犬工作证（载有导盲犬使用者信息，盖有公安部门或残疾人联合会公章，或带有国际导盲犬联盟标识“IGDF”）、动物健康免疫证明。<br/>
+                        &nbsp;&nbsp;&nbsp;&nbsp; （二）进站时，请与其他旅客一样，携带导盲犬接受安全检查。<br/>
+                        &nbsp;&nbsp;&nbsp;&nbsp; （三）进入车站、列车前，请为导盲犬系上牵引链，佩戴导盲鞍。<br/>
+                        &nbsp;&nbsp;&nbsp;&nbsp; 为保障旅客出行安全，有下列情形之一的，需与具备照看导盲犬能力的成年人同行：<br/>
+                        &nbsp;&nbsp;&nbsp;&nbsp; （一）乘坐同一趟列车时间超过12小时的；<br/>
+                        &nbsp;&nbsp;&nbsp;&nbsp; （二）购买联程票时，每段接续时间在2小时以内，且全程时间超过12小时的。<br/>
+                        &nbsp;&nbsp;&nbsp;&nbsp; 在车站及乘车期间，旅客或同行成年人负责照看导盲犬及照顾导盲犬吃、喝、排泄，请勿影响站车环境卫生。在不阻塞通道、车门等前提下，导盲犬宜在旅客座席附近或铺位下陪伴，请勿让其占用席位或任意跑动。<br/>
+                        &nbsp;&nbsp;&nbsp;&nbsp; 在发生危及旅客人身安全和铁路运营秩序的特殊情况下，携带导盲犬的旅客与其他旅客一样，需共同遵守铁路和公安部门的有关规定，接受铁路工作人员的组织和引导。<br/>
+                    </dd>
+                </li>
+            </ul>
+        </div>
+        <!-- 右侧主体结束 -->
+    </div>
+    <!--页面主体  结束-->
+
+    <!--页面底部  开始-->
+    <div class="footer">
+    </div>
+    <!--页面底部  结束-->
+
+</body>
+
+</html>

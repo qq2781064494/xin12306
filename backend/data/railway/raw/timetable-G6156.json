@@ -1,0 +1,147 @@
+{
+  "validateMessagesShowId": "_validatorMessage",
+  "status": true,
+  "httpstatus": 200,
+  "data": {
+    "data": [
+      {
+        "station_name": "珠海",
+        "is_start": "Y",
+        "start_station_name": "珠海",
+        "station_train_code": "G6156",
+        "arrive_day_str": "当日到达",
+        "arrive_day_diff": "0",
+        "station_no": "01",
+        "arrive_time": "----",
+        "start_time": "13:39",
+        "train_class_name": "高速",
+        "service_type": "1",
+        "end_station_name": "怀化南",
+        "running_time": "00:00",
+        "wz_num": "--"
+      },
+      {
+        "station_name": "中山",
+        "start_time": "14:05",
+        "station_train_code": "G6156",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:24",
+        "arrive_day_diff": "0",
+        "station_no": "02",
+        "wz_num": "--",
+        "arrive_time": "14:03"
+      },
+      {
+        "station_name": "广州南",
+        "start_time": "14:44",
+        "station_train_code": "G6156",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:56",
+        "arrive_day_diff": "0",
+        "station_no": "03",
+        "wz_num": "--",
+        "arrive_time": "14:35"
+      },
+      {
+        "station_name": "韶关",
+        "start_time": "15:32",
+        "station_train_code": "G6156",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "01:51",
+        "arrive_day_diff": "0",
+        "station_no": "04",
+        "wz_num": "--",
+        "arrive_time": "15:30"
+      },
+      {
+        "station_name": "郴州西",
+        "start_time": "16:04",
+        "station_train_code": "G6156",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "02:23",
+        "arrive_day_diff": "0",
+        "station_no": "05",
+        "wz_num": "--",
+        "arrive_time": "16:02"
+      },
+      {
+        "station_name": "衡阳东",
+        "start_time": "16:35",
+        "station_train_code": "G6156",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "02:54",
+        "arrive_day_diff": "0",
+        "station_no": "06",
+        "wz_num": "--",
+        "arrive_time": "16:33"
+      },
+      {
+        "station_name": "长沙南",
+        "start_time": "17:31",
+        "station_train_code": "G6157",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "03:30",
+        "arrive_day_diff": "0",
+        "station_no": "07",
+        "wz_num": "--",
+        "arrive_time": "17:09"
+      },
+      {
+        "station_name": "湘潭北",
+        "start_time": "17:51",
+        "station_train_code": "G6157",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "04:06",
+        "arrive_day_diff": "0",
+        "station_no": "08",
+        "wz_num": "--",
+        "arrive_time": "17:45"
+      },
+      {
+        "station_name": "韶山南",
+        "start_time": "18:07",
+        "station_train_code": "G6157",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "04:26",
+        "arrive_day_diff": "0",
+        "station_no": "09",
+        "wz_num": "--",
+        "arrive_time": "18:05"
+      },
+      {
+        "station_name": "新化南",
+        "start_time": "18:45",
+        "station_train_code": "G6157",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "05:04",
+        "arrive_day_diff": "0",
+        "station_no": "10",
+        "wz_num": "--",
+        "arrive_time": "18:43"
+      },
+      {
+        "station_name": "怀化南",
+        "start_time": "19:18",
+        "station_train_code": "G6157",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "05:39",
+        "arrive_day_diff": "0",
+        "station_no": "11",
+        "wz_num": "--",
+        "arrive_time": "19:18"
+      }
+    ]
+  },
+  "messages": [],
+  "validateMessages": {}
+}

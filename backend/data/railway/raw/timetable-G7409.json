@@ -1,0 +1,135 @@
+{
+  "validateMessagesShowId": "_validatorMessage",
+  "status": true,
+  "httpstatus": 200,
+  "data": {
+    "data": [
+      {
+        "station_name": "淮北",
+        "is_start": "Y",
+        "start_station_name": "淮北",
+        "station_train_code": "G7412",
+        "arrive_day_str": "当日到达",
+        "arrive_day_diff": "0",
+        "station_no": "01",
+        "arrive_time": "----",
+        "start_time": "06:45",
+        "train_class_name": "高速",
+        "service_type": "2",
+        "end_station_name": "六安",
+        "running_time": "00:00",
+        "wz_num": "--"
+      },
+      {
+        "station_name": "淮北北",
+        "start_time": "06:58",
+        "station_train_code": "G7412",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:11",
+        "arrive_day_diff": "0",
+        "station_no": "02",
+        "wz_num": "--",
+        "arrive_time": "06:56"
+      },
+      {
+        "station_name": "萧县北",
+        "start_time": "07:14",
+        "station_train_code": "G7412",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:27",
+        "arrive_day_diff": "0",
+        "station_no": "03",
+        "wz_num": "--",
+        "arrive_time": "07:12"
+      },
+      {
+        "station_name": "徐州东",
+        "start_time": "07:40",
+        "station_train_code": "G7409",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:47",
+        "arrive_day_diff": "0",
+        "station_no": "04",
+        "wz_num": "--",
+        "arrive_time": "07:32"
+      },
+      {
+        "station_name": "宿州东",
+        "start_time": "08:00",
+        "station_train_code": "G7409",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "01:13",
+        "arrive_day_diff": "0",
+        "station_no": "05",
+        "wz_num": "--",
+        "arrive_time": "07:58"
+      },
+      {
+        "station_name": "蚌埠南",
+        "start_time": "08:25",
+        "station_train_code": "G7409",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "01:38",
+        "arrive_day_diff": "0",
+        "station_no": "06",
+        "wz_num": "--",
+        "arrive_time": "08:23"
+      },
+      {
+        "station_name": "淮南东",
+        "start_time": "08:43",
+        "station_train_code": "G7409",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "01:56",
+        "arrive_day_diff": "0",
+        "station_no": "07",
+        "wz_num": "--",
+        "arrive_time": "08:41"
+      },
+      {
+        "station_name": "水家湖",
+        "start_time": "08:54",
+        "station_train_code": "G7409",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "02:07",
+        "arrive_day_diff": "0",
+        "station_no": "08",
+        "wz_num": "--",
+        "arrive_time": "08:52"
+      },
+      {
+        "station_name": "合肥",
+        "start_time": "09:37",
+        "station_train_code": "G7409",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "02:33",
+        "arrive_day_diff": "0",
+        "station_no": "09",
+        "wz_num": "--",
+        "arrive_time": "09:18"
+      },
+      {
+        "station_name": "六安",
+        "start_time": "10:19",
+        "station_train_code": "G7409",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "03:34",
+        "arrive_day_diff": "0",
+        "station_no": "10",
+        "wz_num": "--",
+        "arrive_time": "10:19"
+      }
+    ]
+  },
+  "messages": [],
+  "validateMessages": {}
+}

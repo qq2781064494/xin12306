@@ -1,0 +1,159 @@
+{
+  "validateMessagesShowId": "_validatorMessage",
+  "status": true,
+  "httpstatus": 200,
+  "data": {
+    "data": [
+      {
+        "station_name": "徐州东",
+        "is_start": "Y",
+        "start_station_name": "徐州东",
+        "station_train_code": "G7643",
+        "arrive_day_str": "当日到达",
+        "arrive_day_diff": "0",
+        "station_no": "01",
+        "arrive_time": "----",
+        "start_time": "08:47",
+        "train_class_name": "高速",
+        "service_type": "2",
+        "end_station_name": "义乌",
+        "running_time": "00:00",
+        "wz_num": "--"
+      },
+      {
+        "station_name": "宿迁",
+        "start_time": "09:21",
+        "station_train_code": "G7643",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:32",
+        "arrive_day_diff": "0",
+        "station_no": "02",
+        "wz_num": "--",
+        "arrive_time": "09:19"
+      },
+      {
+        "station_name": "淮安东",
+        "start_time": "09:53",
+        "station_train_code": "G7643",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "01:02",
+        "arrive_day_diff": "0",
+        "station_no": "03",
+        "wz_num": "--",
+        "arrive_time": "09:49"
+      },
+      {
+        "station_name": "扬州东",
+        "start_time": "10:34",
+        "station_train_code": "G7643",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "01:45",
+        "arrive_day_diff": "0",
+        "station_no": "04",
+        "wz_num": "--",
+        "arrive_time": "10:32"
+      },
+      {
+        "station_name": "常州",
+        "start_time": "11:16",
+        "station_train_code": "G7643",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "02:27",
+        "arrive_day_diff": "0",
+        "station_no": "05",
+        "wz_num": "--",
+        "arrive_time": "11:14"
+      },
+      {
+        "station_name": "无锡",
+        "start_time": "11:32",
+        "station_train_code": "G7643",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "02:43",
+        "arrive_day_diff": "0",
+        "station_no": "06",
+        "wz_num": "--",
+        "arrive_time": "11:30"
+      },
+      {
+        "station_name": "苏州",
+        "start_time": "11:52",
+        "station_train_code": "G7643",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "03:03",
+        "arrive_day_diff": "0",
+        "station_no": "07",
+        "wz_num": "--",
+        "arrive_time": "11:50"
+      },
+      {
+        "station_name": "上海虹桥",
+        "start_time": "12:26",
+        "station_train_code": "G7643",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "03:37",
+        "arrive_day_diff": "0",
+        "station_no": "08",
+        "wz_num": "--",
+        "arrive_time": "12:24"
+      },
+      {
+        "station_name": "盛泽",
+        "start_time": "13:02",
+        "station_train_code": "G7643",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "04:13",
+        "arrive_day_diff": "0",
+        "station_no": "09",
+        "wz_num": "--",
+        "arrive_time": "13:00"
+      },
+      {
+        "station_name": "湖州南浔",
+        "start_time": "13:19",
+        "station_train_code": "G7643",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "04:24",
+        "arrive_day_diff": "0",
+        "station_no": "10",
+        "wz_num": "--",
+        "arrive_time": "13:11"
+      },
+      {
+        "station_name": "杭州西",
+        "start_time": "13:57",
+        "station_train_code": "G7643",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "05:06",
+        "arrive_day_diff": "0",
+        "station_no": "11",
+        "wz_num": "--",
+        "arrive_time": "13:53"
+      },
+      {
+        "station_name": "义乌",
+        "start_time": "14:32",
+        "station_train_code": "G7643",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "05:45",
+        "arrive_day_diff": "0",
+        "station_no": "12",
+        "wz_num": "--",
+        "arrive_time": "14:32"
+      }
+    ]
+  },
+  "messages": [],
+  "validateMessages": {}
+}

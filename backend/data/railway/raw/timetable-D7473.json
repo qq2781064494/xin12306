@@ -1,0 +1,63 @@
+{
+  "validateMessagesShowId": "_validatorMessage",
+  "status": true,
+  "httpstatus": 200,
+  "data": {
+    "data": [
+      {
+        "station_name": "凤凰机场",
+        "is_start": "Y",
+        "start_station_name": "凤凰机场",
+        "station_train_code": "D7473",
+        "arrive_day_str": "当日到达",
+        "arrive_day_diff": "0",
+        "station_no": "01",
+        "arrive_time": "----",
+        "start_time": "12:30",
+        "train_class_name": "动车",
+        "service_type": "2",
+        "end_station_name": "海口东",
+        "running_time": "00:00",
+        "wz_num": "--"
+      },
+      {
+        "station_name": "三亚",
+        "start_time": "12:50",
+        "station_train_code": "D7474",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:08",
+        "arrive_day_diff": "0",
+        "station_no": "02",
+        "wz_num": "--",
+        "arrive_time": "12:38"
+      },
+      {
+        "station_name": "美兰",
+        "start_time": "14:07",
+        "station_train_code": "D7474",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "01:34",
+        "arrive_day_diff": "0",
+        "station_no": "03",
+        "wz_num": "--",
+        "arrive_time": "14:04"
+      },
+      {
+        "station_name": "海口东",
+        "start_time": "14:15",
+        "station_train_code": "D7474",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "01:45",
+        "arrive_day_diff": "0",
+        "station_no": "04",
+        "wz_num": "--",
+        "arrive_time": "14:15"
+      }
+    ]
+  },
+  "messages": [],
+  "validateMessages": {}
+}

@@ -1,0 +1,51 @@
+{
+  "validateMessagesShowId": "_validatorMessage",
+  "status": true,
+  "httpstatus": 200,
+  "data": {
+    "data": [
+      {
+        "station_name": "资阳北",
+        "is_start": "Y",
+        "start_station_name": "资阳北",
+        "station_train_code": "G8550",
+        "arrive_day_str": "当日到达",
+        "arrive_day_diff": "0",
+        "station_no": "01",
+        "arrive_time": "----",
+        "start_time": "07:37",
+        "train_class_name": "高速",
+        "service_type": "2",
+        "end_station_name": "成都东",
+        "running_time": "00:00",
+        "wz_num": "--"
+      },
+      {
+        "station_name": "简阳南",
+        "start_time": "07:50",
+        "station_train_code": "G8550",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:11",
+        "arrive_day_diff": "0",
+        "station_no": "02",
+        "wz_num": "--",
+        "arrive_time": "07:48"
+      },
+      {
+        "station_name": "成都东",
+        "start_time": "08:10",
+        "station_train_code": "G8550",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:33",
+        "arrive_day_diff": "0",
+        "station_no": "03",
+        "wz_num": "--",
+        "arrive_time": "08:10"
+      }
+    ]
+  },
+  "messages": [],
+  "validateMessages": {}
+}

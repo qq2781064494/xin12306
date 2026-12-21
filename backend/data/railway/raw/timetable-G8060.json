@@ -1,0 +1,63 @@
+{
+  "validateMessagesShowId": "_validatorMessage",
+  "status": true,
+  "httpstatus": 200,
+  "data": {
+    "data": [
+      {
+        "station_name": "沈阳",
+        "is_start": "Y",
+        "start_station_name": "沈阳",
+        "station_train_code": "G8060",
+        "arrive_day_str": "当日到达",
+        "arrive_day_diff": "0",
+        "station_no": "01",
+        "arrive_time": "----",
+        "start_time": "18:10",
+        "train_class_name": "高速",
+        "service_type": "2",
+        "end_station_name": "营口东",
+        "running_time": "00:00",
+        "wz_num": "--"
+      },
+      {
+        "station_name": "鞍山西",
+        "start_time": "18:40",
+        "station_train_code": "G8060",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:28",
+        "arrive_day_diff": "0",
+        "station_no": "02",
+        "wz_num": "--",
+        "arrive_time": "18:38"
+      },
+      {
+        "station_name": "海城西",
+        "start_time": "18:54",
+        "station_train_code": "G8060",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:42",
+        "arrive_day_diff": "0",
+        "station_no": "03",
+        "wz_num": "--",
+        "arrive_time": "18:52"
+      },
+      {
+        "station_name": "营口东",
+        "start_time": "19:07",
+        "station_train_code": "G8060",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:57",
+        "arrive_day_diff": "0",
+        "station_no": "04",
+        "wz_num": "--",
+        "arrive_time": "19:07"
+      }
+    ]
+  },
+  "messages": [],
+  "validateMessages": {}
+}

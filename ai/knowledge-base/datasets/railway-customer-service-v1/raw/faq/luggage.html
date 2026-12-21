@@ -1,0 +1,196 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"></meta>
+    <title>中国铁路12306网站</title>
+    <script src="../resources/js/framework/jquery-1.9.1.js" type="text/javascript"></script>
+    <!-- js i18n -->
+    <script src="../resources/js/i18n/messages_zh_CN.js" type="text/javascript"></script>
+    <script src="../resources/js/rich/dhtmlxcommon.js"></script>
+    <script src="../resources/js/rich/windows/dhtmlxwindows.js" type="text/javascript"></script>
+    <script src="../resources/js/rich/dhtmlxcontainer.js" type="text/javascript"></script>
+    <script src="../resources/js/framework/baseInit.js" type="text/javascript"></script>
+    <script script="javascript">
+        /*<![CDATA[*/
+        var ctx = "";
+        /*]]>*/
+    </script>
+    <script src="../resources/js/help/header_footer.js"></script>
+    <script src="../resources/js/common.js" type="text/javascript"></script>
+    <link href="../resources/css/common.css" rel="stylesheet" />
+    <link href="../resources/css/help.css" rel="stylesheet" type="text/css" />
+    <script src="../resources/js/help/help.js"></script>
+
+
+    <script type="text/javascript">
+        $(function() {
+            // $.sidebar_init(23);
+            $.sidebar_init(24);
+        });
+    </script>
+</head>
+
+<body>
+    <!--header start-->
+    <div class="header">
+    </div>
+    <!--header end-->
+
+    <!--页面主体  开始-->
+    <div class="content clearfix">
+        <!--当前位置 开始-->
+        <div class="crumbs">
+            您现在的位置：<a href="../gonggao/help.html">出行指南</a>&nbsp;>&nbsp;<a href="#nogo">常见问题</a>&nbsp;>&nbsp;<strong>随身携带品</strong>
+        </div>
+        <!--当前位置 结束-->
+
+        <!--左侧导航 开始-->
+        <div class="sidebar">
+            <div class="layout my">
+                <div class="lay-hd">常见问题</div>
+                <div class="lay-bd">
+                    <div class="nav-label" style="top:59px;"><span></span></div>
+                    <dl>
+                        <dt><a href="#nogo">车票</a><b></b></dt>
+                        <dd id="help1_1"><a id="ticketType" href="#nogo">车票的种类</a></dd>
+                        <dd id="help1_2"><a id="realNameTicket" href="#nogo">实名制车票</a></dd>
+                        <dd id="help1_3"><a id="reimburseVoucher" href="#nogo">报销凭证</a></dd>
+                    </dl>
+                    <dl>
+                        <dt><a href="#nogo">购票</a><b></b></dt>
+                        <dd id="help2_1"><a id="ticketWindow" href="#nogo">售票窗口购票</a></dd>
+                        <dd id="help2_2"><a id="ticketVendor" href="#nogo">自动售票机购票</a></dd>
+                        <dd id="help2_3"><a id="phoneBooking" href="#nogo">电话订票</a></dd>
+                        <dd id="help2_4"><a id="onlineBooking" href="#nogo">互联网购票</a></dd>
+                        <dd id="help2_5"><a id="alternate" href="#nogo">候补购票</a></dd>
+                        <dd id="help2_6"><a id="contactReserve" href="#nogo">联系方式预留</a></dd>
+                    </dl>
+                    <dl>
+                        <dt><a href="#nogo">改签</a><b></b></dt>
+                        <dd id="help3_1"><a id="windowEndorse" href="#nogo">改签</a></dd>
+                        <dd id="help3_3"><a id="changeOrDelay" href="#nogo">列车变更或延迟</a></dd>
+                    </dl>
+                    <dl>
+                        <dt><a href="#nogo">退票</a><b></b></dt>
+                        <dd id="help4_1"><a id="windowRefund" href="#nogo">售票窗口退票</a></dd>
+                        <dd id="help4_2"><a id="onlineRefund" href="#nogo">互联网退票</a></dd>
+                    </dl>
+                    <dl>
+                        <dt><a href="#nogo">特殊旅客服务</a><b></b></dt>
+                        <dd id="help5_1"><a id="children" href="#nogo">儿童</a></dd>
+                        <dd id="help5_2"><a id="student" href="#nogo">学生</a></dd>
+                        <dd id="help5_3"><a id="disabledSoldier" href="#nogo">残疾军人</a></dd>
+                        <dd id="help5_4"><a id="disabledPassenger" href="#nogo">残疾旅客</a></dd>
+                        <dd id="help5_5"><a id="specialKeyPassengers" href="#nogo">特殊重点旅客</a></dd>
+                    </dl>
+                    <dl>
+                        <dt><a href="#nogo">携带品和行李</a><b></b></dt>
+                        <dd id="help6_1"><a id="luggage" href="#nogo">随身携带品</a></dd>
+                        <dd id="help6_2"><a id="luggageTransportation" href="#nogo">行李托运</a></dd>
+                        <dd id="help6_3"><a id="insuredTransportation" href="#nogo">保价运输</a></dd>
+                        <dd id="help6_4"><a id="compensation" href="#nogo">索赔</a></dd>
+                    </dl>
+                    <dl>
+                        <dt><a href="#nogo">进站乘车</a><b></b></dt>
+                        <dd id="help7_1"><a id="enterAndExit" href="#nogo">进出站</a></dd>
+                        <dd id="help7_2"><a id="riding" href="#nogo">乘车</a></dd>
+                    </dl>
+                    <dl class="on">
+                        <dt><a href="#nogo">特殊情况 </a><b></b></dt>
+                        <dd id="help8_1"><a id="soldByMistake" href="#nogo">误售误购</a></dd>
+                        <dd id="help8_2"><a id="ticketLost" href="#nogo">丢失购票时使用的有效身份证件</a></dd>
+                        <dd id="help8_3"><a id="sickOnTheTrain" href="#nogo">途中生病</a></dd>
+                        <dd id="help8_4"><a id="personalInjury" href="#nogo">人身伤害</a></dd>
+                        <dd id="help8_5"><a id="lostItem" href="#nogo">遗失物品</a></dd>
+                        <dd id="help8_6" class="cur"><a id="airconditionMalfunction" href="#nogo">空调故障</a></dd>
+                        <dd id="help8_7"><a id="trafficSuspension" href="#nogo">运输中断</a></dd>
+                        <dd id="help8_8"><a id="specialLine" href="#nogo">特殊线路</a></dd>
+                    </dl>
+                    <dl>
+                        <dt><a href="#nogo">客运服务</a><b></b></dt>
+                        <dd id="help9_1"><a id="railwayService" href="#nogo">站车服务</a></dd>
+                        <dd id="help9_2"><a id="dining" href="#nogo">餐饮</a></dd>
+                    </dl>
+                    <dl>
+                        <dt><a href="#nogo">互联网售票</a><b></b></dt>
+                        <dd id="help10_1"><a id="checkIdentity" href="#nogo">身份核验</a></dd>
+                        <dd id="help10_2"><a id="register" href="#nogo">用户注册</a></dd>
+                        <dd id="help10_3"><a id="buyTicket" href="#nogo">购票</a></dd>
+                        <dd id="help10_4"><a id="onlinePay" href="#nogo">在线支付</a></dd>
+                    </dl>
+					<dl>
+                    <dt><a href="#nogo">广深港跨境列车</a><b></b></dt>
+	                    <!-- <dd id="help11_1"><a id="gsgcp" href="#nogo">车票</a></dd> -->
+	                    <dd id="help11_2"><a id="gsggp" href="#nogo">购票</a></dd>
+	                    <dd id="help11_3"><a id="gsgbg" href="#nogo">车票变更</a></dd>
+	                    <dd id="help11_4"><a id="gsglkfw" href="#nogo">特殊旅客服务</a></dd>
+	                    <dd id="help11_5"><a id="gsgxdp" href="#nogo">携带品和行李</a></dd>
+	                    <dd id="help11_6"><a id="gsgcc" href="#nogo">进站乘车</a></dd>
+	                    <dd id="help11_7"><a id="gsgtsqk" href="#nogo">特殊情况</a></dd>
+	                </dl>
+                    <!--点击后DL添加样式on后下拉项DD会自动下限-->
+                </div>
+            </div>
+        </div>
+        <!--左侧导航 结束-->
+
+        <!-- 右侧主体开始 -->
+        <div class="main">
+            <ul class="q-list">
+                <li class="on">
+                    <dt>1. 旅客可以免费携带多少物品乘车？</dt>
+                    <dd>
+                        &nbsp;&nbsp;&nbsp;&nbsp; 旅客携带品由自己负责看管。旅客需妥善放置携带品，不得影响公共空间使用和安全。每人免费携带品的重量和规格是：<br/>
+                        &nbsp;&nbsp;&nbsp;&nbsp; 儿童10千克，外交人员35千克，其他旅客20千克。每件物品外部尺寸长、宽、高之和不超过160厘米，杆状物品不超过200厘米；但乘坐动车组列车均不超过130厘米；每件重量不超过20千克。平衡车、滑行器等轮式代步工具须使用硬质包装物妥善包装。<br/>
+                        &nbsp;&nbsp;&nbsp;&nbsp; 依靠辅助器具才能行动的老、幼、病、残、孕等特殊重点旅客旅行时代步的折叠式轮椅，以及随行婴儿使用的折叠婴儿车，可免费携带并不计入上述范围。<br/>
+                    </dd>
+                </li>
+                <li>
+                    <dt>2. 哪些物品不得携带上车？</dt>
+                    <dd>
+                        &nbsp;&nbsp;&nbsp;&nbsp; 详见<span style="color:blue;"><a href="https://kyfw.12306.cn/otn/gonggao/saleTicketMeans.html?linktypeid=means6">《铁路旅客禁止、限制携带和托运物品目录》</a></span>。<br/>
+                    </dd>
+                </li>
+                <li>
+                    <dt>3. 发现旅客违章携带物品，如何处理？</dt>
+                    <dd>
+                        &nbsp;&nbsp;&nbsp;&nbsp; 1．在乘车站禁止进站上车。<br/> 
+                        &nbsp;&nbsp;&nbsp;&nbsp; 2．在车内或下车站，对超过免费重量的物品，其超重部分应自上车站至下车站补收行李运费。对不可分拆的整件超重、超大物品、活动物，按该件全部重量补收上车站至下车站行李运费。列车不具备补收条件时可交前方停车站处理。<br/> 
+                        &nbsp;&nbsp;&nbsp;&nbsp; 3．发现危险品或禁限物品，妨碍公共卫生的物品，损坏或污染车辆的物品时，列车交前方停车站处理，车站按该件物品全部重量加倍补收上车站至下车站行李运费；涉嫌违法犯罪的送交公安部门处理，对有必要就地销毁的危险品或禁限物品应按有关规定处理。<br/>
+                        &nbsp;&nbsp;&nbsp;&nbsp; 4．如旅客携带超重、超大的物品价值低于行李运费时，可按物品价值的50％核收行李运费。<br/>
+                        &nbsp;&nbsp;&nbsp;&nbsp; 5．补收行李运费时，不得超过本次列车的始发站和终到站。不能判明上车站时，自始发站起计算。<br/>
+                    </dd>
+                </li>
+                <li>
+                    <dt>4. 可以携带动物乘车吗？</dt>
+                    <dd>
+                        &nbsp;&nbsp;&nbsp;&nbsp; 为保障车站、旅客列车等公共场所内外整洁、空气清新，妨碍公共卫生的物品，能够损坏或污染车辆的物品，以及活动物（导盲犬和作为食品且经封闭箱体包装的鱼、虾、蟹、贝、软体类水产动物除外）不得随身携带乘车。<br/>
+                    </dd>
+                </li>
+                <li>
+                    <dt>5. 乘车携带香烟有什么规定？</dt>
+                    <dd>
+                        &nbsp;&nbsp;&nbsp;&nbsp; 每名旅客最多可携带50条，超过数量请出示相关部门出具的携带证明。<br/>
+                    </dd>
+                </li>
+                <li>
+                    <dt>6. 乘车携带白酒有什么规定？</dt>
+                    <dd>
+                        &nbsp;&nbsp;&nbsp;&nbsp; 包装密封完好、标志清晰且酒精体积百分含量大于或者等于24%、小于或者等于70%的酒类饮品累计不超过3000毫升。详见<span style="color:blue;"><a href="https://kyfw.12306.cn/otn/gonggao/saleTicketMeans.html?linktypeid=means6">《铁路旅客禁止、限制携带和托运物品目录》</a></span>。<br/>
+                    </dd>
+                </li>
+            </ul>
+        </div>
+        <!-- 右侧主体结束 -->
+    </div>
+    <!--页面主体  结束-->
+
+    <!--页面底部  开始-->
+    <div class="footer">
+    </div>
+    <!--页面底部  结束-->
+
+</body>
+
+</html>

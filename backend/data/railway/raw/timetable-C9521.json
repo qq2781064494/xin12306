@@ -1,0 +1,147 @@
+{
+  "validateMessagesShowId": "_validatorMessage",
+  "status": true,
+  "httpstatus": 200,
+  "data": {
+    "data": [
+      {
+        "station_name": "临沧",
+        "is_start": "Y",
+        "start_station_name": "临沧",
+        "station_train_code": "C9524",
+        "arrive_day_str": "当日到达",
+        "arrive_day_diff": "0",
+        "station_no": "01",
+        "arrive_time": "----",
+        "start_time": "14:30",
+        "train_class_name": "动车",
+        "service_type": "1",
+        "end_station_name": "西双版纳",
+        "running_time": "00:00",
+        "wz_num": "--"
+      },
+      {
+        "station_name": "云县",
+        "start_time": "15:00",
+        "station_train_code": "C9524",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:26",
+        "arrive_day_diff": "0",
+        "station_no": "02",
+        "wz_num": "--",
+        "arrive_time": "14:56"
+      },
+      {
+        "station_name": "小湾东",
+        "start_time": "15:24",
+        "station_train_code": "C9524",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:50",
+        "arrive_day_diff": "0",
+        "station_no": "03",
+        "wz_num": "--",
+        "arrive_time": "15:20"
+      },
+      {
+        "station_name": "巍山",
+        "start_time": "16:14",
+        "station_train_code": "C9524",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "01:41",
+        "arrive_day_diff": "0",
+        "station_no": "04",
+        "wz_num": "--",
+        "arrive_time": "16:11"
+      },
+      {
+        "station_name": "大理",
+        "start_time": "16:45",
+        "station_train_code": "C9524",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "02:08",
+        "arrive_day_diff": "0",
+        "station_no": "05",
+        "wz_num": "--",
+        "arrive_time": "16:38"
+      },
+      {
+        "station_name": "昆明",
+        "start_time": "18:58",
+        "station_train_code": "C9524",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "04:22",
+        "arrive_day_diff": "0",
+        "station_no": "06",
+        "wz_num": "--",
+        "arrive_time": "18:52"
+      },
+      {
+        "station_name": "昆明南",
+        "start_time": "19:22",
+        "station_train_code": "C9521",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "04:47",
+        "arrive_day_diff": "0",
+        "station_no": "07",
+        "wz_num": "--",
+        "arrive_time": "19:17"
+      },
+      {
+        "station_name": "玉溪",
+        "start_time": "20:04",
+        "station_train_code": "C9521",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "05:29",
+        "arrive_day_diff": "0",
+        "station_no": "08",
+        "wz_num": "--",
+        "arrive_time": "19:59"
+      },
+      {
+        "station_name": "墨江",
+        "start_time": "21:07",
+        "station_train_code": "C9521",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "06:34",
+        "arrive_day_diff": "0",
+        "station_no": "09",
+        "wz_num": "--",
+        "arrive_time": "21:04"
+      },
+      {
+        "station_name": "普洱",
+        "start_time": "22:04",
+        "station_train_code": "C9521",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "07:30",
+        "arrive_day_diff": "0",
+        "station_no": "10",
+        "wz_num": "--",
+        "arrive_time": "22:00"
+      },
+      {
+        "station_name": "西双版纳",
+        "start_time": "22:48",
+        "station_train_code": "C9521",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "08:18",
+        "arrive_day_diff": "0",
+        "station_no": "11",
+        "wz_num": "--",
+        "arrive_time": "22:48"
+      }
+    ]
+  },
+  "messages": [],
+  "validateMessages": {}
+}

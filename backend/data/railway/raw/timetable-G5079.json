@@ -1,0 +1,135 @@
+{
+  "validateMessagesShowId": "_validatorMessage",
+  "status": true,
+  "httpstatus": 200,
+  "data": {
+    "data": [
+      {
+        "station_name": "福州",
+        "is_start": "Y",
+        "start_station_name": "福州",
+        "station_train_code": "G5079",
+        "arrive_day_str": "当日到达",
+        "arrive_day_diff": "0",
+        "station_no": "01",
+        "arrive_time": "----",
+        "start_time": "14:13",
+        "train_class_name": "高速",
+        "service_type": "1",
+        "end_station_name": "于都",
+        "running_time": "00:00",
+        "wz_num": "--"
+      },
+      {
+        "station_name": "福州南",
+        "start_time": "14:31",
+        "station_train_code": "G5079",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:15",
+        "arrive_day_diff": "0",
+        "station_no": "02",
+        "wz_num": "--",
+        "arrive_time": "14:28"
+      },
+      {
+        "station_name": "莆田",
+        "start_time": "14:57",
+        "station_train_code": "G5079",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:42",
+        "arrive_day_diff": "0",
+        "station_no": "03",
+        "wz_num": "--",
+        "arrive_time": "14:55"
+      },
+      {
+        "station_name": "泉州南",
+        "start_time": "15:24",
+        "station_train_code": "G5079",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "01:08",
+        "arrive_day_diff": "0",
+        "station_no": "04",
+        "wz_num": "--",
+        "arrive_time": "15:21"
+      },
+      {
+        "station_name": "厦门北",
+        "start_time": "15:47",
+        "station_train_code": "G5079",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "01:31",
+        "arrive_day_diff": "0",
+        "station_no": "05",
+        "wz_num": "--",
+        "arrive_time": "15:44"
+      },
+      {
+        "station_name": "漳州",
+        "start_time": "16:05",
+        "station_train_code": "G5082",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "01:50",
+        "arrive_day_diff": "0",
+        "station_no": "06",
+        "wz_num": "--",
+        "arrive_time": "16:03"
+      },
+      {
+        "station_name": "龙岩",
+        "start_time": "16:51",
+        "station_train_code": "G5082",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "02:35",
+        "arrive_day_diff": "0",
+        "station_no": "07",
+        "wz_num": "--",
+        "arrive_time": "16:48"
+      },
+      {
+        "station_name": "长汀南",
+        "start_time": "17:35",
+        "station_train_code": "G5082",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "03:20",
+        "arrive_day_diff": "0",
+        "station_no": "08",
+        "wz_num": "--",
+        "arrive_time": "17:33"
+      },
+      {
+        "station_name": "瑞金",
+        "start_time": "17:53",
+        "station_train_code": "G5082",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "03:38",
+        "arrive_day_diff": "0",
+        "station_no": "09",
+        "wz_num": "--",
+        "arrive_time": "17:51"
+      },
+      {
+        "station_name": "于都",
+        "start_time": "18:20",
+        "station_train_code": "G5082",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "04:07",
+        "arrive_day_diff": "0",
+        "station_no": "10",
+        "wz_num": "--",
+        "arrive_time": "18:20"
+      }
+    ]
+  },
+  "messages": [],
+  "validateMessages": {}
+}

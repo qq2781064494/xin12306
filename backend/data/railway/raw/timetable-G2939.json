@@ -1,0 +1,123 @@
+{
+  "validateMessagesShowId": "_validatorMessage",
+  "status": true,
+  "httpstatus": 200,
+  "data": {
+    "data": [
+      {
+        "station_name": "铜仁",
+        "is_start": "Y",
+        "start_station_name": "铜仁",
+        "station_train_code": "G2939",
+        "arrive_day_str": "当日到达",
+        "arrive_day_diff": "0",
+        "station_no": "01",
+        "arrive_time": "----",
+        "start_time": "09:07",
+        "train_class_name": "高速",
+        "service_type": "1",
+        "end_station_name": "兴义南",
+        "running_time": "00:00",
+        "wz_num": "--"
+      },
+      {
+        "station_name": "铜仁南",
+        "start_time": "09:35",
+        "station_train_code": "G2939",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:26",
+        "arrive_day_diff": "0",
+        "station_no": "02",
+        "wz_num": "--",
+        "arrive_time": "09:33"
+      },
+      {
+        "station_name": "凯里南",
+        "start_time": "10:15",
+        "station_train_code": "G2939",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "01:06",
+        "arrive_day_diff": "0",
+        "station_no": "03",
+        "wz_num": "--",
+        "arrive_time": "10:13"
+      },
+      {
+        "station_name": "贵阳北",
+        "start_time": "10:55",
+        "station_train_code": "G2939",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "01:43",
+        "arrive_day_diff": "0",
+        "station_no": "04",
+        "wz_num": "--",
+        "arrive_time": "10:50"
+      },
+      {
+        "station_name": "安顺西",
+        "start_time": "11:27",
+        "station_train_code": "G2939",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "02:18",
+        "arrive_day_diff": "0",
+        "station_no": "05",
+        "wz_num": "--",
+        "arrive_time": "11:25"
+      },
+      {
+        "station_name": "关岭",
+        "start_time": "11:44",
+        "station_train_code": "G2939",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "02:35",
+        "arrive_day_diff": "0",
+        "station_no": "06",
+        "wz_num": "--",
+        "arrive_time": "11:42"
+      },
+      {
+        "station_name": "盘州",
+        "start_time": "12:32",
+        "station_train_code": "G2939",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "03:23",
+        "arrive_day_diff": "0",
+        "station_no": "07",
+        "wz_num": "--",
+        "arrive_time": "12:30"
+      },
+      {
+        "station_name": "保田",
+        "start_time": "12:55",
+        "station_train_code": "G2939",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "03:46",
+        "arrive_day_diff": "0",
+        "station_no": "08",
+        "wz_num": "--",
+        "arrive_time": "12:53"
+      },
+      {
+        "station_name": "兴义南",
+        "start_time": "13:11",
+        "station_train_code": "G2939",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "04:04",
+        "arrive_day_diff": "0",
+        "station_no": "09",
+        "wz_num": "--",
+        "arrive_time": "13:11"
+      }
+    ]
+  },
+  "messages": [],
+  "validateMessages": {}
+}

@@ -1,0 +1,147 @@
+{
+  "validateMessagesShowId": "_validatorMessage",
+  "status": true,
+  "httpstatus": 200,
+  "data": {
+    "data": [
+      {
+        "station_name": "岳阳东",
+        "is_start": "Y",
+        "start_station_name": "岳阳东",
+        "station_train_code": "G6439",
+        "arrive_day_str": "当日到达",
+        "arrive_day_diff": "0",
+        "station_no": "01",
+        "arrive_time": "----",
+        "start_time": "08:38",
+        "train_class_name": "高速",
+        "service_type": "2",
+        "end_station_name": "张家界西",
+        "running_time": "00:00",
+        "wz_num": "--"
+      },
+      {
+        "station_name": "汨罗东",
+        "start_time": "09:05",
+        "station_train_code": "G6439",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:21",
+        "arrive_day_diff": "0",
+        "station_no": "02",
+        "wz_num": "--",
+        "arrive_time": "08:59"
+      },
+      {
+        "station_name": "长沙南",
+        "start_time": "09:32",
+        "station_train_code": "G6439",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:47",
+        "arrive_day_diff": "0",
+        "station_no": "03",
+        "wz_num": "--",
+        "arrive_time": "09:25"
+      },
+      {
+        "station_name": "娄底南",
+        "start_time": "10:09",
+        "station_train_code": "G6439",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "01:29",
+        "arrive_day_diff": "0",
+        "station_no": "04",
+        "wz_num": "--",
+        "arrive_time": "10:07"
+      },
+      {
+        "station_name": "新化南",
+        "start_time": "10:35",
+        "station_train_code": "G6439",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "01:55",
+        "arrive_day_diff": "0",
+        "station_no": "05",
+        "wz_num": "--",
+        "arrive_time": "10:33"
+      },
+      {
+        "station_name": "怀化南",
+        "start_time": "11:13",
+        "station_train_code": "G6438",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "02:30",
+        "arrive_day_diff": "0",
+        "station_no": "06",
+        "wz_num": "--",
+        "arrive_time": "11:08"
+      },
+      {
+        "station_name": "凤凰古城",
+        "start_time": "11:40",
+        "station_train_code": "G6438",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "03:00",
+        "arrive_day_diff": "0",
+        "station_no": "07",
+        "wz_num": "--",
+        "arrive_time": "11:38"
+      },
+      {
+        "station_name": "吉首东",
+        "start_time": "11:53",
+        "station_train_code": "G6438",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "03:13",
+        "arrive_day_diff": "0",
+        "station_no": "08",
+        "wz_num": "--",
+        "arrive_time": "11:51"
+      },
+      {
+        "station_name": "古丈西",
+        "start_time": "12:10",
+        "station_train_code": "G6438",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "03:30",
+        "arrive_day_diff": "0",
+        "station_no": "09",
+        "wz_num": "--",
+        "arrive_time": "12:08"
+      },
+      {
+        "station_name": "芙蓉镇",
+        "start_time": "12:23",
+        "station_train_code": "G6438",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "03:43",
+        "arrive_day_diff": "0",
+        "station_no": "10",
+        "wz_num": "--",
+        "arrive_time": "12:21"
+      },
+      {
+        "station_name": "张家界西",
+        "start_time": "12:47",
+        "station_train_code": "G6438",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "04:09",
+        "arrive_day_diff": "0",
+        "station_no": "11",
+        "wz_num": "--",
+        "arrive_time": "12:47"
+      }
+    ]
+  },
+  "messages": [],
+  "validateMessages": {}
+}

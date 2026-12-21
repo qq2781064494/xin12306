@@ -1,0 +1,39 @@
+{
+  "validateMessagesShowId": "_validatorMessage",
+  "status": true,
+  "httpstatus": 200,
+  "data": {
+    "data": [
+      {
+        "station_name": "丰都",
+        "is_start": "Y",
+        "start_station_name": "丰都",
+        "station_train_code": "D6107",
+        "arrive_day_str": "当日到达",
+        "arrive_day_diff": "0",
+        "station_no": "01",
+        "arrive_time": "----",
+        "start_time": "11:33",
+        "train_class_name": "动车",
+        "service_type": "2",
+        "end_station_name": "重庆北",
+        "running_time": "00:00",
+        "wz_num": "--"
+      },
+      {
+        "station_name": "重庆北",
+        "start_time": "12:27",
+        "station_train_code": "D6107",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:54",
+        "arrive_day_diff": "0",
+        "station_no": "02",
+        "wz_num": "--",
+        "arrive_time": "12:27"
+      }
+    ]
+  },
+  "messages": [],
+  "validateMessages": {}
+}

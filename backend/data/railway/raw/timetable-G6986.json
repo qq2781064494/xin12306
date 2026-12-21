@@ -1,0 +1,171 @@
+{
+  "validateMessagesShowId": "_validatorMessage",
+  "status": true,
+  "httpstatus": 200,
+  "data": {
+    "data": [
+      {
+        "station_name": "枣庄",
+        "is_start": "Y",
+        "start_station_name": "枣庄",
+        "station_train_code": "G6986",
+        "arrive_day_str": "当日到达",
+        "arrive_day_diff": "0",
+        "station_no": "01",
+        "arrive_time": "----",
+        "start_time": "07:03",
+        "train_class_name": "高速",
+        "service_type": "2",
+        "end_station_name": "威海",
+        "running_time": "00:00",
+        "wz_num": "--"
+      },
+      {
+        "station_name": "滕州东",
+        "start_time": "07:17",
+        "station_train_code": "G6986",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:12",
+        "arrive_day_diff": "0",
+        "station_no": "02",
+        "wz_num": "--",
+        "arrive_time": "07:15"
+      },
+      {
+        "station_name": "曲阜东",
+        "start_time": "07:36",
+        "station_train_code": "G6986",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:31",
+        "arrive_day_diff": "0",
+        "station_no": "03",
+        "wz_num": "--",
+        "arrive_time": "07:34"
+      },
+      {
+        "station_name": "济南西",
+        "start_time": "08:12",
+        "station_train_code": "G6987",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "01:04",
+        "arrive_day_diff": "0",
+        "station_no": "04",
+        "wz_num": "--",
+        "arrive_time": "08:07"
+      },
+      {
+        "station_name": "济南东",
+        "start_time": "08:38",
+        "station_train_code": "G6987",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "01:31",
+        "arrive_day_diff": "0",
+        "station_no": "05",
+        "wz_num": "--",
+        "arrive_time": "08:34"
+      },
+      {
+        "station_name": "章丘北",
+        "start_time": "09:01",
+        "station_train_code": "G6987",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "01:47",
+        "arrive_day_diff": "0",
+        "station_no": "06",
+        "wz_num": "--",
+        "arrive_time": "08:50"
+      },
+      {
+        "station_name": "邹平",
+        "start_time": "09:12",
+        "station_train_code": "G6987",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "02:07",
+        "arrive_day_diff": "0",
+        "station_no": "07",
+        "wz_num": "--",
+        "arrive_time": "09:10"
+      },
+      {
+        "station_name": "淄博北",
+        "start_time": "09:25",
+        "station_train_code": "G6987",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "02:20",
+        "arrive_day_diff": "0",
+        "station_no": "08",
+        "wz_num": "--",
+        "arrive_time": "09:23"
+      },
+      {
+        "station_name": "临淄北",
+        "start_time": "09:38",
+        "station_train_code": "G6987",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "02:33",
+        "arrive_day_diff": "0",
+        "station_no": "09",
+        "wz_num": "--",
+        "arrive_time": "09:36"
+      },
+      {
+        "station_name": "平度",
+        "start_time": "10:17",
+        "station_train_code": "G6987",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "03:12",
+        "arrive_day_diff": "0",
+        "station_no": "10",
+        "wz_num": "--",
+        "arrive_time": "10:15"
+      },
+      {
+        "station_name": "乳山南",
+        "start_time": "11:01",
+        "station_train_code": "G6987",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "03:56",
+        "arrive_day_diff": "0",
+        "station_no": "11",
+        "wz_num": "--",
+        "arrive_time": "10:59"
+      },
+      {
+        "station_name": "荣成",
+        "start_time": "11:28",
+        "station_train_code": "G6987",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "04:23",
+        "arrive_day_diff": "0",
+        "station_no": "12",
+        "wz_num": "--",
+        "arrive_time": "11:26"
+      },
+      {
+        "station_name": "威海",
+        "start_time": "11:45",
+        "station_train_code": "G6987",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "04:42",
+        "arrive_day_diff": "0",
+        "station_no": "13",
+        "wz_num": "--",
+        "arrive_time": "11:45"
+      }
+    ]
+  },
+  "messages": [],
+  "validateMessages": {}
+}

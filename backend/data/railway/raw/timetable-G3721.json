@@ -1,0 +1,135 @@
+{
+  "validateMessagesShowId": "_validatorMessage",
+  "status": true,
+  "httpstatus": 200,
+  "data": {
+    "data": [
+      {
+        "station_name": "永川东",
+        "is_start": "Y",
+        "start_station_name": "永川东",
+        "station_train_code": "G3721",
+        "arrive_day_str": "当日到达",
+        "arrive_day_diff": "0",
+        "station_no": "01",
+        "arrive_time": "----",
+        "start_time": "07:54",
+        "train_class_name": "高速",
+        "service_type": "2",
+        "end_station_name": "广州南",
+        "running_time": "00:00",
+        "wz_num": "--"
+      },
+      {
+        "station_name": "重庆西",
+        "start_time": "08:21",
+        "station_train_code": "G3721",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:22",
+        "arrive_day_diff": "0",
+        "station_no": "02",
+        "wz_num": "--",
+        "arrive_time": "08:16"
+      },
+      {
+        "station_name": "遵义",
+        "start_time": "09:42",
+        "station_train_code": "G3721",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "01:45",
+        "arrive_day_diff": "0",
+        "station_no": "03",
+        "wz_num": "--",
+        "arrive_time": "09:39"
+      },
+      {
+        "station_name": "贵阳东",
+        "start_time": "10:33",
+        "station_train_code": "G3721",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "02:35",
+        "arrive_day_diff": "0",
+        "station_no": "04",
+        "wz_num": "--",
+        "arrive_time": "10:29"
+      },
+      {
+        "station_name": "龙洞堡",
+        "start_time": "10:46",
+        "station_train_code": "G3721",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "02:50",
+        "arrive_day_diff": "0",
+        "station_no": "05",
+        "wz_num": "--",
+        "arrive_time": "10:44"
+      },
+      {
+        "station_name": "桂林西",
+        "start_time": "12:30",
+        "station_train_code": "G3721",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "04:26",
+        "arrive_day_diff": "0",
+        "station_no": "06",
+        "wz_num": "--",
+        "arrive_time": "12:20"
+      },
+      {
+        "station_name": "钟山西",
+        "start_time": "13:13",
+        "station_train_code": "G3721",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "05:17",
+        "arrive_day_diff": "0",
+        "station_no": "07",
+        "wz_num": "--",
+        "arrive_time": "13:11"
+      },
+      {
+        "station_name": "肇庆东",
+        "start_time": "14:10",
+        "station_train_code": "G3721",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "06:14",
+        "arrive_day_diff": "0",
+        "station_no": "08",
+        "wz_num": "--",
+        "arrive_time": "14:08"
+      },
+      {
+        "station_name": "佛山西",
+        "start_time": "14:30",
+        "station_train_code": "G3721",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "06:34",
+        "arrive_day_diff": "0",
+        "station_no": "09",
+        "wz_num": "--",
+        "arrive_time": "14:28"
+      },
+      {
+        "station_name": "广州南",
+        "start_time": "14:50",
+        "station_train_code": "G3721",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "06:56",
+        "arrive_day_diff": "0",
+        "station_no": "10",
+        "wz_num": "--",
+        "arrive_time": "14:50"
+      }
+    ]
+  },
+  "messages": [],
+  "validateMessages": {}
+}

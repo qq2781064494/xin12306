@@ -1,0 +1,2 @@
+# Pin the Chinese tokenizer used by SAG2 term extraction and diversity features.
+jieba==0.42.1

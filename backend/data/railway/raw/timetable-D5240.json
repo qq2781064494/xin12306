@@ -1,0 +1,63 @@
+{
+  "validateMessagesShowId": "_validatorMessage",
+  "status": true,
+  "httpstatus": 200,
+  "data": {
+    "data": [
+      {
+        "station_name": "仙桃",
+        "is_start": "Y",
+        "start_station_name": "仙桃",
+        "station_train_code": "D5240",
+        "arrive_day_str": "当日到达",
+        "arrive_day_diff": "0",
+        "station_no": "01",
+        "arrive_time": "----",
+        "start_time": "19:13",
+        "train_class_name": "动车",
+        "service_type": "2",
+        "end_station_name": "云梦东",
+        "running_time": "00:00",
+        "wz_num": "--"
+      },
+      {
+        "station_name": "汉口",
+        "start_time": "19:58",
+        "station_train_code": "D5241",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:40",
+        "arrive_day_diff": "0",
+        "station_no": "02",
+        "wz_num": "--",
+        "arrive_time": "19:53"
+      },
+      {
+        "station_name": "孝感东",
+        "start_time": "20:26",
+        "station_train_code": "D5241",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "01:11",
+        "arrive_day_diff": "0",
+        "station_no": "03",
+        "wz_num": "--",
+        "arrive_time": "20:24"
+      },
+      {
+        "station_name": "云梦东",
+        "start_time": "20:37",
+        "station_train_code": "D5241",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "01:24",
+        "arrive_day_diff": "0",
+        "station_no": "04",
+        "wz_num": "--",
+        "arrive_time": "20:37"
+      }
+    ]
+  },
+  "messages": [],
+  "validateMessages": {}
+}

@@ -1,0 +1,9 @@
+# 来源快照按原始字节校验 SHA-256，跨平台检出时保留采集时的换行符。
+ai/knowledge-base/data/raw/** -text
+ai/knowledge-base/datasets/12306-faq-v1/** -text
+ai/knowledge-base/datasets/railway-customer-service-v1/raw/** -text
+ai/knowledge-base/datasets/railway-customer-service-v1/documents/current-rules.txt -text
+ai/knowledge-base/datasets/railway-customer-service-v1/corpus.jsonl -text
+ai/knowledge-base/datasets/railway-customer-service-v1/sources.json -text
+backend/data/railway/raw/** -text
+backend/data/railway/snapshot.json -text

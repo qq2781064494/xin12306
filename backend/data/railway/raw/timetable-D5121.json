@@ -1,0 +1,99 @@
+{
+  "validateMessagesShowId": "_validatorMessage",
+  "status": true,
+  "httpstatus": 200,
+  "data": {
+    "data": [
+      {
+        "station_name": "巴中东",
+        "is_start": "Y",
+        "start_station_name": "巴中东",
+        "station_train_code": "D5121",
+        "arrive_day_str": "当日到达",
+        "arrive_day_diff": "0",
+        "station_no": "01",
+        "arrive_time": "----",
+        "start_time": "12:28",
+        "train_class_name": "动车",
+        "service_type": "2",
+        "end_station_name": "自贡",
+        "running_time": "00:00",
+        "wz_num": "--"
+      },
+      {
+        "station_name": "巴中西",
+        "start_time": "12:42",
+        "station_train_code": "D5121",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:11",
+        "arrive_day_diff": "0",
+        "station_no": "02",
+        "wz_num": "--",
+        "arrive_time": "12:39"
+      },
+      {
+        "station_name": "仪陇",
+        "start_time": "13:08",
+        "station_train_code": "D5121",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:37",
+        "arrive_day_diff": "0",
+        "station_no": "03",
+        "wz_num": "--",
+        "arrive_time": "13:05"
+      },
+      {
+        "station_name": "成都东",
+        "start_time": "14:57",
+        "station_train_code": "D5121",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "02:24",
+        "arrive_day_diff": "0",
+        "station_no": "04",
+        "wz_num": "--",
+        "arrive_time": "14:52"
+      },
+      {
+        "station_name": "天府机场",
+        "start_time": "15:26",
+        "station_train_code": "D5121",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "02:56",
+        "arrive_day_diff": "0",
+        "station_no": "05",
+        "wz_num": "--",
+        "arrive_time": "15:24"
+      },
+      {
+        "station_name": "资中西",
+        "start_time": "15:47",
+        "station_train_code": "D5121",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "03:15",
+        "arrive_day_diff": "0",
+        "station_no": "06",
+        "wz_num": "--",
+        "arrive_time": "15:43"
+      },
+      {
+        "station_name": "自贡",
+        "start_time": "16:08",
+        "station_train_code": "D5121",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "03:40",
+        "arrive_day_diff": "0",
+        "station_no": "07",
+        "wz_num": "--",
+        "arrive_time": "16:08"
+      }
+    ]
+  },
+  "messages": [],
+  "validateMessages": {}
+}

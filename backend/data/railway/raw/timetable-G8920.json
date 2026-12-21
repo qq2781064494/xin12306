@@ -1,0 +1,123 @@
+{
+  "validateMessagesShowId": "_validatorMessage",
+  "status": true,
+  "httpstatus": 200,
+  "data": {
+    "data": [
+      {
+        "station_name": "秦皇岛",
+        "is_start": "Y",
+        "start_station_name": "秦皇岛",
+        "station_train_code": "G8920",
+        "arrive_day_str": "当日到达",
+        "arrive_day_diff": "0",
+        "station_no": "01",
+        "arrive_time": "----",
+        "start_time": "16:53",
+        "train_class_name": "高速",
+        "service_type": "1",
+        "end_station_name": "清河西",
+        "running_time": "00:00",
+        "wz_num": "--"
+      },
+      {
+        "station_name": "唐山",
+        "start_time": "17:33",
+        "station_train_code": "G8920",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:38",
+        "arrive_day_diff": "0",
+        "station_no": "02",
+        "wz_num": "--",
+        "arrive_time": "17:31"
+      },
+      {
+        "station_name": "天津西",
+        "start_time": "18:14",
+        "station_train_code": "G8921",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "01:15",
+        "arrive_day_diff": "0",
+        "station_no": "03",
+        "wz_num": "--",
+        "arrive_time": "18:08"
+      },
+      {
+        "station_name": "雄安",
+        "start_time": "18:53",
+        "station_train_code": "G8921",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "01:57",
+        "arrive_day_diff": "0",
+        "station_no": "04",
+        "wz_num": "--",
+        "arrive_time": "18:50"
+      },
+      {
+        "station_name": "任丘西",
+        "start_time": "19:11",
+        "station_train_code": "G8921",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "02:16",
+        "arrive_day_diff": "0",
+        "station_no": "05",
+        "wz_num": "--",
+        "arrive_time": "19:09"
+      },
+      {
+        "station_name": "肃宁河间",
+        "start_time": "19:25",
+        "station_train_code": "G8921",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "02:30",
+        "arrive_day_diff": "0",
+        "station_no": "06",
+        "wz_num": "--",
+        "arrive_time": "19:23"
+      },
+      {
+        "station_name": "衡水南",
+        "start_time": "19:51",
+        "station_train_code": "G8921",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "02:56",
+        "arrive_day_diff": "0",
+        "station_no": "07",
+        "wz_num": "--",
+        "arrive_time": "19:49"
+      },
+      {
+        "station_name": "枣强南",
+        "start_time": "20:07",
+        "station_train_code": "G8921",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "03:12",
+        "arrive_day_diff": "0",
+        "station_no": "08",
+        "wz_num": "--",
+        "arrive_time": "20:05"
+      },
+      {
+        "station_name": "清河西",
+        "start_time": "20:18",
+        "station_train_code": "G8921",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "03:25",
+        "arrive_day_diff": "0",
+        "station_no": "09",
+        "wz_num": "--",
+        "arrive_time": "20:18"
+      }
+    ]
+  },
+  "messages": [],
+  "validateMessages": {}
+}

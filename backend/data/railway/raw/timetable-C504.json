@@ -1,0 +1,99 @@
+{
+  "validateMessagesShowId": "_validatorMessage",
+  "status": true,
+  "httpstatus": 200,
+  "data": {
+    "data": [
+      {
+        "station_name": "白城",
+        "is_start": "Y",
+        "start_station_name": "白城",
+        "station_train_code": "C504",
+        "arrive_day_str": "当日到达",
+        "arrive_day_diff": "0",
+        "station_no": "01",
+        "arrive_time": "----",
+        "start_time": "10:33",
+        "train_class_name": "动车",
+        "service_type": "2",
+        "end_station_name": "长春",
+        "running_time": "00:00",
+        "wz_num": "--"
+      },
+      {
+        "station_name": "安广",
+        "start_time": "11:15",
+        "station_train_code": "C504",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:39",
+        "arrive_day_diff": "0",
+        "station_no": "02",
+        "wz_num": "--",
+        "arrive_time": "11:12"
+      },
+      {
+        "station_name": "两家",
+        "start_time": "11:28",
+        "station_train_code": "C504",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "00:52",
+        "arrive_day_diff": "0",
+        "station_no": "03",
+        "wz_num": "--",
+        "arrive_time": "11:25"
+      },
+      {
+        "station_name": "大安",
+        "start_time": "11:46",
+        "station_train_code": "C504",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "01:10",
+        "arrive_day_diff": "0",
+        "station_no": "04",
+        "wz_num": "--",
+        "arrive_time": "11:43"
+      },
+      {
+        "station_name": "松原",
+        "start_time": "12:22",
+        "station_train_code": "C504",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "01:44",
+        "arrive_day_diff": "0",
+        "station_no": "05",
+        "wz_num": "--",
+        "arrive_time": "12:17"
+      },
+      {
+        "station_name": "农安",
+        "start_time": "13:02",
+        "station_train_code": "C504",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "02:26",
+        "arrive_day_diff": "0",
+        "station_no": "06",
+        "wz_num": "--",
+        "arrive_time": "12:59"
+      },
+      {
+        "station_name": "长春",
+        "start_time": "13:40",
+        "station_train_code": "C504",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "03:07",
+        "arrive_day_diff": "0",
+        "station_no": "07",
+        "wz_num": "--",
+        "arrive_time": "13:40"
+      }
+    ]
+  },
+  "messages": [],
+  "validateMessages": {}
+}

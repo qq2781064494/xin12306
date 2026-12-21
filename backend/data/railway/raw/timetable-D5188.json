@@ -1,0 +1,87 @@
+{
+  "validateMessagesShowId": "_validatorMessage",
+  "status": true,
+  "httpstatus": 200,
+  "data": {
+    "data": [
+      {
+        "station_name": "贵阳北",
+        "is_start": "Y",
+        "start_station_name": "贵阳北",
+        "station_train_code": "D5188",
+        "arrive_day_str": "当日到达",
+        "arrive_day_diff": "0",
+        "station_no": "01",
+        "arrive_time": "----",
+        "start_time": "08:32",
+        "train_class_name": "动车",
+        "service_type": "2",
+        "end_station_name": "遂宁",
+        "running_time": "00:00",
+        "wz_num": "--"
+      },
+      {
+        "station_name": "赶水东",
+        "start_time": "10:02",
+        "station_train_code": "D5188",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "01:28",
+        "arrive_day_diff": "0",
+        "station_no": "02",
+        "wz_num": "--",
+        "arrive_time": "10:00"
+      },
+      {
+        "station_name": "重庆西",
+        "start_time": "10:45",
+        "station_train_code": "D5189",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "02:06",
+        "arrive_day_diff": "0",
+        "station_no": "03",
+        "wz_num": "--",
+        "arrive_time": "10:38"
+      },
+      {
+        "station_name": "合川",
+        "start_time": "11:28",
+        "station_train_code": "D5189",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "02:40",
+        "arrive_day_diff": "0",
+        "station_no": "04",
+        "wz_num": "--",
+        "arrive_time": "11:12"
+      },
+      {
+        "station_name": "潼南",
+        "start_time": "12:10",
+        "station_train_code": "D5189",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "03:21",
+        "arrive_day_diff": "0",
+        "station_no": "05",
+        "wz_num": "--",
+        "arrive_time": "11:53"
+      },
+      {
+        "station_name": "遂宁",
+        "start_time": "12:38",
+        "station_train_code": "D5189",
+        "OT": [],
+        "arrive_day_str": "当日到达",
+        "running_time": "04:06",
+        "arrive_day_diff": "0",
+        "station_no": "06",
+        "wz_num": "--",
+        "arrive_time": "12:38"
+      }
+    ]
+  },
+  "messages": [],
+  "validateMessages": {}
+}

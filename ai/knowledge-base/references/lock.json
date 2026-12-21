@@ -1,0 +1,23 @@
+{
+  "checked_at": "2026-12-11",
+  "repositories": [
+    {
+      "name": "SAG-Benchmark",
+      "url": "https://github.com/Zleap-AI/SAG-Benchmark",
+      "commit": "bb7f82751ba1576219f9d9ebd021128603d130c3",
+      "local_path": "references/upstream/sag-benchmark",
+      "entry_points": ["sag2/README.md", "sag2/scripts/sag2.py"],
+      "license": "MIT (sag2/LICENSE)",
+      "download_status": "cloned"
+    },
+    {
+      "name": "icm-architect",
+      "url": "https://github.com/RinDig/icm-architect",
+      "commit": "8bc2f5610d3843b3ffa31a142effe6b6337fef3c",
+      "local_path": "references/upstream/icm-architect",
+      "entry_points": ["SKILL.md", "references/forms.md", "references/bundle-from-sources.md"],
+      "license": "MIT",
+      "download_status": "cloned"
+    }
+  ]
+}
