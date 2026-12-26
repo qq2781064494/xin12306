@@ -70,10 +70,6 @@
             <artifactId>lombok</artifactId>
         </dependency>
 
-        <dependency>
-            <groupId>com.alibaba</groupId>
-            <artifactId>druid</artifactId>
-        </dependency>
 
         <!-- 公共模块提供 MyBatis、分页和 Nacos 基础依赖，供各微服务复用。 -->
         <dependency>

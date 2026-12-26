@@ -67,28 +67,11 @@ class JevConfig:
 
     @classmethod
     def from_environment(cls):
-        """Reuse local oMLX auth only for loopback; explicit JEV settings take priority."""
-        base = os.environ.get("JEV_BASE_URL") or os.environ.get("EMBEDDING_BASE_URL") or cls.base_url
-        if "JEV_API_KEY" in os.environ:
-            key = os.environ["JEV_API_KEY"]
-        elif os.environ.get("EMBEDDING_API_KEY"):
-            key = os.environ["EMBEDDING_API_KEY"]
-        else:
-            key = ""
-            if urllib.parse.urlsplit(base).hostname in {"localhost", "127.0.0.1", "::1"}:
-                settings = Path.home() / ".omlx/settings.json"
-                if settings.is_file():
-                    try:
-                        key = json.loads(settings.read_text(encoding="utf-8")).get("auth", {}).get("api_key", "")
-                    except (OSError, ValueError, AttributeError):
-                        # An unreadable optional local config must not hide explicit service errors.
-                        key = ""
-        return cls(
-            base_url=base, model=os.environ.get("JEV_MODEL", DEFAULT_MODEL), api_key=key,
-            timeout_seconds=float(os.environ.get("JEV_TIMEOUT_SECONDS", "30")),
-            query_timeout_seconds=float(os.environ.get("JEV_QUERY_TIMEOUT_SECONDS", "120")),
-            max_prompt_chars=int(os.environ.get("JEV_MAX_PROMPT_CHARS", "16000")),
-        )
+        """Compatibility name; deployed settings now come only from the KB snapshot."""
+        from kb_config import setting
+        values = setting("kb.jev", {})
+        values.setdefault("base_url", setting("models.local.base-url", cls.base_url))
+        return cls(**values, api_key=setting("kb.jev-api-key", ""))
 
 
 def option_probability(response: dict) -> tuple[float, dict]:

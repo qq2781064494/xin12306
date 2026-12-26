@@ -1,0 +1,6 @@
+# The shared environment is optional; every module must use these same constraints.
+-c config/python-constraints.txt
+-e shared/python-config
+-e ai/memo
+-r ai/knowledge-base/requirements-mcp.txt
+-r ai/memo/requirements.txt

@@ -1,0 +1,11 @@
+PyMuPDF>=1.25,<2
+python-pptx>=0.6.23,<2
+fastapi>=0.115,<1
+uvicorn>=0.34,<1
+python-multipart>=0.0.20,<1
+jieba==0.42.1
+# The management API and MCP share one authenticated application.
+mcp==1.26.0
+jsonschema>=4.20,<5
+PyJWT>=2.10,<3
+PyMySQL>=1.1,<2

@@ -243,10 +243,17 @@ class KeywordExpander:
 class SAG2KeywordExpander:
     """Use source words, query-context TF-IDF and seed scores without a second acceptance gate."""
 
-    def __init__(self, index: BM25Index, records: dict, policy_ids: set[str]):
+    def __init__(self, index: BM25Index, records: dict, policy_ids: set[str], *, statistics=None):
         from kb_lexical import lexical_terms
 
         self.index, self.records = index, records
+        self.normalized_texts = None
+        if statistics is not None:
+            # Published document statistics are immutable and shared; query state remains per request.
+            self.texts, self.counts = statistics.texts, statistics.counts
+            self.postings, self.idf = statistics.postings, statistics.idf
+            self.normalized_texts = statistics.normalized_texts
+            return
         self.texts = {key: records[key].get("article", records[key]["title"]) + "\n" + records[key]["text"]
                       for key in sorted(policy_ids)}
         self.counts = {key: Counter(lexical_terms(text)) for key, text in self.texts.items()}
@@ -290,8 +297,9 @@ class SAG2KeywordExpander:
                 match = re.search(re.escape(word), text, re.IGNORECASE)
                 if match is None:
                     continue
-                eligible = self.postings[word] & (allowed - seen)
-                eligible = {key for key in eligible if word in literal(self.texts[key])}
+                eligible = (self.postings[word] & allowed) - seen
+                eligible = {key for key in eligible if word in (
+                    self.normalized_texts[key] if self.normalized_texts is not None else literal(self.texts[key]))}
                 if not eligible:
                     continue
                 priority = ((1 + math.log(frequency)) * self.idf[word]

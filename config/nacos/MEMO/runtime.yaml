@@ -1,0 +1,18 @@
+memo.server.host: ${services.memo.host}
+memo.server.port: ${services.memo.port}
+memo.server.path: /mcp
+memo.database.name: memo
+memo.database.user: root
+# Preserve the existing memo logical database on the one shared Redis instance.
+memo.redis.database: 8
+memo.settings:
+  APP_ENV: local
+  APP_NAME: memo
+  DEBUG: false
+  RQ_QUEUE_NAME: memo
+  RQ_WORKER_MODE: auto
+  MILVUS_COLLECTION_NAME: memo_vector_docs
+  NEO4J_ENABLED: false
+  RECALL_STRATEGY: hybrid
+  RECALL_KEYWORD_BACKEND: like_bm25
+  PIPELINE_L2_INTERVAL_SECONDS: 600

@@ -53,11 +53,19 @@ def _identify(path: Path, expected: str) -> tuple[str, str]:
         # OLE identifies a container shared by several older Office formats.
         return (expected if expected in {"ppt", "doc", "xls"} else "unknown"), "uncertain"
 
+    # UTF-16/32 text contains NUL bytes; its BOM must be checked before binary detection.
+    if expected in {"txt", "md"} and header.startswith((codecs.BOM_UTF16_LE, codecs.BOM_UTF16_BE,
+                                                       codecs.BOM_UTF32_LE, codecs.BOM_UTF32_BE)):
+        return expected, "detected"
+
     # A short sample can end halfway through a multi-byte character.
     try:
         decoder = codecs.getincrementaldecoder("utf-8-sig")()
         sample = decoder.decode(header, final=len(header) < 8192).lstrip()
     except UnicodeDecodeError:
+        if expected in {"txt", "md"}:
+            # Text decoding and explicit user encoding are handled by the extraction stage.
+            return expected, "uncertain"
         return "unknown", "uncertain"
     if not sample or re.search(r"[\x00-\x08\x0b\x0e-\x1f\x7f]", sample):
         return "unknown", "uncertain"

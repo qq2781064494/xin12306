@@ -4,12 +4,14 @@
       <a-button type="primary" @click="handleAdd()">
         新增
       </a-button>&nbsp;
-      <a-button type="primary" @click="handleQuery()">
+      <a-button type="primary" :loading="loading" @click="handleQuery()">
         刷新
       </a-button>
     </p>
+    <a-alert v-if="queryError" type="error" show-icon :message="queryError" style="margin-bottom: 16px" />
     <a-table :dataSource="jobs"
              :columns="columns"
+             :row-key="record => record.group + ':' + record.name"
              :loading="loading">
       <template #bodyCell="{ column, record }">
         <template v-if="column.dataIndex === 'operation'">
@@ -63,7 +65,7 @@
     </a-table>
 
     <a-modal
-        title="用户"
+        title="定时任务"
         v-model:visible="modalVisible"
         :confirm-loading="modalLoading"
         @ok="handleModalOk"
@@ -99,8 +101,20 @@ import { notification } from 'ant-design-vue';
 export default defineComponent({
   name: 'batch-job-view',
   setup () {
-    const jobs = ref();
-    const loading = ref();
+    const jobs = ref([]);
+    const loading = ref(false);
+    const queryError = ref('');
+    const requestOptions = {timeout: 15000};
+
+    // Every failed request must release its loading state and show an actionable message.
+    const requestError = (error, action) => {
+      if (error.code === 'ECONNABORTED') return action + '：请求超时，请检查跑批服务后重试';
+      const status = error.response?.status;
+      if (status === 404) return action + '（HTTP 404）：接口不存在，请检查票务网关地址';
+      if (status === 503) return action + '（HTTP 503）：跑批服务不可用，请检查服务是否启动';
+      if (!error.response) return action + '：无法连接票务服务，请检查网关后重试';
+      return action + '（HTTP ' + status + '）：' + (error.response.data?.message || '请稍后重试');
+    };
 
     const columns = [{
       title: '分组',
@@ -128,18 +142,22 @@ export default defineComponent({
       dataIndex: 'operation'
     }];
 
-    const handleQuery = () => {
+    const handleQuery = async () => {
+      if (loading.value) return;
       loading.value = true;
-      jobs.value = [];
-      axios.get('/batch/admin/job/query').then((response) => {
-        loading.value = false;
-        const data = response.data;
+      queryError.value = '';
+      try {
+        const {data} = await axios.get('/batch/admin/job/query', requestOptions);
         if (data.success) {
           jobs.value = data.content;
         } else {
-          notification.error({description: data.message});
+          queryError.value = data.message || '任务列表加载失败';
         }
-      });
+      } catch (error) {
+        queryError.value = requestError(error, '任务列表加载失败');
+      } finally {
+        loading.value = false;
+      }
     };
 
     // -------- 表单 ---------
@@ -147,23 +165,33 @@ export default defineComponent({
     job.value = {};
     const modalVisible = ref(false);
     const modalLoading = ref(false);
-    const handleModalOk = () => {
-      modalLoading.value = true;
-      let url = "add";
-      if (job.value.state) {
-        url = "reschedule";
-      }
-      axios.post('/batch/admin/job/' + url, job.value).then((response) => {
-        modalLoading.value = false;
-        const data = response.data;
-        if (data.success) {
-          modalVisible.value = false;
-          notification.success({description: "保存成功！"});
-          handleQuery();
-        } else {
-          notification.error({description: data.message});
+    const postJob = async (action, payload, successText) => {
+      try {
+        const {data} = await axios.post('/batch/admin/job/' + action, payload, requestOptions);
+        if (!data.success) {
+          notification.error({description: data.message || '操作失败'});
+          return false;
         }
-      });
+        notification.success({description: successText});
+        return true;
+      } catch (error) {
+        notification.error({description: requestError(error, '任务操作失败')});
+        return false;
+      }
+    };
+
+    const handleModalOk = async () => {
+      if (modalLoading.value) return;
+      modalLoading.value = true;
+      try {
+        const action = job.value.state ? 'reschedule' : 'add';
+        if (await postJob(action, job.value, '保存成功！')) {
+          modalVisible.value = false;
+          await handleQuery();
+        }
+      } finally {
+        modalLoading.value = false;
+      }
     };
 
     /**
@@ -187,68 +215,36 @@ export default defineComponent({
     /**
      * 删除
      */
-    const handleDelete = (record) => {
-      axios.post('/batch/admin/job/delete', {
+    const handleDelete = async (record) => {
+      if (await postJob('delete', {
         name: record.name,
         group: record.group
-      }).then((response) => {
-        const data = response.data;
-        if (data.success) {
-          notification.success({description: "删除成功！"});
-          handleQuery();
-        } else {
-          notification.error({description: data.message});
-        }
-      });
+      }, '删除成功！')) await handleQuery();
     };
 
     /**
      * 暂停
      */
-    const handlePause = (record) => {
-      axios.post('/batch/admin/job/pause', {
+    const handlePause = async (record) => {
+      if (await postJob('pause', {
         name: record.name,
         group: record.group
-      }).then((response) => {
-        const data = response.data;
-        if (data.success) {
-          notification.success({description: "暂停成功！"});
-          handleQuery();
-        } else {
-          notification.error({description: data.message});
-        }
-      });
+      }, '暂停成功！')) await handleQuery();
     };
 
     /**
      * 重启
      */
-    const handleResume = (record) => {
-      axios.post('/batch/admin/job/reschedule', record).then((response) => {
-        modalLoading.value = false;
-        const data = response.data;
-        if (data.success) {
-          modalVisible.value = false;
-          notification.success({description: "重启成功！"});
-          handleQuery();
-        } else {
-          notification.error({description: data.message});
-        }
-      });
+    const handleResume = async (record) => {
+      // Resuming a paused trigger uses /resume; /reschedule edits its cron schedule.
+      if (await postJob('resume', record, '重启成功！')) await handleQuery();
     };
 
     /**
      * 手动执行
      */
-    const handleRun = (record) => {
-      axios.post('/batch/admin/job/run', record).then((response) => {
-        const data = response.data;
-        if (data.success) {
-          notification.success({description: "手动执行成功！"});
-        } else {
-          notification.error({description: data.message});
-        }
-      });
+    const handleRun = async (record) => {
+      await postJob('run', record, '手动执行成功！');
     };
 
     const getEnumValue = (key, obj) => {
@@ -264,6 +260,7 @@ export default defineComponent({
       columns,
       jobs,
       loading,
+      queryError,
       handleQuery,
 
       handleAdd,

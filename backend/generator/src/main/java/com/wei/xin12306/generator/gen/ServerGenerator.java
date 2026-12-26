@@ -3,6 +3,7 @@ package com.wei.xin12306.generator.gen;
 import com.wei.xin12306.generator.util.DbUtil;
 import com.wei.xin12306.generator.util.Field;
 import com.wei.xin12306.generator.util.FreemarkerUtil;
+import com.wei.xin12306.common.config.NacosMaintenanceConfig;
 import freemarker.template.TemplateException;
 import org.dom4j.Document;
 import org.dom4j.DocumentException;
@@ -17,7 +18,7 @@ public class ServerGenerator {
     static boolean readOnly = false;
     // 生成器从 backend 运行，Vue 页面输出到独立的前端目录。
     static String vuePath = "../frontend/admin/src/views/main/";
-    static String serverPath = "[module]/src/main/java/com/jiawa/train/[module]/";
+    static String serverPath = "[module]/src/main/java/com/wei/xin12306/[module]/";
     static String pomPath = "generator/pom.xml";
     static String module = "";
     // static {
@@ -26,7 +27,11 @@ public class ServerGenerator {
 
     public static void main(String[] args) throws Exception {
         // 获取mybatis-generator
-        String generatorPath = getGeneratorPath();
+        String selected = System.getProperty("generator.module", "business");
+        if (!Set.of("member", "business", "batch").contains(selected)) {
+            throw new IllegalArgumentException("Unknown generator module");
+        }
+        String generatorPath = "src/main/resources/generator-config-" + selected + ".xml";
         // 比如generator-config-member.xml，得到module = member
         module = generatorPath.replace("src/main/resources/generator-config-", "").replace(".xml", "");
         System.out.println("module: " + module);
@@ -43,14 +48,10 @@ public class ServerGenerator {
         System.out.println(tableName.getText() + "/" + domainObjectName.getText());
 
         // 为DbUtil设置数据源
-        Node connectionURL = document.selectSingleNode("//@connectionURL");
-        Node userId = document.selectSingleNode("//@userId");
-        System.out.println("url: " + connectionURL.getText());
-        System.out.println("user: " + userId.getText());
-        DbUtil.url = connectionURL.getText();
-        DbUtil.user = userId.getText();
-        // 直接运行生成器时由 DOM4J 读取 XML，Maven 属性需要从环境取值。
-        DbUtil.password = System.getenv().getOrDefault("MYSQL_PWD", "");
+        Map<String, Object> database = NacosMaintenanceConfig.load(module);
+        DbUtil.url = String.valueOf(database.get("spring.datasource.url"));
+        DbUtil.user = String.valueOf(database.get("spring.datasource.username"));
+        DbUtil.password = String.valueOf(database.get("spring.datasource.password"));
 
         // 示例：表名 jiawa_test
         // Domain = JiawaTest

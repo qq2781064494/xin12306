@@ -1,0 +1,23 @@
+kb.server.host: ${services.knowledge.host}
+kb.server.port: ${services.knowledge.port}
+kb.cache.entries: 4
+kb.cache.mb: 512
+kb.rate.minute: 300
+kb.rate.day: 3000
+kb.retrieval.candidate-k: 20
+kb.retrieval.max-hops: 2
+kb.retrieval.stop-policy: converged
+kb.parser.ocr: true
+kb.parser.languages: eng
+kb.sources:
+  - id: xin12306
+    project: xin12306
+    kind: workspace
+    path: ../..
+    prefixes: [backend/, frontend/, ai/memo/]
+    suffixes: [.java, .xml, .sql, .vue, .js, .ts, .py]
+    interval_seconds: 7200
+    enabled: true
+    minimum_files: 1
+# The self-query service uses the same MySQL instance and explicit read-only accounts.
+kb.business-data: {}

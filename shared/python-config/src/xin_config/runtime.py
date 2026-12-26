@@ -1,0 +1,179 @@
+"""Load a complete Nacos configuration before initializing service dependencies."""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import logging
+import os
+import re
+import tempfile
+import threading
+from dataclasses import dataclass, field
+from pathlib import Path
+from types import MappingProxyType
+from typing import Any
+
+import yaml
+from dotenv import dotenv_values
+from jsonschema import Draft202012Validator
+
+_ACTIVE: dict[str, "Snapshot"] = {}
+_LOCK = threading.RLock()
+_REFERENCE = re.compile(r"\$\{([A-Za-z0-9_.-]+)\}")
+
+
+class ConfigError(RuntimeError):
+    """Deliberately omit upstream exceptions, which can include credentials."""
+
+
+def project_root() -> Path:
+    # Resolve from the installed source location, never from the caller's cwd.
+    override = os.environ.get("XIN_PROJECT_ROOT")
+    if override:
+        return Path(override).resolve()
+    for parent in Path(__file__).resolve().parents:
+        if (parent / "config/nacos/manifest.json").is_file():
+            return parent
+    raise ConfigError("Set XIN_PROJECT_ROOT to the project directory")
+
+
+def _freeze(value):
+    if isinstance(value, dict):
+        return MappingProxyType({k: _freeze(v) for k, v in value.items()})
+    if isinstance(value, list):
+        return tuple(_freeze(v) for v in value)
+    return value
+
+
+def _copy(value):
+    if isinstance(value, dict) or isinstance(value, MappingProxyType):
+        return {k: _copy(v) for k, v in value.items()}
+    if isinstance(value, (tuple, list)):
+        return [_copy(v) for v in value]
+    return value
+
+
+@dataclass(frozen=True)
+class Snapshot:
+    service: str
+    revision: str
+    source: str
+    values: Any = field(repr=False)
+
+    def get(self, key, default=None):
+        # Return copies so callers cannot mutate the shared request snapshot.
+        return _copy(self.values.get(key, default))
+
+    def describe(self):
+        # Diagnostics expose provenance and names, never arbitrary setting values.
+        return {"service": self.service, "revision": self.revision, "source": self.source,
+                "keys": sorted(self.values), "activation": "restart"}
+
+
+def bootstrap(path: Path | None = None, *, service=None):
+    service_path = project_root() / "config/local" / ("bootstrap-" + service + ".env") if service else None
+    path = Path(path) if path else service_path if service_path and service_path.is_file() else project_root() / ".env.bootstrap.local"
+    allowed = ("APP_ENV", "NACOS_SERVER_ADDR", "NACOS_NAMESPACE", "NACOS_USERNAME", "NACOS_PASSWORD")
+    file_values = dotenv_values(path, interpolate=False) if path.is_file() else {}
+    values = {key: os.environ.get(key, file_values.get(key, "")) or "" for key in allowed}
+    if not values["NACOS_SERVER_ADDR"] or not values["NACOS_NAMESPACE"]:
+        raise ConfigError("Configure NACOS_SERVER_ADDR and a non-public NACOS_NAMESPACE in .env.bootstrap.local")
+    if bool(values["NACOS_USERNAME"]) != bool(values["NACOS_PASSWORD"]):
+        raise ConfigError("Nacos username and password must be configured together")
+    return values
+
+
+def nacos_client(settings):
+    import nacos
+    # The SDK supports failover files even with no_snapshot=True. Give each client
+    # an empty temporary failover directory; never silently start from stale disk.
+    cache = tempfile.TemporaryDirectory(prefix="xin-nacos-")
+    os.chmod(cache.name, 0o700)
+    client = nacos.NacosClient(settings["NACOS_SERVER_ADDR"], namespace=settings["NACOS_NAMESPACE"],
+        username=settings.get("NACOS_USERNAME") or None, password=settings.get("NACOS_PASSWORD") or None,
+        logDir=cache.name, log_level=logging.CRITICAL)
+    client.set_options(snapshot_base=cache.name + "/snapshot", failover_base=cache.name + "/failover",
+                       no_snapshot=True, default_timeout=5)
+    client._xin_temporary_cache = cache
+    return client
+
+
+def resolve(values):
+    """Resolve shared endpoints without evaluating expressions or reading arbitrary env vars."""
+    def setting(key, stack):
+        if key not in values or key in stack:
+            raise ConfigError("Missing or circular configuration reference: " + key)
+        return visit(values[key], (*stack, key))
+
+    def visit(value, stack):
+        if isinstance(value, dict):
+            return {k: visit(v, stack) for k, v in value.items()}
+        if isinstance(value, list):
+            return [visit(v, stack) for v in value]
+        if not isinstance(value, str):
+            return value
+        whole = _REFERENCE.fullmatch(value)
+        if whole:
+            return setting(whole[1], stack)
+        return _REFERENCE.sub(lambda match: str(setting(match[1], stack)), value)
+
+    return {key: setting(key, ()) for key in values}
+
+
+def load(service: str, *, fixture: Path | None = None, client=None, bootstrap_path=None) -> Snapshot:
+    root = project_root()
+    manifest = json.loads((root / "config/nacos/manifest.json").read_text())
+    if service not in manifest["services"]:
+        raise ConfigError("Unknown service configuration")
+    if fixture is not None:
+        # Fixtures are explicit process-start inputs, never supplied by an HTTP/MCP caller.
+        values = yaml.safe_load(Path(fixture).read_text())
+        source = "explicit-fixture"
+    else:
+        client = client or nacos_client(bootstrap(bootstrap_path, service=service))
+        values = {}
+        for group, data_id in manifest["services"][service]:
+            try:
+                raw = client.get_config(data_id, group, timeout=5, no_snapshot=True)
+                if raw is None:
+                    raise ConfigError("Missing configuration: " + group + "/" + data_id)
+                document = yaml.safe_load(raw)
+            except ConfigError:
+                raise
+            except Exception:
+                raise ConfigError("Cannot load configuration: " + group + "/" + data_id) from None
+            if not isinstance(document, dict):
+                raise ConfigError("Configuration must be a mapping: " + group + "/" + data_id)
+            overlap = set(values) & set(document)
+            if overlap:
+                raise ConfigError("Duplicate configuration keys: " + ", ".join(sorted(overlap)))
+            values.update(document)
+        source = "nacos"
+    if not isinstance(values, dict):
+        raise ConfigError("Configuration must be a mapping")
+    values = resolve(values)
+    schema = json.loads((root / "config/schemas/runtime.json").read_text())
+    errors = list(Draft202012Validator(schema).iter_errors(values))
+    if errors:
+        # Validation messages may contain the rejected secret; report paths only.
+        paths = [".".join(map(str, e.absolute_path)) or "<root>" for e in errors]
+        raise ConfigError("Invalid configuration fields: " + ", ".join(sorted(set(paths))))
+    required = manifest["required"][service]
+    if any(key not in values or values[key] in (None, "", "CHANGE_ME") for key in required):
+        raise ConfigError("Required settings missing for " + service)
+    encoded = json.dumps(values, sort_keys=True, ensure_ascii=True).encode()
+    revision = hashlib.sha256(encoded).hexdigest()[:16]
+    return Snapshot(service, revision, source, _freeze(values))
+
+
+def configure(service, *, fixture=None, client=None, bootstrap_path=None):
+    snapshot = load(service, fixture=fixture, client=client, bootstrap_path=bootstrap_path)
+    with _LOCK:
+        _ACTIVE[service] = snapshot
+    return snapshot
+
+
+def current(service) -> Snapshot | None:
+    with _LOCK:
+        return _ACTIVE.get(service)

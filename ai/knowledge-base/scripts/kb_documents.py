@@ -13,6 +13,7 @@ from uuid import uuid4
 from kb_core import identifier, now
 from kb_file_type import detect_file_type
 
+DEFAULT_CATEGORY = "默认分类"
 
 # Each space has its own SQLite catalog. Category names are labels, never path components.
 SCHEMA = """
@@ -56,7 +57,9 @@ def library(root: Path, space: str, *, create=False):
         db.execute("PRAGMA foreign_keys = ON")
         if create:
             db.executescript(SCHEMA)
-        yield DocumentLibrary(directory, db)
+        store = DocumentLibrary(directory, db)
+        store._migrate_default_categories()
+        yield store
     finally:
         db.close()
 
@@ -75,6 +78,18 @@ class DocumentLibrary:
         self.directory = directory
         self.db = db
 
+    def _migrate_default_categories(self):
+        """Upgrade legacy null categories once, preserving originals and publication snapshots."""
+        if self.db.execute("PRAGMA user_version").fetchone()[0] >= 1:
+            return
+        with self.db:
+            self.db.execute("BEGIN IMMEDIATE")
+            if self.db.execute("SELECT 1 FROM versions WHERE category_id IS NULL LIMIT 1").fetchone():
+                category_id = self._ensure_category(None)
+                self.db.execute("UPDATE versions SET category_id=?,draft_run=NULL WHERE category_id IS NULL",
+                                (category_id,))
+            self.db.execute("PRAGMA user_version = 1")
+
     def categories(self, add=None):
         """Administrators define a reusable set of labels independently of file formats."""
         if add is not None:
@@ -83,6 +98,12 @@ class DocumentLibrary:
             with self.db:
                 self.db.execute("INSERT OR IGNORE INTO categories(name) VALUES (?)", (add.strip(),))
         return [dict(row) for row in self.db.execute("SELECT * FROM categories ORDER BY name")]
+
+    def _ensure_category(self, name):
+        """Resolve a user-entered label in the caller's transaction, defaulting an empty name."""
+        name = (name or DEFAULT_CATEGORY).strip() or DEFAULT_CATEGORY
+        self.db.execute("INSERT OR IGNORE INTO categories(name) VALUES (?)", (name,))
+        return self.db.execute("SELECT id FROM categories WHERE name=?", (name,)).fetchone()["id"]
 
     def versions(self, version_id=None):
         """Present working and searchable versions side by side, including failed jobs."""
@@ -116,10 +137,12 @@ class DocumentLibrary:
 
     @staticmethod
     def can_extract(item):
-        # In this prototype the two adapters consume authored Markdown and numbered FAQ pages.
-        return item["type_status"] == "detected" and item["file_type"] in {"md", "html"}
+        # Optional parser/converter failures are recorded by the job; intake still preserves originals.
+        return item["type_status"] in {"detected", "uncertain"} and item["file_type"] in {
+            "md", "html", "txt", "pdf", "pptx", "ppt",
+        }
 
-    def upload(self, filename, stream, document_id=None):
+    def upload(self, filename, stream, document_id=None, *, category=None):
         """Accept a binary upload stream. Store by hash, never by the original file name."""
         name = Path(filename.replace("\\", "/")).name
         if not name or name in {".", ".."}:
@@ -155,8 +178,16 @@ class DocumentLibrary:
                 else:
                     path.hardlink_to(staging.name)
                 if previous:
+                    saved = self.version(previous["id"])
+                    # A repeated upload without an explicit choice retains its existing classification.
+                    label = category.strip() if category else saved["category"]
+                    category_id = self._ensure_category(label)
+                    if saved["category_id"] != category_id:
+                        self.db.execute("UPDATE versions SET category_id=?,draft_run=NULL WHERE id=?",
+                                        (category_id, saved["id"]))
                     return {**self.version(previous["id"]), "duplicate": True}
                 detected = detect_file_type(path, name)
+                category_id = self._ensure_category(category)
                 if document_id is None:
                     self.db.execute("INSERT INTO documents(id) VALUES (?)", (target,))
                 number = self.db.execute(
@@ -165,25 +196,24 @@ class DocumentLibrary:
                 version_id = uuid4().hex
                 self.db.execute("""
                     INSERT INTO versions(id, document_id, number, filename, digest, size,
-                                         format_json, uploaded_at, title)
-                    VALUES (?,?,?,?,?,?,?,?,?)
+                                         format_json, uploaded_at, title, category_id)
+                    VALUES (?,?,?,?,?,?,?,?,?,?)
                 """, (version_id, target, number, name, key, staging.tell(),
-                      json.dumps(detected), now(), Path(name).stem))
+                      json.dumps(detected), now(), Path(name).stem, category_id))
         return {**self.version(version_id), "duplicate": False}
 
-    def classify(self, version_id, category, *, title=None, kind=None, tags=None, source_url=None):
+    def classify(self, version_id, category=None, *, title=None, kind=None, tags=None, source_url=None):
         """A metadata change invalidates the draft, while the published snapshot stays readable."""
         with self.db:
             self.db.execute("BEGIN IMMEDIATE")
             item = self.version(version_id)
-            match = self.db.execute("SELECT id FROM categories WHERE name=?", (category.strip(),)).fetchone()
-            if not match:
-                raise ValueError("Create or select an existing category in this space")
+            # Missing fields preserve the saved label; old unclassified uploads get the default.
+            category_id = self._ensure_category(item["category"] if category is None else category)
             title = (title if title is not None else item["title"]).strip()
             if not title:
                 raise ValueError("Document title is required")
             values = {
-                "title": title, "category_id": match["id"],
+                "title": title, "category_id": category_id,
                 "tags": item["tags"] if tags is None else list(dict.fromkeys(t.strip() for t in tags if t.strip())),
                 "kind": item["kind"] if kind is None else kind.strip(),
                 "source_url": item["source_url"] if source_url is None else source_url.strip(),

@@ -38,13 +38,20 @@ def migrate(args, filename, markers):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--host", default="127.0.0.1")
-    parser.add_argument("--port", default=3306, type=int)
-    parser.add_argument("--user", default="root")
-    parser.add_argument("--password", default=os.environ.get("MYSQL_PWD", ""))
-    parser.add_argument("--business-database", default="train12306_business")
-    parser.add_argument("--member-database", default="train12306_member")
+    parser.add_argument("--host")
+    parser.add_argument("--port", type=int)
+    parser.add_argument("--user")
+    parser.add_argument("--password")
+    parser.add_argument("--business-database")
+    parser.add_argument("--member-database")
     args = parser.parse_args()
+    from nacos_database import configure_arguments, database_settings
+    business = configure_arguments(args)
+    member = database_settings("member")
+    args.business_database = args.business_database or business["database"]
+    args.member_database = args.member_database or member["database"]
+    if any(business[key] != member[key] for key in ("host", "port", "user", "password")):
+        raise ValueError("Cross-schema setup requires the same maintenance identity; run separate schema migrations otherwise")
     if not all(re.fullmatch(r"[A-Za-z0-9_]+", name) for name in (args.business_database, args.member_database)):
         raise ValueError("Invalid database name")
     backup_dir = ROOT / "data" / "railway" / "backups"

@@ -33,10 +33,11 @@ def tokens(text: str, *, aliases=ALIASES) -> list[str]:
 class BM25Index:
     """Keep all model-free search inside the SQLite FTS5 implementation."""
 
-    def __init__(self, path: Path, *, aliases=ALIASES):
+    def __init__(self, path: Path, *, aliases=ALIASES, read_only=False):
         # A generic document space can opt out of ticketing vocabulary at build and query time.
         self.aliases = aliases
-        self.connection = sqlite3.connect(path)
+        self.connection = (sqlite3.connect(path.resolve().as_uri() + '?mode=ro', uri=True)
+                           if read_only else sqlite3.connect(path))
         self.connection.row_factory = sqlite3.Row
 
     def close(self):

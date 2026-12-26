@@ -422,11 +422,11 @@ def main():
     parser.add_argument("--limit", type=int, default=500)
     parser.add_argument("--types", default="G,D,C")
     parser.add_argument("--interval", type=float, default=0.5)
-    parser.add_argument("--host", default="127.0.0.1")
-    parser.add_argument("--port", default=3306, type=int)
-    parser.add_argument("--user", default="root")
-    parser.add_argument("--password", default=os.environ.get("MYSQL_PWD", ""))
-    parser.add_argument("--database", default="train12306_business")
+    parser.add_argument("--host")
+    parser.add_argument("--port", type=int)
+    parser.add_argument("--user")
+    parser.add_argument("--password")
+    parser.add_argument("--database")
     args = parser.parse_args()
     if args.date is None:
         args.date = load_snapshot(args.data_dir / "snapshot.json")["source_date"] if args.action == "expand" else dt.date.today().isoformat()
@@ -448,6 +448,9 @@ def main():
         print(f"Published complete local snapshot: {destination / 'snapshot.json'}")
         return
     snapshot = load_snapshot(args.data_dir / "snapshot.json")
+    if args.action == "import":
+        from nacos_database import configure_arguments
+        configure_arguments(args)
     summary = dict(source_date=snapshot["source_date"], stations=len(snapshot["stations"]),
                    trains=len(snapshot["trains"]), overnight_trains=sum(
                        t["stops"][-1]["arrival_day_offset"] > 0 for t in snapshot["trains"]),

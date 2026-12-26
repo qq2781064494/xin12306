@@ -1,4 +1,2 @@
-const { defineConfig } = require('@vue/cli-service')
-module.exports = defineConfig({
-  transpileDependencies: true
-})
+// Both frontends use the same public runtime configuration and proxy rules.
+module.exports = require('../runtime-config.cjs')('web');

@@ -2,6 +2,8 @@
 
 12306 练习项目，按票务后端、前端和 AI 能力分区维护。
 
+运行配置现统一由 Nacos 管理，所有模块复用一套中间件；Python 使用根目录依赖约束与锁文件，前端使用单一 npm workspace。当前配置、安装和统一启动以 [配置入口](config/README.md) 为准；memo 已迁入 [ai/memo](ai/memo/README.md)，供未来 Agent 使用。
+
 ```text
 xin12306/
 |-- backend/                 Java 票务工程及配套工具

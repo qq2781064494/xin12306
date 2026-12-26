@@ -1,0 +1,207 @@
+#!/usr/bin/env python3
+"""Project configuration maintenance. Never print configuration values or secrets."""
+
+import argparse
+import json
+import logging
+import os
+from pathlib import Path
+import secrets
+import sys
+import time
+from urllib.parse import unquote, urlsplit
+
+import httpx
+import yaml
+from dotenv import dotenv_values
+from xin_config import ConfigError, load, project_root
+from xin_config.runtime import bootstrap, nacos_client
+
+
+def private_file(path, content):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    descriptor = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+    os.chmod(path, 0o600)
+    with os.fdopen(descriptor, "w") as target:
+        target.write(content)
+
+
+def migrate(root):
+    """One explicit legacy import; live services never read these old files."""
+    bundle = {}
+    for path in sorted((root / "config/nacos").glob("*/*.yaml")):
+        bundle[path.parent.name + "/" + path.name] = yaml.safe_load(path.read_text())
+    legacy = dotenv_values(root / "backend/.env.local", interpolate=False)
+    old_memo = dotenv_values(root / "ai/memo/.env", interpolate=False)
+    jwt_key = legacy.get("JWT_SECRET") or secrets.token_urlsafe(48)
+    internal_key = legacy.get("INTERNAL_SERVICE_KEY") or secrets.token_urlsafe(48)
+    bundle["IDENTITY/member-jwt.yaml"]["auth.jwt-secret"] = jwt_key
+    bundle["INTERNAL/credential.yaml"]["internal.service-key"] = internal_key
+    for group in ("MEMBER", "BUSINESS", "BATCH"):
+        bundle[group + "/credentials.yaml"]["spring.datasource.password"] = legacy.get("MYSQL_PWD", "")
+        if group != "BATCH":
+            bundle[group + "/credentials.yaml"]["spring.data.redis.password"] = legacy.get("REDIS_PASSWORD", "")
+    credential = root / "ai/knowledge-base/runtime/scheduler-credential.json"
+    bundle["BATCH/credentials.yaml"]["KB_SCHEDULER_CREDENTIAL_FILE"] = str(credential) if credential.is_file() else ""
+    database = urlsplit(old_memo.get("DATABASE_URL", ""))
+    redis = urlsplit(old_memo.get("REDIS_URL", ""))
+    for endpoint in (database, redis):
+        if endpoint.hostname and endpoint.hostname not in ("localhost", "127.0.0.1"):
+            raise ConfigError("Legacy memo uses another middleware instance; migrate its data before switching")
+    memo = bundle["MEMO/runtime.yaml"]
+    memo["memo.database.name"] = database.path.lstrip("/") or "memo"
+    memo["memo.database.user"] = unquote(database.username or "root")
+    memo["memo.redis.database"] = int(redis.path.lstrip("/") or "8")
+    credentials = bundle["MEMO/credentials.yaml"]
+    credentials["memo.database.password"] = unquote(database.password or legacy.get("MYSQL_PWD", ""))
+    credentials["memo.redis.password"] = unquote(redis.password or legacy.get("REDIS_PASSWORD", ""))
+    # Import declared Settings fields only, preserving effective typed legacy values.
+    sys.path.insert(0, str(root / "ai/memo"))
+    from app.core.config import Settings
+    fields = Settings.model_fields
+    excluded = {"DATABASE_URL", "ALEMBIC_DATABASE_URL", "REDIS_URL", "MILVUS_HOST", "MILVUS_PORT", "NEO4J_URI", "OPENCODE_CONFIG_PATH"}
+    excluded.update({"MEMO_MCP_HOST", "MEMO_MCP_PORT", "MEMO_MCP_PATH", "MEMO_MCP_URL"})
+    defaults = Settings(DATABASE_URL="mysql+asyncmy://fixture:fixture@localhost/memo",
+        ALEMBIC_DATABASE_URL="mysql+pymysql://fixture:fixture@localhost/memo", REDIS_URL="redis://localhost/8").model_dump()
+    for key, value in defaults.items():
+        if key in excluded:
+            continue
+        if any(marker in key for marker in ("API_KEY", "PASSWORD")):
+            credentials["memo.model-credentials"].setdefault(key, value)
+        else:
+            memo["memo.settings"].setdefault(key, value)
+    for key, value in old_memo.items():
+        if key not in fields or key in excluded or value is None:
+            continue
+        from pydantic import TypeAdapter, ValidationError
+        try:
+            value = TypeAdapter(fields[key].annotation).validate_python(value)
+        except ValidationError:
+            raise ConfigError("Invalid legacy setting: " + key) from None
+        if any(marker in key for marker in ("API_KEY", "PASSWORD")):
+            credentials["memo.model-credentials"][key] = value
+        else:
+            memo["memo.settings"][key] = value
+    # Resolve model-task fallbacks once so an embedding credential is never an
+    # implicit runtime source for an unrelated summarization model.
+    temporary = {**memo["memo.settings"], **credentials["memo.model-credentials"],
+                 "DATABASE_URL":"mysql+asyncmy://fixture:fixture@localhost/memo",
+                 "ALEMBIC_DATABASE_URL":"mysql+pymysql://fixture:fixture@localhost/memo", "REDIS_URL":"redis://localhost/8"}
+    resolved = Settings(**temporary)
+    for task in ("default", "extract", "scenario", "persona", "long_text_summary"):
+        route = resolved.text_model_config(task)
+        for key, value in route.items():
+            name = "TEXT_MODEL_" + task.upper() + "_" + key.upper()
+            target = credentials["memo.model-credentials"] if key == "api_key" else memo["memo.settings"]
+            target[name] = value
+    shared_url = bundle["SHARED/models.yaml"]["models.local.base-url"]
+    def same_local_endpoint(value):
+        if not isinstance(value, str):
+            return False
+        first, second = urlsplit(value), urlsplit(shared_url)
+        return (first.hostname in ("localhost", "127.0.0.1") and second.hostname in ("localhost", "127.0.0.1")
+                and (first.scheme, first.port, first.path.rstrip("/")) == (second.scheme, second.port, second.path.rstrip("/")))
+    for key, value in list(memo["memo.settings"].items()):
+        if key.endswith("BASE_URL") and same_local_endpoint(value):
+            memo["memo.settings"][key] = "${models.local.base-url}"
+    original_sources = root / "ai/knowledge-base/config/source-repositories.local.json"
+    if not original_sources.is_file():
+        original_sources = original_sources.with_name("source-repositories.json")
+    if original_sources.is_file():
+        bundle["KNOWLEDGE/runtime.yaml"]["kb.sources"] = json.loads(original_sources.read_text())["sources"]
+    destination = root / "config/local/bundle.json"
+    private_file(destination, json.dumps(bundle, indent=2, ensure_ascii=False) + "\n")
+    bootstrap_path = root / ".env.bootstrap.local"
+    if not bootstrap_path.exists():
+        private_file(bootstrap_path, (root / "config/bootstrap.env.example").read_text())
+    validate_bundle(root, bundle)
+    print("Imported legacy configuration into private config/local/bundle.json; values were not printed")
+
+
+def validate_bundle(root, bundle):
+    manifest = json.loads((root / "config/nacos/manifest.json").read_text())
+    for service, documents in manifest["services"].items():
+        values = {}
+        for group, name in documents:
+            document = bundle[group + "/" + name]
+            if set(values) & set(document):
+                raise ConfigError("Duplicate keys in service " + service)
+            values.update(document)
+        fixture = root / "config/local/services" / (service + ".yaml")
+        private_file(fixture, yaml.safe_dump(values, allow_unicode=True))
+        load(service, fixture=fixture)
+    return manifest
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("command", choices=["migrate", "validate", "status", "publish"])
+    parser.add_argument("--service", default="knowledge")
+    args = parser.parse_args()
+    root = project_root()
+    if args.command == "migrate":
+        migrate(root)
+        return
+    if args.command == "status":
+        print(json.dumps(load(args.service).describe(), ensure_ascii=False))
+        return
+    bundle = json.loads((root / "config/local/bundle.json").read_text())
+    validate_bundle(root, bundle)
+    if args.command == "validate":
+        print("All six service configurations validated; no values printed")
+        return
+    settings = bootstrap(root / "config/local/bootstrap-config-admin.env")
+    base = settings["NACOS_SERVER_ADDR"].rstrip("/")
+    base = base if base.startswith(("http://", "https://")) else "http://" + base
+    with httpx.Client(timeout=10, trust_env=False) as http:
+        state = http.get(base + "/nacos/v1/console/server/state").json()
+        if str(state.get("auth_enabled")).lower() != "true":
+            raise ConfigError("Refusing to publish real credentials: Nacos authentication is disabled")
+    client = nacos_client(settings)
+    previous = {}
+    # Preserve an entire rollback bundle before publishing any setting.
+    for item in bundle:
+        group, name = item.split("/", 1)
+        previous[item] = client.get_config(name, group, no_snapshot=True)
+    private_file(root / "config/local/rollback.json", json.dumps(previous, ensure_ascii=False))
+    changed = []
+    try:
+        for item, values in bundle.items():
+            group, name = item.split("/", 1)
+            if not client.publish_config(name, group, yaml.safe_dump(values), config_type="yaml"):
+                raise ConfigError("Publish failed for " + item)
+            changed.append(item)
+        for service in json.loads((root / "config/nacos/manifest.json").read_text())["services"]:
+            # Nacos acknowledges persistence before its readable dump is refreshed.
+            # Bounded read-after-write verification is part of publication, not queries.
+            for attempt in range(20):
+                try:
+                    load(service, client=client)
+                    break
+                except ConfigError:
+                    if attempt == 19:
+                        raise
+                    time.sleep(.25)
+    except Exception as error:
+        for item in reversed(changed):
+            group, name = item.split("/", 1)
+            if previous[item] is None:
+                client.remove_config(name, group)
+            else:
+                client.publish_config(name, group, previous[item], config_type="yaml")
+        detail = str(error) if isinstance(error, ConfigError) else type(error).__name__
+        raise ConfigError("Configuration publication failed; restored prior project configuration: " + detail) from None
+    print("Published and read-verified all service configurations")
+
+
+if __name__ == "__main__":
+    logging.getLogger("dotenv.main").setLevel(logging.ERROR)
+    try:
+        main()
+    except ConfigError as error:
+        print(str(error), file=sys.stderr)
+        raise SystemExit(1)
+    except Exception as error:
+        # Upstream SDK/HTTP exceptions can contain request URLs or provider inputs.
+        print("Configuration operation failed: " + type(error).__name__, file=sys.stderr)
+        raise SystemExit(1)

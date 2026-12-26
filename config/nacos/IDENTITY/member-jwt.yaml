@@ -1,0 +1,2 @@
+# Publish a real shared value with configctl migrate; never commit it.
+auth.jwt-secret: CHANGE_ME

@@ -2,6 +2,7 @@ package com.wei.xin12306.gateway.config;
 
 import cn.hutool.jwt.JWT;
 import cn.hutool.jwt.JWTUtil;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.cloud.gateway.filter.GatewayFilterChain;
 import org.springframework.cloud.gateway.filter.GlobalFilter;
 import org.springframework.core.Ordered;
@@ -17,11 +18,10 @@ import java.nio.charset.StandardCharsets;
 public class LoginMemberFilter implements GlobalFilter, Ordered {
     private final byte[] signingKey;
 
-    public LoginMemberFilter() {
+    public LoginMemberFilter(@Value("${auth.jwt-secret}") String secret) {
         // 网关独立运行，启动时检查与会员服务共享的签名密钥。
-        String secret = System.getenv("JWT_SECRET");
-        if (secret == null || secret.isBlank()) {
-            throw new IllegalStateException("必须设置非空环境变量 JWT_SECRET");
+        if (secret == null || secret.length() < 16) {
+            throw new IllegalStateException("auth.jwt-secret must contain at least 16 characters");
         }
         signingKey = secret.getBytes(StandardCharsets.UTF_8);
     }
@@ -41,7 +41,8 @@ public class LoginMemberFilter implements GlobalFilter, Ordered {
     }
 
     private boolean isWhiteListed(String path) {
-        return path.endsWith("/member/login")
+        return path.equals("/app-config.json") || path.startsWith("/kb-api/")
+                || path.endsWith("/member/login")
                 || path.endsWith("/member/register")
                 || path.endsWith("/member/send-code")
                 || path.contains("/business/kaptcha")

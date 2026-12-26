@@ -1,0 +1,31 @@
+#!/usr/bin/env python3
+"""Inspect/start the existing shared instances; never create or remove containers."""
+
+import argparse
+import json
+import subprocess
+
+GROUPS = {
+    "core": ["mysql", "redis", "nacos", "rmqnamesrv", "xin12306-railway-broker"],
+    "memory": ["milvus-etcd", "milvus-minio", "milvus-standalone"],
+    "graph": ["memo-neo4j"],
+}
+
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("command", choices=["status", "start"])
+parser.add_argument("--groups", default="core")
+args = parser.parse_args()
+selected = args.groups.split(",")
+if set(selected) - set(GROUPS):
+    parser.error("Unknown middleware group")
+for group in selected:
+    for name in GROUPS[group]:
+        result = subprocess.run(["docker", "inspect", "--format", "{{json .State}}", name], capture_output=True, text=True)
+        if result.returncode:
+            print(name + ": missing; configure/adopt the shared instance, no copy was created")
+            continue
+        state = json.loads(result.stdout)
+        if args.command == "start" and not state["Running"]:
+            subprocess.run(["docker", "start", name], check=True)
+        else:
+            print(name + ": " + state["Status"])

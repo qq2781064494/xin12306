@@ -1,0 +1,14 @@
+{
+  "sources": [
+    {
+      "id": "xin12306",
+      "project": "xin12306",
+      "kind": "workspace",
+      "path": "../..",
+      "prefixes": ["backend/", "frontend/"],
+      "suffixes": [".java", ".xml", ".sql", ".vue", ".js", ".ts"],
+      "interval_seconds": 7200,
+      "minimum_files": 1
+    }
+  ]
+}

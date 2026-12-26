@@ -7,9 +7,10 @@ import 'ant-design-vue/dist/antd.css';
 import * as Icons from '@ant-design/icons-vue';
 import axios from 'axios';
 import './assets/js/enums';
+import { loadPublicConfig } from '../../runtime-config';
 
 const app = createApp(App);
-app.use(Antd).use(store).use(router).mount('#app');
+app.use(Antd).use(store).use(router);
 
 // 全局使用图标
 const icons = Icons;
@@ -21,21 +22,17 @@ for (const i in icons) {
  * axios拦截器
  */
 axios.interceptors.request.use(function (config) {
-  console.log('请求参数：', config);
   const _token = store.state.member.token;
   if (_token) {
     config.headers.token = _token;
-    console.log("请求headers增加token:", _token);
   }
   return config;
 }, error => {
   return Promise.reject(error);
 });
 axios.interceptors.response.use(function (response) {
-  console.log('返回结果：', response);
   return response;
 }, error => {
-  console.log('返回错误：', error);
   const response = error.response;
   const status = response?.status;
   if (status === 401) {
@@ -47,7 +44,11 @@ axios.interceptors.response.use(function (response) {
   }
   return Promise.reject(error);
 });
-axios.defaults.baseURL = process.env.VUE_APP_SERVER;
-console.log('环境：', process.env.NODE_ENV);
-console.log('服务端：', process.env.VUE_APP_SERVER);
+// Both applications consume the same allowlisted, non-secret runtime projection.
+loadPublicConfig().then(config => {
+  axios.defaults.baseURL = config.apiBase;
+  app.mount('#app');
+}).catch(() => {
+  document.getElementById('app').textContent = '服务配置加载失败，请检查网关';
+});
 

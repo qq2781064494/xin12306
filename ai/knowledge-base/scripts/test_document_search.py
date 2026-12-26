@@ -11,7 +11,7 @@ from unittest.mock import patch
 from check_knowledge import read_note
 from kb_core import ROOT, encode
 from kb_document_icm import check_draft, prepare
-from kb_document_search import publish_demo
+from kb_document_search import materialize, publish_demo, snapshot
 from kb_documents import library
 
 sys.path.insert(0, str(ROOT))
@@ -78,6 +78,31 @@ class DocumentSearchTest(TestCase):
         self.assertEqual(result["citations"][0]["sources"][0]["quote"].strip(), "Press the blue button.")
         self.assertNotIn("PrivateHypothesis", json.dumps(result))
         self.assertFalse(self.ask("PrivateHypothesis")["citations"])
+
+    def test_cross_document_candidates_require_acceptance_and_keep_category_scope(self):
+        source, policy = self.draft("# Battery maintenance\nBattery maintenance requires power off.", category="Policies")
+        self.publish(policy)
+        _, draft = self.draft("# Battery service\nBattery maintenance instructions.")
+        path = Path(draft["draft"]) / "concepts/b1.md"
+        meta, _ = read_note(path)
+        external = [c for c in meta["relation_candidates"] if c.get("version_id")]
+        self.assertTrue(external)
+        self.assertEqual(external[0]["version_id"], source["id"])
+        checked = check_draft(self.store, draft["run_id"])
+        self.assertEqual(checked["check"], "pass")
+        self.edit_note(draft, lambda m: m.update(aliases=["Reboot"], external_related=[external[0]]))
+        self.publish(draft)
+        _, docs = snapshot(self.store)
+        records = materialize(docs)
+        self.assertTrue(any(ref["target"] == source["id"] + "-b1"
+                            for row in records.values() for ref in row["references"]))
+        self.assertEqual(len(self.ask("Reboot", category="Products")["citations"]), 1)
+        self.assertEqual(len(self.ask("Reboot")["citations"]), 2)
+
+        _, invalid = self.draft("# Other\nDifferent content.")
+        self.edit_note(invalid, lambda m: m.update(external_related=[{"version_id": source["id"], "block": "absent"}]))
+        with self.assertRaisesRegex(ValueError, "跨文档关联"):
+            check_draft(self.store, invalid["run_id"])
 
     def test_recategorizing_one_version_preserves_its_notes_and_old_release(self):
         """A new classification applies to search only after the next publication."""

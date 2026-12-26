@@ -4,6 +4,9 @@ const routes = [{
     path: '/',
     component: () => import('../views/main.vue'),
     children: [{
+      path: 'knowledge',
+      component: () => import('../views/main/knowledge.vue'),
+    }, {
       path: 'welcome',
       component: () => import('../views/main/welcome.vue'),
     }, {

@@ -1,0 +1,18 @@
+{
+  "member": {
+    "driver": "mysql",
+    "host": "127.0.0.1",
+    "port": 3306,
+    "user": "kb_readonly",
+    "database": "<member-schema>",
+    "password_env": "KB_MEMBER_DB_PASSWORD"
+  },
+  "business": {
+    "driver": "mysql",
+    "host": "127.0.0.1",
+    "port": 3306,
+    "user": "kb_readonly",
+    "database": "<business-schema>",
+    "password_env": "KB_BUSINESS_DB_PASSWORD"
+  }
+}

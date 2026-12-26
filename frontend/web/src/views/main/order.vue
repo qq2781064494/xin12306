@@ -160,6 +160,7 @@ import {defineComponent, ref, onMounted, onBeforeUnmount, watch, computed} from 
 import axios from "axios";
 import {notification} from "ant-design-vue";
 import {boardingDate, arrivalDate} from "@/utils/railway-time.mjs";
+import {publicConfig} from '../../../../runtime-config';
 
 export default defineComponent({
   name: "order-view",
@@ -209,7 +210,7 @@ export default defineComponent({
     const visible = ref(false);
     const lineModalVisible = ref(false);
     const confirmOrderId = ref();
-    const queuedAdmissionEnabled = process.env.VUE_APP_QUEUED_ADMISSION === 'true';
+    const queuedAdmissionEnabled = publicConfig.features.queuedAdmission === true;
     const confirmOrderLineCount = ref(-1);
     const lineNumber = ref(5);
 
@@ -490,7 +491,7 @@ export default defineComponent({
       imageCodeToken.value = challenge;
       const path = '/business/kaptcha/image-code/' + challenge;
       if (!queuedAdmissionEnabled) {
-        imageCodeSrc.value = process.env.VUE_APP_SERVER + path;
+        imageCodeSrc.value = publicConfig.apiBase.replace(/\/$/, '') + path;
         return;
       }
       // Axios adds the member token. An image element cannot supply that request header.

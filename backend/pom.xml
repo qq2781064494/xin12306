@@ -25,6 +25,7 @@
     <properties>
         <java.version>17</java.version>
         <spring-cloud.version>2022.0.0</spring-cloud.version>
+        <xin.mysql.version>8.0.22</xin.mysql.version>
     </properties>
     <dependencyManagement>
         <dependencies>
@@ -72,7 +73,7 @@
                 <groupId>mysql</groupId>
                 <artifactId>mysql-connector-java</artifactId>
                 <!-- MySQL 8 驱动兼容 MySQL 5.7，并支持 com.mysql.cj.jdbc.Driver。 -->
-                <version>8.0.22</version>
+                <version>${xin.mysql.version}</version>
             </dependency>
 
             <!--lombok-->
@@ -88,11 +89,6 @@
                 <version>3.0.0</version>
             </dependency>
 
-            <dependency>
-                <groupId>com.alibaba</groupId>
-                <artifactId>druid</artifactId>
-                <version>1.2.4</version>
-            </dependency>
 
             <!-- Spring Cloud Alibaba：用于 Nacos 注册发现、配置中心和 Sentinel。 -->
             <dependency>

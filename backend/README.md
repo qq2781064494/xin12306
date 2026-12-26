@@ -1,5 +1,7 @@
 # Java 票务工程
 
+当前配置和启动已统一到 [Nacos 配置入口](../config/README.md) 与 [Java 接入说明](docs/Nacos配置接入.md)。`.env.local` 仅保留为本机一次迁移备份；旧的逐终端导出和随机密钥启动方式不再生效。使用根目录 `.venv/bin/python tools/devctl start --services ticketing` 启动，数据库初始化仍需单独执行。
+
 基于 Spring Boot 3、Spring Cloud Alibaba 和 MyBatis 的 Java 多模块工程。本文命令均以 `backend/` 为工作目录；从仓库根目录先执行 `cd backend`。
 
 当前项目使用 `com.wei.xin12306` 包名。[本地参考项目](../references/README.md) 使用 `com.jiawa.train` 包名，仅用于对照。两套 Vue 前端位于 [frontend/](../frontend/README.md)，知识库与未来 Agent 位于 [ai/](../ai/README.md)。
@@ -88,7 +90,7 @@ sh mvnw -pl gateway spring-boot:run
 
 服务端口如下：
 
-- Gateway：`8000`
+- Gateway：`8008`（实际值由 Nacos 决定）
 - Member：`8001/member`
 - Business：`8002/business`
 - Batch：`8003/batch`
@@ -103,6 +105,8 @@ cd ../web && npm ci && npm run build-web-prod
 ```
 
 管理端开发模式执行 `npm run admin-dev`，用户端执行 `npm run web-dev`。生产环境接口地址已配置为 `http://localhost:8000`。
+
+管理端开发配置默认指向本机启动脚本使用的 `8008`。若按上述逐服务命令启动 Gateway 并保留默认 `8000`，启动管理端时用 `VUE_APP_SERVER=http://localhost:8000 npm run admin-dev` 覆盖。任务页 404、无限加载及 Batch 漏启动的修复与验证见[任务管理故障记录](docs/任务管理故障修复.md)。
 
 ## 配套目录
 

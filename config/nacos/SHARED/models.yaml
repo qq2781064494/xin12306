@@ -1,0 +1,2 @@
+# Consumers reference profiles explicitly; API keys live in their restricted groups.
+models.local.base-url: http://127.0.0.1:8000/v1

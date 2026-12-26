@@ -5,6 +5,11 @@ data/raw/external/
 runtime/
 # Local originals, the catalog and ICM working copies belong to the user.
 library/
+# Private code snapshots and actual connector settings are local assets, not repository source.
+projects/
+config/business-data.json
+config/source-repositories.local.json
+.venv/
 __pycache__/
 *.pyc
 # 本地历史数据及可从目录内容重建的分发压缩包。

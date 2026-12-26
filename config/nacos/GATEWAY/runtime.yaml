@@ -1,0 +1,22 @@
+server.port: ${services.gateway.port}
+server.address: 127.0.0.1
+spring.cloud.gateway.routes:
+  - id: member
+    uri: lb://member
+    predicates: [Path=/member/**]
+  - id: business
+    uri: lb://business
+    predicates: [Path=/business/**]
+  - id: batch
+    uri: lb://batch
+    predicates: [Path=/batch/**]
+  - id: knowledge
+    uri: ${services.knowledge.url}
+    predicates: [Path=/kb-api/**]
+spring.cloud.gateway.globalcors.cors-configurations:
+  '[/**]':
+    allowedOriginPatterns: [http://localhost:9000, http://localhost:9001, http://127.0.0.1:9000, http://127.0.0.1:9001]
+    allowedHeaders: ['*']
+    allowedMethods: ['*']
+    allowCredentials: true
+    maxAge: 3600

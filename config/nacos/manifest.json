@@ -1,0 +1,18 @@
+{
+  "services": {
+    "knowledge": [["SHARED", "infrastructure.yaml"], ["SHARED", "models.yaml"], ["IDENTITY", "member-jwt.yaml"], ["KNOWLEDGE", "runtime.yaml"], ["KNOWLEDGE", "credentials.yaml"]],
+    "memo": [["SHARED", "infrastructure.yaml"], ["SHARED", "models.yaml"], ["MEMO", "runtime.yaml"], ["MEMO", "credentials.yaml"]],
+    "gateway": [["SHARED", "infrastructure.yaml"], ["IDENTITY", "member-jwt.yaml"], ["GATEWAY", "runtime.yaml"]],
+    "member": [["SHARED", "infrastructure.yaml"], ["IDENTITY", "member-jwt.yaml"], ["INTERNAL", "credential.yaml"], ["MEMBER", "runtime.yaml"], ["MEMBER", "credentials.yaml"]],
+    "business": [["SHARED", "infrastructure.yaml"], ["IDENTITY", "member-jwt.yaml"], ["INTERNAL", "credential.yaml"], ["BUSINESS", "runtime.yaml"], ["BUSINESS", "credentials.yaml"]],
+    "batch": [["SHARED", "infrastructure.yaml"], ["BATCH", "runtime.yaml"], ["BATCH", "credentials.yaml"]]
+  },
+  "required": {
+    "knowledge": ["auth.jwt-secret", "kb.server.port", "kb.retrieval.candidate-k"],
+    "memo": ["memo.database.name", "memo.database.user", "memo.database.password", "memo.redis.database"],
+    "gateway": ["auth.jwt-secret", "server.port"],
+    "member": ["auth.jwt-secret", "internal.service-key", "spring.datasource.password"],
+    "business": ["auth.jwt-secret", "internal.service-key", "spring.datasource.password"],
+    "batch": ["spring.datasource.password"]
+  }
+}

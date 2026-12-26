@@ -15,7 +15,7 @@
         <maven.compiler.source>17</maven.compiler.source>
         <maven.compiler.target>17</maven.compiler.target>
         <!-- MyBatis Generator 使用 Maven 项目属性解析三个模块的连接配置。 -->
-        <generator.mysql.password>${env.MYSQL_PWD}</generator.mysql.password>
+        <generator.configurationFile>src/main/resources/generator-config-business.xml</generator.configurationFile>
     </properties>
 
     <dependencies>
@@ -70,7 +70,7 @@
                 <version>1.4.0</version>
                 <configuration>
                     <!--<configurationFile>src/main/resources/generator-config-member.xml</configurationFile>-->
-                    <configurationFile>src/main/resources/generator-config-business.xml</configurationFile>
+                    <configurationFile>${generator.configurationFile}</configurationFile>
                     <!--<configurationFile>src/main/resources/generator-config-batch.xml</configurationFile>-->
                     <overwrite>true</overwrite>
                     <verbose>true</verbose>
@@ -79,7 +79,7 @@
                     <dependency>
                         <groupId>mysql</groupId>
                         <artifactId>mysql-connector-java</artifactId>
-                        <version>8.0.22</version>
+                        <version>${xin.mysql.version}</version>
                     </dependency>
                 </dependencies>
             </plugin>

@@ -13,10 +13,11 @@ SCRIPTS = Path(__file__).resolve().parent / "scripts"
 sys.path.insert(0, str(SCRIPTS))
 
 from kb_core import ROOT, load, write
+from kb_access import AccessDenied
 from kb_corpus import CORPUS_FORMAT
 from kb_customer_search import CustomerRetriever
 from kb_document_icm import check_draft, prepare
-from kb_document_search import publish_demo, search_documents
+from kb_document_search import publish_demo, search_documents, warm_search
 from kb_documents import library
 from kb_evaluation import evaluate
 from kb_jev import JevEvidenceJudge
@@ -144,6 +145,7 @@ def document_options(commands):
     upload = actions.add_parser("upload")
     upload.add_argument("path", type=Path)
     upload.add_argument("--document-id", help="Add a version of this document")
+    upload.add_argument("--category", help="Use or create this category; defaults to 默认分类")
     actions.add_parser("list")
     classify = actions.add_parser("classify")
     classify.add_argument("version_id")
@@ -152,27 +154,57 @@ def document_options(commands):
     classify.add_argument("--title")
     classify.add_argument("--tag", action="append")
     classify.add_argument("--source-url")
-    actions.add_parser("prepare").add_argument("version_id")
+    processing = actions.add_parser("prepare")
+    processing.add_argument("version_id")
+    processing.add_argument("--ocr", action=argparse.BooleanOptionalAction, default=True)
+    processing.add_argument("--notes", action="store_true")
+    processing.add_argument("--encoding", default="auto")
+    processing.add_argument("--languages", default="eng")
     actions.add_parser("check").add_argument("run_id")
     actions.add_parser("publish-demo").add_argument("run_id")
+    warming = actions.add_parser("warm-search")
+    warming.add_argument("--release", help="Prepare a specific historical release")
 
 
 def manage_document(root, args):
     """The CLI passes a stream to the same intake interface a future upload form can use."""
+    access, context = maintenance_identity(root, args)
     create = args.operation == "upload" or (args.operation == "categories" and args.add is not None)
+    if not (root / "library" / args.space / "catalog.sqlite").exists():
+        if not create:
+            raise ValueError("Unknown document space")
+        context.require("spaces.create")
+        with library(root, args.space, create=True):
+            pass
+        access.grant_space(context.principal_id, args.space, "manage")
+        context = access.authenticate(load(args.credential_file)["token"])
+    access.require_space(context, args.space, manage=True)
+    access.audit(context, "cli.document." + args.operation, space=args.space)
     with library(root, args.space, create=create) as store:
         if args.operation == "categories":
             return store.categories(args.add)
         if args.operation == "upload":
+            from kb_http_access import preflight_upload
             with args.path.open("rb") as stream:
-                return store.upload(args.path.name, stream, document_id=args.document_id)
+                preflight_upload(access, context, store, stream, args.document_id)
+                result = store.upload(args.path.name, stream, document_id=args.document_id, category=args.category)
+            with access.connect() as db:
+                known = db.execute("SELECT 1 FROM document_access WHERE space=? AND document=?",
+                                   (args.space, result["document_id"])).fetchone()
+            if not known:
+                access.register_document(context, args.space, result["document_id"])
+            return result
         if args.operation == "list":
             return store.versions()
+        if args.operation == "warm-search":
+            return warm_search(store, args.release)
         if args.operation == "classify":
             return store.classify(args.version_id, args.category, title=args.title, kind=args.kind,
                                   tags=args.tag, source_url=args.source_url)
         if args.operation == "prepare":
-            return prepare(store, args.version_id)
+            return prepare(store, args.version_id, options={
+                "ocr": args.ocr, "notes": args.notes, "encoding": args.encoding, "languages": args.languages,
+            })
         if args.operation == "check":
             return check_draft(store, args.run_id)
         if args.operation == "publish-demo":
@@ -180,10 +212,23 @@ def manage_document(root, args):
         raise ValueError("Unknown document operation")
 
 
+def maintenance_identity(root, args):
+    """CLI management is explicit; filesystem locality is not an implicit application role."""
+    from kb_access import AccessStore
+    if not args.credential_file:
+        raise ValueError("Document CLI requires --credential-file; initialize with mcp_admin.py bootstrap")
+    access = AccessStore(root)
+    context = access.authenticate(load(args.credential_file)["token"])
+    context.require("documents.manage")
+    return access, context
+
+
 def parser() -> argparse.ArgumentParser:
     """Expose reproducible stage commands without requiring a web service."""
     argument_parser = argparse.ArgumentParser(description=__doc__)
     argument_parser.add_argument("--root", type=Path, default=ROOT)
+    argument_parser.add_argument("--config-file", type=Path, help="Explicit configuration fixture for testing/development")
+    argument_parser.add_argument("--credential-file", type=Path, help="Personal credential JSON for document maintenance")
     commands = argument_parser.add_subparsers(dest="command", required=True)
     document_options(commands)
     for name in ["ingest", "curate", "validate", "publish", "pipeline", "demo"]:
@@ -203,17 +248,17 @@ def parser() -> argparse.ArgumentParser:
     ask.add_argument("--context", default="{}")
     ask.add_argument("--task")
     ask.add_argument("--as-of")
-    ask.add_argument("--candidate-k", type=int, default=20)
-    ask.add_argument("--max-hops", type=int, default=2)
+    ask.add_argument("--candidate-k", type=int)
+    ask.add_argument("--max-hops", type=int)
     ask.add_argument("--judge", choices=["rules", "jev"], default="rules")
-    ask.add_argument("--stop-policy", choices=["budget", "converged"], default="converged")
+    ask.add_argument("--stop-policy", choices=["budget", "converged"])
     ask.add_argument("--save-trace", action="store_true")
     evaluation = commands.add_parser("evaluate")
     evaluation.add_argument("--release")
-    evaluation.add_argument("--candidate-k", type=int, default=20)
+    evaluation.add_argument("--candidate-k", type=int)
     evaluation.add_argument("--judge", choices=["rules", "jev"], default="rules")
     evaluation.add_argument("--cases", type=Path, help="Frozen independent cases for --judge jev")
-    evaluation.add_argument("--stop-policy", choices=["budget", "converged"], default="converged")
+    evaluation.add_argument("--stop-policy", choices=["budget", "converged"])
     evaluation.add_argument("--experiment-dir", type=Path, help="Keep immutable before/after comparison artifacts")
     commands.add_parser("status")
     return argument_parser
@@ -224,6 +269,15 @@ def main() -> int:
     args = parser().parse_args()
     root = args.root.resolve()
     try:
+        if root == ROOT.resolve():
+            from kb_config import initialize
+            initialize(fixture=args.config_file)
+        from kb_config import setting
+        for name, key, default in (("candidate_k", "kb.retrieval.candidate-k", 20),
+                                   ("max_hops", "kb.retrieval.max-hops", 2),
+                                   ("stop_policy", "kb.retrieval.stop-policy", "converged")):
+            if hasattr(args, name) and getattr(args, name) is None:
+                setattr(args, name, setting(key, default))
         if args.command == "document":
             result = manage_document(root, args)
         elif args.command == "demo":
@@ -236,6 +290,9 @@ def main() -> int:
         elif args.command == "pipeline":
             result = run_pipeline(root, args.run_id, args.channel, args.review, sample=args.sample)
         elif args.command == "ask":
+            if args.space:
+                access, identity = maintenance_identity(root, args)
+                access.require_space(identity, args.space, manage=True)
             context = json.loads(args.context)
             if not isinstance(context, dict):
                 raise ValueError("Context must be a JSON object")
@@ -273,7 +330,7 @@ def main() -> int:
             else:
                 output = getattr(pipeline, args.command)()
             result = {"run_id": pipeline.run_id, **output}
-    except (OSError, ValueError, KeyError, RuntimeError, FloatingPointError, sqlite3.Error) as error:
+    except (AccessDenied, OSError, ValueError, KeyError, RuntimeError, FloatingPointError, sqlite3.Error) as error:
         print(json.dumps({"check": "fail", "error": str(error)}, ensure_ascii=False), file=sys.stderr)
         return 1
     print(json.dumps(result, ensure_ascii=False, indent=2))

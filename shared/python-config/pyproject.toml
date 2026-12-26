@@ -1,0 +1,13 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "xin-config"
+version = "0.1.0"
+description = "Shared, validated Nacos configuration for xin12306 services"
+requires-python = ">=3.11"
+dependencies = ["nacos-sdk-python==1.0.0", "PyYAML>=6,<7", "python-dotenv>=1,<2", "jsonschema>=4.20,<5"]
+
+[tool.setuptools.packages.find]
+where = ["src"]

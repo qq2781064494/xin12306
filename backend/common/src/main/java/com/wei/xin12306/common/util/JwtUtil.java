@@ -13,13 +13,22 @@ import java.util.HashMap;
 import java.util.Map;
 
 public class JwtUtil {
+    private static volatile byte[] configuredKey;
+
+    /** Install the validated startup configuration; callers never read process env directly. */
+    public static void configure(String secret) {
+        if (secret == null || secret.length() < 16) {
+            throw new IllegalStateException("auth.jwt-secret must contain at least 16 characters");
+        }
+        configuredKey = secret.getBytes(StandardCharsets.UTF_8);
+    }
+
     // 会员服务和业务服务使用与网关一致的 UTF-8 密钥，缺失配置时拒绝签发和校验。
     private static byte[] signingKey() {
-        String secret = System.getenv("JWT_SECRET");
-        if (secret == null || secret.isBlank()) {
-            throw new IllegalStateException("必须设置非空环境变量 JWT_SECRET");
+        if (configuredKey == null) {
+            throw new IllegalStateException("JWT configuration has not been initialized");
         }
-        return secret.getBytes(StandardCharsets.UTF_8);
+        return configuredKey.clone();
     }
 
     public static String createToken(Long id, String mobile) {

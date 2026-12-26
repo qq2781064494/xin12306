@@ -1,5 +1,7 @@
 # 12306 知识库：ICM 组织知识，SAG2 按问题补齐证据
 
+当前部署配置统一由 Nacos 管理，使用仓库根目录的独立 `.venv` 和依赖锁文件；本目录旧虚拟环境不再是标准入口。启动、配置分组、公开前端代理和中间件复用以 [统一配置入口](../../config/README.md) 为准，下面历史实验中的环境变量方式不作为当前服务的配置来源。
+
 ## 文档知识库
 
 从本地文件开始，依次保存原件、识别格式、选择分类与标签、整理 ICM 笔记、检查、演示发布。查询通过 `kb.search(question, space=..., channel="demo")` 使用 BM25 和 SAG2 算法评分，返回可回溯到文档版本和位置的原文。详见[文档知识库设计与完整命令](../docs/文档知识库设计.md)和[加工契约](documents/CONTEXT.md)。
@@ -7,11 +9,42 @@
 在仓库根目录查看本地示例。首次部署按下文说明安装分词依赖，在新空间按设计文档的命令上传和发布资料。
 
 ```bash
-python3 ai/knowledge-base/kb.py document --space rail-demo list
-python3 ai/knowledge-base/kb.py ask '单独使用席位' --space rail-demo --channel demo --candidate-k 1
+.venv/bin/python ai/knowledge-base/kb.py --credential-file ai/knowledge-base/runtime/bootstrap-credential.json document --space rail-demo list
+.venv/bin/python ai/knowledge-base/kb.py --credential-file ai/knowledge-base/runtime/bootstrap-credential.json ask '单独使用席位' --space rail-demo --channel demo --candidate-k 1
 ```
 
-原型用本地命令行管理文档。Markdown 和编号 FAQ 网页支持正文加工，PDF、PPT、TXT 等可先归档、分类。用户资料和草稿保存在 `library/<space>/`。下文记录原有的固定数据集演示和评测。
+管理端“知识库”已支持上传、分类、版本、后台加工、ICM 笔记修订、检查、演示发布和检索。TXT、PDF、PPTX、旧 PPT、Markdown 和编号 FAQ 网页均有本地解析路径；扫描页使用离线 OCR。用户资料和草稿保存在 `library/<space>/`，`extractions/` 保存冻结正文和引证单元。此文档流程使用算法加工与算法评分，不调用生成式模型。下文保留原有固定数据集与 JEV 实验记录。
+
+### 启动管理端
+
+在仓库根目录安装独立依赖并启动文档服务：
+
+```bash
+python3 -m venv ai/knowledge-base/.venv
+ai/knowledge-base/.venv/bin/python -m pip install -r ai/knowledge-base/requirements-documents.txt
+ai/knowledge-base/.venv/bin/python ai/knowledge-base/document_server.py --port 8011
+```
+
+另一个终端进入 `frontend/admin/`，运行 `npm run admin-dev`。打开终端打印的地址加 `/knowledge`。默认端口为 9001，被占用时 Vue 会选择其他端口；开发代理把 `/kb-api` 转发到本机 8011。正式部署时需为同一路径配置反向代理。
+
+旧 PPT 需要已安装的 LibreOffice（`soffice`）。图片文字优先使用本地 Tesseract 及对应语言包；macOS 未安装 Tesseract 时，使用 Apple Vision，首次运行由 Command Line Tools 编译识字程序。关闭“识别图片文字”即可仅取原生文字。离线 OCR 仍是文字识别算法，与大模型加工分开。
+
+本次机器的独立依赖下载遇到网络错误，当前 `.venv` 通过 `--system-site-packages` 复用已有 `/opt/anaconda3/envs/ailearn` 的解析与服务依赖；没有修改该环境。迁移机器时按上述 requirements 安装，不依赖这个本机路径。实施与验证结果见[实现记录](../docs/纯算法文档库实现记录.md)。
+
+### 检索准备与缓存
+
+新文档发布时，把词频、倒排关系和各分类的 IDF 统计写入发布索引，受原有索引摘要保护。查询按发布版本复用原文、概念导航和统计，使用独立的只读 SQLite 连接。没有按问题缓存答案，排序、补查词及候选预算保持原规则。
+
+API 启动时预热各空间的最新发布，发布接口返回前预热新版本。旧发布不改写原文件，首次准备会把可重建的统计保存在 `library/<space>/search-cache/`，后续进程可复用。可在仓库根目录主动准备最新或历史版本：
+
+```bash
+ai/knowledge-base/.venv/bin/python ai/knowledge-base/kb.py document --space rail-demo warm-search
+ai/knowledge-base/.venv/bin/python ai/knowledge-base/kb.py document --space rail-demo warm-search --release RELEASE_ID
+```
+
+默认最多缓存 4 份发布、512 MiB 的保留 Python 对象，可通过 `KB_DOCUMENT_CACHE_ENTRIES` 和 `KB_DOCUMENT_CACHE_MB` 调整。超过容量的版本可查询但不保留在缓存；这个上限不包含正在执行或加载的请求、分词器及 SQLite 自身内存，不是整个进程的 RSS 上限。独立 CLI 命令不共享进程缓存，常驻 API 才能持续复用。
+
+查询仍检查发布文件的大小、修改时间、inode 等属性；文件变化会重新校验摘要，不使用旧缓存。新发布、不同空间和不同分类相互隔离。完整对照和边界见[文档检索性能优化记录](../docs/文档检索性能优化.md)。
 
 ## 12306 数据集
 
@@ -162,3 +195,15 @@ python3 -m unittest discover -s knowledge-base/scripts -p 'test_*.py'
 ## 事实边界
 
 本项目没有取得原版 RailBench-12306 或论文中的 64,700 问题对；本地数据使用独立名称。官方网页的抓取日期不代表政策生效日期。工作知识仍为 `draft`；本地演示发布不改变其业务审核状态。规则评分器只执行已声明条件和事实，不能替代开放语义理解或业务审核。
+
+## 多用户 MCP 与权限
+
+现有文档 HTTP API 现已要求个人凭证，匿名请求返回 401。启动、维护凭证位置、代码来源周期更新、实际工具和剩余范围见[实施记录](../docs/MCP实施记录.md)。首次初始化使用 `mcp_admin.py bootstrap`；凭证只写本机私有文件，不在 URL 或日志中传递。
+
+```bash
+.venv/bin/python -m pip install -r requirements-mcp.txt
+.venv/bin/python mcp_server.py --port 8011
+.venv/bin/python mcp_client_check.py --credential-file runtime/bootstrap-credential.json
+```
+
+文档维护 CLI 使用全局 `--credential-file runtime/bootstrap-credential.json` 参数。内部 `search_documents` 是受信任构建/评测接口，外部调用走已认证的 `ToolService` 或 HTTP/MCP 入口。

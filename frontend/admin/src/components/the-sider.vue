@@ -1,5 +1,6 @@
 <template>
-  <a-layout-sider width="200" style="background: #fff">
+  <!-- Keep the management workspace usable on narrow screens. -->
+  <a-layout-sider width="200" breakpoint="lg" :collapsed-width="0" style="background: #fff">
     <a-menu
         v-model:selectedKeys="selectedKeys"
         :openKeys="['batch', 'base', 'business', 'member']"
@@ -10,6 +11,9 @@
         <router-link to="/welcome">
           <coffee-outlined /> &nbsp; 欢迎
         </router-link>
+      </a-menu-item>
+      <a-menu-item key="/knowledge">
+        <router-link to="/knowledge"><ReadOutlined /> &nbsp; 知识库</router-link>
       </a-menu-item>
       <a-menu-item key="/about">
         <router-link to="/about">

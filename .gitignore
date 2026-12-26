@@ -47,15 +47,15 @@ __pycache__/
 *.py[cod]
 .pytest_cache/
 .mypy_cache/
+# Shared configuration artifacts and the local Nacos migration bundle contain credentials.
+/config/local/
+/runtime/
+*.egg-info/
 
-# 仅保留前端构建使用的公开接口地址及配置示例。
+# 环境实值只留在本机；Git 仅保留无凭据的配置示例。
 .env
 .env.*
 !.env.example
-!/frontend/admin/.env.dev
-!/frontend/admin/.env.prod
-!/frontend/web/.env.dev
-!/frontend/web/.env.prod
 application-local.*
 bootstrap-local.*
 http-client.private.env.json
@@ -69,6 +69,9 @@ http-client.cookies
 # 本地教学课件和独立仓库。知识库中同名的 references 目录保留版本清单。
 /references/train/
 /references/ideaAgent
+
+# 本机手工归档不属于源码，避免压缩包绕过文本凭据检查。
+/ai/knowledge-base/scripts/归档.zip
 
 # 仅保留压测结果目录顶层的说明和复盘，排除原始请求、账号及性能采样。
 /backend/load-tests/results/*

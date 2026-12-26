@@ -1,0 +1,17 @@
+# Isolated unit-test fixture. No real service credentials or model calls.
+infra.mysql.host: 127.0.0.1
+infra.mysql.port: 3306
+infra.redis.host: 127.0.0.1
+infra.redis.port: 6379
+infra.milvus.host: 127.0.0.1
+infra.milvus.port: 19530
+infra.neo4j.uri: neo4j://127.0.0.1:7687
+memo.database.name: memo
+memo.database.user: fixture
+memo.database.password: test-only-password
+memo.redis.database: 8
+memo.settings:
+  APP_ENV: test
+  DEBUG: false
+  OPENAI_API_KEY: test-only-key
+  EMBEDDING_API_KEY: test-only-key
