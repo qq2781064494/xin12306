@@ -1,0 +1,19 @@
+# 不开启写入时仅提供授权查询和原单核对。
+ticketing.mcp.booking-enabled: false
+server.port: 8005
+server.address: 127.0.0.1
+server.tomcat.max-http-form-post-size: 64KB
+server.tomcat.max-swallow-size: 64KB
+ticketing.mcp.business-url: ${services.gateway.url}/business
+ticketing.mcp.member-url: ${services.gateway.url}/member
+ticketing.mcp.allowed-origins: [http://localhost:9000, http://127.0.0.1:9000, http://localhost:9001, http://127.0.0.1:9001]
+ticketing.mcp.queue-status-enabled: false
+ticketing.mcp.requests-per-minute: 120
+ticketing.mcp.max-concurrent-requests: 16
+ticketing.mcp.read-timeout-millis: 8000
+spring.data.redis.host: ${infra.redis.host}
+spring.data.redis.port: ${infra.redis.port}
+spring.data.redis.database: 6
+# 委托、引用、限流均有 ticketing-mcp: 前缀，不新增中间件实例。
+# SDK 的解析失败日志可能包含原始请求；审计统一使用本模块的脱敏流水。
+logging.level.io.modelcontextprotocol: 'OFF'

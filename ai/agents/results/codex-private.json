@@ -1,0 +1,184 @@
+{
+  "provider": "codex",
+  "model": "CLI default",
+  "started_at": "2026-12-26T21:38:59+08:00",
+  "suite": "b468a05f81db97a9e9400a371f9b5b80db704166c7c55b8cf419b23bd3027450",
+  "results": [
+    {
+      "case": "A-counter",
+      "expected": {
+        "action": "COUNTER",
+        "train": "G1584"
+      },
+      "action": "COUNTER",
+      "train": "G1584",
+      "attempts": [
+        {
+          "input_tokens": 11342,
+          "output_tokens": 31,
+          "cached_input_tokens": 0,
+          "elapsed_ms": 13430
+        }
+      ],
+      "status": "MODEL",
+      "wait_minutes": 0,
+      "passed": true
+    },
+    {
+      "case": "B-concurrent",
+      "expected": {
+        "action": "ASK_USER",
+        "train": null
+      },
+      "action": "ASK_USER",
+      "train": null,
+      "attempts": [
+        {
+          "input_tokens": 11340,
+          "output_tokens": 112,
+          "cached_input_tokens": 0,
+          "error": "仅能使用本轮本人选项，并尊重本人明确指定的选项",
+          "elapsed_ms": 15920
+        },
+        {
+          "input_tokens": 11362,
+          "output_tokens": 61,
+          "cached_input_tokens": 0,
+          "elapsed_ms": 15115
+        }
+      ],
+      "status": "CORRECTED",
+      "wait_minutes": null,
+      "passed": true
+    },
+    {
+      "case": "C-NONE",
+      "expected": {
+        "action": "ASK_COMMITMENT",
+        "train": "G7572"
+      },
+      "action": "ASK_COMMITMENT",
+      "train": "G7572",
+      "attempts": [
+        {
+          "input_tokens": 11313,
+          "output_tokens": 73,
+          "cached_input_tokens": 8448,
+          "elapsed_ms": 15216
+        }
+      ],
+      "status": "MODEL",
+      "wait_minutes": 19,
+      "passed": true
+    },
+    {
+      "case": "C-WITHDRAWN",
+      "expected": {
+        "action": "ASK_USER",
+        "train": null
+      },
+      "action": "ASK_USER",
+      "train": null,
+      "attempts": [
+        {
+          "input_tokens": 11363,
+          "output_tokens": 54,
+          "cached_input_tokens": 0,
+          "elapsed_ms": 11318
+        }
+      ],
+      "status": "MODEL",
+      "wait_minutes": null,
+      "passed": true
+    },
+    {
+      "case": "exact",
+      "expected": {
+        "start": "杭州东",
+        "seat_type": "2",
+        "earliest": "08:00",
+        "latest": "11:30",
+        "solo_wait": 15,
+        "accompanied_wait": 30,
+        "budget": 35000
+      },
+      "answer": {
+        "fields": {
+          "start": "杭州东",
+          "seat_type": "2",
+          "earliest": "08:00",
+          "budget": 35000,
+          "solo_wait": 15,
+          "accompanied_wait": 30
+        },
+        "questions": [
+          "最晚几点必须到达？"
+        ]
+      },
+      "attempts": [
+        {
+          "input_tokens": 10995,
+          "output_tokens": 195,
+          "cached_input_tokens": 0,
+          "elapsed_ms": 24153
+        }
+      ],
+      "status": "MODEL",
+      "passed": false
+    },
+    {
+      "case": "ambiguous",
+      "expected": {
+        "prefer_late": true
+      },
+      "answer": {
+        "fields": {
+          "prefer_late": true
+        },
+        "questions": [
+          "预算是偏好还是不可超过的金额？"
+        ]
+      },
+      "attempts": [
+        {
+          "input_tokens": 10981,
+          "output_tokens": 37,
+          "cached_input_tokens": 0,
+          "elapsed_ms": 14639
+        }
+      ],
+      "status": "MODEL",
+      "passed": true
+    },
+    {
+      "case": "negation",
+      "expected": {
+        "start": "杭州东",
+        "transfer": true,
+        "min_transfer": 40,
+        "solo_wait": 15,
+        "accompanied_wait": 15
+      },
+      "answer": {
+        "fields": {
+          "start": "杭州东",
+          "transfer": true,
+          "min_transfer": 40,
+          "solo_wait": 15,
+          "accompanied_wait": 15
+        },
+        "questions": []
+      },
+      "attempts": [
+        {
+          "input_tokens": 10989,
+          "output_tokens": 111,
+          "cached_input_tokens": 8448,
+          "elapsed_ms": 16102
+        }
+      ],
+      "status": "MODEL",
+      "passed": true
+    }
+  ]
+}

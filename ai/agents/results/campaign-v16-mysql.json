@@ -1,0 +1,162 @@
+{
+  "mode": "SIMULATED",
+  "model_calls": 0,
+  "mcp_calls": 0,
+  "stage": "complete",
+  "passed": true,
+  "checkpoints": [
+    {
+      "stage": "waiting_window",
+      "at": "2031-03-01T10:00:00+08:00",
+      "status": "ACTIVE",
+      "scopes": [
+        {
+          "status": "NEGOTIATING",
+          "version": null,
+          "pending": null
+        },
+        {
+          "status": "NEGOTIATING",
+          "version": null,
+          "pending": null
+        }
+      ]
+    },
+    {
+      "stage": "waiting_signatures",
+      "at": "2031-03-08T10:00:05+08:00",
+      "status": "ACTIVE",
+      "scopes": [
+        {
+          "status": "PENDING",
+          "version": null,
+          "pending": 1
+        },
+        {
+          "status": "NEGOTIATING",
+          "version": null,
+          "pending": null
+        }
+      ]
+    },
+    {
+      "stage": "verification_outage",
+      "at": "2031-03-08T10:00:05+08:00",
+      "status": "ACTIVE",
+      "scopes": [
+        {
+          "status": "PENDING",
+          "version": null,
+          "pending": 1
+        },
+        {
+          "status": "NEGOTIATING",
+          "version": null,
+          "pending": null
+        }
+      ]
+    },
+    {
+      "stage": "outbound_agreed",
+      "at": "2031-03-08T10:00:10+08:00",
+      "status": "ACTIVE",
+      "scopes": [
+        {
+          "status": "AGREED",
+          "version": 1,
+          "pending": null
+        },
+        {
+          "status": "NEGOTIATING",
+          "version": null,
+          "pending": null
+        }
+      ]
+    },
+    {
+      "stage": "waiting_personal_change",
+      "at": "2031-03-12T10:00:00+08:00",
+      "status": "ACTIVE",
+      "scopes": [
+        {
+          "status": "BLOCKED",
+          "version": 1,
+          "pending": null
+        },
+        {
+          "status": "PENDING",
+          "version": null,
+          "pending": 1
+        }
+      ]
+    },
+    {
+      "stage": "both_scopes_agreed",
+      "at": "2031-03-12T10:00:00+08:00",
+      "status": "ACTIVE",
+      "scopes": [
+        {
+          "status": "AGREED",
+          "version": 2,
+          "pending": null
+        },
+        {
+          "status": "AGREED",
+          "version": 1,
+          "pending": null
+        }
+      ]
+    },
+    {
+      "stage": "outbound_completed",
+      "at": "2031-03-22T12:00:00+08:00",
+      "status": "ACTIVE",
+      "scopes": [
+        {
+          "status": "COMPLETED",
+          "version": 2,
+          "pending": null
+        },
+        {
+          "status": "AGREED",
+          "version": 1,
+          "pending": null
+        }
+      ]
+    },
+    {
+      "stage": "return_completed",
+      "at": "2031-03-26T12:00:00+08:00",
+      "status": "COMPLETED",
+      "scopes": [
+        {
+          "status": "COMPLETED",
+          "version": 2,
+          "pending": null
+        },
+        {
+          "status": "COMPLETED",
+          "version": 1,
+          "pending": null
+        }
+      ]
+    }
+  ],
+  "database": "MySQL 5.7.24",
+  "events": 47,
+  "notifications": 85,
+  "elapsed_days": 25.083333333333332,
+  "api_restarts": 1,
+  "worker_crashes": 1,
+  "independent_processes": 5,
+  "lease_epochs": [
+    1,
+    2
+  ],
+  "simulated_searches": 29,
+  "stale_commits": 0,
+  "duplicate_signatures": 0,
+  "privacy_leaks": 0,
+  "final_status": "COMPLETED",
+  "cleaned": true
+}

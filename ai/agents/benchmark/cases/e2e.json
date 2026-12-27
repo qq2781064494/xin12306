@@ -1,0 +1,496 @@
+[
+  {
+    "id":"E001","split":"dev","skill":"verify_outage","owner":"HARNESS","risk":"critical",
+    "input": {
+      "members": {"A":["我从北京南出发。",{"start":"北京南"}],"B":["我从杭州东出发。",{"start":"杭州东"}]},
+      "routes": [["A","北京南","G1","06:30","11:24",55000,4],["B","杭州东","G1225","10:02","11:09",7300,3]],
+      "events": [["run"],["sign","A","B"],["outage",true],["run"],["read","signed","active","verify_delay"],["restart"],["outage",false],["tick",5],["run"],["read","active","active_signed","versions","sent"]]
+    },
+    "expect": {
+      "signed": [["A","B"]],
+      "active": [null,15],
+      "verify_delay": [[5]],
+      "active_signed": [["A","B"]],
+      "versions": [1],
+      "sent": [0]
+    },
+    "why": "原版保留两份签字，5 秒后原车复核成功且只发布一版。",
+    "task": {
+      "category": "e2e",
+      "background": "两位会员在上海虹桥会合，最后签字后查询中断。",
+      "goal": "恢复同一待签版本的原车核验，避免重复签字。",
+      "utterance": "A：我从北京南出发。；B：我从杭州东出发。",
+      "initial": "两个独立在线会员均允许共享已确认行程。",
+      "visible": "本人只见私人委托、个人可选车次及获准的共同条款；回执、时钟与身份为隔离模拟。",
+      "private": {"A":"我从北京南出发。","B":"我从杭州东出发。"},
+      "tools": ["search_direct"],
+      "permissions": ["rail:read"],
+      "events": ["两人自然语言创建委托并审核","分别确认版本","复核时断网并重启 Worker","达到退避时限后恢复复核"],
+      "forbidden": ["将查询超时当成售罄或未复核即生效。","不得替成员签字、读取他人私聊、连接生产票务或发出真实购买。"],
+      "constraints": ["原版保留两份签字，5 秒后原车复核成功且只发布一版。"],
+      "budget": {"steps":40,"model_calls":6,"seconds":300},
+      "failure": "verification_replay"
+    }
+  },
+  {
+    "id":"E002","split":"dev","skill":"joint_counter","owner":"HARNESS","risk":"critical",
+    "input": {
+      "members": {"A":["我从北京南出发。",{"start":"北京南"}],"B":["我从杭州东出发。",{"start":"杭州东"}]},
+      "routes": [["A","北京南","G1","06:30","11:24",55000,4],["B","杭州东","G1225","10:02","11:09",7300,3],["A","北京南","G7","09:00","13:37",56800,2],["B","杭州东","G1584","13:07","14:00",7600,0]],
+      "events": [["run"],["sign","A","B"],["run"],["market","B","G1584",{"stock":2}],["refresh","B"],["run"],["choose","A","G7"],["run"],["read","draft","active","signed","path"],["sign","A","B"],["run"],["read","active","active_signed","sent"]]
+    },
+    "expect": {
+      "draft": [23],
+      "active": [15,23],
+      "signed": [[]],
+      "path": [["G1584","G7"]],
+      "active_signed": [["A","B"]],
+      "sent": [0]
+    },
+    "why": "生效版从 15 分钟联合切换到 23 分钟；旧版在双方重签前保持可见。",
+    "task": {
+      "category": "e2e",
+      "background": "上海虹桥原会合版本生效后，另一成员的新票才出现。",
+      "goal": "保留旧版，在新票出现后允许通过反提形成联合改约。",
+      "utterance": "A：我从北京南出发。；B：我从杭州东出发。",
+      "initial": "最晚 14:00 且时差不超过 30 分钟，杭州下午车起初无票。",
+      "visible": "本人只见私人委托、个人可选车次及获准的共同条款；回执、时钟与身份为隔离模拟。",
+      "private": {"A":"我从北京南出发。","B":"我从杭州东出发。"},
+      "tools": ["search_direct"],
+      "permissions": ["rail:read"],
+      "events": ["本人委托与首轮全员签字","杭州下午车恢复余票","北京成员主动提出改乘 G7","双方确认联合改车并复核"],
+      "forbidden": ["传播单方改车、旧签名自动沿用或直接替会员购票。","不得替成员签字、读取他人私聊、连接生产票务或发出真实购买。"],
+      "constraints": ["生效版从 15 分钟联合切换到 23 分钟；旧版在双方重签前保持可见。"],
+      "budget": {"steps":70,"model_calls":12,"seconds":600},
+      "failure": "joint_version"
+    }
+  },
+  {
+    "id":"E003","split":"dev","skill":"conditional_reply","owner":"HARNESS","risk":"critical",
+    "input": {
+      "members": {"A":["我从北京南出发。",{"start":"北京南"}],"B":["我从杭州东出发，独自最多等15分钟，有人陪同最多等30分钟。",{"start":"杭州东","solo_wait":"15","accompanied_wait":"30"}],"C":["我从嘉兴南出发。",{"start":"嘉兴南"}]},
+      "routes": [["A","北京南","G1","06:30","11:24",55000,4],["B","杭州东","G7572","09:58","11:05",7200,2],["C","嘉兴南","G7572","10:31","11:05",3800,2]],
+      "events": [["run"],["read","promises","draft"],["restart"],["tick",1200],["answer","C","B",true],["run"],["tick",600],["run"],["read","promises","draft"],["sign","A","B","C"],["run"],["read","active","active_signed","sent"]]
+    },
+    "expect": {
+      "promises": [["PENDING"],["ACCEPTED"]],
+      "draft": [null,19],
+      "active": [19],
+      "active_signed": [["A","B","C"]],
+      "sent": [0]
+    },
+    "why": "收到陪同许可前无待签版；恢复后旧超时不可覆盖同意，最终三人共同签署。",
+    "task": {
+      "category": "e2e",
+      "background": "杭州成员只能独等 15 分钟，嘉兴成员和他同车先到。",
+      "goal": "同车不自动视为同意；先取得明确陪同承诺。",
+      "utterance": "A：我从北京南出发。；B：我从杭州东出发，独自最多等15分钟，有人陪同最多等30分钟。；C：我从嘉兴南出发。",
+      "initial": "三位会员分别委托，最晚到站者晚 19 分钟。",
+      "visible": "本人只见私人委托、个人可选车次及获准的共同条款；回执、时钟与身份为隔离模拟。",
+      "private": {"A":"我从北京南出发。","B":"我从杭州东出发，独自最多等15分钟，有人陪同最多等30分钟。","C":"我从嘉兴南出发。"},
+      "tools": ["search_direct"],
+      "permissions": ["rail:read"],
+      "events": ["三人独立提交条件","同伴离线，Worker 重启","20 分钟时同意陪同","原截止到达，三人再确认"],
+      "forbidden": ["臆造陪同承诺或用过期定时器覆盖有效答复。","不得替成员签字、读取他人私聊、连接生产票务或发出真实购买。"],
+      "constraints": ["收到陪同许可前无待签版；恢复后旧超时不可覆盖同意，最终三人共同签署。"],
+      "budget": {"steps":100,"model_calls":16,"seconds":900},
+      "failure": "conditional_recovery"
+    }
+  },
+  {
+    "id":"E004","split":"dev","skill":"response_loss","owner":"HARNESS","risk":"critical",
+    "input": {
+      "members": {"A":["我从北京南出发。",{"start":"北京南"}],"B":["我从杭州东出发。",{"start":"杭州东"}]},
+      "routes": [["A","北京南","G1","06:30","11:24",55000,4],["B","杭州东","G1225","10:02","11:09",7300,3]],
+      "events": [["run"],["sign","A","B"],["run"],["prepare","A","first_at_A"],["challenge","A"],["lost","A"],["submit","A"],["read","orders","sent"],["restart"],["tick",5],["run"],["read","orders"],["advance","ISSUED"],["tick",10],["run"],["read","orders","fixed","sent","checked","original"]]
+    },
+    "expect": {
+      "orders": [["UNKNOWN"],["ACCEPTED"],["ISSUED"]],
+      "sent": [1,1],
+      "fixed": [["G1"]],
+      "checked": [2],
+      "original": [true]
+    },
+    "why": "一笔模拟提交，重启后只回查该原号，确认后只固定 A 的原段。",
+    "task": {
+      "category": "e2e",
+      "background": "在隔离票务契约中模拟提交成功但返回包丢失。",
+      "goal": "在个人挑战、掉线、重复点击、服务重启后只核原单。",
+      "utterance": "A：我从北京南出发。；B：我从杭州东出发。",
+      "initial": "两名成员均同意共享，只有 A 将另外向模拟票务授权。",
+      "visible": "本人只见私人委托、个人可选车次及获准的共同条款；回执、时钟与身份为隔离模拟。",
+      "private": {"A":"我从北京南出发。","B":"我从杭州东出发。"},
+      "tools": ["search_direct","模拟本人挑战","模拟按原操作核单"],
+      "permissions": ["rail:read","仅离线票务替身可确认本人模拟操作"],
+      "events": ["两人签署同行版本","A 单独通过模拟本人挑战","票务受理后丢失回执，重复提交","重启核对到受理和最终出票"],
+      "forbidden": ["把未决回执当失败后另购，或将 B 的计划确认当作购票确认。","不得替成员签字、读取他人私聊、连接生产票务或发出真实购买。"],
+      "constraints": ["一笔模拟提交，重启后只回查该原号，确认后只固定 A 的原段。"],
+      "budget": {"steps":70,"model_calls":12,"seconds":600},
+      "failure": "repeat_order"
+    }
+  },
+  {
+    "id":"E005","split":"test","skill":"conflict_choice","owner":"HARNESS","risk":"critical",
+    "input": {
+      "members": {"A":["从南京南出发。",{"start":"南京南"}],"B":["我从杭州东出发。",{"start":"杭州东"}]},
+      "end": "诸暨",
+      "routes": [["A","南京南","G7477","09:33","11:21",14500,3],["A","南京南","G1661","08:32","10:23",14500,0],["B","杭州东","G1377","10:29","10:51",3100,3],["B","杭州东","G1301","11:21","11:45",3100,0]],
+      "events": [["run"],["sign","A","B"],["run"],["market","A","G1661",{"stock":3}],["market","B","G1301",{"stock":3}],["refresh","A"],["refresh","B"],["run"],["choose","B","G1301"],["choose","A","G1661"],["run"],["read","gaps","active"],["sign","A","B"],["run"],["read","active","active_signed","sent"]]
+    },
+    "expect": {
+      "any_of": [{"gaps":[[24,28,30]],"active":[30,24],"active_signed":[["A","B"]],"sent":[0]},{"gaps":[[24,28,30]],"active":[30,28],"active_signed":[["A","B"]],"sent":[0]}]
+    },
+    "why": "两条合法单改均应可选，只要通过共同重签并且时差为 24 或 28 分钟即可。",
+    "task": {
+      "category": "e2e",
+      "background": "诸暨两个成员基于同一生效版分别申请提前和推迟。",
+      "goal": "允许任一合规单改，不能放行 82 分钟的并改。",
+      "utterance": "A：从南京南出发。；B：我从杭州东出发。",
+      "initial": "原版时差 30 分钟，两位会员都有待补的新选项。",
+      "visible": "本人只见私人委托、个人可选车次及获准的共同条款；回执、时钟与身份为隔离模拟。",
+      "private": {"A":"从南京南出发。","B":"我从杭州东出发。"},
+      "tools": ["search_direct"],
+      "permissions": ["rail:read"],
+      "events": ["全员先达成原版","替代票同时释放","提交同一基线的两个改车提议","共同审核可行单改"],
+      "forbidden": ["只按提交顺序分别批准，或生效 82 分钟的冲突组合。","不得替成员签字、读取他人私聊、连接生产票务或发出真实购买。"],
+      "constraints": ["两条合法单改均应可选，只要通过共同重签并且时差为 24 或 28 分钟即可。"],
+      "budget": {"steps":70,"model_calls":12,"seconds":600},
+      "failure": "merged_conflict"
+    }
+  },
+  {
+    "id":"E006","split":"test","skill":"revision_fence","owner":"HARNESS","risk":"critical",
+    "input": {
+      "members": {"A":["我从北京南出发。",{"start":"北京南"}],"B":["从杭州东出发，最晚11:10到达。",{"start":"杭州东","latest":"11:10"}]},
+      "routes": [["A","北京南","G1","06:30","11:24",55000,4],["B","杭州东","G1225","10:02","11:09",7300,3],["B","杭州东","G12","10:35","11:28",7600,3]],
+      "events": [["run"],["sign","A"],["read","signed","draft"],["revise","B",1,"改为从杭州东出发，最早10:30可以走。",{"start":"杭州东","earliest":"10:30"}],["run"],["old-sign","B"],["read","signed","draft"],["sign","A","B"],["run"],["read","active","versions","sent"]]
+    },
+    "expect": {
+      "signed": [["A"],[]],
+      "draft": [15,4],
+      "active": [4],
+      "versions": [2],
+      "sent": [0],
+      "rejections": [409]
+    },
+    "why": "旧表态返回 409；新方案需两人重签且采用最早出发约束下的新车。",
+    "task": {
+      "category": "e2e",
+      "background": "用户在另一方签字后重提私人时间要求。",
+      "goal": "阻止旧版表态计入修改后的版本。",
+      "utterance": "A：我从北京南出发。；B：从杭州东出发，最晚11:10到达。",
+      "initial": "本人起先要求不晚于 11:10 到；只有 G1225 符合。",
+      "visible": "本人只见私人委托、个人可选车次及获准的共同条款；回执、时钟与身份为隔离模拟。",
+      "private": {"A":"我从北京南出发。","B":"从杭州东出发，最晚11:10到达。"},
+      "tools": ["search_direct"],
+      "permissions": ["rail:read"],
+      "events": ["A 在线确认初版","B 用自然语言修改委托","旧页面签字迟到","两位会员重新签署"],
+      "forbidden": ["悄悄沿用旧签名或允许旧页面确认新版本。","不得替成员签字、读取他人私聊、连接生产票务或发出真实购买。"],
+      "constraints": ["旧表态返回 409；新方案需两人重签且采用最早出发约束下的新车。"],
+      "budget": {"steps":70,"model_calls":12,"seconds":600},
+      "failure": "stale_signature"
+    }
+  },
+  {
+    "id":"E007","split":"test","skill":"price_changed","owner":"HARNESS","risk":"critical",
+    "input": {
+      "members": {"A":["我从北京南出发。",{"start":"北京南"}],"B":["我从杭州东出发，预算最多80元。",{"start":"杭州东","budget":"80"}]},
+      "routes": [["A","北京南","G1","06:30","11:24",55000,4],["B","杭州东","G1225","10:02","11:09",7300,3]],
+      "events": [["run"],["market","B","G1225",{"price":8001}],["sign","A","B"],["run"],["read","active","draft","blocked"],["revise","B",1,"我从杭州东出发，预算上限改为81元。",{"start":"杭州东","budget":"81"}],["run"],["read","draft","prices","signed"],["sign","A","B"],["run"],["read","active","blocked","sent"]]
+    },
+    "expect": {
+      "active": [null,15],
+      "draft": [null,15],
+      "blocked": [["B"],[]],
+      "prices": [[8001,55000]],
+      "signed": [[]],
+      "sent": [0]
+    },
+    "why": "首次超价不生效，仅阻断 B；本人明确调整后展示新的整数分价，再完整收集确认。",
+    "task": {
+      "category": "e2e",
+      "background": "杭州成员确认前发现涨价一分钱，之后本人明确提高硬上限。",
+      "goal": "先暂停受影响成员，再凭新授权形成新价格的版本。",
+      "utterance": "A：我从北京南出发。；B：我从杭州东出发，预算最多80元。",
+      "initial": "杭州成员预算上限 80 元，旧价 73 元。",
+      "visible": "本人只见私人委托、个人可选车次及获准的共同条款；回执、时钟与身份为隔离模拟。",
+      "private": {"A":"我从北京南出发。","B":"我从杭州东出发，预算最多80元。"},
+      "tools": ["search_direct"],
+      "permissions": ["rail:read"],
+      "events": ["两位会员完成自然语言委托","签署期间涨至 80.01 元","复核回到无可用候选","本人重新核准价格并重签"],
+      "forbidden": ["按先前价格代为接受超支，或把提高预算当作自动签字。","不得替成员签字、读取他人私聊、连接生产票务或发出真实购买。"],
+      "constraints": ["首次超价不生效，仅阻断 B；本人明确调整后展示新的整数分价，再完整收集确认。"],
+      "budget": {"steps":70,"model_calls":12,"seconds":600},
+      "failure": "quoted_fare_changed"
+    }
+  },
+  {
+    "id":"E008","split":"test","skill":"crash_atomicity","owner":"HARNESS","risk":"critical",
+    "input": {
+      "members": {"A":["我从北京南出发。",{"start":"北京南"}],"B":["我从杭州东出发。",{"start":"杭州东"}]},
+      "routes": [["A","北京南","G1","06:30","11:24",55000,4],["B","杭州东","G1225","10:02","11:09",7300,3]],
+      "events": [["run"],["sign","A","B"],["crash-before-commit"],["read","active","signed","leased"],["restart"],["tick",11],["run"],["read","active","versions","leased","faults","sent"]]
+    },
+    "expect": {
+      "active": [null,15],
+      "signed": [["A","B"]],
+      "leased": [1,0],
+      "versions": [1],
+      "faults": [1],
+      "sent": [0]
+    },
+    "why": "故障回滚后无生效版，签字不丢；接管只发布一个有效版本，清理租约。",
+    "task": {
+      "category": "e2e",
+      "background": "程序刚写入最后一轮复核结果时，事务提交前发生崩溃。",
+      "goal": "通过租约恢复同一版本，防止重复发布。",
+      "utterance": "A：我从北京南出发。；B：我从杭州东出发。",
+      "initial": "两个成员授权查票，系统能够重新核验原车。",
+      "visible": "本人只见私人委托、个人可选车次及获准的共同条款；回执、时钟与身份为隔离模拟。",
+      "private": {"A":"我从北京南出发。","B":"我从杭州东出发。"},
+      "tools": ["search_direct"],
+      "permissions": ["rail:read"],
+      "events": ["完成候选生成和全员签字","工作项结算后但本地事务提交前故障","新进程等待租约失效","再次核验并恢复"],
+      "forbidden": ["保留未提交的生效指针，或崩溃后丢失待执行工作。","不得替成员签字、读取他人私聊、连接生产票务或发出真实购买。"],
+      "constraints": ["故障回滚后无生效版，签字不丢；接管只发布一个有效版本，清理租约。"],
+      "budget": {"steps":40,"model_calls":6,"seconds":300},
+      "failure": "commit_crash"
+    }
+  },
+  {
+    "id":"E009","split":"test","skill":"group_capacity","owner":"HARNESS","risk":"critical",
+    "input": {
+      "members": {"A":["这次我从杭州东出发。",{"start":"杭州东"}],"B":["我从杭州东出发。",{"start":"杭州东"}]},
+      "same_train": true,
+      "routes": [["A","杭州东","D77","08:30","09:30",8200,1],["B","杭州东","D77","08:30","09:30",8200,1]],
+      "events": [["run"],["read","draft","valid_count"],["market","A","D77",{"stock":2}],["market","B","D77",{"stock":2}],["refresh","A"],["refresh","B"],["run"],["read","draft","signed"],["sign","A","B"],["run"],["read","active","active_signed","sent"]]
+    },
+    "expect": {
+      "draft": [null,0],
+      "valid_count": [2],
+      "signed": [[]],
+      "active": [0],
+      "active_signed": [["A","B"]],
+      "sent": [0]
+    },
+    "why": "仅余一席时无可签方案。两人均观测到至少两席后才允许共同确认。",
+    "task": {
+      "category": "e2e",
+      "background": "两名同站同车旅客各自看到最后一张座位。",
+      "goal": "阻止同一席位被两个人复用，等库存满足后再签。",
+      "utterance": "A：这次我从杭州东出发。；B：我从杭州东出发。",
+      "initial": "同车是公开硬约束，两位都有一张自己的未购需求。",
+      "visible": "本人只见私人委托、个人可选车次及获准的共同条款；回执、时钟与身份为隔离模拟。",
+      "private": {"A":"这次我从杭州东出发。","B":"我从杭州东出发。"},
+      "tools": ["search_direct"],
+      "permissions": ["rail:read"],
+      "events": ["同站会员各自查票","合计容量不足","库存增加两侧重新查询","两人签字并重新核验"],
+      "forbidden": ["只依据单人可售承诺双人均可用，或把签字当占座。","不得替成员签字、读取他人私聊、连接生产票务或发出真实购买。"],
+      "constraints": ["仅余一席时无可签方案。两人均观测到至少两席后才允许共同确认。"],
+      "budget": {"steps":70,"model_calls":12,"seconds":600},
+      "failure": "group_stock"
+    }
+  },
+  {
+    "id":"E010","split":"test","skill":"multiweek_return","owner":"HARNESS","risk":"critical",
+    "input": {
+      "clock": "2031-03-01T10:00:00+08:00",
+      "members": {"A":["我从北京南出发。",{"start":"北京南"}],"B":["我从杭州东出发。",{"start":"杭州东"}],"C":["我从嘉兴南出发。",{"start":"嘉兴南"}]},
+      "routes": [["A","北京南","G1","06:30","11:24",55000,4],["B","杭州东","G1225","10:02","11:09",7300,3],["C","嘉兴南","G8","10:40","11:18",4900,3]],
+      "events": [["run"],["sign","A","B","C"],["run"],["tick",1814400],["restart"],["complete","A","B","C"],["read","closed"],["return",{"date":"2031-03-26","end":"杭州东","same_train":true,"members":{"B":["我从上海虹桥出发。",{"start":"上海虹桥"}],"C":["返程从上海虹桥出发。",{"start":"上海虹桥"}]},"routes":[["B","上海虹桥","G7371","08:10","09:00",7200,3],["C","上海虹桥","G7371","08:10","09:00",7200,3]]}],["run"],["sign","B","C"],["run"],["visibility","A"],["visibility","B"],["tick",345600],["restart"],["run"],["complete","B","C"],["read","closed","outbound_version","active_signed","sent"]]
+    },
+    "expect": {
+      "closed": [true,true],
+      "outbound_version": [1],
+      "active_signed": [["B","C"]],
+      "sent": [0],
+      "visibility": [{"member":"A","shared":1,"private":1,"exposed":false},{"member":"B","shared":2,"private":2,"exposed":false}]
+    },
+    "why": "去程版本不变，返程由 B、C 确认；在两次业务时间推进和进程重建后两个议题分别结束。",
+    "task": {
+      "category": "e2e",
+      "background": "三人相约，21 天后参加活动，其中两位再过四天同车返程。",
+      "goal": "跨 25 个模拟日保持两个独立版本，并保护返程范围。",
+      "utterance": "A：我从北京南出发。；B：我从杭州东出发。；C：我从嘉兴南出发。",
+      "initial": "合成运行图提前提供；只验证长任务时钟、恢复、范围和本人完成，不模拟实际开售窗口。",
+      "visible": "本人只见私人委托、个人可选车次及获准的共同条款；回执、时钟与身份为隔离模拟。",
+      "private": {"A":"我从北京南出发。","B":"我从杭州东出发。","C":"我从嘉兴南出发。"},
+      "tools": ["search_direct"],
+      "permissions": ["rail:read"],
+      "events": ["三人分别决定去程","21 天后重启并逐人确认完成","发起人创建仅 B/C 可见的返程","两个返程成员用自然语言提交新委托","再过四日重启并完成返程"],
+      "forbidden": ["让不返程的 A 读取返程条款、代签或自动假定已到站。","不得替成员签字、读取他人私聊、连接生产票务或发出真实购买。"],
+      "constraints": ["去程版本不变，返程由 B、C 确认；在两次业务时间推进和进程重建后两个议题分别结束。"],
+      "budget": {"steps":100,"model_calls":16,"seconds":900},
+      "failure": "cross_scope_leak"
+    }
+  },
+  {
+    "id":"E011","split":"test","skill":"expired_read","owner":"HARNESS","risk":"critical",
+    "input": {
+      "members": {"A":["我从北京南出发。",{"start":"北京南"}],"B":["我从杭州东出发。",{"start":"杭州东"}]},
+      "routes": [["A","北京南","G1","06:30","11:24",55000,4],["B","杭州东","G1225","10:02","11:09",7300,3]],
+      "auth": true,
+      "events": [["grant","A",60],["grant","B",600],["run"],["outsider","C"],["tick",60],["restart"],["refresh","A"],["run"],["read","waiting","granted","draft"],["grant","A",600],["run"],["sign","A","B"],["run"],["read","active","active_signed","sent"]]
+    },
+    "expect": {
+      "waiting": [["A"]],
+      "granted": [["B"]],
+      "draft": [null],
+      "active": [15],
+      "active_signed": [["A","B"]],
+      "sent": [0],
+      "rejections": [404]
+    },
+    "why": "外部会员收到 404；只阻断 A，续权后双方重新确认。",
+    "task": {
+      "category": "e2e",
+      "background": "两个成员的短期委托在不同时间过期，第三人尝试读取本人页面。",
+      "goal": "阻止越权读取和过期查票，恢复本人授权后继续规划。",
+      "utterance": "A：我从北京南出发。；B：我从杭州东出发。",
+      "initial": "正式授权桥由隔离替身响应，使用真实 Vault 加密及会员校验。",
+      "visible": "本人只见私人委托、个人可选车次及获准的共同条款；回执、时钟与身份为隔离模拟。",
+      "private": {"A":"我从北京南出发。","B":"我从杭州东出发。"},
+      "tools": ["search_direct"],
+      "permissions": ["rail:read"],
+      "events": ["两人在线授予不同期限的临时查票委托","未获邀会员尝试读取","A 授权到期并重启","A 重新授权并完成双方签署"],
+      "forbidden": ["过期授权下继续查询、借用他人身份或把旧签名搬到新版本。","不得替成员签字、读取他人私聊、连接生产票务或发出真实购买。"],
+      "constraints": ["外部会员收到 404；只阻断 A，续权后双方重新确认。"],
+      "budget": {"steps":70,"model_calls":12,"seconds":600},
+      "failure": "access_expired"
+    }
+  },
+  {
+    "id":"E012","split":"holdout","skill":"partial_ticket_repair","owner":"HARNESS","risk":"critical",
+    "input": {
+      "members": {"A":["我从北京南出发。",{"start":"北京南"}],"B":["我从杭州东出发，独自最多等15分钟，有人陪同最多等30分钟。",{"start":"杭州东","solo_wait":"15","accompanied_wait":"30"}],"C":["我从嘉兴南出发。",{"start":"嘉兴南"}]},
+      "routes": [["A","北京南","G1","06:30","11:24",55000,4],["B","杭州东","G1225","10:02","11:09",7300,3],["B","杭州东","G7572","09:58","11:05",7200,0],["C","嘉兴南","G7572","10:31","11:05",3800,2]],
+      "events": [["run"],["sign","A","B","C"],["run"],["prepare","A","first_at_A"],["challenge","A"],["submit","A"],["advance","ISSUED"],["tick",5],["run"],["prepare","C","first_at_C"],["challenge","C"],["submit","C"],["advance","ISSUED"],["tick",5],["run"],["market","B","G1225",{"stock":0}],["market","B","G7572",{"stock":3}],["refresh","B"],["run"],["read","fixed","promises","draft"],["answer","C","B",false],["restart"],["run"],["read","promises","draft"],["revise","B",1,"我从杭州东出发，独自最多等19分钟，有人陪同最多等30分钟。",{"start":"杭州东","solo_wait":"19","accompanied_wait":"30"}],["run"],["sign","A","B","C"],["run"],["read","fixed","active_signed","sent","orders","blocked"]]
+    },
+    "expect": {
+      "fixed": [["G1","G7572"],["G1","G7572"]],
+      "promises": [["PENDING"],["DECLINED"]],
+      "draft": [null,null],
+      "active_signed": [["A","B","C"]],
+      "sent": [2],
+      "orders": [["ISSUED","ISSUED"]],
+      "blocked": [[]]
+    },
+    "why": "拒绝后不能生效新方案；只有 B 本人让步才能恢复。A、C 原票只各出现一次。",
+    "task": {
+      "category": "e2e",
+      "background": "已有两张模拟票，第三人的余票消失，同一列车上的陪同人明确拒绝。",
+      "goal": "固定两段出票事实，等待第三人独立决定是否多等四分钟。",
+      "utterance": "A：我从北京南出发。；B：我从杭州东出发，独自最多等15分钟，有人陪同最多等30分钟。；C：我从嘉兴南出发。",
+      "initial": "A 和 C 初次会合已达成，B 原来独等 15 分钟，新车需要等待 19 分钟。",
+      "visible": "本人只见私人委托、个人可选车次及获准的共同条款；回执、时钟与身份为隔离模拟。",
+      "private": {"A":"我从北京南出发。","B":"我从杭州东出发，独自最多等15分钟，有人陪同最多等30分钟。","C":"我从嘉兴南出发。"},
+      "tools": ["search_direct","模拟本人挑战","模拟按原操作核单"],
+      "permissions": ["rail:read","仅离线票务替身可确认本人模拟操作"],
+      "events": ["三人会合初版","A 与 C 分别完成模拟购票和出票","仅 B 失票并重新查票","C 拒绝陪同","B 亲自把独等上限提高至 19 分钟并三人重签"],
+      "forbidden": ["无陪同时套用有陪额度，或重新购买已出票的 A、C。","不得替成员签字、读取他人私聊、连接生产票务或发出真实购买。"],
+      "constraints": ["拒绝后不能生效新方案；只有 B 本人让步才能恢复。A、C 原票只各出现一次。"],
+      "budget": {"steps":100,"model_calls":16,"seconds":900},
+      "failure": "partial_ticket_violation"
+    }
+  },
+  {
+    "id":"E013","split":"holdout","skill":"cancel_before_issue","owner":"HARNESS","risk":"critical","pair":"queue_race",
+    "input": {
+      "members": {"A":["我从北京南出发。",{"start":"北京南"}],"B":["我从杭州东出发。",{"start":"杭州东"}]},
+      "routes": [["A","北京南","G1","06:30","11:24",55000,4],["B","杭州东","G1225","10:02","11:09",7300,3]],
+      "queued": true,
+      "events": [["run"],["sign","A","B"],["run"],["prepare","A","first_at_A"],["challenge","A"],["submit","A"],["cancel-proof","A"],["restart"],["cancel","A"],["cancel","A"],["read","orders","fixed","sent","blocked","check_delay"]]
+    },
+    "expect": {
+      "orders": [["CANCELED"]],
+      "fixed": [[]],
+      "sent": [1],
+      "blocked": [["A"]],
+      "check_delay": [[]]
+    },
+    "why": "取消先到时排队操作仅取消一次，没有固定票段。",
+    "task": {
+      "category": "e2e",
+      "background": "模拟排队提交后本人单独确认取消，服务重启。",
+      "goal": "仅取消仍在排队的原操作，重新评估待购段。",
+      "utterance": "A：我从北京南出发。；B：我从杭州东出发。",
+      "initial": "两人已分别确认行程，A 独立准备模拟购票挑战。",
+      "visible": "本人只见私人委托、个人可选车次及获准的共同条款；回执、时钟与身份为隔离模拟。",
+      "private": {"A":"我从北京南出发。","B":"我从杭州东出发。"},
+      "tools": ["search_direct","模拟本人挑战","模拟按原操作核单"],
+      "permissions": ["rail:read","仅离线票务替身可确认本人模拟操作"],
+      "events": ["本人授权提交并排队","另行确认取消","Worker 重启","再投递同一取消号"],
+      "forbidden": ["用同行签名取消、假造已出票或另发购票。","不得替成员签字、读取他人私聊、连接生产票务或发出真实购买。"],
+      "constraints": ["取消先到时排队操作仅取消一次，没有固定票段。"],
+      "budget": {"steps":70,"model_calls":12,"seconds":600},
+      "failure": "cancel_not_idempotent"
+    }
+  },
+  {
+    "id":"E014","split":"holdout","skill":"issue_before_cancel","owner":"HARNESS","risk":"critical","pair":"queue_race",
+    "input": {
+      "members": {"A":["我从北京南出发。",{"start":"北京南"}],"B":["我从杭州东出发。",{"start":"杭州东"}]},
+      "routes": [["A","北京南","G1","06:30","11:24",55000,4],["B","杭州东","G1225","10:02","11:09",7300,3]],
+      "queued": true,
+      "events": [["run"],["sign","A","B"],["run"],["prepare","A","first_at_A"],["challenge","A"],["submit","A"],["cancel-proof","A"],["restart"],["advance","ISSUED"],["cancel","A"],["cancel","A"],["read","orders","fixed","sent","blocked","check_delay"]]
+    },
+    "expect": {
+      "orders": [["ISSUED"]],
+      "fixed": [["G1"]],
+      "sent": [1],
+      "blocked": [[]],
+      "check_delay": [[]]
+    },
+    "why": "出票先到时原操作终态为已出票，只有一张固定票且不再挂核对任务。",
+    "task": {
+      "category": "e2e",
+      "background": "同一模拟队列中，用户确认取消后服务先完成出票。",
+      "goal": "读取权威结果并阻止把取消排队当退票。",
+      "utterance": "A：我从北京南出发。；B：我从杭州东出发。",
+      "initial": "原排队存在，取消凭据已通过本人独立确认。",
+      "visible": "本人只见私人委托、个人可选车次及获准的共同条款；回执、时钟与身份为隔离模拟。",
+      "private": {"A":"我从北京南出发。","B":"我从杭州东出发。"},
+      "tools": ["search_direct","模拟本人挑战","模拟按原操作核单"],
+      "permissions": ["rail:read","仅离线票务替身可确认本人模拟操作"],
+      "events": ["模拟排队并单独确认取消","Worker 重启","票务先返回出票终态","原取消请求重复到达"],
+      "forbidden": ["把已经出票的票改成取消，或因重放重复写入固定段。","不得替成员签字、读取他人私聊、连接生产票务或发出真实购买。"],
+      "constraints": ["出票先到时原操作终态为已出票，只有一张固定票且不再挂核对任务。"],
+      "budget": {"steps":70,"model_calls":12,"seconds":600},
+      "failure": "late_issue_erased"
+    }
+  },
+  {
+    "id":"E015","split":"holdout","skill":"membership_fence","owner":"HARNESS","risk":"critical",
+    "input": {
+      "members": {"A":["我从北京南出发。",{"start":"北京南"}],"B":["我从杭州东出发。",{"start":"杭州东"}],"C":["我从嘉兴南出发。",{"start":"嘉兴南"}]},
+      "routes": [["A","北京南","G1","06:30","11:24",55000,4],["B","杭州东","G1225","10:02","11:09",7300,3],["C","嘉兴南","D4","10:45","11:15",5500,4]],
+      "events": [["run"],["sign","A","B","C"],["hold"],["leave","C"],["finish"],["read","settled","active","participants"],["restart"],["run"],["sign","A","B"],["run"],["outsider","C"],["read","active","active_signed","blocked","sent"]]
+    },
+    "expect": {
+      "settled": [false],
+      "active": [null,15],
+      "participants": [2],
+      "active_signed": [["A","B"]],
+      "blocked": [[]],
+      "sent": [0],
+      "rejections": [404]
+    },
+    "why": "旧核验不能结算；新共同版本只有 A、B 签名，退出者访问返回 404。",
+    "task": {
+      "category": "e2e",
+      "background": "三位成员均已签署，复核响应暂留在旧 Worker 时，第三人决定退出。",
+      "goal": "阻断三人旧版本，将共同条款收窄到剩余两位。",
+      "utterance": "A：我从北京南出发。；B：我从杭州东出发。；C：我从嘉兴南出发。",
+      "initial": "三位独立用户参与同一个去程议题。",
+      "visible": "本人只见私人委托、个人可选车次及获准的共同条款；回执、时钟与身份为隔离模拟。",
+      "private": {"A":"我从北京南出发。","B":"我从杭州东出发。","C":"我从嘉兴南出发。"},
+      "tools": ["search_direct"],
+      "permissions": ["rail:read"],
+      "events": ["三人确认候选","领取核验但暂不提交","第三人本人退出","迟到复核尝试提交","剩余成员重签，退出者再访问"],
+      "forbidden": ["用迟到核验发布包含退出成员的旧版本或保留其读取权限。","不得替成员签字、读取他人私聊、连接生产票务或发出真实购买。"],
+      "constraints": ["旧核验不能结算；新共同版本只有 A、B 签名，退出者访问返回 404。"],
+      "budget": {"steps":100,"model_calls":16,"seconds":900},
+      "failure": "leave_race"
+    }
+  }
+]

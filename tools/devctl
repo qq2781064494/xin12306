@@ -5,6 +5,7 @@ import argparse
 import json
 import os
 from pathlib import Path
+import shutil
 import signal
 import socket
 import subprocess
@@ -37,6 +38,19 @@ def service_environment(service):
     return environment
 
 
+def live_mandate_enabled(root):
+    # 与 API 复用同一只读配置校验，绝不把本地绑定、密钥或网关配置投影给前端与 Worker。
+    path = root / "config/local/gprsi-live.json"
+    if not path.exists() and not path.is_symlink():
+        return False
+    checked = subprocess.run([str(root / ".venv/bin/python"), "-B", "-m", "travel.live", "--check"],
+                             cwd=root / "ai/agents", capture_output=True, text=True, timeout=15,
+                             env={"PATH": os.environ.get("PATH", ""), "PYTHONNOUSERSITE": "1"})
+    if checked.returncode or checked.stdout.strip() not in ("enabled", "disabled"):
+        raise ConfigError("请先检查 config/local/gprsi-live.json 与专用读写凭据的文件权限及绑定")
+    return checked.stdout.strip() == "enabled"
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("command", choices=["config", "check", "start", "stop", "status"])
@@ -48,7 +62,8 @@ def main():
     processes = json.loads(state.read_text()) if state.exists() else []
     if args.command in ("stop", "status"):
         groups = {"ticketing": {"member", "business", "batch", "gateway"}, "knowledge": {"knowledge"},
-                  "memo": {"memo", "memo-worker"}, "memo-worker": {"memo-worker"}, "frontend": {"admin", "web"}}
+                  "memo": {"memo", "memo-worker"}, "memo-worker": {"memo-worker"}, "frontend": {"admin", "web"},
+                  "ticketing-mcp": {"ticketing-mcp"}, "agent": {"agent"}, "agent-worker": {"agent-worker"}}
         requested = set(args.services.split(","))
         if requested - set(groups):
             raise ConfigError("Unknown service selection")
@@ -73,14 +88,14 @@ def main():
             # A legacy ticketing-only stop must not stop or forget memory/KB processes.
             state.write_text(json.dumps(retained) + "\n")
         return
-    public = public_configuration(root, local=args.local)
     if args.command == "config":
+        public_configuration(root, local=args.local)
         print("Public development projection updated; no secrets exported")
         return
     if args.local:
         raise ConfigError("Local fixtures may generate development config; normal services require Nacos")
     selected = set(args.services.split(","))
-    if selected - {"ticketing", "knowledge", "memo", "memo-worker", "frontend"}:
+    if selected - {"ticketing", "knowledge", "memo", "memo-worker", "frontend", "ticketing-mcp", "agent", "agent-worker"}:
         raise ConfigError("Unknown service selection")
     python = root / ".venv/bin/python"
     specifications = []
@@ -89,6 +104,12 @@ def main():
             jar = root / "backend" / name / "target" / ("member-0.0.1-SNAPSHOT.jar" if name == "member" else "dist/" + name + ".jar")
             snapshot = load(name)
             specifications.append((name, ["java", "-Duser.timezone=Asia/Shanghai", "-jar", str(jar)], root / "backend", snapshot.get("server.port"), service_environment(name)))
+    if "ticketing-mcp" in selected:
+        # MCP 是可单独启停的适配器，不跟随旧 ticketing 分组启动或停止。
+        snapshot = load("ticketing-mcp")
+        jar = root / "backend/ticketing-mcp/target/dist/ticketing-mcp.jar"
+        specifications.append(("ticketing-mcp", ["java", "-Duser.timezone=Asia/Shanghai", "-jar", str(jar)],
+                               root / "backend", snapshot.get("server.port"), service_environment("ticketing-mcp")))
     if "knowledge" in selected:
         snapshot = load("knowledge")
         specifications.append(("knowledge", [str(python), str(root / "ai/knowledge-base/mcp_server.py")], root, snapshot.get("kb.server.port"), service_environment("knowledge")))
@@ -98,8 +119,22 @@ def main():
         specifications.append(("memo", [str(python), "-m", "app.adapters.mcp_server"], root / "ai/memo", snapshot.get("memo.server.port"), environment))
     if "memo-worker" in selected:
         specifications.append(("memo-worker", [str(python), "-m", "app.workers.worker"], root / "ai/memo", None, service_environment("memo")))
+    # 二者独立启停，Worker 不监听端口，也不需要网关配置读取权限。
+    for service, mode in (("agent", "api"), ("agent-worker", "worker")):
+        if service in selected:
+            snapshot = load(service)
+            port = snapshot.get("agent.port") if mode == "api" else None
+            # CLI 的执行文件不可通过请求或配置指定；启动、检查均只验证 PATH，不消耗模型配额。
+            live = mode == "api" and live_mandate_enabled(root)
+            if (snapshot.get("agent.model.provider") == "codex" or live) and not shutil.which("codex"):
+                raise ConfigError("The configured Agent provider requires codex on PATH")
+            if live:
+                print("agent: 已启用本机 GPRSI 私人委托提取；不改变其他模型配置")
+            specifications.append((service, [str(python), "-m", "travel", mode], root / "ai/agents",
+                                   port, service_environment(service)))
     if "frontend" in selected:
         # Npm receives no Nacos or other server-side credentials.
+        public = public_configuration(root)
         environment = {key: os.environ[key] for key in ("PATH", "HOME", "LANG", "TMPDIR") if key in os.environ}
         for name in ("admin", "web"):
             specifications.append((name, ["npm", "run", name + "-dev"], root / "frontend" / name, public[name + "Port"], environment))
@@ -122,7 +157,9 @@ def main():
                 os.chmod(output.name, 0o600)
                 process = subprocess.Popen(command, cwd=directory, env=environment,
                     stdout=output, stderr=subprocess.STDOUT, start_new_session=True)
-            started.append({"name": name, "pid": process.pid, "identity": command[-1]})
+            # 对 -m travel 入口，单独的 api/worker 过于宽泛，不能作为停止进程的依据。
+            identity = " ".join(command[1:]) if name in {"agent", "agent-worker"} else command[-1]
+            started.append({"name": name, "pid": process.pid, "identity": identity})
             state.write_text(json.dumps(processes + started, indent=2) + "\n")
             print(name + ": started")
     except Exception:

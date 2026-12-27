@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Mechanically generate the four Spring bootstrap descriptors from the shared manifest."""
+"""Mechanically generate Spring bootstrap descriptors from the shared manifest."""
 
 import json
 from pathlib import Path
@@ -7,8 +7,9 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 manifest = json.loads((ROOT / "config/nacos/manifest.json").read_text())
-for service in ("gateway", "member", "business", "batch"):
+for service in ("gateway", "member", "business", "batch", "ticketing-mcp"):
     resources = ROOT / "backend" / service / "src/main/resources"
+    resources.mkdir(parents=True, exist_ok=True)
     descriptor = {
         "spring.application.name": service,
         "spring.cloud.nacos.config.enabled": True,

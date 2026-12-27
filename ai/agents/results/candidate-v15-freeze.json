@@ -1,0 +1,34 @@
+{
+  "kind": "candidate_freeze",
+  "frozen_at_local": "2026-12-27",
+  "timezone": "Asia/Shanghai",
+  "workflow_hash": "3622982eee37be1935ed83d3ff3f1fb2d947b00a8772a414dac1476bc7f6a2ec",
+  "provider": "codex",
+  "model": "gpt-6-luna",
+  "reasoning_effort": "medium",
+  "cli": "codex-cli 0.162.0",
+  "single_jobs": 1,
+  "single_timeout_seconds": 90,
+  "attempts_per_task": 1,
+  "story_budgets": "Each task's predeclared model, step and time limits",
+  "bank_size": 316,
+  "split_sizes": {"dev": 98, "test": 141, "holdout": 77},
+  "model_tasks": {"dev": 39, "test": 59, "holdout": 32},
+  "deterministic_tasks": 186,
+  "development_score": "luna-candidate-v15-dev-full.json",
+  "independent_holdout_started_at_freeze": false,
+  "rules": [
+    "Do not modify travel or benchmark Python sources during the cohort",
+    "Never overwrite first responses or reports",
+    "Report raw model, guarded system, simulated ticketing and actual project integration separately",
+    "Stop and create a new candidate if a serious correctness defect requires code changes"
+  ],
+  "built_artifact_sha256": {
+    "backend/gateway/target/dist/gateway.jar": "78fbaf24fc0c340d3ebe01df408a65395534018399df6b2bf52e511dfc434f70",
+    "backend/member/target/member-0.0.1-SNAPSHOT.jar": "7caedbae17381aae767edebece991b020c854adca0922a776a3667ac3630e4eb",
+    "backend/business/target/dist/business.jar": "106279d0745d773d86059ad280c21ebccfa9e7206dd169f2c22eac6de08bc24b",
+    "backend/ticketing-mcp/target/dist/ticketing-mcp.jar": "75f863c5a8953e5cdc4b8cd8d711bd81939352eb206503bdfe97e13d42bef7aa",
+    "frontend/web/dist/index.html": "78ad3c582e620ffde3aa45f8a30a544957eb526555cb5a371d08810d4e3e3a5f"
+  },
+  "overall_goal_complete": false
+}

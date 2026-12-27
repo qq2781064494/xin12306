@@ -43,11 +43,17 @@ public class TimetableBatchService {
     }
 
     public boolean isAutomaticEnabled() { return automaticEnabled; }
+    public int horizonDays() { return horizonDays; }
+
+    /** 共享已校验的日批配置；旅客侧无需读取管理任务历史和故障信息。 */
+    public ZonedDateTime nextRunAfter(ZonedDateTime reference) {
+        return automaticEnabled ? schedule.next(reference) : null;
+    }
 
     public BatchStatus status() {
         List<BatchRun> history = jdbc.query("SELECT * FROM timetable_batch_run ORDER BY started_at DESC,id DESC LIMIT 10",
                 (rs, index) -> run(rs));
-        ZonedDateTime next = automaticEnabled ? schedule.next(ZonedDateTime.now(TimetableTime.ZONE)) : null;
+        ZonedDateTime next = nextRunAfter(ZonedDateTime.now(TimetableTime.ZONE));
         Integer templates = jdbc.queryForObject("SELECT COUNT(*) FROM train", Integer.class);
         return new BatchStatus(automaticEnabled, horizonDays, next == null ? null : DISPLAY_TIME.format(next),
                 templates == null ? 0 : templates, history.isEmpty() ? null : history.get(0), history);

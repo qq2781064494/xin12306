@@ -1,0 +1,18 @@
+{
+  "kind": "archived_model_cohort",
+  "workflow_hash": "784ab57ca03770cb5291d35157f5e164c4d5fde9d8f146df7a94de4241d7d0a0",
+  "model": "gpt-6-luna", "reasoning_effort": "medium", "cli": "codex-cli 0.162.0",
+  "task_bank_size": 318,
+  "splits": {"dev": 100, "test": 141, "holdout": 77},
+  "collected_single_tasks": 115, "collected_stories": 15,
+  "run_layout": "Each collector serial; single and story collectors overlapped; story personal decisions may run concurrently under Harness limits",
+  "attempts_per_task": 1, "single_timeout_seconds": 90,
+  "complete_score": "luna-final-v18-entire.json",
+  "source_archive": "candidate-v18-source.tar.gz",
+  "source_archive_sha256": "3fa051ff9e7ddc2ee94b086018400dc005ee2ab86c0ed92550bbeea080ce9a99",
+  "first_machine_audit": "goal-v18-machine-audit-first.json",
+  "audit_passed": false,
+  "failed_gate": "no_extra_hard_fields",
+  "original_single_failures": ["M016", "M025", "D020", "D038"],
+  "scope": "Complete same-version model run, not fresh independent holdout and not final runtime after currency-duration fix"
+}

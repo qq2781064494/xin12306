@@ -1,0 +1,40 @@
+{
+  "kind": "manual_browser_observations",
+  "at_local": "2026-12-27",
+  "timezone": "Asia/Shanghai",
+  "workflow_hash": "84468cf756846258edd5502e43667edd1729399aa964588e4006305f0f3b58b4",
+  "build": "ea14c0fa7cb8fd6f",
+  "model_calls": 0,
+  "identity": "SIMULATED",
+  "ticketing": "SIMULATED",
+  "application": "Production Agent API, Worker and domain functions; fixtures seed through their API only",
+  "fixture": "tests.ui_negotiation_scenarios",
+  "case_B": {
+    "baseline_version": 2,
+    "baseline_gap_minutes": 30,
+    "incompatible_merged_gap_minutes": 82,
+    "incompatible_merge_published": false,
+    "pending_version": 3,
+    "pending_gap_minutes": 28,
+    "alternate_gap_minutes": 24,
+    "owner_action": "Member B rejected pending version through its browser confirmation",
+    "after_reject": {"active_version": 2, "active_gap_minutes": 30, "pending": null, "confirm_buttons": 0},
+    "private_reason_visible": true,
+    "mobile": {"width": 390, "height": 844, "document_width": 390}
+  },
+  "case_C": {
+    "baseline_version": 1,
+    "baseline_gap_minutes": 19,
+    "beneficiary_solo_wait_minutes": 15,
+    "before_owner_answer": {"pending_plan": null, "companion_request": "PENDING"},
+    "owner_actions": ["Member C accepted companion request", "Each of three members separately confirmed v2", "Member C withdrew its own promise", "Each member separately confirmed repaired v3"],
+    "after_accept": {"active_version": 2, "confirmed": 3, "accepted_companion_conditions": 1},
+    "after_withdraw": {"promise": "WITHDRAWN", "blocked_member": "B", "pending_version": 3, "pending_confirmed": 0, "pending_conditions": 0, "unchanged_members": ["A", "C"]},
+    "after_repair": {"active_version": 3, "confirmed": 3, "blocked": 0, "conditions": 0, "beneficiary_solo_wait_minutes": 15, "booking_operations": 0},
+    "mobile": {"width": 390, "height": 844, "document_width": 390}
+  },
+  "screenshots": "Viewed inline during browser operations; no file generated",
+  "automatic_browser_verdict": false,
+  "cleaned": true,
+  "scope": "Manual UI evidence complements actual CLI stories; does not claim fresh model calls or actual Java ticketing"
+}

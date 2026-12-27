@@ -7,18 +7,20 @@ from xin_config import load
 from xin_config.runtime import bootstrap, nacos_client
 
 results = {}
-for service in ("knowledge", "memo", "gateway", "member", "business", "batch"):
+for service in ("knowledge", "memo", "gateway", "member", "business", "batch", "ticketing-mcp", "agent", "agent-worker"):
     snapshot = load(service)
     results[service + ".read-own"] = snapshot.source == "nacos"
-for service, forbidden in (("knowledge", "MEMO"), ("memo", "KNOWLEDGE")):
+for service, forbidden, data_id in (("knowledge", "MEMO", "credentials.yaml"), ("memo", "KNOWLEDGE", "credentials.yaml"),
+                                    ("agent", "IDENTITY", "member-jwt.yaml"), ("agent-worker", "AGENT-IDENTITY", "assertion.yaml")):
     client = nacos_client(bootstrap(service=service))
     try:
-        client.get_config("credentials.yaml", forbidden, no_snapshot=True)
+        client.get_config(data_id, forbidden, no_snapshot=True)
         results[service + ".deny-other"] = False
     except Exception:
         results[service + ".deny-other"] = True
     try:
-        client.publish_config("permission-probe.yaml", service.upper(), "test: true", config_type="yaml")
+        group = "AGENT" if service == "agent-worker" else service.upper()
+        client.publish_config("permission-probe.yaml", group, "test: true", config_type="yaml")
         results[service + ".deny-write"] = False
     except Exception:
         results[service + ".deny-write"] = True

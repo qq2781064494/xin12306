@@ -7,6 +7,7 @@ Accept: application/json
 
 ###
 
+# 已移除整表删除调试入口；使用合法登录身份时应返回 404，不得修改会员数据。
 POST http://localhost:8000/member/test/test
 Content-Type: application/json
 

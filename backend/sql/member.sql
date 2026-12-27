@@ -2,6 +2,12 @@ drop table if exists `member`;
 create table `member` (
   `id` bigint not null comment 'id',
   `mobile` varchar(11) comment '手机号',
+  -- 与 Member 的自动填充及 MyBatis-Plus 逻辑删除字段保持一致。
+  `create_time` datetime(3) comment '新增时间',
+  `create_user` bigint comment '创建人',
+  `update_time` datetime(3) comment '修改时间',
+  `update_user` bigint comment '修改人',
+  `is_deleted` tinyint not null default 0 comment '逻辑删除',
   primary key (`id`),
   unique key `mobile_unique` (`mobile`)
 ) engine=innodb default charset=utf8mb4 comment='会员表';

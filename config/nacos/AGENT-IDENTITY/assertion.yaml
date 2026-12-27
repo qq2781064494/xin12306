@@ -1,0 +1,2 @@
+# 仅 Gateway 和 Agent API 共享；Worker 不读取断言签名密钥。
+agent.assertion-secret: ''

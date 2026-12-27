@@ -1,0 +1,38 @@
+{
+  "kind": "manual_browser_observations",
+  "at_local": "2026-12-27",
+  "timezone": "Asia/Shanghai",
+  "workflow_hash": "953a48d75b35884fde939ffd23abb437da6079aa348899e8caa1fc919a0449ba",
+  "build": "32eafca34ef49de7",
+  "model": "gpt-6-luna",
+  "reasoning_effort": "medium",
+  "identity": "SIMULATED",
+  "ticketing": "SIMULATED",
+  "base_url": "http://127.0.0.1:18025",
+  "zero_cap": {
+    "new_interpretation_calls": 1,
+    "input_origin": "Previously seen U018, manual UI regression; not a new independent sample",
+    "after_model": {"message": "已填入席别、预算，请核对后保存。", "budget_form_value": "0.00"},
+    "after_owner_save": {"budget_cents": 0, "options": 0, "operations": 0, "status": "BLOCKED", "active_version": 1, "blocked_members": 1, "public_has_budget_field": false},
+    "owner_removed_cap": true,
+    "after_clear": {"budget": null, "revision": 4, "options": 2, "pending_version": 3},
+    "input_operation_notes": "Initial fill/keyboard attempts did not update the controlled value, confirmed API still 0. Native DOM input/change events then saved null; no Vue state injection or database edits"
+  },
+  "final_demo": {
+    "owner_action": "Member A proposed G7 through the visible UI after restoring its original unlimited budget",
+    "active_version": 1,
+    "pending_version": 4,
+    "pending_gap_minutes": 23,
+    "pending_confirmed": 0,
+    "member_A": {"action": "COUNTER", "source": "MODEL", "train": "G7"},
+    "member_B": {"action": "COUNTER", "source": "MODEL", "train": "G1584"},
+    "operations": 0
+  },
+  "mobile": {"viewport_width": 390, "height": 844, "document_width": 390, "all_images_loaded": true},
+  "screenshots": "Viewed inline; no file generated",
+  "automatic_browser_verdict": false,
+  "usage_included_in_formal_cohort": false,
+  "left_running_for_user": true,
+  "owned_previous_demo_18024_stopped": true,
+  "original_demo_sessions_unchanged": [18010, 18011]
+}

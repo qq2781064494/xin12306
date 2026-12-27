@@ -14,6 +14,13 @@ import java.util.List;
 @FeignClient(name = "member", url = "${member.service-url:http://127.0.0.1:8001}",
         configuration = com.wei.xin12306.business.config.MemberFeignConfiguration.class)
 public interface MemberFeign {
+    /** 复用会员接口核回实际姓名与类型，只反序列化受理所需字段，不能信任调用方传入的姓名。 */
+    @com.fasterxml.jackson.annotation.JsonIgnoreProperties(ignoreUnknown = true)
+    record OwnedPassenger(String id, String memberId, String name, String type) { }
+
+    @org.springframework.web.bind.annotation.GetMapping("/member/passenger/query-mine")
+    CommonResp<List<OwnedPassenger>> myPassengers(@org.springframework.web.bind.annotation.RequestHeader("token") String token);
+
     /** Never release stock until the member service has durably closed unissued work. */
     @PostMapping("/member/feign/ticket/close-unissued/{orderId}")
     CommonResp<Boolean> closeUnissued(@org.springframework.web.bind.annotation.PathVariable("orderId") Long orderId);

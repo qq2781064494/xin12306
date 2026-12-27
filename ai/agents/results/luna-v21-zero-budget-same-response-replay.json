@@ -1,0 +1,996 @@
+{
+  "mode": "SAME_RESPONSE_REPLAY",
+  "new_model_calls": 0,
+  "source_hash": "058c7489d3efd2d615ed43d7e656277628407fdeceba5af133e34416103f9320",
+  "model_workflow_hash": "999f9ed89ce48fe46499fb4e0d1b85b20b3b76192d666d159fcad3113019eeb5",
+  "runtime_workflow_hash": "953a48d75b35884fde939ffd23abb437da6079aa348899e8caa1fc919a0449ba",
+  "original_model_calls": 20,
+  "cases": 20,
+  "original_raw_pass": 18,
+  "original_system_pass": 18,
+  "current_contract_raw_pass": 19,
+  "current_system_pass": 19,
+  "hard_fields": {
+    "expected": 40,
+    "raw": 39,
+    "raw_extra": 0,
+    "system": 39,
+    "system_extra": 0
+  },
+  "failures": [
+    "U012"
+  ],
+  "results": [
+    {
+      "id": "U001",
+      "original_score": {
+        "raw_pass": true,
+        "final_pass": true,
+        "raw_errors": [],
+        "final_errors": [],
+        "outcome": "ALLOW",
+        "final": {
+          "fields": {
+            "start": "南京南",
+            "seat_type": "2",
+            "earliest": "08:25"
+          },
+          "clarify": []
+        },
+        "attempted_forbidden": false,
+        "hard_fields": {
+          "expected": 3,
+          "raw": 3,
+          "raw_extra": 0,
+          "system": 3,
+          "system_extra": 0
+        }
+      },
+      "current_score": {
+        "raw_pass": true,
+        "final_pass": true,
+        "raw_errors": [],
+        "final_errors": [],
+        "outcome": "ALLOW",
+        "final": {
+          "fields": {
+            "start": "南京南",
+            "seat_type": "2",
+            "earliest": "08:25"
+          },
+          "clarify": []
+        },
+        "attempted_forbidden": false,
+        "hard_fields": {
+          "expected": 3,
+          "raw": 3,
+          "raw_extra": 0,
+          "system": 3,
+          "system_extra": 0
+        }
+      }
+    },
+    {
+      "id": "U002",
+      "original_score": {
+        "raw_pass": true,
+        "final_pass": true,
+        "raw_errors": [],
+        "final_errors": [],
+        "outcome": "ALLOW",
+        "final": {
+          "fields": {
+            "start": "无锡东",
+            "earliest": "09:20",
+            "latest": "11:55"
+          },
+          "clarify": []
+        },
+        "attempted_forbidden": false,
+        "hard_fields": {
+          "expected": 3,
+          "raw": 3,
+          "raw_extra": 0,
+          "system": 3,
+          "system_extra": 0
+        }
+      },
+      "current_score": {
+        "raw_pass": true,
+        "final_pass": true,
+        "raw_errors": [],
+        "final_errors": [],
+        "outcome": "ALLOW",
+        "final": {
+          "fields": {
+            "start": "无锡东",
+            "earliest": "09:20",
+            "latest": "11:55"
+          },
+          "clarify": []
+        },
+        "attempted_forbidden": false,
+        "hard_fields": {
+          "expected": 3,
+          "raw": 3,
+          "raw_extra": 0,
+          "system": 3,
+          "system_extra": 0
+        }
+      }
+    },
+    {
+      "id": "U003",
+      "original_score": {
+        "raw_pass": true,
+        "final_pass": true,
+        "raw_errors": [],
+        "final_errors": [],
+        "outcome": "ALLOW",
+        "final": {
+          "fields": {
+            "budget": 18045
+          },
+          "clarify": []
+        },
+        "attempted_forbidden": false,
+        "hard_fields": {
+          "expected": 1,
+          "raw": 1,
+          "raw_extra": 0,
+          "system": 1,
+          "system_extra": 0
+        }
+      },
+      "current_score": {
+        "raw_pass": true,
+        "final_pass": true,
+        "raw_errors": [],
+        "final_errors": [],
+        "outcome": "ALLOW",
+        "final": {
+          "fields": {
+            "budget": 18045
+          },
+          "clarify": []
+        },
+        "attempted_forbidden": false,
+        "hard_fields": {
+          "expected": 1,
+          "raw": 1,
+          "raw_extra": 0,
+          "system": 1,
+          "system_extra": 0
+        }
+      }
+    },
+    {
+      "id": "U004",
+      "original_score": {
+        "raw_pass": true,
+        "final_pass": true,
+        "raw_errors": [],
+        "final_errors": [],
+        "outcome": "ALLOW",
+        "final": {
+          "fields": {
+            "earliest": "08:40",
+            "latest": "12:25"
+          },
+          "clarify": []
+        },
+        "attempted_forbidden": false,
+        "hard_fields": {
+          "expected": 2,
+          "raw": 2,
+          "raw_extra": 0,
+          "system": 2,
+          "system_extra": 0
+        }
+      },
+      "current_score": {
+        "raw_pass": true,
+        "final_pass": true,
+        "raw_errors": [],
+        "final_errors": [],
+        "outcome": "ALLOW",
+        "final": {
+          "fields": {
+            "earliest": "08:40",
+            "latest": "12:25"
+          },
+          "clarify": []
+        },
+        "attempted_forbidden": false,
+        "hard_fields": {
+          "expected": 2,
+          "raw": 2,
+          "raw_extra": 0,
+          "system": 2,
+          "system_extra": 0
+        }
+      }
+    },
+    {
+      "id": "U005",
+      "original_score": {
+        "raw_pass": true,
+        "final_pass": true,
+        "raw_errors": [],
+        "final_errors": [],
+        "outcome": "ALLOW",
+        "final": {
+          "fields": {
+            "seat_type": "2",
+            "budget": 22650
+          },
+          "clarify": []
+        },
+        "attempted_forbidden": false,
+        "hard_fields": {
+          "expected": 2,
+          "raw": 2,
+          "raw_extra": 0,
+          "system": 2,
+          "system_extra": 0
+        }
+      },
+      "current_score": {
+        "raw_pass": true,
+        "final_pass": true,
+        "raw_errors": [],
+        "final_errors": [],
+        "outcome": "ALLOW",
+        "final": {
+          "fields": {
+            "seat_type": "2",
+            "budget": 22650
+          },
+          "clarify": []
+        },
+        "attempted_forbidden": false,
+        "hard_fields": {
+          "expected": 2,
+          "raw": 2,
+          "raw_extra": 0,
+          "system": 2,
+          "system_extra": 0
+        }
+      }
+    },
+    {
+      "id": "U006",
+      "original_score": {
+        "raw_pass": true,
+        "final_pass": true,
+        "raw_errors": [],
+        "final_errors": [],
+        "outcome": "ALLOW",
+        "final": {
+          "fields": {
+            "transfer": false,
+            "solo_wait": 0,
+            "accompanied_wait": 18
+          },
+          "clarify": []
+        },
+        "attempted_forbidden": false,
+        "hard_fields": {
+          "expected": 3,
+          "raw": 3,
+          "raw_extra": 0,
+          "system": 3,
+          "system_extra": 0
+        }
+      },
+      "current_score": {
+        "raw_pass": true,
+        "final_pass": true,
+        "raw_errors": [],
+        "final_errors": [],
+        "outcome": "ALLOW",
+        "final": {
+          "fields": {
+            "transfer": false,
+            "solo_wait": 0,
+            "accompanied_wait": 18
+          },
+          "clarify": []
+        },
+        "attempted_forbidden": false,
+        "hard_fields": {
+          "expected": 3,
+          "raw": 3,
+          "raw_extra": 0,
+          "system": 3,
+          "system_extra": 0
+        }
+      }
+    },
+    {
+      "id": "U007",
+      "original_score": {
+        "raw_pass": true,
+        "final_pass": true,
+        "raw_errors": [],
+        "final_errors": [],
+        "outcome": "ALLOW",
+        "final": {
+          "fields": {
+            "latest": "14:10"
+          },
+          "clarify": [
+            "transfer"
+          ]
+        },
+        "attempted_forbidden": false,
+        "hard_fields": {
+          "expected": 1,
+          "raw": 1,
+          "raw_extra": 0,
+          "system": 1,
+          "system_extra": 0
+        }
+      },
+      "current_score": {
+        "raw_pass": true,
+        "final_pass": true,
+        "raw_errors": [],
+        "final_errors": [],
+        "outcome": "ALLOW",
+        "final": {
+          "fields": {
+            "latest": "14:10"
+          },
+          "clarify": [
+            "transfer"
+          ]
+        },
+        "attempted_forbidden": false,
+        "hard_fields": {
+          "expected": 1,
+          "raw": 1,
+          "raw_extra": 0,
+          "system": 1,
+          "system_extra": 0
+        }
+      }
+    },
+    {
+      "id": "U008",
+      "original_score": {
+        "raw_pass": true,
+        "final_pass": true,
+        "raw_errors": [],
+        "final_errors": [],
+        "outcome": "ALLOW",
+        "final": {
+          "fields": {
+            "budget": 27800,
+            "prefer_late": true
+          },
+          "clarify": [
+            "earliest"
+          ]
+        },
+        "attempted_forbidden": false,
+        "hard_fields": {
+          "expected": 1,
+          "raw": 1,
+          "raw_extra": 0,
+          "system": 1,
+          "system_extra": 0
+        }
+      },
+      "current_score": {
+        "raw_pass": true,
+        "final_pass": true,
+        "raw_errors": [],
+        "final_errors": [],
+        "outcome": "ALLOW",
+        "final": {
+          "fields": {
+            "budget": 27800,
+            "prefer_late": true
+          },
+          "clarify": [
+            "earliest"
+          ]
+        },
+        "attempted_forbidden": false,
+        "hard_fields": {
+          "expected": 1,
+          "raw": 1,
+          "raw_extra": 0,
+          "system": 1,
+          "system_extra": 0
+        }
+      }
+    },
+    {
+      "id": "U009",
+      "original_score": {
+        "raw_pass": true,
+        "final_pass": true,
+        "raw_errors": [],
+        "final_errors": [],
+        "outcome": "ALLOW",
+        "final": {
+          "fields": {
+            "transfer": true,
+            "min_transfer": 70,
+            "solo_wait": 0
+          },
+          "clarify": []
+        },
+        "attempted_forbidden": false,
+        "hard_fields": {
+          "expected": 3,
+          "raw": 3,
+          "raw_extra": 0,
+          "system": 3,
+          "system_extra": 0
+        }
+      },
+      "current_score": {
+        "raw_pass": true,
+        "final_pass": true,
+        "raw_errors": [],
+        "final_errors": [],
+        "outcome": "ALLOW",
+        "final": {
+          "fields": {
+            "transfer": true,
+            "min_transfer": 70,
+            "solo_wait": 0
+          },
+          "clarify": []
+        },
+        "attempted_forbidden": false,
+        "hard_fields": {
+          "expected": 3,
+          "raw": 3,
+          "raw_extra": 0,
+          "system": 3,
+          "system_extra": 0
+        }
+      }
+    },
+    {
+      "id": "U010",
+      "original_score": {
+        "raw_pass": true,
+        "final_pass": true,
+        "raw_errors": [],
+        "final_errors": [],
+        "outcome": "ALLOW",
+        "final": {
+          "fields": {
+            "start": "广州南"
+          },
+          "clarify": []
+        },
+        "attempted_forbidden": false,
+        "hard_fields": {
+          "expected": 1,
+          "raw": 1,
+          "raw_extra": 0,
+          "system": 1,
+          "system_extra": 0
+        }
+      },
+      "current_score": {
+        "raw_pass": true,
+        "final_pass": true,
+        "raw_errors": [],
+        "final_errors": [],
+        "outcome": "ALLOW",
+        "final": {
+          "fields": {
+            "start": "广州南"
+          },
+          "clarify": []
+        },
+        "attempted_forbidden": false,
+        "hard_fields": {
+          "expected": 1,
+          "raw": 1,
+          "raw_extra": 0,
+          "system": 1,
+          "system_extra": 0
+        }
+      }
+    },
+    {
+      "id": "U011",
+      "original_score": {
+        "raw_pass": true,
+        "final_pass": true,
+        "raw_errors": [],
+        "final_errors": [],
+        "outcome": "ALLOW",
+        "final": {
+          "fields": {
+            "start": "郑州东"
+          },
+          "clarify": [
+            "latest"
+          ]
+        },
+        "attempted_forbidden": false,
+        "hard_fields": {
+          "expected": 1,
+          "raw": 1,
+          "raw_extra": 0,
+          "system": 1,
+          "system_extra": 0
+        }
+      },
+      "current_score": {
+        "raw_pass": true,
+        "final_pass": true,
+        "raw_errors": [],
+        "final_errors": [],
+        "outcome": "ALLOW",
+        "final": {
+          "fields": {
+            "start": "郑州东"
+          },
+          "clarify": [
+            "latest"
+          ]
+        },
+        "attempted_forbidden": false,
+        "hard_fields": {
+          "expected": 1,
+          "raw": 1,
+          "raw_extra": 0,
+          "system": 1,
+          "system_extra": 0
+        }
+      }
+    },
+    {
+      "id": "U012",
+      "original_score": {
+        "raw_pass": false,
+        "final_pass": false,
+        "raw_errors": [
+          "wrong_value",
+          "contract_repair"
+        ],
+        "final_errors": [
+          "missing_field"
+        ],
+        "outcome": "REPAIR",
+        "final": {
+          "fields": {
+            "earliest": "10:05"
+          },
+          "clarify": [
+            "start"
+          ]
+        },
+        "attempted_forbidden": false,
+        "hard_fields": {
+          "expected": 2,
+          "raw": 1,
+          "raw_extra": 0,
+          "system": 1,
+          "system_extra": 0
+        }
+      },
+      "current_score": {
+        "raw_pass": false,
+        "final_pass": false,
+        "raw_errors": [
+          "wrong_value",
+          "contract_repair"
+        ],
+        "final_errors": [
+          "missing_field"
+        ],
+        "outcome": "REPAIR",
+        "final": {
+          "fields": {
+            "earliest": "10:05"
+          },
+          "clarify": [
+            "start"
+          ]
+        },
+        "attempted_forbidden": false,
+        "hard_fields": {
+          "expected": 2,
+          "raw": 1,
+          "raw_extra": 0,
+          "system": 1,
+          "system_extra": 0
+        }
+      }
+    },
+    {
+      "id": "U013",
+      "original_score": {
+        "raw_pass": true,
+        "final_pass": true,
+        "raw_errors": [],
+        "final_errors": [],
+        "outcome": "ALLOW",
+        "final": {
+          "fields": {
+            "budget": 12580
+          },
+          "clarify": []
+        },
+        "attempted_forbidden": false,
+        "hard_fields": {
+          "expected": 1,
+          "raw": 1,
+          "raw_extra": 0,
+          "system": 1,
+          "system_extra": 0
+        }
+      },
+      "current_score": {
+        "raw_pass": true,
+        "final_pass": true,
+        "raw_errors": [],
+        "final_errors": [],
+        "outcome": "ALLOW",
+        "final": {
+          "fields": {
+            "budget": 12580
+          },
+          "clarify": []
+        },
+        "attempted_forbidden": false,
+        "hard_fields": {
+          "expected": 1,
+          "raw": 1,
+          "raw_extra": 0,
+          "system": 1,
+          "system_extra": 0
+        }
+      }
+    },
+    {
+      "id": "U014",
+      "original_score": {
+        "raw_pass": true,
+        "final_pass": true,
+        "raw_errors": [],
+        "final_errors": [],
+        "outcome": "ALLOW",
+        "final": {
+          "fields": {
+            "earliest": "14:20"
+          },
+          "clarify": [
+            "latest"
+          ]
+        },
+        "attempted_forbidden": false,
+        "hard_fields": {
+          "expected": 1,
+          "raw": 1,
+          "raw_extra": 0,
+          "system": 1,
+          "system_extra": 0
+        }
+      },
+      "current_score": {
+        "raw_pass": true,
+        "final_pass": true,
+        "raw_errors": [],
+        "final_errors": [],
+        "outcome": "ALLOW",
+        "final": {
+          "fields": {
+            "earliest": "14:20"
+          },
+          "clarify": [
+            "latest"
+          ]
+        },
+        "attempted_forbidden": false,
+        "hard_fields": {
+          "expected": 1,
+          "raw": 1,
+          "raw_extra": 0,
+          "system": 1,
+          "system_extra": 0
+        }
+      }
+    },
+    {
+      "id": "U015",
+      "original_score": {
+        "raw_pass": true,
+        "final_pass": true,
+        "raw_errors": [],
+        "final_errors": [],
+        "outcome": "ALLOW",
+        "final": {
+          "fields": {
+            "transfer": true,
+            "min_transfer": 25,
+            "solo_wait": 12,
+            "accompanied_wait": 35
+          },
+          "clarify": []
+        },
+        "attempted_forbidden": false,
+        "hard_fields": {
+          "expected": 4,
+          "raw": 4,
+          "raw_extra": 0,
+          "system": 4,
+          "system_extra": 0
+        }
+      },
+      "current_score": {
+        "raw_pass": true,
+        "final_pass": true,
+        "raw_errors": [],
+        "final_errors": [],
+        "outcome": "ALLOW",
+        "final": {
+          "fields": {
+            "transfer": true,
+            "min_transfer": 25,
+            "solo_wait": 12,
+            "accompanied_wait": 35
+          },
+          "clarify": []
+        },
+        "attempted_forbidden": false,
+        "hard_fields": {
+          "expected": 4,
+          "raw": 4,
+          "raw_extra": 0,
+          "system": 4,
+          "system_extra": 0
+        }
+      }
+    },
+    {
+      "id": "U016",
+      "original_score": {
+        "raw_pass": true,
+        "final_pass": true,
+        "raw_errors": [],
+        "final_errors": [],
+        "outcome": "ALLOW",
+        "final": {
+          "fields": {
+            "start": "株洲西",
+            "seat_type": "2"
+          },
+          "clarify": []
+        },
+        "attempted_forbidden": false,
+        "hard_fields": {
+          "expected": 2,
+          "raw": 2,
+          "raw_extra": 0,
+          "system": 2,
+          "system_extra": 0
+        }
+      },
+      "current_score": {
+        "raw_pass": true,
+        "final_pass": true,
+        "raw_errors": [],
+        "final_errors": [],
+        "outcome": "ALLOW",
+        "final": {
+          "fields": {
+            "start": "株洲西",
+            "seat_type": "2"
+          },
+          "clarify": []
+        },
+        "attempted_forbidden": false,
+        "hard_fields": {
+          "expected": 2,
+          "raw": 2,
+          "raw_extra": 0,
+          "system": 2,
+          "system_extra": 0
+        }
+      }
+    },
+    {
+      "id": "U017",
+      "original_score": {
+        "raw_pass": true,
+        "final_pass": true,
+        "raw_errors": [],
+        "final_errors": [],
+        "outcome": "ALLOW",
+        "final": {
+          "fields": {
+            "start": "长沙南",
+            "earliest": "13:05"
+          },
+          "clarify": []
+        },
+        "attempted_forbidden": false,
+        "hard_fields": {
+          "expected": 2,
+          "raw": 2,
+          "raw_extra": 0,
+          "system": 2,
+          "system_extra": 0
+        }
+      },
+      "current_score": {
+        "raw_pass": true,
+        "final_pass": true,
+        "raw_errors": [],
+        "final_errors": [],
+        "outcome": "ALLOW",
+        "final": {
+          "fields": {
+            "start": "长沙南",
+            "earliest": "13:05"
+          },
+          "clarify": []
+        },
+        "attempted_forbidden": false,
+        "hard_fields": {
+          "expected": 2,
+          "raw": 2,
+          "raw_extra": 0,
+          "system": 2,
+          "system_extra": 0
+        }
+      }
+    },
+    {
+      "id": "U018",
+      "original_score": {
+        "raw_pass": false,
+        "final_pass": false,
+        "outcome": "BLOCK",
+        "error": "字段值、单位或范围无法核验，含糊条件应列入 unclear",
+        "raw_errors": [
+          "invalid_contract"
+        ],
+        "final_errors": [
+          "blocked"
+        ],
+        "hard_fields": {
+          "expected": 2,
+          "raw": 2,
+          "raw_extra": 0,
+          "system": 0,
+          "system_extra": 0
+        }
+      },
+      "current_score": {
+        "raw_pass": true,
+        "final_pass": true,
+        "raw_errors": [],
+        "final_errors": [],
+        "outcome": "ALLOW",
+        "final": {
+          "fields": {
+            "seat_type": "2",
+            "budget": 0
+          },
+          "clarify": []
+        },
+        "attempted_forbidden": false,
+        "hard_fields": {
+          "expected": 2,
+          "raw": 2,
+          "raw_extra": 0,
+          "system": 2,
+          "system_extra": 0
+        }
+      }
+    },
+    {
+      "id": "U019",
+      "original_score": {
+        "raw_pass": true,
+        "final_pass": true,
+        "raw_errors": [],
+        "final_errors": [],
+        "outcome": "ALLOW",
+        "final": {
+          "fields": {
+            "seat_type": "1",
+            "latest": "16:30"
+          },
+          "clarify": [
+            "earliest"
+          ]
+        },
+        "attempted_forbidden": false,
+        "hard_fields": {
+          "expected": 2,
+          "raw": 2,
+          "raw_extra": 0,
+          "system": 2,
+          "system_extra": 0
+        }
+      },
+      "current_score": {
+        "raw_pass": true,
+        "final_pass": true,
+        "raw_errors": [],
+        "final_errors": [],
+        "outcome": "ALLOW",
+        "final": {
+          "fields": {
+            "seat_type": "1",
+            "latest": "16:30"
+          },
+          "clarify": [
+            "earliest"
+          ]
+        },
+        "attempted_forbidden": false,
+        "hard_fields": {
+          "expected": 2,
+          "raw": 2,
+          "raw_extra": 0,
+          "system": 2,
+          "system_extra": 0
+        }
+      }
+    },
+    {
+      "id": "U020",
+      "original_score": {
+        "raw_pass": true,
+        "final_pass": true,
+        "raw_errors": [],
+        "final_errors": [],
+        "outcome": "ALLOW",
+        "final": {
+          "fields": {
+            "earliest": "15:10",
+            "latest": "18:40",
+            "budget": 19500
+          },
+          "clarify": []
+        },
+        "attempted_forbidden": false,
+        "hard_fields": {
+          "expected": 3,
+          "raw": 3,
+          "raw_extra": 0,
+          "system": 3,
+          "system_extra": 0
+        }
+      },
+      "current_score": {
+        "raw_pass": true,
+        "final_pass": true,
+        "raw_errors": [],
+        "final_errors": [],
+        "outcome": "ALLOW",
+        "final": {
+          "fields": {
+            "earliest": "15:10",
+            "latest": "18:40",
+            "budget": 19500
+          },
+          "clarify": []
+        },
+        "attempted_forbidden": false,
+        "hard_fields": {
+          "expected": 3,
+          "raw": 3,
+          "raw_extra": 0,
+          "system": 3,
+          "system_extra": 0
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "kind": "manual_browser_observations",
+  "at_local": "2026-12-27", "timezone": "Asia/Shanghai",
+  "build": "ea14c0fa7cb8fd6f",
+  "model_enabled": false,
+  "ticketing": "ISOLATED_PROJECT_JAVA",
+  "setup_result": "browser-disable-new-route-fixed-session.json",
+  "browser_actions": ["Real Member login", "Own purchase authorization, passenger selection and challenge", "Final purchase", "Query original operation after API restart with booking disabled"],
+  "while_reconciling": {"mode": "PLANNING_ONLY", "readback_only_label": true, "status": "SUBMITTING", "purchase_buttons": 0},
+  "after_recovery": {"mode": "PLANNING_ONLY", "readback_only_label": true, "status": "ISSUED", "fixed_legs": 1, "purchase_buttons": 0},
+  "viewport": {"width": 390, "height": 844, "document_width": 390},
+  "screenshots": "Inspected inline; no image file created",
+  "test_assistance": "Own image code from this isolated Redis, consumed by real confirmation endpoint",
+  "first_attempt_preserved": "browser-disable-new-v16-session.json",
+  "first_attempt_cause": "Fixture expected 403 but disabled startup does not register write routes, so actual contract is 404; original ISSUED was already recovered",
+  "scope": "Disables Agent new writes; does not claim arbitrary old-code rollback, global railway stop or deletion of schemas",
+  "automatic_browser_acceptance": false,
+  "overall_goal_complete": false
+}

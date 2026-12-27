@@ -1,10 +1,12 @@
 # Java 票务工程
 
-当前配置和启动已统一到 [Nacos 配置入口](../config/README.md) 与 [Java 接入说明](docs/Nacos配置接入.md)。`.env.local` 仅保留为本机一次迁移备份；旧的逐终端导出和随机密钥启动方式不再生效。使用根目录 `.venv/bin/python tools/devctl start --services ticketing` 启动，数据库初始化仍需单独执行。
+当前配置和启动已统一到 [Nacos 配置入口](../config/README.md) 与 [Java 接入说明](../docs/模块文档/配置与记忆/Nacos配置接入.md)。`.env.local` 仅保留为本机一次迁移备份；旧的逐终端导出和随机密钥启动方式不再生效。使用根目录 `.venv/bin/python tools/devctl start --services ticketing` 启动，数据库初始化仍需单独执行。
 
 基于 Spring Boot 3、Spring Cloud Alibaba 和 MyBatis 的 Java 多模块工程。本文命令均以 `backend/` 为工作目录；从仓库根目录先执行 `cd backend`。
 
-当前项目使用 `com.wei.xin12306` 包名。[本地参考项目](../references/README.md) 使用 `com.jiawa.train` 包名，仅用于对照。两套 Vue 前端位于 [frontend/](../frontend/README.md)，知识库与未来 Agent 位于 [ai/](../ai/README.md)。
+当前项目使用 `com.wei.xin12306` 包名。[本地参考项目](../references/README.md) 使用 `com.jiawa.train` 包名，仅用于对照。两套 Vue 前端位于 [frontend/](../frontend/README.md)，知识库、Memo 和同行 Agent 位于 [ai/](../ai/README.md)。
+
+独立 Agent 票务入口位于 `ticketing-mcp/`，19 个工具根据开关和委托范围按需开放，默认不开新购写入。见 [MCP 接入与测试](../docs/模块文档/票务MCP/12306票务MCP接入与测试.md)、[订单与挑战](../docs/模块文档/票务MCP/同行购票意图与原单核验.md) 和 [隔离联调](../docs/模块文档/票务MCP/同行票务隔离联调与验收.md)。
 
 ## 本地依赖
 
@@ -59,7 +61,7 @@ curl 'http://localhost:8000/business/admin/daily-train/gen-daily/2026-11-08'
 
 已提供3,423条真实车站和500趟真实车次的完整时刻样本，其中16趟跨夜。
 按固定模板每天重复生成，车厢、库存和票价由项目模拟。
-迁移、导入、启动和跨天日期约定见 [固定运行图接入说明](docs/固定运行图接入说明.md)。
+迁移、导入、启动和跨天日期约定见 [固定运行图接入说明](../docs/模块文档/票务后端/固定运行图接入说明.md)。
 
 已有本机数据库先执行增量迁移与导入，不要重新运行完整建表脚本：
 
@@ -106,11 +108,11 @@ cd ../web && npm ci && npm run build-web-prod
 
 管理端开发模式执行 `npm run admin-dev`，用户端执行 `npm run web-dev`。生产环境接口地址已配置为 `http://localhost:8000`。
 
-管理端开发配置默认指向本机启动脚本使用的 `8008`。若按上述逐服务命令启动 Gateway 并保留默认 `8000`，启动管理端时用 `VUE_APP_SERVER=http://localhost:8000 npm run admin-dev` 覆盖。任务页 404、无限加载及 Batch 漏启动的修复与验证见[任务管理故障记录](docs/任务管理故障修复.md)。
+管理端开发配置默认指向本机启动脚本使用的 `8008`。若按上述逐服务命令启动 Gateway 并保留默认 `8000`，启动管理端时用 `VUE_APP_SERVER=http://localhost:8000 npm run admin-dev` 覆盖。任务页 404、无限加载及 Batch 漏启动的修复与验证见[任务管理故障记录](../docs/模块文档/票务后端/任务管理故障修复.md)。
 
 ## 配套目录
 
-- `docs/`：Java 项目架构与技术说明。
+- 根目录 [票务后端文档](../docs/模块文档/README.md#票务后端)和[票务 MCP 文档](../docs/模块文档/README.md#票务-mcp)：架构、接入、接口和联调验收。高并发演进见[第二卷](../docs/02-高并发购票系统复盘/README.md)。
 - `sql/`：数据库初始化与迁移。
 - `http/`：IntelliJ IDEA HTTP Client 验证请求。
 - `load-tests/`：压测工具与可靠性验证配置，见 [执行说明](load-tests/README.md)；历史批次和报告见 [结果目录](load-tests/results/README.md)。
@@ -127,6 +129,6 @@ IntelliJ IDEA 的 Maven 工程入口为本目录的 `pom.xml`。代码生成器�
 
 ## HTTP 验证
 
-中转查询的接口、增量迁移、模拟数据和验证步骤见 [CSA 中转查询](docs/CSA中转查询.md)。
+中转查询的接口、增量迁移、模拟数据和验证步骤见 [CSA 中转查询](../docs/模块文档/票务后端/CSA中转查询.md)。
 
 关键接口样例位于 [http/local-smoke.http](http/local-smoke.http)。可以使用 IntelliJ IDEA HTTP Client 执行；先登录获取 token，再替换文件中的变量。

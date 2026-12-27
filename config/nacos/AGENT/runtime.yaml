@@ -1,0 +1,20 @@
+# Agent 只用自己的任务库；不读取会员、库存、Memo 或 KB 的数据库凭据。
+agent.port: ${services.agent.port}
+agent.database.host: ${infra.mysql.host}
+agent.database.port: ${infra.mysql.port}
+agent.database.name: xin12306_agent
+agent.database.user: xin12306_agent
+agent.ticketing-url: ${services.ticketing-mcp.url}/mcp
+# 两个服务的主体绑定未启用时，空地址明确禁用；不转发票务凭据。
+agent.memo-url: ''
+agent.kb-url: ''
+agent.poll-seconds: 5
+agent.lease-seconds: 60
+agent.timeout-seconds: 12
+agent.max-rounds: 3
+agent.planning-enabled: true
+agent.booking-enabled: false
+# API 和 Worker 共用一个选择。codex 通过 PATH 调用固定 CLI，名称留空沿用 CLI 默认值。
+agent.model.provider: 'off'
+agent.model.name: ''
+agent.model.timeout-seconds: 60

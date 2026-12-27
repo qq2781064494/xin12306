@@ -21,6 +21,10 @@ const routes = [{
       path: 'ticket',
       component: () => import('../views/main/ticket.vue'),
     }, {
+      // 同行页沿用会员登录校验，邀请与私人委托只交给 Agent API。
+      path: 'trips',
+      component: () => import('../views/main/trips.vue')
+    }, {
       path: 'order',
       component: () => import('../views/main/order.vue'),
     }, {
@@ -45,20 +49,11 @@ const router = createRouter({
 
 // 路由登录拦截
 router.beforeEach((to, from, next) => {
-  // 要不要对meta.loginRequire属性做监控拦截
-  if (to.matched.some(function (item) {
-    console.log(item, "是否需要登录校验：", item.meta.loginRequire || false);
-    return item.meta.loginRequire
-  })) {
-    const _member = store.state.member;
-    console.log("页面登录校验开始：", _member);
-    if (!_member.token) {
-      console.log("用户未登录或登录超时！");
-      notification.error({ description: "未登录或登录超时" });
-      next('/login');
-    } else {
-      next();
-    }
+  // 不把含 token 的会员对象写到控制台。
+  if (to.matched.some(item => item.meta.loginRequire) && !store.state.member.token) {
+    notification.error({ description: "未登录或登录超时" });
+    // 从同行链接进入时，登录成功只回到固定的站内页面，不接受任意跳转地址。
+    next(to.path === '/trips' ? {path: '/login', query: {from: 'trips'}} : '/login');
   } else {
     next();
   }

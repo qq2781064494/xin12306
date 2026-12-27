@@ -13,6 +13,16 @@ spring.cloud.gateway.routes:
   - id: knowledge
     uri: ${services.knowledge.url}
     predicates: [Path=/kb-api/**]
+  # 仅对 API 转发签名断言；原始会员令牌只用于 POST 换取本人票务委托。
+  - id: agent-api
+    uri: ${services.agent.url}
+    predicates: [Path=/agent-api/**]
+  - id: ticketing-auth
+    uri: ${services.ticketing-mcp.url}
+    predicates: [Path=/ticketing-auth/delegations, Method=POST]
+    filters:
+      - SetPath=/auth/delegations
+      - DedupeResponseHeader=Access-Control-Allow-Origin Access-Control-Allow-Credentials
 spring.cloud.gateway.globalcors.cors-configurations:
   '[/**]':
     allowedOriginPatterns: [http://localhost:9000, http://localhost:9001, http://127.0.0.1:9000, http://127.0.0.1:9001]

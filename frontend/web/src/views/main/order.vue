@@ -160,6 +160,7 @@ import {defineComponent, ref, onMounted, onBeforeUnmount, watch, computed} from 
 import axios from "axios";
 import {notification} from "ant-design-vue";
 import {boardingDate, arrivalDate} from "@/utils/railway-time.mjs";
+import {captchaBlob, captchaPath} from "@/utils/ticket-captcha.mjs";
 import {publicConfig} from '../../../../runtime-config';
 
 export default defineComponent({
@@ -489,17 +490,15 @@ export default defineComponent({
     const loadImageCode = async () => {
       const challenge = Tool.uuid(8);
       imageCodeToken.value = challenge;
-      const path = '/business/kaptcha/image-code/' + challenge;
       if (!queuedAdmissionEnabled) {
-        imageCodeSrc.value = publicConfig.apiBase.replace(/\/$/, '') + path;
+        imageCodeSrc.value = publicConfig.apiBase.replace(/\/$/, '') + captchaPath(challenge);
         return;
       }
-      // Axios adds the member token. An image element cannot supply that request header.
       if (imageCodeSrc.value) URL.revokeObjectURL(imageCodeSrc.value);
       imageCodeSrc.value = undefined;
       imageCode.value = '';
       try {
-        const {data} = await axios.get(path, {responseType: 'blob'});
+        const data = await captchaBlob(challenge);
         if (!disposed && imageCodeToken.value === challenge) imageCodeSrc.value = URL.createObjectURL(data);
       } catch (error) {
         if (!disposed) notification.error({description: '验证码加载失败'});

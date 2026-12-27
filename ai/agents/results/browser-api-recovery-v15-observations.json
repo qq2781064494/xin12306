@@ -1,0 +1,33 @@
+{
+  "kind": "manual_browser_observations",
+  "at_local": "2026-12-27",
+  "timezone": "Asia/Shanghai",
+  "build": "62eb7b0cab5dbb39",
+  "workflow_hash": "3622982eee37be1935ed83d3ff3f1fb2d947b00a8772a414dac1476bc7f6a2ec",
+  "model_enabled": false,
+  "ticketing": "ISOLATED_PROJECT_JAVA",
+  "setup": "Real API seed of two members' confirmed plan; browser did its own purchase authorization, passenger selection, image challenge and final purchase",
+  "setup_result": "browser-api-recovery-v15-session.json",
+  "fault": "Real SIGKILL of owned API after actual ticketing submit succeeded, with reply held; same DB, address, keys and configuration restored",
+  "observation_window": "Owned Worker intentionally stopped until 60 seconds after API restart; no business states edited",
+  "before_recovery": {
+    "uncertain_submit_notice_visible": true,
+    "persisted_submitting_status_visible": true,
+    "buy_or_resume_purchase_buttons": 0,
+    "only_original_status_query_available": true,
+    "dialog_closed": true
+  },
+  "after_recovery": {
+    "original_operation_status": "ISSUED",
+    "private_operation_count": 1,
+    "fixed_legs": 1,
+    "buy_first_leg_button": false,
+    "my_tickets_count": 1,
+    "seat": "01A"
+  },
+  "viewport": {"width": 390, "height": 844, "document_width": 390},
+  "screenshots": "Uncertain/submitting and issued views inspected inline; no image file created",
+  "display_issue": "After clicking reconcile the request-queued notice remained visible next to authoritative ISSUED; fix tracked in subsequent UI run",
+  "automatic_browser_acceptance": false,
+  "overall_goal_complete": false
+}

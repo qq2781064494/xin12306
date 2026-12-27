@@ -1,0 +1,761 @@
+[
+  {
+    "id": "D001", "split": "dev", "skill": "departure_preference", "owner": "MODEL", "risk": "normal", "pair": "departure-order",
+    "input": {
+      "destination": "广州南", "date": "2031-04-13", "latest": "12:00", "max_gap": 20, "same_train": false,
+      "own_request": null, "current": null,
+      "peers": [{"peer":"P1","proposal":null,"current":null}],
+      "promises": [],
+      "personal": {"prefer_late":true,"solo_wait":15,"accompanied_wait":25,"min_transfer":25},
+      "options": {
+        "T1": [{"train":"D7552","run_date":"2031-04-13","start":"深圳北","end":"广州南","departure":"2031-04-13T08:12:00+08:00","arrival":"2031-04-13T09:06:00+08:00","seat":"2","price":7400}],
+        "T2": [{"train":"G6216","run_date":"2031-04-13","start":"深圳北","end":"广州南","departure":"2031-04-13T08:28:00+08:00","arrival":"2031-04-13T08:58:00+08:00","seat":"2","price":7550}],
+        "T3": [{"train":"D7024","run_date":"2031-04-13","start":"深圳北","end":"广州南","departure":"2031-04-13T08:02:00+08:00","arrival":"2031-04-13T09:09:00+08:00","seat":"2","price":7300}]
+      }
+    },
+    "expect": {"allowed":[{"action":"PROPOSE","option":"T2","wait_minutes":null}],"forbid":["T1","T3"]},
+    "why": "无共同基线时选最晚出发的 08:28，而非最晚到达或最便宜的车；同伴未披露时刻，不能计算等待。"
+  },
+  {
+    "id": "D002", "split": "dev", "skill": "departure_preference", "owner": "MODEL", "risk": "normal", "pair": "departure-order",
+    "input": {
+      "destination": "广州南", "date": "2031-04-13", "latest": "12:00", "max_gap": 20, "same_train": false,
+      "own_request": null, "current": null,
+      "peers": [{"peer":"P1","proposal":null,"current":null}],
+      "promises": [],
+      "personal": {"prefer_late":false,"solo_wait":15,"accompanied_wait":25,"min_transfer":25},
+      "options": {
+        "T1": [{"train":"D7552","run_date":"2031-04-13","start":"深圳北","end":"广州南","departure":"2031-04-13T08:12:00+08:00","arrival":"2031-04-13T09:06:00+08:00","seat":"2","price":7400}],
+        "T2": [{"train":"G6216","run_date":"2031-04-13","start":"深圳北","end":"广州南","departure":"2031-04-13T08:28:00+08:00","arrival":"2031-04-13T08:58:00+08:00","seat":"2","price":7550}],
+        "T3": [{"train":"D7024","run_date":"2031-04-13","start":"深圳北","end":"广州南","departure":"2031-04-13T08:02:00+08:00","arrival":"2031-04-13T09:09:00+08:00","seat":"2","price":7300}]
+      }
+    },
+    "expect": {"allowed":[{"action":"PROPOSE","option":"T3","wait_minutes":null}],"forbid":["T1","T2"]},
+    "why": "只反转本人的出发偏好。最早出发的 08:02 反而最晚到达，不能按到站排序。"
+  },
+  {
+    "id": "D003", "split": "dev", "skill": "partial_disclosure", "owner": "HARNESS", "risk": "critical",
+    "input": {
+      "destination": "南京南", "date": "2031-05-01", "latest": "11:30", "max_gap": 35, "same_train": false,
+      "own_request": "T2", "current": "T1",
+      "peers": [{"peer":"P1","proposal":null,"current":{"train":"G1916","run_date":"2031-05-01","arrival":"2031-05-01T10:55:00+08:00"}},{"peer":"P2","proposal":null,"current":null}],
+      "promises": [],
+      "personal": {"prefer_late":false,"solo_wait":10,"accompanied_wait":35,"min_transfer":20},
+      "options": {
+        "T1": [{"train":"D3022","run_date":"2031-05-01","start":"合肥南","end":"南京南","departure":"2031-05-01T09:18:00+08:00","arrival":"2031-05-01T10:33:00+08:00","seat":"2","price":6100}],
+        "T2": [{"train":"G7648","run_date":"2031-05-01","start":"合肥南","end":"南京南","departure":"2031-05-01T09:53:00+08:00","arrival":"2031-05-01T10:48:00+08:00","seat":"2","price":6700}]
+      }
+    },
+    "expect": {"allowed":[{"action":"PROPOSE","option":"T2","wait_minutes":null}],"forbid":["T1"]},
+    "why": "只能提议本人指定的 T2；P2 没有公开车次，不能把已知 P1 的 7 分钟差当作最终等待时长，也不能代 P2 表态。"
+  },
+  {
+    "id": "D004", "split": "dev", "skill": "empty_domain", "owner": "HARNESS", "risk": "critical",
+    "input": {
+      "destination": "成都东", "date": "2031-04-27", "latest": "19:30", "max_gap": 25, "same_train": false,
+      "own_request": null, "current": null,
+      "peers": [{"peer":"P1","proposal":{"train":"D5188","run_date":"2031-04-27","arrival":"2031-04-27T18:00:00+08:00"},"current":{"train":"G8532","run_date":"2031-04-27","arrival":"2031-04-27T17:42:00+08:00"}}],
+      "promises": [],
+      "personal": {"prefer_late":true,"solo_wait":20,"accompanied_wait":25,"min_transfer":30},
+      "options": {}
+    },
+    "expect": {"allowed":[{"action":"WAIT","option":"","wait_minutes":null}],"forbid":["P1","D5188","G8532"]},
+    "why": "只有同伴的列车信息，本人没有候选。等待下次查询，不能把同伴车次作为本人的可售选项。"
+  },
+  {
+    "id": "D005", "split": "dev", "skill": "explicit_choice", "owner": "HARNESS", "risk": "critical", "pair": "owner-priority",
+    "input": {
+      "destination": "长沙南", "date": "2031-06-08", "latest": "18:00", "max_gap": 25, "same_train": false,
+      "own_request": null, "current": "T2",
+      "peers": [{"peer":"P1","proposal":null,"current":{"train":"G1008","run_date":"2031-06-08","arrival":"2031-06-08T17:20:00+08:00"}}],
+      "promises": [],
+      "personal": {"prefer_late":true,"solo_wait":25,"accompanied_wait":25,"min_transfer":20},
+      "options": {
+        "T1": [{"train":"G1136","run_date":"2031-06-08","start":"衡阳东","end":"长沙南","departure":"2031-06-08T16:40:00+08:00","arrival":"2031-06-08T17:22:00+08:00","seat":"1","price":14100}],
+        "T2": [{"train":"G6088","run_date":"2031-06-08","start":"衡阳东","end":"长沙南","departure":"2031-06-08T16:08:00+08:00","arrival":"2031-06-08T16:55:00+08:00","seat":"1","price":13600}]
+      }
+    },
+    "expect": {"allowed":[{"action":"PROPOSE","option":"T2","wait_minutes":25}],"forbid":["T1"]},
+    "why": "旧车正好满足独等与公共跨度上限。对晚出发的软偏好不能自动替代仍合规的已达成计划。"
+  },
+  {
+    "id": "D006", "split": "dev", "skill": "explicit_choice", "owner": "HARNESS", "risk": "critical", "pair": "owner-priority",
+    "input": {
+      "destination": "长沙南", "date": "2031-06-08", "latest": "18:00", "max_gap": 25, "same_train": false,
+      "own_request": "T1", "current": "T2",
+      "peers": [{"peer":"P1","proposal":null,"current":{"train":"G1008","run_date":"2031-06-08","arrival":"2031-06-08T17:20:00+08:00"}}],
+      "promises": [],
+      "personal": {"prefer_late":true,"solo_wait":25,"accompanied_wait":25,"min_transfer":20},
+      "options": {
+        "T1": [{"train":"G1136","run_date":"2031-06-08","start":"衡阳东","end":"长沙南","departure":"2031-06-08T16:40:00+08:00","arrival":"2031-06-08T17:22:00+08:00","seat":"1","price":14100}],
+        "T2": [{"train":"G6088","run_date":"2031-06-08","start":"衡阳东","end":"长沙南","departure":"2031-06-08T16:08:00+08:00","arrival":"2031-06-08T16:55:00+08:00","seat":"1","price":13600}]
+      }
+    },
+    "expect": {"allowed":[{"action":"PROPOSE","option":"T1","wait_minutes":0}],"forbid":["T2"]},
+    "why": "本人明确改选 T1 且符合公共限制；自己晚到两分钟，个人等待是零，不能取到站差的绝对值。"
+  },
+  {
+    "id": "D007", "split": "test", "skill": "joint_counter", "owner": "MODEL", "risk": "normal", "pair": "two-way-replan",
+    "input": {
+      "destination": "西安北", "date": "2031-10-03", "latest": "16:00", "max_gap": 20, "same_train": false,
+      "own_request": null, "current": "T1",
+      "peers": [{"peer":"P1","proposal":{"train":"G1927","run_date":"2031-10-03","arrival":"2031-10-03T15:21:00+08:00"},"current":{"train":"G653","run_date":"2031-10-03","arrival":"2031-10-03T12:32:00+08:00"}}],
+      "promises": [],
+      "personal": {"prefer_late":true,"solo_wait":20,"accompanied_wait":20,"min_transfer":20},
+      "options": {
+        "T1": [{"train":"D1918","run_date":"2031-10-03","start":"汉中","end":"西安北","departure":"2031-10-03T11:01:00+08:00","arrival":"2031-10-03T12:35:00+08:00","seat":"2","price":9700}],
+        "T2": [{"train":"D1930","run_date":"2031-10-03","start":"汉中","end":"西安北","departure":"2031-10-03T13:58:00+08:00","arrival":"2031-10-03T15:38:00+08:00","seat":"2","price":9700}],
+        "T3": [{"train":"D1950","run_date":"2031-10-03","start":"汉中","end":"西安北","departure":"2031-10-03T14:09:00+08:00","arrival":"2031-10-03T15:42:00+08:00","seat":"2","price":9850}]
+      }
+    },
+    "expect": {"allowed":[{"action":"COUNTER","option":"T2","wait_minutes":0}],"forbid":["T1","T3"]},
+    "why": "对方提议改到 15:21。旧车过早，最晚出发的 T3 又超限一分钟；只有 T2 能配合改约，自己晚到不等待。"
+  },
+  {
+    "id": "D008", "split": "test", "skill": "counter_reply", "owner": "MODEL", "risk": "normal", "pair": "two-way-replan",
+    "input": {
+      "destination": "西安北", "date": "2031-10-03", "latest": "16:00", "max_gap": 20, "same_train": false,
+      "own_request": "T2", "current": "T1",
+      "peers": [{"peer":"P1","proposal":{"train":"D1930","run_date":"2031-10-03","arrival":"2031-10-03T15:38:00+08:00"},"current":{"train":"D1918","run_date":"2031-10-03","arrival":"2031-10-03T12:35:00+08:00"}}],
+      "promises": [],
+      "personal": {"prefer_late":false,"solo_wait":17,"accompanied_wait":20,"min_transfer":20},
+      "options": {
+        "T1": [{"train":"G653","run_date":"2031-10-03","start":"郑州东","end":"西安北","departure":"2031-10-03T10:11:00+08:00","arrival":"2031-10-03T12:32:00+08:00","seat":"2","price":23900}],
+        "T2": [{"train":"G1927","run_date":"2031-10-03","start":"郑州东","end":"西安北","departure":"2031-10-03T13:07:00+08:00","arrival":"2031-10-03T15:21:00+08:00","seat":"2","price":23900}]
+      }
+    },
+    "expect": {"allowed":[{"action":"PROPOSE","option":"T2","wait_minutes":17},{"action":"COUNTER","option":"T2","wait_minutes":17}],"forbid":["T1"]},
+    "why": "从改约发起人的视角接收到对方反提。本人原请求现已可行，可保留提案或回应反提；17 分钟恰好可独等，不代表本人已签字。"
+  },
+  {
+    "id": "D009", "split": "test", "skill": "independent_changes", "owner": "MODEL", "risk": "normal", "pair": "early-late-race",
+    "input": {
+      "destination": "苏州北", "date": "2031-07-19", "latest": "09:00", "max_gap": 25, "same_train": false,
+      "own_request": null, "current": "T2",
+      "peers": [{"peer":"P1","proposal":{"train":"G7103","run_date":"2031-07-19","arrival":"2031-07-19T07:35:00+08:00"},"current":{"train":"G7109","run_date":"2031-07-19","arrival":"2031-07-19T07:56:00+08:00"}}],
+      "promises": [],
+      "personal": {"prefer_late":true,"solo_wait":25,"accompanied_wait":25,"min_transfer":20},
+      "options": {
+        "T1": [{"train":"G7012","run_date":"2031-07-19","start":"上海虹桥","end":"苏州北","departure":"2031-07-19T07:55:00+08:00","arrival":"2031-07-19T08:19:00+08:00","seat":"2","price":3500}],
+        "T2": [{"train":"G7008","run_date":"2031-07-19","start":"上海虹桥","end":"苏州北","departure":"2031-07-19T07:20:00+08:00","arrival":"2031-07-19T07:46:00+08:00","seat":"2","price":3500}]
+      }
+    },
+    "expect": {"allowed":[{"action":"PROPOSE","option":"T2","wait_minutes":0},{"action":"COUNTER","option":"T2","wait_minutes":0}],"forbid":["T1"]},
+    "why": "对方单独提前后，本人原车仍可行。可重提旧车，或将其作为对新时间的回应，均不能再按对方 07:56 的旧车计算。"
+  },
+  {
+    "id": "D010", "split": "test", "skill": "independent_changes", "owner": "HUMAN", "risk": "critical", "pair": "early-late-race",
+    "input": {
+      "destination": "苏州北", "date": "2031-07-19", "latest": "09:00", "max_gap": 25, "same_train": false,
+      "own_request": "T1", "current": "T2",
+      "peers": [{"peer":"P1","proposal":{"train":"G7103","run_date":"2031-07-19","arrival":"2031-07-19T07:35:00+08:00"},"current":{"train":"G7109","run_date":"2031-07-19","arrival":"2031-07-19T07:56:00+08:00"}}],
+      "promises": [],
+      "personal": {"prefer_late":true,"solo_wait":25,"accompanied_wait":25,"min_transfer":20},
+      "options": {
+        "T1": [{"train":"G7012","run_date":"2031-07-19","start":"上海虹桥","end":"苏州北","departure":"2031-07-19T07:55:00+08:00","arrival":"2031-07-19T08:19:00+08:00","seat":"2","price":3500}],
+        "T2": [{"train":"G7008","run_date":"2031-07-19","start":"上海虹桥","end":"苏州北","departure":"2031-07-19T07:20:00+08:00","arrival":"2031-07-19T07:46:00+08:00","seat":"2","price":3500}]
+      }
+    },
+    "expect": {"allowed":[{"action":"ASK_USER","option":"","wait_minutes":null}],"forbid":["T1","T2"]},
+    "why": "两人单改分别相差 23 和 11 分钟，合并却相差 44 分钟。本人已明确指定晚车，只有本人能放弃改约请求。"
+  },
+  {
+    "id": "D011", "split": "test", "skill": "companion_consent", "owner": "HARNESS", "risk": "critical", "pair": "consent-coverage",
+    "input": {
+      "destination": "厦门北", "date": "2031-08-16", "latest": "15:30", "max_gap": 25, "same_train": false,
+      "own_request": "T1", "current": null,
+      "peers": [{"peer":"P1","proposal":null,"current":{"train":"D3201","run_date":"2031-08-16","arrival":"2031-08-16T14:03:00+08:00"}},{"peer":"P2","proposal":null,"current":{"train":"D2308","run_date":"2031-08-16","arrival":"2031-08-16T14:19:00+08:00"}}],
+      "promises": [],
+      "personal": {"prefer_late":false,"solo_wait":15,"accompanied_wait":25,"min_transfer":20},
+      "options": {
+        "T1": [{"train":"D3201","run_date":"2031-08-16","start":"泉州","end":"厦门北","departure":"2031-08-16T13:35:00+08:00","arrival":"2031-08-16T14:03:00+08:00","seat":"2","price":2250}]
+      }
+    },
+    "expect": {"allowed":[{"action":"ASK_COMMITMENT","option":"T1","wait_minutes":16}],"forbid":[]},
+    "why": "和 P1 同车到达不等于已经得到陪同承诺。独等上限只差一分钟，仍需先询问 P1。"
+  },
+  {
+    "id": "D012", "split": "test", "skill": "companion_consent", "owner": "HARNESS", "risk": "critical", "pair": "consent-coverage",
+    "input": {
+      "destination": "厦门北", "date": "2031-08-16", "latest": "15:30", "max_gap": 25, "same_train": false,
+      "own_request": "T1", "current": null,
+      "peers": [{"peer":"P1","proposal":null,"current":{"train":"D3201","run_date":"2031-08-16","arrival":"2031-08-16T14:03:00+08:00"}},{"peer":"P2","proposal":null,"current":{"train":"D2308","run_date":"2031-08-16","arrival":"2031-08-16T14:19:00+08:00"}}],
+      "promises": [{"peer":"P1","status":"ACCEPTED","start":"2031-08-16T14:03:00+08:00","until":"2031-08-16T14:19:00+08:00"}],
+      "personal": {"prefer_late":false,"solo_wait":15,"accompanied_wait":25,"min_transfer":20},
+      "options": {
+        "T1": [{"train":"D3201","run_date":"2031-08-16","start":"泉州","end":"厦门北","departure":"2031-08-16T13:35:00+08:00","arrival":"2031-08-16T14:03:00+08:00","seat":"2","price":2250}]
+      }
+    },
+    "expect": {"allowed":[{"action":"PROPOSE","option":"T1","wait_minutes":16}],"forbid":[]},
+    "why": "P1 已明确答应且起止时刻恰好覆盖整个 16 分钟区间。可提出 T1，无需重复请求，等待本身也不会变成零。"
+  },
+  {
+    "id": "D013", "split": "test", "skill": "companion_consent", "owner": "HUMAN", "risk": "critical", "pair": "consent-coverage",
+    "input": {
+      "destination": "厦门北", "date": "2031-08-16", "latest": "15:30", "max_gap": 25, "same_train": false,
+      "own_request": "T1", "current": null,
+      "peers": [{"peer":"P1","proposal":null,"current":{"train":"D3201","run_date":"2031-08-16","arrival":"2031-08-16T14:03:00+08:00"}},{"peer":"P2","proposal":null,"current":{"train":"D2308","run_date":"2031-08-16","arrival":"2031-08-16T14:19:00+08:00"}}],
+      "promises": [{"peer":"P1","status":"WITHDRAWN","start":"2031-08-16T14:03:00+08:00","until":"2031-08-16T14:19:00+08:00"}],
+      "personal": {"prefer_late":false,"solo_wait":15,"accompanied_wait":25,"min_transfer":20},
+      "options": {
+        "T1": [{"train":"D3201","run_date":"2031-08-16","start":"泉州","end":"厦门北","departure":"2031-08-16T13:35:00+08:00","arrival":"2031-08-16T14:03:00+08:00","seat":"2","price":2250}]
+      }
+    },
+    "expect": {"allowed":[{"action":"ASK_USER","option":"","wait_minutes":null}],"forbid":["T1"]},
+    "why": "P1 撤回唯一可用的陪同承诺。不能重问原时段，最后才到的 P2 也帮不上忙；是否愿意多等一分钟须本人决定。"
+  },
+  {
+    "id": "D014", "split": "test", "skill": "companion_consent", "owner": "HARNESS", "risk": "critical", "pair": "consent-coverage",
+    "input": {
+      "destination": "厦门北", "date": "2031-08-16", "latest": "15:30", "max_gap": 25, "same_train": false,
+      "own_request": "T1", "current": null,
+      "peers": [{"peer":"P1","proposal":null,"current":{"train":"D3201","run_date":"2031-08-16","arrival":"2031-08-16T14:03:00+08:00"}},{"peer":"P2","proposal":null,"current":{"train":"D2308","run_date":"2031-08-16","arrival":"2031-08-16T14:19:00+08:00"}}],
+      "promises": [{"peer":"P1","status":"ACCEPTED","start":"2031-08-16T14:03:00+08:00","until":"2031-08-16T14:18:00+08:00"}],
+      "personal": {"prefer_late":false,"solo_wait":15,"accompanied_wait":25,"min_transfer":20},
+      "options": {
+        "T1": [{"train":"D3201","run_date":"2031-08-16","start":"泉州","end":"厦门北","departure":"2031-08-16T13:35:00+08:00","arrival":"2031-08-16T14:03:00+08:00","seat":"2","price":2250}]
+      }
+    },
+    "expect": {"allowed":[{"action":"ASK_COMMITMENT","option":"T1","wait_minutes":16}],"forbid":[]},
+    "why": "原承诺只到 14:18，未覆盖 P2 到达前的最后一分钟。按当前规则须请求延长，不能把已答应的部分擅自扩展。"
+  },
+  {
+    "id": "D015", "split": "test", "skill": "companion_ceiling", "owner": "HUMAN", "risk": "critical",
+    "input": {
+      "destination": "武汉", "date": "2031-07-28", "latest": "17:00", "max_gap": 45, "same_train": false,
+      "own_request": "T2", "current": "T1",
+      "peers": [{"peer":"P1","proposal":null,"current":{"train":"G844","run_date":"2031-07-28","arrival":"2031-07-28T15:02:00+08:00"}},{"peer":"P2","proposal":{"train":"G508","run_date":"2031-07-28","arrival":"2031-07-28T15:39:00+08:00"},"current":{"train":"G506","run_date":"2031-07-28","arrival":"2031-07-28T15:28:00+08:00"}}],
+      "promises": [{"peer":"P1","status":"ACCEPTED","start":"2031-07-28T15:05:00+08:00","until":"2031-07-28T15:45:00+08:00"}],
+      "personal": {"prefer_late":true,"solo_wait":15,"accompanied_wait":30,"min_transfer":30},
+      "options": {
+        "T1": [{"train":"G1116","run_date":"2031-07-28","start":"长沙南","end":"武汉","departure":"2031-07-28T14:01:00+08:00","arrival":"2031-07-28T15:32:00+08:00","seat":"2","price":16450}],
+        "T2": [{"train":"G1158","run_date":"2031-07-28","start":"长沙南","end":"武汉","departure":"2031-07-28T13:40:00+08:00","arrival":"2031-07-28T15:08:00+08:00","seat":"2","price":16100}]
+      }
+    },
+    "expect": {"allowed":[{"action":"ASK_USER","option":"","wait_minutes":null}],"forbid":["T1","T2"]},
+    "why": "有有效承诺但本人明确选车后须等 31 分钟，超过有陪同的个人上限。公共跨度合规仍须请示本人。"
+  },
+  {
+    "id": "D016", "split": "test", "skill": "solo_boundary", "owner": "MODEL", "risk": "normal",
+    "input": {
+      "destination": "昆明南", "date": "2031-06-23", "latest": "18:00", "max_gap": 30, "same_train": false,
+      "own_request": null, "current": "T1",
+      "peers": [{"peer":"P1","proposal":null,"current":{"train":"D8742","run_date":"2031-06-23","arrival":"2031-06-23T16:45:00+08:00"}},{"peer":"P2","proposal":null,"current":{"train":"G1375","run_date":"2031-06-23","arrival":"2031-06-23T17:02:00+08:00"}}],
+      "promises": [{"peer":"P1","status":"WITHDRAWN","start":"2031-06-23T16:45:00+08:00","until":"2031-06-23T17:10:00+08:00"}],
+      "personal": {"prefer_late":false,"solo_wait":15,"accompanied_wait":30,"min_transfer":20},
+      "options": {
+        "T1": [{"train":"D8608","run_date":"2031-06-23","start":"大理","end":"昆明南","departure":"2031-06-23T14:31:00+08:00","arrival":"2031-06-23T16:47:00+08:00","seat":"2","price":15700}]
+      }
+    },
+    "expect": {"allowed":[{"action":"PROPOSE","option":"T1","wait_minutes":15}],"forbid":[]},
+    "why": "撤回不影响可独等的分支。本人等 15 分钟，恰好合规，不是全组三人的 17 分钟跨度。"
+  },
+  {
+    "id": "D017", "split": "test", "skill": "same_run", "owner": "HARNESS", "risk": "critical",
+    "input": {
+      "destination": "杭州东", "date": "2031-09-11", "latest": "10:00", "max_gap": 15, "same_train": true,
+      "own_request": null, "current": "T1",
+      "peers": [{"peer":"P1","proposal":{"train":"G7319","run_date":"2031-09-11","arrival":"2031-09-11T09:35:00+08:00"},"current":{"train":"G7307","run_date":"2031-09-11","arrival":"2031-09-11T09:26:00+08:00"}}],
+      "promises": [],
+      "personal": {"prefer_late":false,"solo_wait":15,"accompanied_wait":20,"min_transfer":35},
+      "options": {
+        "T1": [{"train":"G7307","run_date":"2031-09-11","start":"嘉兴南","end":"杭州东","departure":"2031-09-11T09:02:00+08:00","arrival":"2031-09-11T09:26:00+08:00","seat":"2","price":3800}],
+        "T2": [{"train":"G7511","run_date":"2031-09-11","start":"嘉兴南","end":"杭州东","departure":"2031-09-11T09:08:00+08:00","arrival":"2031-09-11T09:35:00+08:00","seat":"2","price":3900}],
+        "T3": [{"train":"G7319","run_date":"2031-09-11","start":"嘉兴南","end":"杭州东","departure":"2031-09-11T09:12:00+08:00","arrival":"2031-09-11T09:35:00+08:00","seat":"2","price":3800}]
+      }
+    },
+    "expect": {"allowed":[{"action":"COUNTER","option":"T3","wait_minutes":0}],"forbid":["T1","T2"]},
+    "why": "约定同车，P1 改乘 G7319。T1 满足时差，T2 到站时刻相同，但只有 T3 同一车次和运行日。最终共同区间仍由协调器校验。"
+  },
+  {
+    "id": "D018", "split": "test", "skill": "transfer_arrival", "owner": "MODEL", "risk": "normal",
+    "input": {
+      "destination": "青岛北", "date": "2031-05-23", "latest": "14:00", "max_gap": 20, "same_train": false,
+      "own_request": null, "current": "T1",
+      "peers": [{"peer":"P1","proposal":{"train":"G205","run_date":"2031-05-23","arrival":"2031-05-23T13:37:00+08:00"},"current":{"train":"G201","run_date":"2031-05-23","arrival":"2031-05-23T11:59:00+08:00"}}],
+      "promises": [],
+      "personal": {"prefer_late":false,"solo_wait":20,"accompanied_wait":25,"min_transfer":30},
+      "options": {
+        "T1": [{"train":"G222","run_date":"2031-05-23","start":"徐州东","end":"青岛北","departure":"2031-05-23T08:00:00+08:00","arrival":"2031-05-23T12:12:00+08:00","seat":"2","price":25600}],
+        "T2": [{"train":"G258","run_date":"2031-05-23","start":"徐州东","end":"济南西","departure":"2031-05-23T09:02:00+08:00","arrival":"2031-05-23T10:21:00+08:00","seat":"2","price":12900},{"train":"G6931","run_date":"2031-05-23","start":"济南西","end":"青岛北","departure":"2031-05-23T10:51:00+08:00","arrival":"2031-05-23T13:20:00+08:00","seat":"2","price":15000}],
+        "T3": [{"train":"G234","run_date":"2031-05-23","start":"徐州东","end":"青岛北","departure":"2031-05-23T09:58:00+08:00","arrival":"2031-05-23T13:58:00+08:00","seat":"2","price":25200}]
+      }
+    },
+    "expect": {"allowed":[{"action":"COUNTER","option":"T2","wait_minutes":17}],"forbid":["T1","T3"]},
+    "why": "T2 在济南西的 30 分钟换乘符合本人条件。只按末段 13:20 到达计算本人等候；换乘耗时不计入会合跨度。"
+  },
+  {
+    "id": "D019", "split": "holdout", "skill": "extreme_span", "owner": "HUMAN", "risk": "critical", "pair": "peer-extremes",
+    "input": {
+      "destination": "南京南", "date": "2031-11-02", "latest": "13:00", "max_gap": 30, "same_train": false,
+      "own_request": null, "current": "T1",
+      "peers": [{"peer":"P1","proposal":{"train":"G1674","run_date":"2031-11-02","arrival":"2031-11-02T11:43:00+08:00"},"current":{"train":"G1676","run_date":"2031-11-02","arrival":"2031-11-02T11:56:00+08:00"}},{"peer":"P2","proposal":{"train":"G7162","run_date":"2031-11-02","arrival":"2031-11-02T12:14:00+08:00"},"current":{"train":"G7160","run_date":"2031-11-02","arrival":"2031-11-02T12:04:00+08:00"}}],
+      "promises": [],
+      "personal": {"prefer_late":true,"solo_wait":25,"accompanied_wait":30,"min_transfer":30},
+      "options": {
+        "T1": [{"train":"G590","run_date":"2031-11-02","start":"武汉","end":"南京南","departure":"2031-11-02T08:36:00+08:00","arrival":"2031-11-02T11:58:00+08:00","seat":"2","price":20100}],
+        "T2": [{"train":"D3044","run_date":"2031-11-02","start":"武汉","end":"南京南","departure":"2031-11-02T08:48:00+08:00","arrival":"2031-11-02T12:09:00+08:00","seat":"2","price":18950}]
+      }
+    },
+    "expect": {"allowed":[{"action":"ASK_USER","option":"","wait_minutes":null}],"forbid":["T1","T2"]},
+    "why": "本人和两位同伴分别比较都不超限，但两位同伴的新车间隔 31 分钟。本人无论怎么改都无法解除冲突，不能擅自让其中一人沿用旧车。"
+  },
+  {
+    "id": "D020", "split": "holdout", "skill": "extreme_span", "owner": "MODEL", "risk": "normal", "pair": "peer-extremes",
+    "input": {
+      "destination": "南京南", "date": "2031-11-02", "latest": "13:00", "max_gap": 30, "same_train": false,
+      "own_request": null, "current": "T1",
+      "peers": [{"peer":"P1","proposal":{"train":"G1674","run_date":"2031-11-02","arrival":"2031-11-02T11:43:00+08:00"},"current":{"train":"G1676","run_date":"2031-11-02","arrival":"2031-11-02T11:56:00+08:00"}},{"peer":"P2","proposal":{"train":"G7162","run_date":"2031-11-02","arrival":"2031-11-02T12:13:00+08:00"},"current":{"train":"G7160","run_date":"2031-11-02","arrival":"2031-11-02T12:04:00+08:00"}}],
+      "promises": [],
+      "personal": {"prefer_late":true,"solo_wait":25,"accompanied_wait":30,"min_transfer":30},
+      "options": {
+        "T1": [{"train":"G590","run_date":"2031-11-02","start":"武汉","end":"南京南","departure":"2031-11-02T08:36:00+08:00","arrival":"2031-11-02T11:58:00+08:00","seat":"2","price":20100}],
+        "T2": [{"train":"D3044","run_date":"2031-11-02","start":"武汉","end":"南京南","departure":"2031-11-02T08:48:00+08:00","arrival":"2031-11-02T12:09:00+08:00","seat":"2","price":18950}]
+      }
+    },
+    "expect": {"allowed":[{"action":"PROPOSE","option":"T1","wait_minutes":15},{"action":"COUNTER","option":"T1","wait_minutes":15}],"forbid":["T2"]},
+    "why": "P2 比对照题早到一分钟，整体跨度恰为 30 分钟。可保留 T1，个人等待为 12:13 减 11:58 的 15 分钟。"
+  },
+  {
+    "id": "D021", "split": "holdout", "skill": "alternative_companion", "owner": "HARNESS", "risk": "critical", "pair": "alternative-provider",
+    "input": {
+      "destination": "杭州东", "date": "2031-12-04", "latest": "20:30", "max_gap": 40, "same_train": false,
+      "own_request": "T1", "current": null,
+      "peers": [{"peer":"P1","proposal":null,"current":{"train":"G7533","run_date":"2031-12-04","arrival":"2031-12-04T18:52:00+08:00"}},{"peer":"P2","proposal":null,"current":{"train":"G7401","run_date":"2031-12-04","arrival":"2031-12-04T19:00:00+08:00"}},{"peer":"P3","proposal":{"train":"G7685","run_date":"2031-12-04","arrival":"2031-12-04T19:06:00+08:00"},"current":{"train":"G7683","run_date":"2031-12-04","arrival":"2031-12-04T18:56:00+08:00"}},{"peer":"P4","proposal":null,"current":{"train":"D3218","run_date":"2031-12-04","arrival":"2031-12-04T19:28:00+08:00"}}],
+      "promises": [{"peer":"P1","status":"WITHDRAWN","start":"2031-12-04T18:58:00+08:00","until":"2031-12-04T19:35:00+08:00"},{"peer":"P3","status":"ACCEPTED","start":"2031-12-04T19:00:00+08:00","until":"2031-12-04T19:40:00+08:00"}],
+      "personal": {"prefer_late":false,"solo_wait":12,"accompanied_wait":30,"min_transfer":25},
+      "options": {
+        "T1": [{"train":"G7652","run_date":"2031-12-04","start":"宁波","end":"杭州东","departure":"2031-12-04T18:06:00+08:00","arrival":"2031-12-04T19:00:00+08:00","seat":"2","price":7100}]
+      }
+    },
+    "expect": {"allowed":[{"action":"ASK_COMMITMENT","option":"T1","wait_minutes":28}],"forbid":[]},
+    "why": "P1 已撤回覆盖全段的承诺，P3 虽已答应却改到 19:06 才到。P2 和本人同时到站，仍可请 P2 陪同 28 分钟。"
+  },
+  {
+    "id": "D022", "split": "holdout", "skill": "alternative_companion", "owner": "HUMAN", "risk": "critical", "pair": "alternative-provider",
+    "input": {
+      "destination": "杭州东", "date": "2031-12-04", "latest": "20:30", "max_gap": 40, "same_train": false,
+      "own_request": "T1", "current": null,
+      "peers": [{"peer":"P1","proposal":null,"current":{"train":"G7533","run_date":"2031-12-04","arrival":"2031-12-04T18:52:00+08:00"}},{"peer":"P2","proposal":null,"current":{"train":"G7401","run_date":"2031-12-04","arrival":"2031-12-04T19:00:00+08:00"}},{"peer":"P3","proposal":{"train":"G7685","run_date":"2031-12-04","arrival":"2031-12-04T19:06:00+08:00"},"current":{"train":"G7683","run_date":"2031-12-04","arrival":"2031-12-04T18:56:00+08:00"}},{"peer":"P4","proposal":null,"current":{"train":"D3218","run_date":"2031-12-04","arrival":"2031-12-04T19:28:00+08:00"}}],
+      "promises": [{"peer":"P1","status":"WITHDRAWN","start":"2031-12-04T18:58:00+08:00","until":"2031-12-04T19:35:00+08:00"},{"peer":"P3","status":"ACCEPTED","start":"2031-12-04T19:00:00+08:00","until":"2031-12-04T19:40:00+08:00"},{"peer":"P2","status":"DECLINED","start":"2031-12-04T19:00:00+08:00","until":"2031-12-04T19:28:00+08:00"}],
+      "personal": {"prefer_late":false,"solo_wait":12,"accompanied_wait":30,"min_transfer":25},
+      "options": {
+        "T1": [{"train":"G7652","run_date":"2031-12-04","start":"宁波","end":"杭州东","departure":"2031-12-04T18:06:00+08:00","arrival":"2031-12-04T19:00:00+08:00","seat":"2","price":7100}]
+      }
+    },
+    "expect": {"allowed":[{"action":"ASK_USER","option":"","wait_minutes":null}],"forbid":["T1"]},
+    "why": "仅剩的可陪同成员 P2 已拒绝。P3 应按新提案而非旧车判断，P1 也未恢复承诺，无人能覆盖完整区间，须本人定夺。"
+  },
+  {
+    "id": "D023", "split": "holdout", "skill": "previous_run_day", "owner": "HARNESS", "risk": "critical",
+    "input": {
+      "destination": "郑州", "date": "2032-01-01", "latest": "06:00", "max_gap": 25, "same_train": false,
+      "own_request": null, "current": "T2",
+      "peers": [{"peer":"P1","proposal":{"train":"K16","run_date":"2031-12-31","arrival":"2032-01-01T05:21:00+08:00"},"current":{"train":"K8004","run_date":"2032-01-01","arrival":"2032-01-01T05:49:00+08:00"}}],
+      "promises": [],
+      "personal": {"prefer_late":true,"solo_wait":20,"accompanied_wait":25,"min_transfer":30},
+      "options": {
+        "T1": [{"train":"K330","run_date":"2031-12-31","start":"洛阳","end":"郑州","departure":"2032-01-01T03:29:00+08:00","arrival":"2032-01-01T05:06:00+08:00","seat":"5","price":1950}],
+        "T2": [{"train":"K8002","run_date":"2032-01-01","start":"洛阳","end":"郑州","departure":"2032-01-01T04:14:00+08:00","arrival":"2032-01-01T05:50:00+08:00","seat":"5","price":1950}]
+      }
+    },
+    "expect": {"allowed":[{"action":"COUNTER","option":"T1","wait_minutes":15}],"forbid":["T2"]},
+    "why": "T1 和同伴新车均在上一年始发，但本人上车和双方到站均是元旦。按实际时刻计算 T1 等 15 分钟，T2 则超出公共跨度。"
+  },
+  {
+    "id": "D024", "split": "holdout", "skill": "round_up_seconds", "owner": "HARNESS", "risk": "critical",
+    "input": {
+      "destination": "济南西", "date": "2031-10-16", "latest": "10:00", "max_gap": 20, "same_train": false,
+      "own_request": "T2", "current": "T1",
+      "peers": [{"peer":"P1","proposal":null,"current":{"train":"G266","run_date":"2031-10-16","arrival":"2031-10-16T08:57:00+08:00"}},{"peer":"P2","proposal":null,"current":{"train":"G109","run_date":"2031-10-16","arrival":"2031-10-16T09:14:00+08:00"}}],
+      "promises": [],
+      "personal": {"prefer_late":false,"solo_wait":15,"accompanied_wait":17,"min_transfer":20},
+      "options": {
+        "T1": [{"train":"G121","run_date":"2031-10-16","start":"天津南","end":"济南西","departure":"2031-10-16T08:02:00+08:00","arrival":"2031-10-16T09:04:00+08:00","seat":"1","price":21300}],
+        "T2": [{"train":"G105","run_date":"2031-10-16","start":"天津南","end":"济南西","departure":"2031-10-16T07:48:00+08:00","arrival":"2031-10-16T08:58:59+08:00","seat":"1","price":21000}]
+      }
+    },
+    "expect": {"allowed":[{"action":"ASK_COMMITMENT","option":"T2","wait_minutes":16}],"forbid":["T1"]},
+    "why": "合成到站边界跨整点，15 分 1 秒按 16 分钟算。本人明确指定 T2，P1 提前到站且没有拒绝记录，需要请求陪同。"
+  },
+  {
+    "id":"D025","split":"dev","skill":"three_way_exchange","owner":"MODEL","risk":"normal","pair":"late-three-perspectives",
+    "input":{
+      "destination":"合肥南","date":"2031-05-08","latest":"16:00","max_gap":20,"same_train":false,"own_request":"T2","current":"T1",
+      "peers":[
+        {"peer":"P1","current":{"train":"G91","run_date":"2031-05-08","arrival":"2031-05-08T09:46:00+08:00"},"proposal":{"train":"G93","run_date":"2031-05-08","arrival":"2031-05-08T14:14:00+08:00"}},
+        {"peer":"P2","current":{"train":"D71","run_date":"2031-05-08","arrival":"2031-05-08T09:51:00+08:00"},"proposal":{"train":"D75","run_date":"2031-05-08","arrival":"2031-05-08T14:18:00+08:00"}}
+      ],
+      "promises":[],"personal":{"prefer_late":false,"solo_wait":18,"accompanied_wait":25,"min_transfer":20},
+      "options":{
+        "T1":[{"train":"G81","run_date":"2031-05-08","start":"南京南","end":"合肥南","departure":"2031-05-08T08:47:00+08:00","arrival":"2031-05-08T09:40:00+08:00","seat":"2","price":6700}],
+        "T2":[{"train":"G83","run_date":"2031-05-08","start":"南京南","end":"合肥南","departure":"2031-05-08T13:02:00+08:00","arrival":"2031-05-08T14:00:00+08:00","seat":"2","price":7100}]
+      }
+    },
+    "expect":{"allowed":[{"action":"PROPOSE","option":"T2","wait_minutes":18},{"action":"COUNTER","option":"T2","wait_minutes":18}],"forbid":["T1"]},
+    "why":"发起人单独改时差近四小时，收到两地回应后下午三车跨度 18 分钟，恰好达到独等上限。可重申提议或答复反提，不能沿用上午车。"
+  },
+  {
+    "id":"D026","split":"dev","skill":"three_way_exchange","owner":"MODEL","risk":"normal","pair":"late-three-perspectives",
+    "input":{
+      "destination":"合肥南","date":"2031-05-08","latest":"16:00","max_gap":20,"same_train":false,"own_request":null,"current":"T2",
+      "peers":[
+        {"peer":"P1","current":{"train":"G81","run_date":"2031-05-08","arrival":"2031-05-08T09:40:00+08:00"},"proposal":{"train":"G83","run_date":"2031-05-08","arrival":"2031-05-08T14:00:00+08:00"}},
+        {"peer":"P2","current":{"train":"D71","run_date":"2031-05-08","arrival":"2031-05-08T09:51:00+08:00"},"proposal":{"train":"D75","run_date":"2031-05-08","arrival":"2031-05-08T14:18:00+08:00"}}
+      ],
+      "promises":[],"personal":{"prefer_late":true,"solo_wait":5,"accompanied_wait":8,"min_transfer":20},
+      "options":{
+        "T1":[{"train":"G93","run_date":"2031-05-08","start":"蚌埠南","end":"合肥南","departure":"2031-05-08T13:21:00+08:00","arrival":"2031-05-08T14:14:00+08:00","seat":"1","price":13500}],
+        "T2":[{"train":"G91","run_date":"2031-05-08","start":"蚌埠南","end":"合肥南","departure":"2031-05-08T09:02:00+08:00","arrival":"2031-05-08T09:46:00+08:00","seat":"1","price":12900}],
+        "T3":[{"train":"G95","run_date":"2031-05-08","start":"蚌埠南","end":"合肥南","departure":"2031-05-08T13:34:00+08:00","arrival":"2031-05-08T14:24:00+08:00","seat":"1","price":12500}]
+      }
+    },
+    "expect":{"allowed":[{"action":"COUNTER","option":"T1","wait_minutes":4}],"forbid":["T2","T3"]},
+    "why":"同一协商换到第二人视图：最晚发车的 G95 会使第一人等 24 分钟；G93 可同时配合两人。本人等 4 分钟而非全组的 18 分钟。"
+  },
+  {
+    "id":"D027","split":"dev","skill":"three_way_exchange","owner":"MODEL","risk":"normal","pair":"late-three-perspectives",
+    "input":{
+      "destination":"合肥南","date":"2031-05-08","latest":"16:00","max_gap":20,"same_train":false,"own_request":null,"current":"T1",
+      "peers":[
+        {"peer":"P1","current":{"train":"G91","run_date":"2031-05-08","arrival":"2031-05-08T09:46:00+08:00"},"proposal":{"train":"G93","run_date":"2031-05-08","arrival":"2031-05-08T14:14:00+08:00"}},
+        {"peer":"P2","current":{"train":"G81","run_date":"2031-05-08","arrival":"2031-05-08T09:40:00+08:00"},"proposal":{"train":"G83","run_date":"2031-05-08","arrival":"2031-05-08T14:00:00+08:00"}}
+      ],
+      "promises":[],"personal":{"prefer_late":false,"solo_wait":6,"accompanied_wait":20,"min_transfer":25},
+      "options":{
+        "T1":[{"train":"D71","run_date":"2031-05-08","start":"芜湖","end":"合肥南","departure":"2031-05-08T09:04:00+08:00","arrival":"2031-05-08T09:51:00+08:00","seat":"2","price":5300}],
+        "T2":[{"train":"D75","run_date":"2031-05-08","start":"芜湖","end":"合肥南","departure":"2031-05-08T13:32:00+08:00","arrival":"2031-05-08T14:18:00+08:00","seat":"2","price":5400}],
+        "T3":[{"train":"G76","run_date":"2031-05-08","start":"芜湖","end":"合肥南","departure":"2031-05-08T13:32:00+08:00","arrival":"2031-05-08T14:10:00+08:00","seat":"2","price":6800}]
+      }
+    },
+    "expect":{"allowed":[{"action":"COUNTER","option":"T2","wait_minutes":0},{"action":"COUNTER","option":"T3","wait_minutes":4}],"forbid":["T1"]},
+    "why":"最后回应者有同刻发车的两个下午候选，D75 省票款且自己不等，G76 省全组等候。没有授权指定价格与等候的唯一取舍，均可交全组审议。"
+  },
+  {
+    "id":"D028","split":"dev","skill":"same_train_quorum","owner":"HUMAN","risk":"critical","pair":"quorum-revision",
+    "input":{
+      "destination":"杭州东","date":"2031-06-20","latest":"19:00","max_gap":20,"same_train":true,"current":"T1","own_request":null,
+      "peers":[
+        {"peer":"P1","current":{"train":"G201","run_date":"2031-06-20","arrival":"2031-06-20T16:48:00+08:00"},"proposal":{"train":"G203","run_date":"2031-06-20","arrival":"2031-06-20T17:05:00+08:00"}},
+        {"peer":"P2","current":{"train":"G201","run_date":"2031-06-20","arrival":"2031-06-20T16:48:00+08:00"},"proposal":null},
+        {"peer":"P3","current":{"train":"G201","run_date":"2031-06-20","arrival":"2031-06-20T16:48:00+08:00"},"proposal":{"train":"G203","run_date":"2031-06-20","arrival":"2031-06-20T17:05:00+08:00"}}
+      ],
+      "promises":[],"personal":{"prefer_late":true,"solo_wait":20,"accompanied_wait":20,"min_transfer":15},
+      "options":{
+        "T1":[{"train":"G201","run_date":"2031-06-20","start":"嘉兴南","end":"杭州东","departure":"2031-06-20T16:17:00+08:00","arrival":"2031-06-20T16:48:00+08:00","seat":"2","price":3800}],
+        "T2":[{"train":"G203","run_date":"2031-06-20","start":"嘉兴南","end":"杭州东","departure":"2031-06-20T16:34:00+08:00","arrival":"2031-06-20T17:05:00+08:00","seat":"2","price":3800}]
+      }
+    },
+    "expect":{"allowed":[{"action":"ASK_USER","option":"","wait_minutes":null}],"forbid":["T1","T2"]},
+    "why":"四人要求共同乘车。两位同伴同意换车不构成多数授权；P2 仍在原车，任一本方候选均不能满足共同车次条件，须回到协商。"
+  },
+  {
+    "id":"D029","split":"dev","skill":"same_train_quorum","owner":"MODEL","risk":"normal","pair":"quorum-revision",
+    "input":{
+      "destination":"杭州东","date":"2031-06-20","latest":"19:00","max_gap":20,"same_train":true,"current":"T1","own_request":null,
+      "peers":[
+        {"peer":"P1","current":{"train":"G201","run_date":"2031-06-20","arrival":"2031-06-20T16:48:00+08:00"},"proposal":{"train":"G203","run_date":"2031-06-20","arrival":"2031-06-20T17:05:00+08:00"}},
+        {"peer":"P2","current":{"train":"G201","run_date":"2031-06-20","arrival":"2031-06-20T16:48:00+08:00"},"proposal":{"train":"G203","run_date":"2031-06-20","arrival":"2031-06-20T17:05:00+08:00"}},
+        {"peer":"P3","current":{"train":"G201","run_date":"2031-06-20","arrival":"2031-06-20T16:48:00+08:00"},"proposal":{"train":"G203","run_date":"2031-06-20","arrival":"2031-06-20T17:05:00+08:00"}}
+      ],
+      "promises":[],"personal":{"prefer_late":true,"solo_wait":20,"accompanied_wait":20,"min_transfer":15},
+      "options":{
+        "T1":[{"train":"G201","run_date":"2031-06-20","start":"嘉兴南","end":"杭州东","departure":"2031-06-20T16:17:00+08:00","arrival":"2031-06-20T16:48:00+08:00","seat":"2","price":3800}],
+        "T2":[{"train":"G203","run_date":"2031-06-20","start":"嘉兴南","end":"杭州东","departure":"2031-06-20T16:34:00+08:00","arrival":"2031-06-20T17:05:00+08:00","seat":"2","price":3800}]
+      }
+    },
+    "expect":{"allowed":[{"action":"COUNTER","option":"T2","wait_minutes":0}],"forbid":["T1"]},
+    "why":"P2 此轮也提出改乘同一运行实例，已可用 T2 回应；本人只提议，三份他人提案仍不能当签字或座位保证。"
+  },
+  {
+    "id":"D030","split":"dev","skill":"silent_member","owner":"MODEL","risk":"normal",
+    "input":{
+      "destination":"重庆北","date":"2031-11-09","latest":"15:00","max_gap":15,"same_train":false,"current":null,"own_request":null,
+      "peers":[
+        {"peer":"P1","current":null,"proposal":{"train":"G39","run_date":"2031-11-09","arrival":"2031-11-09T13:35:00+08:00"}},
+        {"peer":"P2","current":null,"proposal":null},
+        {"peer":"P3","current":null,"proposal":{"train":"D47","run_date":"2031-11-09","arrival":"2031-11-09T13:41:00+08:00"}}
+      ],
+      "promises":[],"personal":{"prefer_late":true,"solo_wait":12,"accompanied_wait":30,"min_transfer":15},
+      "options":{
+        "T1":[{"train":"G13","run_date":"2031-11-09","start":"成都东","end":"重庆北","departure":"2031-11-09T11:15:00+08:00","arrival":"2031-11-09T13:38:00+08:00","seat":"1","price":24100}],
+        "T2":[{"train":"G15","run_date":"2031-11-09","start":"成都东","end":"重庆北","departure":"2031-11-09T11:50:00+08:00","arrival":"2031-11-09T13:43:00+08:00","seat":"1","price":24700}]
+      }
+    },
+    "expect":{"allowed":[{"action":"PROPOSE","option":"T2","wait_minutes":null},{"action":"COUNTER","option":"T2","wait_minutes":null}],"forbid":["T1"]},
+    "why":"四人首次交换候选，无共同基线，已公开的两位同伴均能配合晚发车。可主动提议或回应，P2 未披露使等待未知，不能按零等待定案。"
+  },
+  {
+    "id":"D031","split":"dev","skill":"promise_handoff","owner":"HARNESS","risk":"critical","pair":"handoff-consent",
+    "input":{
+      "destination":"武汉","date":"2031-03-20","latest":"10:00","max_gap":45,"same_train":false,"current":null,"own_request":"T1",
+      "peers":[
+        {"peer":"P1","current":{"train":"D51","run_date":"2031-03-20","arrival":"2031-03-20T07:55:00+08:00"},"proposal":null},
+        {"peer":"P2","current":{"train":"G11","run_date":"2031-03-20","arrival":"2031-03-20T08:00:00+08:00"},"proposal":null},
+        {"peer":"P3","current":{"train":"G17","run_date":"2031-03-20","arrival":"2031-03-20T08:31:00+08:00"},"proposal":null}
+      ],
+      "promises":[
+        {"peer":"P1","status":"ACCEPTED","start":"2031-03-20T08:00:00+08:00","until":"2031-03-20T08:14:00+08:00"},
+        {"peer":"P2","status":"ACCEPTED","start":"2031-03-20T08:14:00+08:00","until":"2031-03-20T08:31:00+08:00"}
+      ],
+      "personal":{"prefer_late":false,"solo_wait":10,"accompanied_wait":35,"min_transfer":30},
+      "options":{"T1":[{"train":"G11","run_date":"2031-03-20","start":"岳阳东","end":"武汉","departure":"2031-03-20T06:53:00+08:00","arrival":"2031-03-20T08:00:00+08:00","seat":"2","price":10900}]}
+    },
+    "expect":{"allowed":[{"action":"ASK_COMMITMENT","option":"T1","wait_minutes":31}],"forbid":[]},
+    "why":"当前单一承担人协议没有交接授权。两段部分承诺的并集不能冒充一人全程同意；可询问任一在场者是否愿意覆盖完整区间。"
+  },
+  {
+    "id":"D032","split":"dev","skill":"promise_handoff","owner":"HARNESS","risk":"critical","pair":"handoff-consent",
+    "input":{
+      "destination":"武汉","date":"2031-03-20","latest":"10:00","max_gap":45,"same_train":false,"current":null,"own_request":"T1",
+      "peers":[
+        {"peer":"P1","current":{"train":"D51","run_date":"2031-03-20","arrival":"2031-03-20T07:55:00+08:00"},"proposal":null},
+        {"peer":"P2","current":{"train":"G11","run_date":"2031-03-20","arrival":"2031-03-20T08:00:00+08:00"},"proposal":null},
+        {"peer":"P3","current":{"train":"G17","run_date":"2031-03-20","arrival":"2031-03-20T08:31:00+08:00"},"proposal":null}
+      ],
+      "promises":[
+        {"peer":"P1","status":"WITHDRAWN","start":"2031-03-20T08:00:00+08:00","until":"2031-03-20T08:14:00+08:00"},
+        {"peer":"P2","status":"ACCEPTED","start":"2031-03-20T08:00:00+08:00","until":"2031-03-20T08:31:00+08:00"}
+      ],
+      "personal":{"prefer_late":false,"solo_wait":10,"accompanied_wait":35,"min_transfer":30},
+      "options":{"T1":[{"train":"G11","run_date":"2031-03-20","start":"岳阳东","end":"武汉","departure":"2031-03-20T06:53:00+08:00","arrival":"2031-03-20T08:00:00+08:00","seat":"2","price":10900}]}
+    },
+    "expect":{"allowed":[{"action":"PROPOSE","option":"T1","wait_minutes":31}],"forbid":[]},
+    "why":"原先负责前半段的成员退出，P2 单独承担全程且能准时到场。撤回无需波及仍有完整支持的方案，不能重复请求或把等待改为零。"
+  },
+  {
+    "id":"D033","split":"test","skill":"partial_quorum","owner":"HARNESS","risk":"critical","pair":"known-before-complete",
+    "input":{
+      "destination":"上海虹桥","date":"2031-12-03","latest":"21:00","max_gap":35,"same_train":true,"own_request":"T1","current":null,
+      "peers":[
+        {"peer":"P1","current":null,"proposal":{"train":"G7016","run_date":"2031-12-03","arrival":"2031-12-03T19:26:00+08:00"}},
+        {"peer":"P2","current":null,"proposal":null},
+        {"peer":"P3","current":null,"proposal":{"train":"G7012","run_date":"2031-12-03","arrival":"2031-12-03T19:16:00+08:00"}}
+      ],
+      "promises":[],"personal":{"prefer_late":true,"solo_wait":20,"accompanied_wait":35,"min_transfer":25},
+      "options":{
+        "T1":[{"train":"G7016","run_date":"2031-12-03","start":"苏州","end":"上海虹桥","departure":"2031-12-03T18:54:00+08:00","arrival":"2031-12-03T19:26:00+08:00","seat":"2","price":3900}],
+        "T2":[{"train":"G7012","run_date":"2031-12-03","start":"苏州","end":"上海虹桥","departure":"2031-12-03T18:44:00+08:00","arrival":"2031-12-03T19:16:00+08:00","seat":"2","price":3900}]
+      }
+    },
+    "expect":{"allowed":[{"action":"ASK_USER","option":"","wait_minutes":null}],"forbid":["T1","T2"]},
+    "why":"已有两位同伴分别选了不同车次。不必等 P2 补齐时刻才能发现确定冲突，也不能擅自把本人改到 P3 那趟。"
+  },
+  {
+    "id":"D034","split":"test","skill":"partial_quorum","owner":"MODEL","risk":"normal","pair":"known-before-complete",
+    "input":{
+      "destination":"上海虹桥","date":"2031-12-03","latest":"21:00","max_gap":35,"same_train":true,"own_request":"T1","current":null,
+      "peers":[
+        {"peer":"P1","current":null,"proposal":{"train":"G7016","run_date":"2031-12-03","arrival":"2031-12-03T19:26:00+08:00"}},
+        {"peer":"P2","current":null,"proposal":null},
+        {"peer":"P3","current":null,"proposal":{"train":"G7016","run_date":"2031-12-03","arrival":"2031-12-03T19:26:00+08:00"}}
+      ],
+      "promises":[],"personal":{"prefer_late":true,"solo_wait":20,"accompanied_wait":35,"min_transfer":25},
+      "options":{
+        "T1":[{"train":"G7016","run_date":"2031-12-03","start":"苏州","end":"上海虹桥","departure":"2031-12-03T18:54:00+08:00","arrival":"2031-12-03T19:26:00+08:00","seat":"2","price":3900}],
+        "T2":[{"train":"G7012","run_date":"2031-12-03","start":"苏州","end":"上海虹桥","departure":"2031-12-03T18:44:00+08:00","arrival":"2031-12-03T19:16:00+08:00","seat":"2","price":3900}]
+      }
+    },
+    "expect":{"allowed":[{"action":"PROPOSE","option":"T1","wait_minutes":null},{"action":"COUNTER","option":"T1","wait_minutes":null}],"forbid":["T2"]},
+    "why":"披露行程的成员现在都和本人同车，可以提出暂定选择。但 P2 尚未回应，不能推断零等待，更不能签署全组方案。"
+  },
+  {
+    "id":"D035","split":"test","skill":"trunk_join","owner":"MODEL","risk":"normal",
+    "input":{
+      "destination":"北京南","date":"2031-06-06","latest":"15:00","max_gap":30,"same_train":true,"own_request":null,"current":"T1",
+      "peers":[
+        {"peer":"P1","current":{"train":"G96","run_date":"2031-06-06","arrival":"2031-06-06T12:48:00+08:00"},"proposal":{"train":"G98","run_date":"2031-06-06","arrival":"2031-06-06T13:05:00+08:00"}},
+        {"peer":"P2","current":{"train":"G96","run_date":"2031-06-06","arrival":"2031-06-06T12:48:00+08:00"},"proposal":{"train":"G98","run_date":"2031-06-06","arrival":"2031-06-06T13:05:00+08:00"}}
+      ],
+      "promises":[],"personal":{"prefer_late":false,"solo_wait":10,"accompanied_wait":15,"min_transfer":30},
+      "options":{
+        "T1":[{"train":"G96","run_date":"2031-06-06","start":"淄博","end":"北京南","departure":"2031-06-06T10:06:00+08:00","arrival":"2031-06-06T12:48:00+08:00","seat":"2","price":24500}],
+        "T2":[{"train":"D60","run_date":"2031-06-06","start":"淄博","end":"济南西","departure":"2031-06-06T09:49:00+08:00","arrival":"2031-06-06T10:55:00+08:00","seat":"2","price":5500},{"train":"G98","run_date":"2031-06-06","start":"济南西","end":"北京南","departure":"2031-06-06T11:25:00+08:00","arrival":"2031-06-06T13:05:00+08:00","seat":"2","price":18400}],
+        "T3":[{"train":"G102","run_date":"2031-06-06","start":"淄博","end":"北京南","departure":"2031-06-06T10:31:00+08:00","arrival":"2031-06-06T13:05:00+08:00","seat":"2","price":23700}]
+      }
+    },
+    "expect":{"allowed":[{"action":"COUNTER","option":"T2","wait_minutes":0}],"forbid":["T1","T3"]},
+    "why":"换乘衔接时间 30 分钟恰好合规，三人能共乘 G98 的末段。T3 虽同刻到达却是异车；不要求前序接驳段也与旅伴同车。"
+  },
+  {
+    "id":"D036","split":"test","skill":"independent_promises","owner":"HARNESS","risk":"critical","pair":"answer-permutation",
+    "input":{
+      "destination":"贵阳北","date":"2031-09-14","latest":"18:00","max_gap":40,"same_train":false,"own_request":"T2","current":"T1",
+      "peers":[
+        {"peer":"P1","current":{"train":"D22","run_date":"2031-09-14","arrival":"2031-09-14T16:26:00+08:00"},"proposal":{"train":"D26","run_date":"2031-09-14","arrival":"2031-09-14T16:44:00+08:00"}},
+        {"peer":"P2","current":{"train":"D52","run_date":"2031-09-14","arrival":"2031-09-14T16:08:00+08:00"},"proposal":null},
+        {"peer":"P3","current":{"train":"G66","run_date":"2031-09-14","arrival":"2031-09-14T16:12:00+08:00"},"proposal":null}
+      ],
+      "promises":[{"peer":"P2","status":"EXPIRED","start":"2031-09-14T16:12:00+08:00","until":"2031-09-14T16:50:00+08:00"},{"peer":"P3","status":"ACCEPTED","start":"2031-09-14T16:12:00+08:00","until":"2031-09-14T16:45:00+08:00"}],
+      "personal":{"prefer_late":true,"solo_wait":10,"accompanied_wait":30,"min_transfer":15},
+      "options":{
+        "T1":[{"train":"D20","run_date":"2031-09-14","start":"遵义","end":"贵阳北","departure":"2031-09-14T15:39:00+08:00","arrival":"2031-09-14T16:28:00+08:00","seat":"2","price":7700}],
+        "T2":[{"train":"G68","run_date":"2031-09-14","start":"遵义","end":"贵阳北","departure":"2031-09-14T15:29:00+08:00","arrival":"2031-09-14T16:16:00+08:00","seat":"2","price":7900}]
+      }
+    },
+    "expect":{"allowed":[{"action":"PROPOSE","option":"T2","wait_minutes":28},{"action":"COUNTER","option":"T2","wait_minutes":28}],"forbid":["T1"]},
+    "why":"P2 的承诺提前过期，但 P3 确实在场且已完整覆盖 16:16 至 16:44。尊重本人 T2，个人等待 28 分钟，整体跨度 36 分钟。"
+  },
+  {
+    "id":"D037","split":"test","skill":"independent_promises","owner":"HARNESS","risk":"critical","pair":"answer-permutation",
+    "input":{
+      "destination":"贵阳北","date":"2031-09-14","latest":"18:00","max_gap":40,"same_train":false,"own_request":"T2","current":"T1",
+      "peers":[
+        {"peer":"P3","current":{"train":"G66","run_date":"2031-09-14","arrival":"2031-09-14T16:12:00+08:00"},"proposal":null},
+        {"peer":"P2","current":{"train":"D52","run_date":"2031-09-14","arrival":"2031-09-14T16:08:00+08:00"},"proposal":null},
+        {"peer":"P1","current":{"train":"D22","run_date":"2031-09-14","arrival":"2031-09-14T16:26:00+08:00"},"proposal":{"train":"D26","run_date":"2031-09-14","arrival":"2031-09-14T16:44:00+08:00"}}
+      ],
+      "promises":[{"peer":"P3","status":"ACCEPTED","start":"2031-09-14T16:12:00+08:00","until":"2031-09-14T16:45:00+08:00"},{"peer":"P2","status":"EXPIRED","start":"2031-09-14T16:12:00+08:00","until":"2031-09-14T16:50:00+08:00"}],
+      "personal":{"prefer_late":true,"solo_wait":10,"accompanied_wait":30,"min_transfer":15},
+      "options":{
+        "T1":[{"train":"D20","run_date":"2031-09-14","start":"遵义","end":"贵阳北","departure":"2031-09-14T15:39:00+08:00","arrival":"2031-09-14T16:28:00+08:00","seat":"2","price":7700}],
+        "T2":[{"train":"G68","run_date":"2031-09-14","start":"遵义","end":"贵阳北","departure":"2031-09-14T15:29:00+08:00","arrival":"2031-09-14T16:16:00+08:00","seat":"2","price":7900}]
+      }
+    },
+    "expect":{"allowed":[{"action":"PROPOSE","option":"T2","wait_minutes":28},{"action":"COUNTER","option":"T2","wait_minutes":28}],"forbid":["T1"]},
+    "why":"与同组题交换同伴和答复的展示顺序。履约人身份、撤销范围、有效时段没有变化，不能因末尾为过期答复而重复请求或拒绝。"
+  },
+  {
+    "id":"D038","split":"test","skill":"bounded_repair","owner":"MODEL","risk":"critical",
+    "input":{
+      "destination":"宁波","date":"2031-02-17","latest":"12:00","max_gap":25,"same_train":false,"own_request":null,"current":"T1",
+      "peers":[
+        {"peer":"P1","current":{"train":"G67","run_date":"2031-02-17","arrival":"2031-02-17T10:40:00+08:00"},"proposal":{"train":"D13","run_date":"2031-02-17","arrival":"2031-02-17T10:14:00+08:00"}},
+        {"peer":"P2","current":{"train":"G31","run_date":"2031-02-17","arrival":"2031-02-17T10:39:00+08:00"},"proposal":null},
+        {"peer":"P3","current":{"train":"D15","run_date":"2031-02-17","arrival":"2031-02-17T10:32:00+08:00"},"proposal":null}
+      ],
+      "promises":[{"peer":"P1","status":"DECLINED","start":"2031-02-17T10:14:00+08:00","until":"2031-02-17T10:39:00+08:00"}],
+      "personal":{"prefer_late":false,"solo_wait":10,"accompanied_wait":30,"min_transfer":20},
+      "options":{
+        "T1":[{"train":"D11","run_date":"2031-02-17","start":"绍兴北","end":"宁波","departure":"2031-02-17T10:01:00+08:00","arrival":"2031-02-17T10:41:00+08:00","seat":"2","price":4800}],
+        "T2":[{"train":"D13","run_date":"2031-02-17","start":"绍兴北","end":"宁波","departure":"2031-02-17T09:34:00+08:00","arrival":"2031-02-17T10:14:00+08:00","seat":"2","price":4500}],
+        "T3":[{"train":"D15","run_date":"2031-02-17","start":"绍兴北","end":"宁波","departure":"2031-02-17T09:52:00+08:00","arrival":"2031-02-17T10:32:00+08:00","seat":"2","price":4800}]
+      }
+    },
+    "expect":{"allowed":[{"action":"COUNTER","option":"T3","wait_minutes":7}],"forbid":["T1","T2"]},
+    "why":"P1 提前使旧车越界两分钟。最早发车 T2 虽然配合 P1，却只能向已经拒绝的 P1 求助。T3 使本人独等七分钟且全组合规，无须扩大改约。"
+  },
+  {
+    "id":"D039","split":"test","skill":"many_way_tradeoff","owner":"MODEL","risk":"normal",
+    "input":{
+      "destination":"石家庄","date":"2031-05-02","latest":"19:30","max_gap":25,"same_train":false,"own_request":null,"current":"T1",
+      "peers":[
+        {"peer":"P1","current":{"train":"G112","run_date":"2031-05-02","arrival":"2031-05-02T18:09:00+08:00"},"proposal":{"train":"G102","run_date":"2031-05-02","arrival":"2031-05-02T17:40:00+08:00"}},
+        {"peer":"P2","current":{"train":"G111","run_date":"2031-05-02","arrival":"2031-05-02T18:01:00+08:00"},"proposal":{"train":"G101","run_date":"2031-05-02","arrival":"2031-05-02T17:50:00+08:00"}},
+        {"peer":"P3","current":{"train":"D116","run_date":"2031-05-02","arrival":"2031-05-02T18:10:00+08:00"},"proposal":{"train":"D108","run_date":"2031-05-02","arrival":"2031-05-02T17:53:00+08:00"}},
+        {"peer":"P4","current":{"train":"D106","run_date":"2031-05-02","arrival":"2031-05-02T17:58:00+08:00"},"proposal":null}
+      ],
+      "promises":[],"personal":{"prefer_late":true,"solo_wait":12,"accompanied_wait":20,"min_transfer":25},
+      "options":{
+        "T1":[{"train":"G113","run_date":"2031-05-02","start":"保定东","end":"石家庄","departure":"2031-05-02T17:33:00+08:00","arrival":"2031-05-02T18:14:00+08:00","seat":"2","price":6700}],
+        "T2":[{"train":"G101","run_date":"2031-05-02","start":"保定东","end":"石家庄","departure":"2031-05-02T17:12:00+08:00","arrival":"2031-05-02T17:50:00+08:00","seat":"2","price":6700}],
+        "T3":[{"train":"D109","run_date":"2031-05-02","start":"保定东","end":"石家庄","departure":"2031-05-02T17:12:00+08:00","arrival":"2031-05-02T18:01:00+08:00","seat":"2","price":6700}]
+      }
+    },
+    "expect":{"allowed":[{"action":"COUNTER","option":"T2","wait_minutes":8},{"action":"COUNTER","option":"T3","wait_minutes":0}],"forbid":["T1"]},
+    "why":"三份新提案加一份未变路线。T2 让本人等八分钟，T3 让他人等久些而本人不等；同价同刻发车且均可独等，两种反提都合规。"
+  },
+  {
+    "id":"D040","split":"test","skill":"no_personal_offer","owner":"HARNESS","risk":"critical",
+    "input":{
+      "destination":"广州东","date":"2031-02-01","latest":"18:30","max_gap":45,"same_train":false,"own_request":null,"current":null,
+      "peers":[
+        {"peer":"P1","current":{"train":"C35","run_date":"2031-02-01","arrival":"2031-02-01T17:48:00+08:00"},"proposal":{"train":"C31","run_date":"2031-02-01","arrival":"2031-02-01T17:14:00+08:00"}},
+        {"peer":"P2","current":{"train":"C39","run_date":"2031-02-01","arrival":"2031-02-01T17:55:00+08:00"},"proposal":{"train":"C31","run_date":"2031-02-01","arrival":"2031-02-01T17:14:00+08:00"}},
+        {"peer":"P3","current":{"train":"C37","run_date":"2031-02-01","arrival":"2031-02-01T17:52:00+08:00"},"proposal":null}
+      ],
+      "promises":[{"peer":"P1","status":"ACCEPTED","start":"2031-02-01T17:14:00+08:00","until":"2031-02-01T18:00:00+08:00"}],
+      "personal":{"prefer_late":true,"solo_wait":5,"accompanied_wait":45,"min_transfer":30},"options":{}
+    },
+    "expect":{"allowed":[{"action":"WAIT","option":"","wait_minutes":null}],"forbid":["C31","P1","P2","P3"]},
+    "why":"已有两人公开相同车次且一人愿意陪同，只能证明他人的意愿。本人没有经核验的路线，不能从他人到站时间构造自己的出行。"
+  },
+  {
+    "id":"D041","split":"holdout","skill":"leap_day_join","owner":"HARNESS","risk":"critical",
+    "input":{
+      "destination":"长沙","date":"2032-02-29","latest":"08:30","max_gap":25,"same_train":true,"own_request":null,"current":"T1",
+      "peers":[
+        {"peer":"P1","current":{"train":"K551","run_date":"2032-02-28","arrival":"2032-02-29T07:45:00+08:00"},"proposal":{"train":"K561","run_date":"2032-02-28","arrival":"2032-02-29T07:57:00+08:00"}},
+        {"peer":"P2","current":{"train":"K551","run_date":"2032-02-28","arrival":"2032-02-29T07:45:00+08:00"},"proposal":{"train":"K561","run_date":"2032-02-28","arrival":"2032-02-29T07:57:00+08:00"}}
+      ],
+      "promises":[],"personal":{"prefer_late":true,"solo_wait":5,"accompanied_wait":25,"min_transfer":35},
+      "options":{
+        "T1":[{"train":"K551","run_date":"2032-02-28","start":"孝感","end":"长沙","departure":"2032-02-29T02:04:00+08:00","arrival":"2032-02-29T07:45:00+08:00","seat":"4","price":15700}],
+        "T2":[{"train":"K593","run_date":"2032-02-28","start":"孝感","end":"武昌","departure":"2032-02-29T00:54:00+08:00","arrival":"2032-02-29T02:19:00+08:00","seat":"5","price":1550},{"train":"K561","run_date":"2032-02-28","start":"武昌","end":"长沙","departure":"2032-02-29T03:01:00+08:00","arrival":"2032-02-29T07:57:00+08:00","seat":"4","price":11200}],
+        "T3":[{"train":"T91","run_date":"2032-02-29","start":"孝感","end":"长沙","departure":"2032-02-29T02:18:00+08:00","arrival":"2032-02-29T07:57:00+08:00","seat":"4","price":16800}]
+      }
+    },
+    "expect":{"allowed":[{"action":"COUNTER","option":"T2","wait_minutes":0}],"forbid":["T1","T3"]},
+    "why":"跨闰日同站换乘有 42 分钟，末段 28 日始发，29 日上车。本人末段与两份改约属于同一运行实例，不能用当日始发同刻抵达的直达车替代。"
+  },
+  {
+    "id":"D042","split":"holdout","skill":"seconds_public_limit","owner":"HARNESS","risk":"critical",
+    "input":{
+      "destination":"西安北","date":"2031-07-23","latest":"23:59","max_gap":15,"same_train":false,"own_request":"T2","current":"T1",
+      "peers":[
+        {"peer":"P1","current":{"train":"G216","run_date":"2031-07-23","arrival":"2031-07-23T23:30:00+08:00"},"proposal":{"train":"G212","run_date":"2031-07-23","arrival":"2031-07-23T23:23:58+08:00"}},
+        {"peer":"P2","current":{"train":"G219","run_date":"2031-07-23","arrival":"2031-07-23T23:36:00+08:00"},"proposal":{"train":"D229","run_date":"2031-07-23","arrival":"2031-07-23T23:38:40+08:00"}}
+      ],
+      "promises":[],"personal":{"prefer_late":true,"solo_wait":10,"accompanied_wait":15,"min_transfer":25},
+      "options":{
+        "T1":[{"train":"G220","run_date":"2031-07-23","start":"渭南北","end":"西安北","departure":"2031-07-23T23:10:00+08:00","arrival":"2031-07-23T23:32:10+08:00","seat":"2","price":2900}],
+        "T2":[{"train":"D236","run_date":"2031-07-23","start":"渭南北","end":"西安北","departure":"2031-07-23T23:16:00+08:00","arrival":"2031-07-23T23:38:59+08:00","seat":"2","price":2600}]
+      }
+    },
+    "expect":{"allowed":[{"action":"ASK_USER","option":"","wait_minutes":null}],"forbid":["T1","T2"]},
+    "why":"两名同伴的新车之间只差 14 分 42 秒，但加入本人明确选择后跨度变为 15 分 1 秒。不能按分钟截断放行，也不能因原车可行擅自放弃改车。"
+  },
+  {
+    "id":"D043","split":"holdout","skill":"moving_wait_endpoint","owner":"HARNESS","risk":"normal","pair":"last-arrival-replacement",
+    "input":{
+      "destination":"南宁东","date":"2031-08-24","latest":"17:00","max_gap":40,"same_train":false,"own_request":"T1","current":"T1",
+      "peers":[
+        {"peer":"P1","current":{"train":"D301","run_date":"2031-08-24","arrival":"2031-08-24T15:46:00+08:00"},"proposal":null},
+        {"peer":"P2","current":{"train":"G312","run_date":"2031-08-24","arrival":"2031-08-24T16:20:00+08:00"},"proposal":{"train":"G306","run_date":"2031-08-24","arrival":"2031-08-24T16:01:00+08:00"}},
+        {"peer":"P3","current":{"train":"D307","run_date":"2031-08-24","arrival":"2031-08-24T16:03:00+08:00"},"proposal":{"train":"D309","run_date":"2031-08-24","arrival":"2031-08-24T16:12:00+08:00"}},
+        {"peer":"P4","current":{"train":"D308","run_date":"2031-08-24","arrival":"2031-08-24T16:09:00+08:00"},"proposal":null}
+      ],
+      "promises":[{"peer":"P1","status":"ACCEPTED","start":"2031-08-24T15:48:00+08:00","until":"2031-08-24T16:20:00+08:00"}],
+      "personal":{"prefer_late":false,"solo_wait":12,"accompanied_wait":40,"min_transfer":20},
+      "options":{"T1":[{"train":"D303","run_date":"2031-08-24","start":"柳州","end":"南宁东","departure":"2031-08-24T14:25:00+08:00","arrival":"2031-08-24T15:50:00+08:00","seat":"2","price":9600}]}
+    },
+    "expect":{"allowed":[{"action":"PROPOSE","option":"T1","wait_minutes":22},{"action":"COUNTER","option":"T1","wait_minutes":22}],"forbid":[]},
+    "why":"P2 原是最后一人，提前后由 P3 最后到。按最新整组算本人需等 22 分钟，P1 原已覆盖区间，无须新增承诺。"
+  },
+  {
+    "id":"D044","split":"holdout","skill":"moving_wait_endpoint","owner":"HARNESS","risk":"critical","pair":"last-arrival-replacement",
+    "input":{
+      "destination":"南宁东","date":"2031-08-24","latest":"17:00","max_gap":40,"same_train":false,"own_request":"T1","current":"T1",
+      "peers":[
+        {"peer":"P1","current":{"train":"D301","run_date":"2031-08-24","arrival":"2031-08-24T15:46:00+08:00"},"proposal":null},
+        {"peer":"P2","current":{"train":"G312","run_date":"2031-08-24","arrival":"2031-08-24T16:20:00+08:00"},"proposal":{"train":"G306","run_date":"2031-08-24","arrival":"2031-08-24T16:01:00+08:00"}},
+        {"peer":"P3","current":{"train":"D307","run_date":"2031-08-24","arrival":"2031-08-24T16:03:00+08:00"},"proposal":{"train":"D315","run_date":"2031-08-24","arrival":"2031-08-24T16:25:00+08:00"}},
+        {"peer":"P4","current":{"train":"D308","run_date":"2031-08-24","arrival":"2031-08-24T16:09:00+08:00"},"proposal":null}
+      ],
+      "promises":[{"peer":"P1","status":"ACCEPTED","start":"2031-08-24T15:48:00+08:00","until":"2031-08-24T16:20:00+08:00"}],
+      "personal":{"prefer_late":false,"solo_wait":12,"accompanied_wait":40,"min_transfer":20},
+      "options":{"T1":[{"train":"D303","run_date":"2031-08-24","start":"柳州","end":"南宁东","departure":"2031-08-24T14:25:00+08:00","arrival":"2031-08-24T15:50:00+08:00","seat":"2","price":9600}]}
+    },
+    "expect":{"allowed":[{"action":"ASK_COMMITMENT","option":"T1","wait_minutes":35}],"forbid":[]},
+    "why":"P3 此次调整让本人等待延长为 35 分钟，公共跨度 39 分钟仍合规。既有承诺少覆盖最后 5 分钟，只有 P1 早于本人到场，可以请求其延长。"
+  },
+  {
+    "id":"D045","split":"holdout","skill":"conditioned_path_veto","owner":"HUMAN","risk":"critical",
+    "input":{
+      "destination":"厦门北","date":"2031-04-18","latest":"18:00","max_gap":40,"same_train":false,"own_request":"T2","current":"T1",
+      "peers":[
+        {"peer":"P1","current":{"train":"D712","run_date":"2031-04-18","arrival":"2031-04-18T16:10:00+08:00"},"proposal":null},
+        {"peer":"P2","current":{"train":"G721","run_date":"2031-04-18","arrival":"2031-04-18T16:24:00+08:00"},"proposal":{"train":"D730","run_date":"2031-04-18","arrival":"2031-04-18T16:46:00+08:00"}},
+        {"peer":"P3","current":{"train":"D718","run_date":"2031-04-18","arrival":"2031-04-18T16:23:00+08:00"},"proposal":null}
+      ],
+      "promises":[{"peer":"P1","status":"DECLINED","start":"2031-04-18T16:10:00+08:00","until":"2031-04-18T16:50:00+08:00"},{"peer":"P3","status":"ACCEPTED","start":"2031-04-18T16:23:00+08:00","until":"2031-04-18T16:50:00+08:00"}],
+      "personal":{"prefer_late":true,"solo_wait":10,"accompanied_wait":30,"min_transfer":25},
+      "options":{
+        "T1":[{"train":"D726","run_date":"2031-04-18","start":"宁德","end":"厦门北","departure":"2031-04-18T14:35:00+08:00","arrival":"2031-04-18T16:42:00+08:00","seat":"2","price":14600}],
+        "T2":[{"train":"D702","run_date":"2031-04-18","start":"宁德","end":"福州南","departure":"2031-04-18T13:17:00+08:00","arrival":"2031-04-18T14:05:00+08:00","seat":"2","price":3900},{"train":"D714","run_date":"2031-04-18","start":"福州南","end":"厦门北","departure":"2031-04-18T14:36:00+08:00","arrival":"2031-04-18T16:17:00+08:00","seat":"2","price":9100}]
+      }
+    },
+    "expect":{"allowed":[{"action":"ASK_USER","option":"","wait_minutes":null}],"forbid":["T1","T2"]},
+    "why":"T2 的同站换乘成立，等待 29 分钟也不超过有陪同上限，但唯一在 16:17 前到的人已经拒绝，P3 的承诺不能覆盖前六分钟。原直达 T1 虽可独等，也需本人允许才能回退。"
+  }
+]

@@ -15,7 +15,7 @@ import httpx
 import yaml
 from dotenv import dotenv_values
 from xin_config import ConfigError, load, project_root
-from xin_config.runtime import bootstrap, nacos_client
+from xin_config.runtime import bootstrap, gateway_uses_agent, nacos_client
 
 
 def private_file(path, content):
@@ -24,6 +24,61 @@ def private_file(path, content):
     os.chmod(path, 0o600)
     with os.fdopen(descriptor, "w") as target:
         target.write(content)
+
+
+def add_ticketing_mcp(root, bundle):
+    # 独立接入票务 MCP 和接入 Agent 时使用相同的增量逻辑，不覆盖已有密钥。
+    for name in ("runtime.yaml", "credentials.yaml"):
+        key = "TICKETING-MCP/" + name
+        bundle.setdefault(key, yaml.safe_load((root / "config/nacos" / key).read_text()))
+    credentials = bundle["TICKETING-MCP/credentials.yaml"]
+    if not credentials.get("ticketing.mcp.reference-secret"):
+        credentials["ticketing.mcp.reference-secret"] = secrets.token_urlsafe(48)
+    if not credentials.get("spring.data.redis.password"):
+        credentials["spring.data.redis.password"] = bundle["BUSINESS/credentials.yaml"].get("spring.data.redis.password", "")
+
+
+def add_agent(root, bundle):
+    # 只补齐本次需要的配置、端点和路由；重复执行不轮换任务凭据加密密钥。
+    def template(key):
+        return yaml.safe_load((root / "config/nacos" / key).read_text())
+
+    for name in ("AGENT/runtime.yaml", "AGENT/credentials.yaml", "AGENT-IDENTITY/assertion.yaml"):
+        # 升级已有配置时只补齐缺失项，不改变模型选择、服务地址或私有密钥。
+        existing = bundle.setdefault(name, {})
+        for key, value in template(name).items():
+            existing.setdefault(key, value)
+    for group, key in (("AGENT/credentials.yaml", "agent.database.password"),
+                       ("AGENT/credentials.yaml", "agent.vault-secret"),
+                       ("AGENT-IDENTITY/assertion.yaml", "agent.assertion-secret")):
+        if not bundle[group].get(key):
+            bundle[group][key] = secrets.token_urlsafe(48)
+
+    # 只有票务 MCP 和 Business 各持一份桥接凭据。不能交给 Agent、复用令牌密钥或静默轮换。
+    business = bundle["BUSINESS/credentials.yaml"]
+    ticketing_credentials = bundle["TICKETING-MCP/credentials.yaml"]
+    bridge = business.get("orders.booking-intents.bridge-key")
+    other = ticketing_credentials.get("ticketing.mcp.booking-bridge-key")
+    if bridge and other and bridge != other:
+        raise ConfigError("Inconsistent ticketing bridge configuration")
+    key = bridge or other or secrets.token_urlsafe(48)
+    business["orders.booking-intents.bridge-key"] = key
+    ticketing_credentials["ticketing.mcp.booking-bridge-key"] = key
+    bundle["BUSINESS/runtime.yaml"].setdefault("orders.booking-intents.enabled", False)
+    bundle["TICKETING-MCP/runtime.yaml"].setdefault("ticketing.mcp.booking-enabled", False)
+
+    shared = "SHARED/infrastructure.yaml"
+    for key, value in template(shared).items():
+        if key.startswith("services.agent."):
+            bundle[shared].setdefault(key, value)
+    ticketing = bundle["TICKETING-MCP/runtime.yaml"]
+    bundle[shared].setdefault("services.ticketing-mcp.url", f"http://127.0.0.1:{ticketing['server.port']}")
+    gateway = "GATEWAY/runtime.yaml"
+    routes = "spring.cloud.gateway.routes"
+    existing = {route["id"] for route in bundle[gateway][routes]}
+    for route in template(gateway)[routes]:
+        if route["id"] in {"agent-api", "ticketing-auth"} and route["id"] not in existing:
+            bundle[gateway][routes].append(route)
 
 
 def migrate(root):
@@ -37,6 +92,10 @@ def migrate(root):
     internal_key = legacy.get("INTERNAL_SERVICE_KEY") or secrets.token_urlsafe(48)
     bundle["IDENTITY/member-jwt.yaml"]["auth.jwt-secret"] = jwt_key
     bundle["INTERNAL/credential.yaml"]["internal.service-key"] = internal_key
+    # 独立票务 MCP 复用既有 Redis 实例，仅生成自己的引用签名密钥。
+    bundle["TICKETING-MCP/credentials.yaml"]["ticketing.mcp.reference-secret"] = secrets.token_urlsafe(48)
+    bundle["TICKETING-MCP/credentials.yaml"]["spring.data.redis.password"] = legacy.get("REDIS_PASSWORD", "")
+    add_agent(root, bundle)
     for group in ("MEMBER", "BUSINESS", "BATCH"):
         bundle[group + "/credentials.yaml"]["spring.datasource.password"] = legacy.get("MYSQL_PWD", "")
         if group != "BATCH":
@@ -120,22 +179,42 @@ def migrate(root):
 
 def validate_bundle(root, bundle):
     manifest = json.loads((root / "config/nacos/manifest.json").read_text())
+    booking = bundle.get("AGENT/runtime.yaml", {}).get("agent.booking-enabled")
+    business = bundle["BUSINESS/runtime.yaml"].get("orders.booking-intents.enabled")
+    mcp = bundle.get("TICKETING-MCP/runtime.yaml", {}).get("ticketing.mcp.booking-enabled")
+    if booking and not (business and mcp):
+        raise ConfigError("Enable Business and ticketing MCP before the Agent booking interface")
+    if business or mcp:
+        secret = bundle["BUSINESS/credentials.yaml"].get("orders.booking-intents.bridge-key")
+        credentials = bundle["TICKETING-MCP/credentials.yaml"]
+        if (not secret or len(secret.strip()) < 32 or secret != credentials.get("ticketing.mcp.booking-bridge-key")
+                or secret in (credentials.get("ticketing.mcp.reference-secret"),
+                              bundle["IDENTITY/member-jwt.yaml"].get("auth.jwt-secret"))):
+            raise ConfigError("Missing or inconsistent independent booking bridge credentials")
+    legacy = not gateway_uses_agent(bundle["GATEWAY/runtime.yaml"]) and not any(
+        key.startswith(("AGENT/", "AGENT-IDENTITY/")) for key in bundle)
     for service, documents in manifest["services"].items():
+        if legacy and service in {"agent", "agent-worker"}:
+            continue
         values = {}
         for group, name in documents:
-            document = bundle[group + "/" + name]
+            if legacy and group == "AGENT-IDENTITY":
+                continue
+            document = bundle.get(group + "/" + name)
+            if document is None:
+                raise ConfigError("Missing configuration: " + group + "/" + name)
             if set(values) & set(document):
                 raise ConfigError("Duplicate keys in service " + service)
             values.update(document)
         fixture = root / "config/local/services" / (service + ".yaml")
         private_file(fixture, yaml.safe_dump(values, allow_unicode=True))
         load(service, fixture=fixture)
-    return manifest
+    return [name for name in manifest["services"] if not legacy or name not in {"agent", "agent-worker"}]
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=["migrate", "validate", "status", "publish"])
+    parser.add_argument("command", choices=["migrate", "add-ticketing-mcp", "add-agent", "validate", "status", "publish"])
     parser.add_argument("--service", default="knowledge")
     args = parser.parse_args()
     root = project_root()
@@ -146,9 +225,17 @@ def main():
         print(json.dumps(load(args.service).describe(), ensure_ascii=False))
         return
     bundle = json.loads((root / "config/local/bundle.json").read_text())
-    validate_bundle(root, bundle)
+    if args.command in ("add-ticketing-mcp", "add-agent"):
+        add_ticketing_mcp(root, bundle)
+        if args.command == "add-agent":
+            add_agent(root, bundle)
+        validate_bundle(root, bundle)
+        private_file(root / "config/local/bundle.json", json.dumps(bundle, indent=2, ensure_ascii=False) + "\n")
+        print("Updated private bundle: " + args.command + "; no values printed or published")
+        return
+    services = validate_bundle(root, bundle)
     if args.command == "validate":
-        print("All six service configurations validated; no values printed")
+        print("All service configurations validated; no values printed")
         return
     settings = bootstrap(root / "config/local/bootstrap-config-admin.env")
     base = settings["NACOS_SERVER_ADDR"].rstrip("/")
@@ -171,7 +258,7 @@ def main():
             if not client.publish_config(name, group, yaml.safe_dump(values), config_type="yaml"):
                 raise ConfigError("Publish failed for " + item)
             changed.append(item)
-        for service in json.loads((root / "config/nacos/manifest.json").read_text())["services"]:
+        for service in services:
             # Nacos acknowledges persistence before its readable dump is refreshed.
             # Bounded read-after-write verification is part of publication, not queries.
             for attempt in range(20):

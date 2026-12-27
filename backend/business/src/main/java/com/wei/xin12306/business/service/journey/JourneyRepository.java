@@ -54,10 +54,29 @@ public class JourneyRepository {
     public Map<Long, Ticket> verify(Collection<Ticket> candidates) {
         if (candidates.isEmpty()) { return Map.of(); }
         var ids = candidates.stream().map(Ticket::id).distinct().toList();
-        String placeholders = String.join(",", Collections.nCopies(ids.size(), "?"));
         var standing = standing(candidates.stream().map(Ticket::runId).distinct().toList());
+        return readTickets(ids, standing, false);
+    }
+
+    /** 有座报价复核不选替代席别，也不能从旧记录中猜测实际上下车日或未知余量。 */
+    @Transactional(readOnly = true, isolation = Isolation.REPEATABLE_READ)
+    public Map<Long, Ticket> verifySeated(Collection<Long> ids) {
+        if (ids.isEmpty()) { return Map.of(); }
+        return readTickets(ids, Map.of(), true);
+    }
+
+    private Map<Long, Ticket> readTickets(Collection<Long> ids, Map<String, Map<Integer, Integer>> standing, boolean strict) {
+        String placeholders = String.join(",", Collections.nCopies(ids.size(), "?"));
         var result = new HashMap<Long, Ticket>();
         jdbc.query(TICKET_SQL + " WHERE t.id IN (" + placeholders + ")", rs -> {
+            if (strict) {
+                if (rs.getDate("departure_date") == null || rs.getDate("arrival_date") == null
+                        || rs.getTime("start_time").toLocalTime().getSecond() != 0
+                        || rs.getTime("end_time").toLocalTime().getSecond() != 0) { return; }
+                for (String column : COLUMNS) {
+                    if (rs.getObject(column) == null || rs.getInt(column) < 0) { return; }
+                }
+            }
             var ticket = ticket(rs, standing);
             result.put(ticket.id(), ticket);
         }, ids.toArray());

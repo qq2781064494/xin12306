@@ -1,0 +1,18 @@
+{
+  "kind": "manual_browser_observations",
+  "at_local": "2026-12-27", "timezone": "Asia/Shanghai",
+  "ticketing": "ISOLATED_PROJECT_JAVA", "model_enabled": false,
+  "setup_result": "browser-archived-code-rollback-metadata-fixed-session.json",
+  "active_source": "v17 before crash; actual archived v15 after restart",
+  "archive_sha256": "30d47b617aa88c5108d852fd24f392623d79df214f75335a87940d16c7a0c036",
+  "loaded_api_and_worker_hash": "3622982eee37be1935ed83d3ff3f1fb2d947b00a8772a414dac1476bc7f6a2ec",
+  "browser_actions": ["Real login and own purchase authorization", "Own passenger, challenge and final purchase", "Observe original SUBMITTING after archived API restart", "Observe ISSUED after archived Worker resumes"],
+  "observed": {"mode": "PLANNING_ONLY", "fixed_legs": 1, "operations": ["ISSUED"], "purchase_buttons": 0},
+  "first_failures_preserved": [
+    {"result": "browser-archived-code-rollback-first-session.json", "cause": "Read grant expired before submit; no submission or rollback occurred"},
+    {"result": "browser-archived-code-rollback-extended-grants-session.json", "cause": "Archive included macOS AppleDouble ._*.py binary metadata; mistaken as UTF-8 source in fingerprint check; API did not start"}
+  ],
+  "preflight": "test_isolated_archive verifies actual archived import and hash without ticketing or models",
+  "scope": "One verified prior implementation and same schema, not arbitrary downgrade or data deletion",
+  "automatic_browser_acceptance": false
+}

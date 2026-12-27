@@ -1,0 +1,138 @@
+{
+  "scenario": "isolated_ticketing_smoke --codex",
+  "data": "SYNTHETIC",
+  "ticketing": "LOCAL_JAVA_READ_ONLY",
+  "model": "gpt-6-luna",
+  "effort": "medium",
+  "attempts": [
+    {
+      "run": 1,
+      "exit_code": 1,
+      "diagnostic": [
+        "agent-A: REPLIED",
+        "agent-B: REPLIED",
+        "隔离模型实验未通过：自然语言草稿未通过本人字段核验"
+      ],
+      "stage": "DRAFT_REVIEW",
+      "field_diagnostics": null,
+      "cli_calls": 2
+    },
+    {
+      "run": 2,
+      "exit_code": 0,
+      "change": "FIELD_DIAGNOSTICS",
+      "result": {
+        "database": "5.7.44",
+        "batch": "SUCCESS",
+        "train": "G1001",
+        "date": "2026-12-27",
+        "members": 2,
+        "anonymous_denied": true,
+        "other_grant_denied": true,
+        "fares_cents": [
+          34560,
+          30240
+        ],
+        "capacity_two": "FEASIBLE_AT_CHECK",
+        "capacity_six": "INFEASIBLE",
+        "mcp_probe": {
+          "elapsed_ms": 1011,
+          "first_ms": null,
+          "model_calls": 0,
+          "input_tokens": 0,
+          "cached_tokens": 0,
+          "output_tokens": 0,
+          "schema_checks": 8,
+          "schema_rejected": 0,
+          "tool_errors": 0,
+          "tool_timeouts": 0,
+          "mcp_calls": 8,
+          "tools": [
+            "get_search_window",
+            "search_direct",
+            "check_offer",
+            "get_search_window",
+            "search_direct",
+            "check_offer",
+            "check_group_capacity",
+            "check_group_capacity"
+          ],
+          "rejected": 0
+        },
+        "evaluation": {
+          "provider": "codex",
+          "model": "gpt-6-luna",
+          "effort": "medium",
+          "cli_calls": 4,
+          "calls": {
+            "agent-A": {
+              "elapsed_ms": 19140,
+              "input_tokens": 10309,
+              "output_tokens": 105,
+              "cached_tokens": 0
+            },
+            "agent-B": {
+              "elapsed_ms": 12521,
+              "input_tokens": 10305,
+              "output_tokens": 101,
+              "cached_tokens": 7808
+            },
+            "worker-A": {
+              "elapsed_ms": 14555,
+              "input_tokens": 10515,
+              "output_tokens": 31,
+              "cached_tokens": 0
+            },
+            "worker-B": {
+              "elapsed_ms": 10287,
+              "input_tokens": 10519,
+              "output_tokens": 31,
+              "cached_tokens": 0
+            }
+          },
+          "worker": {
+            "model_calls": 2,
+            "mcp_calls": 9,
+            "schema_checks": 9,
+            "schema_rejected": 0,
+            "tool_errors": 0,
+            "tool_timeouts": 0,
+            "rejected": 0,
+            "tools": {
+              "get_search_window": 2,
+              "search_direct": 4,
+              "check_offer": 2,
+              "check_group_capacity": 1
+            }
+          }
+        },
+        "plan": {
+          "version": 1,
+          "confirmations": 2,
+          "gap": 0,
+          "capacity": "FEASIBLE_AT_CHECK",
+          "verified_drafts": 2,
+          "decisions": [
+            {
+              "member": "A",
+              "action": "PROPOSE",
+              "train": "G1001",
+              "status": "MODEL",
+              "elapsed_ms": 14556
+            },
+            {
+              "member": "B",
+              "action": "PROPOSE",
+              "train": "G1001",
+              "status": "MODEL",
+              "elapsed_ms": 10288
+            }
+          ]
+        },
+        "orders": 0,
+        "tickets": 0,
+        "cleaned": true
+      }
+    }
+  ]
+}

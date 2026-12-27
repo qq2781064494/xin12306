@@ -2,17 +2,23 @@
   "services": {
     "knowledge": [["SHARED", "infrastructure.yaml"], ["SHARED", "models.yaml"], ["IDENTITY", "member-jwt.yaml"], ["KNOWLEDGE", "runtime.yaml"], ["KNOWLEDGE", "credentials.yaml"]],
     "memo": [["SHARED", "infrastructure.yaml"], ["SHARED", "models.yaml"], ["MEMO", "runtime.yaml"], ["MEMO", "credentials.yaml"]],
-    "gateway": [["SHARED", "infrastructure.yaml"], ["IDENTITY", "member-jwt.yaml"], ["GATEWAY", "runtime.yaml"]],
+    "gateway": [["SHARED", "infrastructure.yaml"], ["IDENTITY", "member-jwt.yaml"], ["GATEWAY", "runtime.yaml"], ["AGENT-IDENTITY", "assertion.yaml"]],
+    "agent": [["SHARED", "infrastructure.yaml"], ["AGENT", "runtime.yaml"], ["AGENT", "credentials.yaml"], ["AGENT-IDENTITY", "assertion.yaml"]],
+    "agent-worker": [["SHARED", "infrastructure.yaml"], ["AGENT", "runtime.yaml"], ["AGENT", "credentials.yaml"]],
     "member": [["SHARED", "infrastructure.yaml"], ["IDENTITY", "member-jwt.yaml"], ["INTERNAL", "credential.yaml"], ["MEMBER", "runtime.yaml"], ["MEMBER", "credentials.yaml"]],
     "business": [["SHARED", "infrastructure.yaml"], ["IDENTITY", "member-jwt.yaml"], ["INTERNAL", "credential.yaml"], ["BUSINESS", "runtime.yaml"], ["BUSINESS", "credentials.yaml"]],
-    "batch": [["SHARED", "infrastructure.yaml"], ["BATCH", "runtime.yaml"], ["BATCH", "credentials.yaml"]]
+    "batch": [["SHARED", "infrastructure.yaml"], ["BATCH", "runtime.yaml"], ["BATCH", "credentials.yaml"]],
+    "ticketing-mcp": [["SHARED", "infrastructure.yaml"], ["IDENTITY", "member-jwt.yaml"], ["TICKETING-MCP", "runtime.yaml"], ["TICKETING-MCP", "credentials.yaml"]]
   },
   "required": {
     "knowledge": ["auth.jwt-secret", "kb.server.port", "kb.retrieval.candidate-k"],
     "memo": ["memo.database.name", "memo.database.user", "memo.database.password", "memo.redis.database"],
     "gateway": ["auth.jwt-secret", "server.port"],
+    "agent": ["agent.port", "agent.database.host", "agent.database.port", "agent.database.name", "agent.database.user", "agent.database.password", "agent.assertion-secret", "agent.vault-secret", "agent.ticketing-url", "agent.poll-seconds", "agent.lease-seconds", "agent.timeout-seconds", "agent.max-rounds", "agent.planning-enabled"],
+    "agent-worker": ["agent.database.host", "agent.database.port", "agent.database.name", "agent.database.user", "agent.database.password", "agent.vault-secret", "agent.ticketing-url", "agent.poll-seconds", "agent.lease-seconds", "agent.timeout-seconds", "agent.max-rounds", "agent.planning-enabled"],
     "member": ["auth.jwt-secret", "internal.service-key", "spring.datasource.password"],
     "business": ["auth.jwt-secret", "internal.service-key", "spring.datasource.password"],
-    "batch": ["spring.datasource.password"]
+    "batch": ["spring.datasource.password"],
+    "ticketing-mcp": ["auth.jwt-secret", "ticketing.mcp.reference-secret", "server.port", "ticketing.mcp.business-url", "ticketing.mcp.member-url"]
   }
 }

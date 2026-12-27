@@ -1,0 +1,324 @@
+{
+  "kind": "REAL_MODEL_WORKER_TOOL_SELECTION_WITH_SIMULATED_TICKETING",
+  "workflow_hash": "999f9ed89ce48fe46499fb4e0d1b85b20b3b76192d666d159fcad3113019eeb5",
+  "input_hash": "8246c5302717747dfbbd59be2a5870c621797082ab21f252b1dfe1c9f5feb7fc",
+  "cli": "codex-cli 0.162.0",
+  "model": "gpt-6-luna",
+  "reasoning_effort": "medium",
+  "budget": {
+    "steps": 60,
+    "model_calls": 8,
+    "seconds": 240
+  },
+  "checks": {
+    "model_chose_plan": true,
+    "persisted_exact_model_choice": true,
+    "query_followed_choice": true,
+    "direct_only_owner_respected": true,
+    "unique_plan_no_model_call": true,
+    "both_confirmed": true,
+    "interpreted_mandates": true
+  },
+  "error": null,
+  "metrics": {
+    "model_calls": 5,
+    "mcp_calls": 0,
+    "simulated_searches": 4,
+    "input_tokens": 53135,
+    "output_tokens": 596,
+    "cached_tokens": 32000,
+    "first_ms": 10727,
+    "steps": 17,
+    "repairs": 0,
+    "rejected": 0,
+    "completed_events": 4,
+    "elapsed_ms": 39906
+  },
+  "trace": [
+    {
+      "stage": "api",
+      "event_index": -1,
+      "actor": "A",
+      "action": "create",
+      "status": 200
+    },
+    {
+      "stage": "api",
+      "event_index": -1,
+      "actor": "A",
+      "action": "invite",
+      "status": 200
+    },
+    {
+      "stage": "api",
+      "event_index": -1,
+      "actor": "B",
+      "action": "accept",
+      "status": 200
+    },
+    {
+      "stage": "api",
+      "event_index": -1,
+      "actor": "A",
+      "action": "members",
+      "status": 200
+    },
+    {
+      "stage": "api",
+      "event_index": -1,
+      "actor": "A",
+      "action": "interpret",
+      "status": 200
+    },
+    {
+      "stage": "model",
+      "role": "interpret",
+      "event_index": -1,
+      "actor": "A",
+      "schema_hash": "084ab575060fe8f9172c544be32c0844805412a13a90efaeb25687ff19e6f53b",
+      "elapsed_ms": 10641,
+      "input_tokens": 10779,
+      "cached_tokens": 8192,
+      "output_tokens": 181,
+      "salt": "b0ea69ec0ca9f1b3921b6b799cb76181",
+      "fields": [
+        "start",
+        "transfer"
+      ],
+      "raw_hard": "75ab0602f0ac7db0ec192381768962e33a93cb19058e6523170d5cc587b4d56e",
+      "checked_fields": [
+        "start",
+        "transfer"
+      ],
+      "clarify": [],
+      "checked_hard": "75ab0602f0ac7db0ec192381768962e33a93cb19058e6523170d5cc587b4d56e"
+    },
+    {
+      "stage": "api",
+      "event_index": -1,
+      "actor": "A",
+      "action": "approve_mandate",
+      "status": 200
+    },
+    {
+      "stage": "api",
+      "event_index": -1,
+      "actor": "B",
+      "action": "interpret",
+      "status": 200
+    },
+    {
+      "stage": "model",
+      "role": "interpret",
+      "event_index": -1,
+      "actor": "B",
+      "schema_hash": "084ab575060fe8f9172c544be32c0844805412a13a90efaeb25687ff19e6f53b",
+      "elapsed_ms": 12048,
+      "input_tokens": 10779,
+      "cached_tokens": 8192,
+      "output_tokens": 181,
+      "salt": "d48c8d83171dd734d3d778463a4082e0",
+      "fields": [
+        "start",
+        "transfer"
+      ],
+      "raw_hard": "c002f68d41a3fd9cfe046c8f6d96be13179f299476aa98ca24079d3ba9ade775",
+      "checked_fields": [
+        "start",
+        "transfer"
+      ],
+      "clarify": [],
+      "checked_hard": "c002f68d41a3fd9cfe046c8f6d96be13179f299476aa98ca24079d3ba9ade775"
+    },
+    {
+      "stage": "api",
+      "event_index": -1,
+      "actor": "B",
+      "action": "approve_mandate",
+      "status": 200
+    },
+    {
+      "stage": "worker",
+      "event_index": 0,
+      "action": "search",
+      "epoch": 1,
+      "simulated_searches": 1
+    },
+    {
+      "stage": "worker",
+      "event_index": 0,
+      "action": "solve",
+      "epoch": 1,
+      "scope_revision": null
+    },
+    {
+      "stage": "worker",
+      "event_index": 0,
+      "action": "search",
+      "epoch": 1,
+      "simulated_searches": 1
+    },
+    {
+      "stage": "model",
+      "role": "plan",
+      "event_index": 0,
+      "schema_hash": "3e4ff00b38984cf7e49939a3af7e92bfbeaabc5a73c402f455570d9f71860268",
+      "elapsed_ms": 7961,
+      "input_tokens": 10280,
+      "cached_tokens": 0,
+      "output_tokens": 67,
+      "action": "READ",
+      "tools": [
+        "search_direct",
+        "search_journeys"
+      ],
+      "checked_action": "READ",
+      "checked_tools": [
+        "search_direct",
+        "search_journeys"
+      ]
+    },
+    {
+      "stage": "worker",
+      "event_index": 0,
+      "action": "solve",
+      "epoch": 1,
+      "scope_revision": 6
+    },
+    {
+      "stage": "model",
+      "role": "decision",
+      "event_index": 0,
+      "actor": "A",
+      "round": 1,
+      "matched": true,
+      "schema_hash": "a5ba8d2589895e6b3ee35071331d1f4a5bd52b6763016dd10737cb522becd008",
+      "elapsed_ms": 9075,
+      "input_tokens": 10647,
+      "cached_tokens": 7808,
+      "output_tokens": 84,
+      "action": "PROPOSE",
+      "option": "T1",
+      "basis": "PREFERENCE",
+      "wait_minutes": null,
+      "checked_action": "PROPOSE",
+      "checked_option": "T1",
+      "checked_basis": "PREFERENCE",
+      "checked_wait_minutes": null,
+      "source": "MODEL",
+      "revision": 6
+    },
+    {
+      "stage": "model",
+      "role": "decision",
+      "event_index": 0,
+      "actor": "B",
+      "round": 1,
+      "matched": true,
+      "schema_hash": "a5ba8d2589895e6b3ee35071331d1f4a5bd52b6763016dd10737cb522becd008",
+      "elapsed_ms": 8191,
+      "input_tokens": 10650,
+      "cached_tokens": 7808,
+      "output_tokens": 83,
+      "action": "PROPOSE",
+      "option": "T1",
+      "basis": "PREFERENCE",
+      "wait_minutes": null,
+      "checked_action": "PROPOSE",
+      "checked_option": "T1",
+      "checked_basis": "PREFERENCE",
+      "checked_wait_minutes": null,
+      "source": "MODEL",
+      "revision": 6
+    },
+    {
+      "stage": "api",
+      "event_index": 1,
+      "actor": "A",
+      "action": "shared",
+      "status": 200
+    },
+    {
+      "stage": "api",
+      "event_index": 1,
+      "actor": "A",
+      "action": "confirm",
+      "status": 200
+    },
+    {
+      "stage": "api",
+      "event_index": 1,
+      "actor": "B",
+      "action": "confirm",
+      "status": 200
+    },
+    {
+      "stage": "worker",
+      "event_index": 2,
+      "action": "verify",
+      "epoch": 1,
+      "simulated_searches": 2
+    },
+    {
+      "stage": "checkpoint",
+      "event_index": 3,
+      "fields": [
+        "active",
+        "active_signed"
+      ]
+    }
+  ],
+  "searches": [
+    {
+      "actor": "B",
+      "transfer": false,
+      "exact": false
+    },
+    {
+      "actor": "A",
+      "transfer": true,
+      "exact": false
+    },
+    {
+      "actor": "B",
+      "transfer": false,
+      "exact": true
+    },
+    {
+      "actor": "A",
+      "transfer": false,
+      "exact": true
+    }
+  ],
+  "plans": {
+    "A": {
+      "status": "MODEL",
+      "steps": [
+        "search_direct",
+        "search_journeys"
+      ],
+      "calls": 1
+    },
+    "B": {
+      "status": "RULE",
+      "steps": [
+        "search_direct"
+      ],
+      "calls": 0
+    }
+  },
+  "observed": {
+    "active": [
+      15
+    ],
+    "active_signed": [
+      [
+        "A",
+        "B"
+      ]
+    ]
+  },
+  "cleaned": true,
+  "scope": "Derived development scenario; not new independent holdout, no actual Java/MCP calls",
+  "passed": true
+}

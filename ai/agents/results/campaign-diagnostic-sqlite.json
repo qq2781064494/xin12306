@@ -1,0 +1,98 @@
+{
+  "mode": "SIMULATED",
+  "model_calls": 0,
+  "mcp_calls": 0,
+  "stage": "withdrawal",
+  "passed": false,
+  "checkpoints": [
+    {
+      "stage": "waiting_window",
+      "at": "2031-03-01T10:00:00+08:00",
+      "status": "ACTIVE",
+      "scopes": [
+        {
+          "status": "NEGOTIATING",
+          "version": null,
+          "pending": null
+        },
+        {
+          "status": "NEGOTIATING",
+          "version": null,
+          "pending": null
+        }
+      ]
+    },
+    {
+      "stage": "waiting_signatures",
+      "at": "2031-03-08T10:00:05+08:00",
+      "status": "ACTIVE",
+      "scopes": [
+        {
+          "status": "PENDING",
+          "version": null,
+          "pending": 1
+        },
+        {
+          "status": "NEGOTIATING",
+          "version": null,
+          "pending": null
+        }
+      ]
+    },
+    {
+      "stage": "verification_outage",
+      "at": "2031-03-08T10:00:05+08:00",
+      "status": "ACTIVE",
+      "scopes": [
+        {
+          "status": "PENDING",
+          "version": null,
+          "pending": 1
+        },
+        {
+          "status": "NEGOTIATING",
+          "version": null,
+          "pending": null
+        }
+      ]
+    },
+    {
+      "stage": "outbound_agreed",
+      "at": "2031-03-08T10:00:10+08:00",
+      "status": "ACTIVE",
+      "scopes": [
+        {
+          "status": "AGREED",
+          "version": 1,
+          "pending": null
+        },
+        {
+          "status": "NEGOTIATING",
+          "version": null,
+          "pending": null
+        }
+      ]
+    },
+    {
+      "stage": "waiting_personal_change",
+      "at": "2031-03-12T10:00:00+08:00",
+      "status": "ACTIVE",
+      "scopes": [
+        {
+          "status": "BLOCKED",
+          "version": 1,
+          "pending": null
+        },
+        {
+          "status": "PENDING",
+          "version": null,
+          "pending": 1
+        }
+      ]
+    }
+  ],
+  "database": "SQLite",
+  "error": "Failure",
+  "failure_tag": "HTTP_UNEXPECTED_STATUS",
+  "cleaned": true
+}

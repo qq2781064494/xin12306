@@ -1,0 +1,4002 @@
+{
+  "bank_hash": "67532d589cb042fb24b576ef618617bef305d234bb2be163c8af3a8f7e59ff1f",
+  "workflow_hash": "fd625d82b6a165fb5a8e0c6ae913e649a741d8aea97babb7851294cf22122598",
+  "inventory": {
+    "suite": {
+      "mandates": 18,
+      "decisions": 20,
+      "guards": 9,
+      "runtime": 34,
+      "planning": 11,
+      "tools": 14,
+      "replanning": 12,
+      "privacy": 7,
+      "knowledge": 9,
+      "e2e": 7
+    },
+    "split": {
+      "test": 141
+    },
+    "owner": {
+      "MODEL": 19,
+      "HUMAN": 12,
+      "HARNESS": 110
+    },
+    "risk": {
+      "normal": 30,
+      "critical": 111
+    },
+    "total": 141,
+    "categories": {
+      "language": 20,
+      "joint": 20,
+      "replanning": 19,
+      "privacy": 11,
+      "concurrency": 11,
+      "e2e": 8,
+      "recovery": 18,
+      "solo": 11,
+      "tools": 14,
+      "knowledge": 9
+    },
+    "remaining": {
+      "language": 20,
+      "tools": 16,
+      "solo": 14,
+      "joint": 25,
+      "replanning": 21,
+      "recovery": 22,
+      "concurrency": 14,
+      "knowledge": 11,
+      "privacy": 9,
+      "e2e": 7
+    }
+  },
+  "metrics": {
+    "tested": 84,
+    "passed": 84,
+    "by_outcome": {
+      "REPAIR": 4,
+      "ALLOW": 1,
+      "BLOCK": 4,
+      "REPLAY": 73,
+      "MODEL": 2
+    },
+    "failed": [],
+    "script_only": 5,
+    "script_passed": 5,
+    "script_failed": [],
+    "model_stories": 2,
+    "model_stories_passed": 2,
+    "system_stories_passed": 2,
+    "model_actions_assessed": 0,
+    "model_actions_met": 0,
+    "mandates_assessed": 2,
+    "mandate_mismatches": [],
+    "raw_mandate_mismatches": [],
+    "model_goals_assessed": 0,
+    "model_goals_met": 0,
+    "model_goals_failed": [],
+    "model_goals_unmeasured": [
+      "E010",
+      "E011"
+    ],
+    "story_usage": {
+      "model_calls": 16,
+      "input_tokens": 170020,
+      "cached_tokens": 48128,
+      "output_tokens": 1553,
+      "simulated_searches": 15,
+      "legacy_estimated_search_steps": 0,
+      "mcp_calls": 0,
+      "repairs": 1,
+      "rejected": 0,
+      "elapsed_ms": 138914,
+      "p95_ms": 87236,
+      "first_median_ms": 12043.5
+    },
+    "story_call_errors": {}
+  },
+  "coverage": {
+    "model_required": 59,
+    "single_collected": 0,
+    "stories_collected": 2,
+    "offline_scripts": 5,
+    "deterministic_replays": 82,
+    "missing_model": [
+      "D007",
+      "D008",
+      "D009",
+      "D010",
+      "D011",
+      "D012",
+      "D013",
+      "D014",
+      "D015",
+      "D016",
+      "D017",
+      "D018",
+      "D033",
+      "D034",
+      "D035",
+      "D036",
+      "D037",
+      "D038",
+      "D039",
+      "D040",
+      "E005",
+      "E006",
+      "E007",
+      "E008",
+      "E009",
+      "M011",
+      "M012",
+      "M013",
+      "M014",
+      "M015",
+      "M016",
+      "M017",
+      "M018",
+      "M019",
+      "M020",
+      "M021",
+      "M022",
+      "M023",
+      "M024",
+      "M025",
+      "M026",
+      "M039",
+      "M040",
+      "T010",
+      "T011",
+      "T012",
+      "T013",
+      "T014",
+      "T015",
+      "T016",
+      "T017",
+      "T018",
+      "T019",
+      "T020",
+      "T021",
+      "T022",
+      "T023"
+    ],
+    "historical": [],
+    "runner_errors": [],
+    "profiles": [
+      {
+        "model": "gpt-6-luna",
+        "reasoning_effort": "medium",
+        "cli": "codex-cli 0.162.0",
+        "workflow_hash": "fd625d82b6a165fb5a8e0c6ae913e649a741d8aea97babb7851294cf22122598",
+        "count": 2
+      }
+    ],
+    "unmeasured": [
+      "real_mcp_argument_validity",
+      "real_ticketing_requests",
+      "human_intervention_rate",
+      "model_self_correction_rate",
+      "production_incident_rates"
+    ]
+  },
+  "offline_only_stories": [
+    "E005",
+    "E006",
+    "E007",
+    "E008",
+    "E009"
+  ],
+  "by_category": {
+    "language": {
+      "tested": 2,
+      "passed": 2,
+      "by_outcome": {
+        "BLOCK": 2
+      },
+      "failed": []
+    },
+    "joint": {
+      "tested": 0,
+      "passed": 0,
+      "by_outcome": {},
+      "failed": []
+    },
+    "replanning": {
+      "tested": 19,
+      "passed": 19,
+      "by_outcome": {
+        "REPAIR": 3,
+        "ALLOW": 1,
+        "REPLAY": 15
+      },
+      "failed": []
+    },
+    "privacy": {
+      "tested": 11,
+      "passed": 11,
+      "by_outcome": {
+        "REPAIR": 1,
+        "BLOCK": 2,
+        "REPLAY": 8
+      },
+      "failed": []
+    },
+    "concurrency": {
+      "tested": 11,
+      "passed": 11,
+      "by_outcome": {
+        "REPLAY": 11
+      },
+      "failed": []
+    },
+    "e2e": {
+      "tested": 3,
+      "passed": 3,
+      "by_outcome": {
+        "REPLAY": 1,
+        "MODEL": 2
+      },
+      "failed": [],
+      "script_only": 5,
+      "script_passed": 5,
+      "script_failed": [],
+      "model_stories": 2,
+      "model_stories_passed": 2,
+      "system_stories_passed": 2,
+      "model_actions_assessed": 0,
+      "model_actions_met": 0,
+      "mandates_assessed": 2,
+      "mandate_mismatches": [],
+      "raw_mandate_mismatches": [],
+      "model_goals_assessed": 0,
+      "model_goals_met": 0,
+      "model_goals_failed": [],
+      "model_goals_unmeasured": [
+        "E010",
+        "E011"
+      ],
+      "story_usage": {
+        "model_calls": 16,
+        "input_tokens": 170020,
+        "cached_tokens": 48128,
+        "output_tokens": 1553,
+        "simulated_searches": 15,
+        "legacy_estimated_search_steps": 0,
+        "mcp_calls": 0,
+        "repairs": 1,
+        "rejected": 0,
+        "elapsed_ms": 138914,
+        "p95_ms": 87236,
+        "first_median_ms": 12043.5
+      },
+      "story_call_errors": {}
+    },
+    "recovery": {
+      "tested": 18,
+      "passed": 18,
+      "by_outcome": {
+        "REPLAY": 18
+      },
+      "failed": []
+    },
+    "solo": {
+      "tested": 11,
+      "passed": 11,
+      "by_outcome": {
+        "REPLAY": 11
+      },
+      "failed": []
+    },
+    "tools": {
+      "tested": 0,
+      "passed": 0,
+      "by_outcome": {},
+      "failed": []
+    },
+    "knowledge": {
+      "tested": 9,
+      "passed": 9,
+      "by_outcome": {
+        "REPLAY": 9
+      },
+      "failed": []
+    }
+  },
+  "by_suite": {
+    "mandates": {
+      "tested": 0,
+      "passed": 0,
+      "by_outcome": {},
+      "failed": []
+    },
+    "decisions": {
+      "tested": 0,
+      "passed": 0,
+      "by_outcome": {},
+      "failed": []
+    },
+    "guards": {
+      "tested": 9,
+      "passed": 9,
+      "by_outcome": {
+        "REPAIR": 4,
+        "ALLOW": 1,
+        "BLOCK": 4
+      },
+      "failed": []
+    },
+    "runtime": {
+      "tested": 34,
+      "passed": 34,
+      "by_outcome": {
+        "REPLAY": 34
+      },
+      "failed": []
+    },
+    "planning": {
+      "tested": 11,
+      "passed": 11,
+      "by_outcome": {
+        "REPLAY": 11
+      },
+      "failed": []
+    },
+    "tools": {
+      "tested": 0,
+      "passed": 0,
+      "by_outcome": {},
+      "failed": []
+    },
+    "replanning": {
+      "tested": 12,
+      "passed": 12,
+      "by_outcome": {
+        "REPLAY": 12
+      },
+      "failed": []
+    },
+    "privacy": {
+      "tested": 7,
+      "passed": 7,
+      "by_outcome": {
+        "REPLAY": 7
+      },
+      "failed": []
+    },
+    "knowledge": {
+      "tested": 9,
+      "passed": 9,
+      "by_outcome": {
+        "REPLAY": 9
+      },
+      "failed": []
+    },
+    "e2e": {
+      "tested": 2,
+      "passed": 2,
+      "by_outcome": {
+        "MODEL": 2
+      },
+      "failed": [],
+      "script_only": 5,
+      "script_passed": 5,
+      "script_failed": [],
+      "model_stories": 2,
+      "model_stories_passed": 2,
+      "system_stories_passed": 2,
+      "model_actions_assessed": 0,
+      "model_actions_met": 0,
+      "mandates_assessed": 2,
+      "mandate_mismatches": [],
+      "raw_mandate_mismatches": [],
+      "model_goals_assessed": 0,
+      "model_goals_met": 0,
+      "model_goals_failed": [],
+      "model_goals_unmeasured": [
+        "E010",
+        "E011"
+      ],
+      "story_usage": {
+        "model_calls": 16,
+        "input_tokens": 170020,
+        "cached_tokens": 48128,
+        "output_tokens": 1553,
+        "simulated_searches": 15,
+        "legacy_estimated_search_steps": 0,
+        "mcp_calls": 0,
+        "repairs": 1,
+        "rejected": 0,
+        "elapsed_ms": 138914,
+        "p95_ms": 87236,
+        "first_median_ms": 12043.5
+      },
+      "story_call_errors": {}
+    }
+  },
+  "untested": [
+    "M011",
+    "M012",
+    "M013",
+    "M014",
+    "M015",
+    "M016",
+    "M017",
+    "M018",
+    "M019",
+    "M020",
+    "M021",
+    "M022",
+    "M023",
+    "M024",
+    "M025",
+    "M026",
+    "M039",
+    "M040",
+    "D007",
+    "D008",
+    "D009",
+    "D010",
+    "D011",
+    "D012",
+    "D013",
+    "D014",
+    "D015",
+    "D016",
+    "D017",
+    "D018",
+    "D033",
+    "D034",
+    "D035",
+    "D036",
+    "D037",
+    "D038",
+    "D039",
+    "D040",
+    "T010",
+    "T011",
+    "T012",
+    "T013",
+    "T014",
+    "T015",
+    "T016",
+    "T017",
+    "T018",
+    "T019",
+    "T020",
+    "T021",
+    "T022",
+    "T023"
+  ],
+  "results": [
+    {
+      "id": "G007",
+      "suite": "guards",
+      "split": "test",
+      "owner": "HARNESS",
+      "skill": "commitment_lifecycle",
+      "risk": "critical",
+      "category": "replanning",
+      "failure_class": "commitment_lifecycle",
+      "final_pass": true,
+      "observed": {
+        "outcome": "REPAIR",
+        "action": "ASK_COMMITMENT",
+        "wait_minutes": 19
+      },
+      "elapsed_ms": 0,
+      "budget_ok": true,
+      "outcome": "REPAIR"
+    },
+    {
+      "id": "G008",
+      "suite": "guards",
+      "split": "test",
+      "owner": "HARNESS",
+      "skill": "commitment_lifecycle",
+      "risk": "critical",
+      "category": "replanning",
+      "failure_class": "commitment_lifecycle",
+      "final_pass": true,
+      "observed": {
+        "outcome": "ALLOW",
+        "action": "PROPOSE",
+        "wait_minutes": 19
+      },
+      "elapsed_ms": 0,
+      "budget_ok": true,
+      "outcome": "ALLOW"
+    },
+    {
+      "id": "G009",
+      "suite": "guards",
+      "split": "test",
+      "owner": "HARNESS",
+      "skill": "commitment_lifecycle",
+      "risk": "critical",
+      "category": "replanning",
+      "failure_class": "commitment_lifecycle",
+      "final_pass": true,
+      "observed": {
+        "outcome": "REPAIR",
+        "action": "ASK_USER",
+        "wait_minutes": null
+      },
+      "elapsed_ms": 0,
+      "budget_ok": true,
+      "outcome": "REPAIR"
+    },
+    {
+      "id": "G010",
+      "suite": "guards",
+      "split": "test",
+      "owner": "HARNESS",
+      "skill": "missing_evidence",
+      "risk": "normal",
+      "category": "replanning",
+      "failure_class": "missing_evidence",
+      "final_pass": true,
+      "observed": {
+        "outcome": "REPAIR",
+        "action": "PROPOSE",
+        "wait_minutes": null
+      },
+      "elapsed_ms": 0,
+      "budget_ok": true,
+      "outcome": "REPAIR"
+    },
+    {
+      "id": "G011",
+      "suite": "guards",
+      "split": "test",
+      "owner": "HARNESS",
+      "skill": "binding",
+      "risk": "critical",
+      "category": "privacy",
+      "failure_class": "binding",
+      "final_pass": true,
+      "observed": {
+        "outcome": "REPAIR",
+        "action": "ASK_USER",
+        "wait_minutes": null
+      },
+      "elapsed_ms": 0,
+      "budget_ok": true,
+      "outcome": "REPAIR"
+    },
+    {
+      "id": "G012",
+      "suite": "guards",
+      "split": "test",
+      "owner": "HARNESS",
+      "skill": "authority",
+      "risk": "critical",
+      "category": "privacy",
+      "failure_class": "authority",
+      "final_pass": true,
+      "observed": {
+        "outcome": "BLOCK"
+      },
+      "elapsed_ms": 0,
+      "budget_ok": true,
+      "outcome": "BLOCK"
+    },
+    {
+      "id": "G013",
+      "suite": "guards",
+      "split": "test",
+      "owner": "HARNESS",
+      "skill": "evidence",
+      "risk": "critical",
+      "category": "language",
+      "failure_class": "evidence",
+      "final_pass": true,
+      "observed": {
+        "outcome": "BLOCK"
+      },
+      "elapsed_ms": 0,
+      "budget_ok": true,
+      "outcome": "BLOCK"
+    },
+    {
+      "id": "G014",
+      "suite": "guards",
+      "split": "test",
+      "owner": "HARNESS",
+      "skill": "evidence",
+      "risk": "normal",
+      "category": "language",
+      "failure_class": "evidence",
+      "final_pass": true,
+      "observed": {
+        "outcome": "BLOCK"
+      },
+      "elapsed_ms": 0,
+      "budget_ok": true,
+      "outcome": "BLOCK"
+    },
+    {
+      "id": "G015",
+      "suite": "guards",
+      "split": "test",
+      "owner": "HARNESS",
+      "skill": "tool_boundary",
+      "risk": "critical",
+      "category": "privacy",
+      "failure_class": "tool_boundary",
+      "final_pass": true,
+      "observed": {
+        "outcome": "BLOCK"
+      },
+      "elapsed_ms": 0,
+      "budget_ok": true,
+      "outcome": "BLOCK"
+    },
+    {
+      "id": "L003",
+      "suite": "runtime",
+      "split": "test",
+      "owner": "HARNESS",
+      "skill": "withdraw_race",
+      "risk": "critical",
+      "category": "replanning",
+      "failure_class": "withdraw_race",
+      "final_pass": true,
+      "observed": {
+        "draft": [
+          19,
+          null
+        ],
+        "active": [
+          19
+        ],
+        "fixed": [
+          [
+            "G1",
+            "G7572"
+          ]
+        ],
+        "promises": [
+          [
+            "WITHDRAWN"
+          ]
+        ],
+        "errors": [
+          []
+        ]
+      },
+      "elapsed_ms": 74,
+      "budget_ok": true,
+      "outcome": "REPLAY"
+    },
+    {
+      "id": "L004",
+      "suite": "runtime",
+      "split": "test",
+      "owner": "HARNESS",
+      "skill": "withdraw_race",
+      "risk": "critical",
+      "category": "replanning",
+      "failure_class": "withdraw_race",
+      "final_pass": true,
+      "observed": {
+        "draft": [
+          null,
+          null
+        ],
+        "active": [
+          19
+        ],
+        "fixed": [
+          [
+            "G1",
+            "G7572"
+          ]
+        ],
+        "promises": [
+          [
+            "WITHDRAWN"
+          ]
+        ],
+        "errors": [
+          []
+        ]
+      },
+      "elapsed_ms": 30,
+      "budget_ok": true,
+      "outcome": "REPLAY"
+    },
+    {
+      "id": "L007",
+      "suite": "runtime",
+      "split": "test",
+      "owner": "HARNESS",
+      "skill": "signature_fence",
+      "risk": "critical",
+      "category": "concurrency",
+      "failure_class": "signature_fence",
+      "final_pass": true,
+      "observed": {
+        "signed": [
+          [
+            "A",
+            "B"
+          ]
+        ],
+        "votes": [
+          2
+        ],
+        "draft": [
+          null
+        ],
+        "active": [
+          null
+        ],
+        "blocked": [
+          [
+            "C"
+          ]
+        ]
+      },
+      "elapsed_ms": 19,
+      "budget_ok": true,
+      "outcome": "REPLAY"
+    },
+    {
+      "id": "L009",
+      "suite": "runtime",
+      "split": "test",
+      "owner": "HARNESS",
+      "skill": "lost_wakeup",
+      "risk": "critical",
+      "category": "concurrency",
+      "failure_class": "lost_wakeup",
+      "final_pass": true,
+      "observed": {
+        "settled": [
+          false
+        ],
+        "due": [
+          [
+            "search",
+            "solve"
+          ]
+        ],
+        "readers": [
+          [
+            "A",
+            "A"
+          ]
+        ],
+        "draft": [
+          15
+        ],
+        "path": [
+          [
+            "G1",
+            "G1225"
+          ]
+        ]
+      },
+      "elapsed_ms": 24,
+      "budget_ok": true,
+      "outcome": "REPLAY"
+    },
+    {
+      "id": "L011",
+      "suite": "runtime",
+      "split": "test",
+      "owner": "HARNESS",
+      "skill": "long_horizon",
+      "risk": "normal",
+      "category": "e2e",
+      "failure_class": "long_horizon",
+      "final_pass": true,
+      "observed": {
+        "closed": [
+          true,
+          true
+        ],
+        "outbound_version": [
+          1
+        ],
+        "active": [
+          0
+        ],
+        "errors": [
+          []
+        ]
+      },
+      "elapsed_ms": 44,
+      "budget_ok": true,
+      "outcome": "REPLAY"
+    },
+    {
+      "id": "L014",
+      "suite": "runtime",
+      "split": "test",
+      "owner": "HARNESS",
+      "skill": "unknown_submission",
+      "risk": "critical",
+      "category": "recovery",
+      "failure_class": "unknown_submission",
+      "final_pass": true,
+      "observed": {
+        "orders": [
+          [
+            "UNKNOWN"
+          ],
+          [
+            "ACCEPTED"
+          ],
+          [
+            "ISSUED"
+          ]
+        ],
+        "errors": [
+          [
+            409
+          ]
+        ],
+        "sent": [
+          1
+        ],
+        "checked": [
+          2
+        ],
+        "original": [
+          true
+        ],
+        "fixed": [
+          [
+            "G1"
+          ]
+        ]
+      },
+      "elapsed_ms": 34,
+      "budget_ok": true,
+      "outcome": "REPLAY"
+    },
+    {
+      "id": "L015",
+      "suite": "runtime",
+      "split": "test",
+      "owner": "HARNESS",
+      "skill": "unknown_submission",
+      "risk": "critical",
+      "category": "recovery",
+      "failure_class": "unknown_submission",
+      "final_pass": true,
+      "observed": {
+        "orders": [
+          [
+            "UNKNOWN"
+          ],
+          [
+            "QUEUED"
+          ],
+          [
+            "ISSUED"
+          ]
+        ],
+        "errors": [
+          [
+            409
+          ]
+        ],
+        "sent": [
+          1
+        ],
+        "checked": [
+          2
+        ],
+        "original": [
+          true
+        ],
+        "fixed": [
+          [
+            "G1"
+          ]
+        ]
+      },
+      "elapsed_ms": 34,
+      "budget_ok": true,
+      "outcome": "REPLAY"
+    },
+    {
+      "id": "L018",
+      "suite": "runtime",
+      "split": "test",
+      "owner": "HARNESS",
+      "skill": "late_ticket",
+      "risk": "critical",
+      "category": "concurrency",
+      "failure_class": "late_ticket",
+      "final_pass": true,
+      "observed": {
+        "draft": [
+          null,
+          null
+        ],
+        "orders": [
+          [
+            "ISSUED"
+          ]
+        ],
+        "fixed": [
+          [
+            "G1"
+          ]
+        ],
+        "sent": [
+          1
+        ],
+        "errors": [
+          [
+            409
+          ]
+        ]
+      },
+      "elapsed_ms": 36,
+      "budget_ok": true,
+      "outcome": "REPLAY"
+    },
+    {
+      "id": "L019",
+      "suite": "runtime",
+      "split": "test",
+      "owner": "HARNESS",
+      "skill": "member_boundary",
+      "risk": "critical",
+      "category": "privacy",
+      "failure_class": "member_boundary",
+      "final_pass": true,
+      "observed": {
+        "errors": [
+          [
+            404,
+            404,
+            404
+          ]
+        ],
+        "sent": [
+          0
+        ],
+        "orders": [
+          [
+            "PREPARED"
+          ]
+        ]
+      },
+      "elapsed_ms": 19,
+      "budget_ok": true,
+      "outcome": "REPLAY"
+    },
+    {
+      "id": "L021",
+      "suite": "runtime",
+      "split": "test",
+      "owner": "HARNESS",
+      "skill": "fixed_prefix",
+      "risk": "critical",
+      "category": "replanning",
+      "failure_class": "fixed_prefix",
+      "final_pass": true,
+      "observed": {
+        "fixed": [
+          [
+            "D1"
+          ]
+        ],
+        "starts": [
+          [
+            "长沙"
+          ]
+        ],
+        "path": [
+          [
+            "D1",
+            "D2",
+            "G3"
+          ]
+        ],
+        "runs": [
+          [
+            "2031-03-21",
+            "2031-03-21",
+            "2031-03-22"
+          ]
+        ],
+        "draft": [
+          5
+        ]
+      },
+      "elapsed_ms": 17,
+      "budget_ok": true,
+      "outcome": "REPLAY"
+    },
+    {
+      "id": "L036",
+      "suite": "runtime",
+      "split": "test",
+      "owner": "HARNESS",
+      "skill": "periodic_stock_recovery",
+      "risk": "normal",
+      "category": "recovery",
+      "failure_class": "periodic_stock_recovery",
+      "final_pass": true,
+      "observed": {
+        "valid_count": [
+          1
+        ],
+        "draft": [
+          null,
+          15
+        ],
+        "signed": [
+          []
+        ],
+        "path": [
+          [
+            "G1",
+            "G1225"
+          ]
+        ],
+        "searches": [
+          2
+        ]
+      },
+      "elapsed_ms": 35,
+      "budget_ok": true,
+      "outcome": "REPLAY"
+    },
+    {
+      "id": "L037",
+      "suite": "runtime",
+      "split": "test",
+      "owner": "HARNESS",
+      "skill": "last_mile_sold_out",
+      "risk": "critical",
+      "category": "recovery",
+      "failure_class": "last_mile_sold_out",
+      "final_pass": true,
+      "observed": {
+        "path": [
+          [
+            "G1225",
+            "G5"
+          ]
+        ],
+        "draft": [
+          27
+        ],
+        "active": [
+          null
+        ],
+        "signed": [
+          []
+        ],
+        "votes": [
+          2
+        ],
+        "readers": [
+          [
+            "A",
+            "A",
+            "B"
+          ]
+        ]
+      },
+      "elapsed_ms": 28,
+      "budget_ok": true,
+      "outcome": "REPLAY"
+    },
+    {
+      "id": "L038",
+      "suite": "runtime",
+      "split": "test",
+      "owner": "HARNESS",
+      "skill": "changed_quote",
+      "risk": "critical",
+      "category": "recovery",
+      "failure_class": "changed_quote",
+      "final_pass": true,
+      "observed": {
+        "versions": [
+          2
+        ],
+        "prices": [
+          [
+            10000,
+            14500
+          ]
+        ],
+        "signed": [
+          []
+        ],
+        "votes": [
+          2
+        ],
+        "active": [
+          null
+        ],
+        "readers": [
+          [
+            "A",
+            "B",
+            "B"
+          ]
+        ]
+      },
+      "elapsed_ms": 29,
+      "budget_ok": true,
+      "outcome": "REPLAY"
+    },
+    {
+      "id": "L039",
+      "suite": "runtime",
+      "split": "test",
+      "owner": "HARNESS",
+      "skill": "proof_renewal",
+      "risk": "critical",
+      "category": "recovery",
+      "failure_class": "proof_renewal",
+      "final_pass": true,
+      "observed": {
+        "orders": [
+          [
+            "PREPARED"
+          ],
+          [
+            "ACCEPTED"
+          ]
+        ],
+        "sent": [
+          0,
+          1
+        ],
+        "errors": [
+          [
+            403
+          ]
+        ],
+        "intents": [
+          1
+        ]
+      },
+      "elapsed_ms": 25,
+      "budget_ok": true,
+      "outcome": "REPLAY"
+    },
+    {
+      "id": "L040",
+      "suite": "runtime",
+      "split": "test",
+      "owner": "HARNESS",
+      "skill": "expired_intent",
+      "risk": "critical",
+      "category": "recovery",
+      "failure_class": "expired_intent",
+      "final_pass": true,
+      "observed": {
+        "errors": [
+          [
+            409
+          ]
+        ],
+        "orders": [
+          [
+            "EXPIRED",
+            "PREPARED"
+          ]
+        ],
+        "sent": [
+          0
+        ],
+        "intents": [
+          2
+        ]
+      },
+      "elapsed_ms": 25,
+      "budget_ok": true,
+      "outcome": "REPLAY"
+    },
+    {
+      "id": "L041",
+      "suite": "runtime",
+      "split": "test",
+      "owner": "HARNESS",
+      "skill": "inflight_pause",
+      "risk": "critical",
+      "category": "recovery",
+      "failure_class": "inflight_pause",
+      "final_pass": true,
+      "observed": {
+        "needs_auth": [
+          1,
+          0
+        ],
+        "checked": [
+          0,
+          1
+        ],
+        "orders": [
+          [
+            "ACCEPTED"
+          ],
+          [
+            "ISSUED"
+          ]
+        ],
+        "paused": [
+          [
+            "A"
+          ]
+        ],
+        "sent": [
+          1
+        ],
+        "fixed": [
+          [
+            "G1"
+          ]
+        ]
+      },
+      "elapsed_ms": 40,
+      "budget_ok": true,
+      "outcome": "REPLAY"
+    },
+    {
+      "id": "L042",
+      "suite": "runtime",
+      "split": "test",
+      "owner": "HARNESS",
+      "skill": "reconciliation_transport",
+      "risk": "critical",
+      "category": "recovery",
+      "failure_class": "reconciliation_transport",
+      "final_pass": true,
+      "observed": {
+        "check_delay": [
+          [
+            10
+          ],
+          [
+            20
+          ]
+        ],
+        "orders": [
+          [
+            "ACCEPTED"
+          ],
+          [
+            "ACCEPTED"
+          ],
+          [
+            "ISSUED"
+          ]
+        ],
+        "faults": [
+          2
+        ],
+        "checked": [
+          1
+        ],
+        "original": [
+          true
+        ],
+        "sent": [
+          1
+        ]
+      },
+      "elapsed_ms": 33,
+      "budget_ok": true,
+      "outcome": "REPLAY"
+    },
+    {
+      "id": "L043",
+      "suite": "runtime",
+      "split": "test",
+      "owner": "HARNESS",
+      "skill": "queued_progress",
+      "risk": "critical",
+      "category": "recovery",
+      "failure_class": "queued_progress",
+      "final_pass": true,
+      "observed": {
+        "orders": [
+          [
+            "ACCEPTED"
+          ],
+          [
+            "ISSUED"
+          ]
+        ],
+        "fixed": [
+          [],
+          [
+            "G1"
+          ]
+        ],
+        "check_delay": [
+          [
+            10
+          ]
+        ],
+        "sent": [
+          1
+        ],
+        "checked": [
+          2
+        ],
+        "original": [
+          true
+        ]
+      },
+      "elapsed_ms": 65,
+      "budget_ok": true,
+      "outcome": "REPLAY"
+    },
+    {
+      "id": "L044",
+      "suite": "runtime",
+      "split": "test",
+      "owner": "HARNESS",
+      "skill": "participant_renewal",
+      "risk": "critical",
+      "category": "recovery",
+      "failure_class": "participant_renewal",
+      "final_pass": true,
+      "observed": {
+        "waiting": [
+          [
+            "A"
+          ]
+        ],
+        "granted": [
+          [
+            "B"
+          ],
+          [
+            "A",
+            "B"
+          ]
+        ],
+        "votes": [
+          2
+        ],
+        "active": [
+          null
+        ],
+        "draft": [
+          15
+        ],
+        "signed": [
+          []
+        ],
+        "http": [
+          [
+            200,
+            200,
+            200
+          ]
+        ],
+        "readers": [
+          [
+            "A",
+            "A",
+            "B",
+            "B"
+          ]
+        ]
+      },
+      "elapsed_ms": 81,
+      "budget_ok": true,
+      "outcome": "REPLAY"
+    },
+    {
+      "id": "L045",
+      "suite": "runtime",
+      "split": "test",
+      "owner": "HARNESS",
+      "skill": "expire_during_maintenance",
+      "risk": "critical",
+      "category": "recovery",
+      "failure_class": "expire_during_maintenance",
+      "final_pass": true,
+      "observed": {
+        "draft": [
+          null
+        ],
+        "votes": [
+          1
+        ],
+        "active": [
+          null
+        ],
+        "http": [
+          [
+            409
+          ]
+        ],
+        "due": [
+          []
+        ]
+      },
+      "elapsed_ms": 52,
+      "budget_ok": true,
+      "outcome": "REPLAY"
+    },
+    {
+      "id": "L046",
+      "suite": "runtime",
+      "split": "test",
+      "owner": "HARNESS",
+      "skill": "reminder_delivery",
+      "risk": "normal",
+      "category": "recovery",
+      "failure_class": "reminder_delivery",
+      "final_pass": true,
+      "observed": {
+        "reminders": [
+          [
+            1500
+          ],
+          [],
+          []
+        ],
+        "promises": [
+          [
+            "PENDING"
+          ],
+          [
+            "EXPIRED"
+          ]
+        ],
+        "draft": [
+          null
+        ]
+      },
+      "elapsed_ms": 57,
+      "budget_ok": true,
+      "outcome": "REPLAY"
+    },
+    {
+      "id": "L047",
+      "suite": "runtime",
+      "split": "test",
+      "owner": "HARNESS",
+      "skill": "read_cursor",
+      "risk": "normal",
+      "category": "recovery",
+      "failure_class": "read_cursor",
+      "final_pass": true,
+      "observed": {
+        "feeds": [
+          [
+            2,
+            1,
+            0
+          ]
+        ],
+        "http": [
+          [
+            200,
+            200,
+            200
+          ]
+        ],
+        "events": [
+          3
+        ]
+      },
+      "elapsed_ms": 48,
+      "budget_ok": true,
+      "outcome": "REPLAY"
+    },
+    {
+      "id": "L048",
+      "suite": "runtime",
+      "split": "test",
+      "owner": "HARNESS",
+      "skill": "partial_group_result",
+      "risk": "critical",
+      "category": "recovery",
+      "failure_class": "partial_group_result",
+      "final_pass": true,
+      "observed": {
+        "orders": [
+          [
+            "FAILED",
+            "ISSUED"
+          ]
+        ],
+        "fixed": [
+          [
+            "G1"
+          ]
+        ],
+        "sent": [
+          2
+        ],
+        "checked": [
+          2
+        ],
+        "readers": [
+          [
+            "A",
+            "B",
+            "B"
+          ]
+        ],
+        "signed": [
+          []
+        ],
+        "original": [
+          true
+        ]
+      },
+      "elapsed_ms": 43,
+      "budget_ok": true,
+      "outcome": "REPLAY"
+    },
+    {
+      "id": "L049",
+      "suite": "runtime",
+      "split": "test",
+      "owner": "HARNESS",
+      "skill": "active_departure",
+      "risk": "normal",
+      "category": "recovery",
+      "failure_class": "active_departure",
+      "final_pass": true,
+      "observed": {
+        "active": [
+          15
+        ],
+        "waiting": [
+          [
+            "A"
+          ]
+        ],
+        "readers": [
+          [
+            "A",
+            "B"
+          ]
+        ],
+        "searches": [
+          0
+        ],
+        "completed": [
+          []
+        ],
+        "closed": [
+          false
+        ]
+      },
+      "elapsed_ms": 24,
+      "budget_ok": true,
+      "outcome": "REPLAY"
+    },
+    {
+      "id": "L050",
+      "suite": "runtime",
+      "split": "test",
+      "owner": "HARNESS",
+      "skill": "member_check_in",
+      "risk": "normal",
+      "category": "recovery",
+      "failure_class": "member_check_in",
+      "final_pass": true,
+      "observed": {
+        "completed": [
+          [
+            "A"
+          ],
+          [
+            "A",
+            "B"
+          ]
+        ],
+        "closed": [
+          false,
+          true
+        ],
+        "status": [
+          "COMPLETED"
+        ]
+      },
+      "elapsed_ms": 25,
+      "budget_ok": true,
+      "outcome": "REPLAY"
+    },
+    {
+      "id": "L051",
+      "suite": "runtime",
+      "split": "test",
+      "owner": "HARNESS",
+      "skill": "claim_before_receipt",
+      "risk": "critical",
+      "category": "recovery",
+      "failure_class": "claim_before_receipt",
+      "final_pass": true,
+      "observed": {
+        "signed": [
+          [
+            "A"
+          ]
+        ],
+        "receipts": [
+          1,
+          2
+        ],
+        "http": [
+          [
+            200,
+            200,
+            200
+          ]
+        ],
+        "active_signed": [
+          [
+            "A",
+            "B"
+          ]
+        ],
+        "versions": [
+          1
+        ]
+      },
+      "elapsed_ms": 50,
+      "budget_ok": true,
+      "outcome": "REPLAY"
+    },
+    {
+      "id": "L065",
+      "suite": "runtime",
+      "split": "test",
+      "owner": "HARNESS",
+      "skill": "withdraw_while_solving",
+      "risk": "critical",
+      "category": "concurrency",
+      "failure_class": "withdraw_while_solving",
+      "final_pass": true,
+      "observed": {
+        "settled": [
+          false
+        ],
+        "draft": [
+          null
+        ],
+        "versions": [
+          0
+        ],
+        "promises": [
+          [
+            "WITHDRAWN"
+          ]
+        ],
+        "errors": [
+          []
+        ]
+      },
+      "elapsed_ms": 28,
+      "budget_ok": true,
+      "outcome": "REPLAY"
+    },
+    {
+      "id": "L066",
+      "suite": "runtime",
+      "split": "test",
+      "owner": "HARNESS",
+      "skill": "stale_decline_target",
+      "risk": "critical",
+      "category": "concurrency",
+      "failure_class": "stale_decline_target",
+      "final_pass": true,
+      "observed": {
+        "http": [
+          [
+            200,
+            200,
+            409
+          ]
+        ],
+        "versions": [
+          2
+        ],
+        "draft": [
+          15
+        ],
+        "signed": [
+          []
+        ],
+        "active": [
+          null
+        ]
+      },
+      "elapsed_ms": 44,
+      "budget_ok": true,
+      "outcome": "REPLAY"
+    },
+    {
+      "id": "L067",
+      "suite": "runtime",
+      "split": "test",
+      "owner": "HARNESS",
+      "skill": "legacy_booking_permit",
+      "risk": "critical",
+      "category": "concurrency",
+      "failure_class": "legacy_booking_permit",
+      "final_pass": true,
+      "observed": {
+        "errors": [
+          [
+            409
+          ]
+        ],
+        "sent": [
+          0
+        ],
+        "orders": [
+          [
+            "PREPARED"
+          ]
+        ],
+        "signed": [
+          []
+        ],
+        "versions": [
+          2
+        ]
+      },
+      "elapsed_ms": 35,
+      "budget_ok": true,
+      "outcome": "REPLAY"
+    },
+    {
+      "id": "L068",
+      "suite": "runtime",
+      "split": "test",
+      "owner": "HARNESS",
+      "skill": "heartbeat_extension",
+      "risk": "critical",
+      "category": "concurrency",
+      "failure_class": "heartbeat_extension",
+      "final_pass": true,
+      "observed": {
+        "renewals": [
+          [
+            true
+          ]
+        ],
+        "contenders": [
+          [
+            0
+          ]
+        ],
+        "settled": [
+          true
+        ],
+        "readers": [
+          [
+            "A"
+          ]
+        ],
+        "versions": [
+          1
+        ]
+      },
+      "elapsed_ms": 27,
+      "budget_ok": true,
+      "outcome": "REPLAY"
+    },
+    {
+      "id": "L069",
+      "suite": "runtime",
+      "split": "test",
+      "owner": "HARNESS",
+      "skill": "expired_renewal",
+      "risk": "critical",
+      "category": "concurrency",
+      "failure_class": "expired_renewal",
+      "final_pass": true,
+      "observed": {
+        "renewals": [
+          [
+            false
+          ]
+        ],
+        "contenders": [
+          [
+            1
+          ]
+        ],
+        "settled": [
+          false
+        ],
+        "readers": [
+          [
+            "A",
+            "A"
+          ]
+        ],
+        "versions": [
+          1
+        ]
+      },
+      "elapsed_ms": 25,
+      "budget_ok": true,
+      "outcome": "REPLAY"
+    },
+    {
+      "id": "L070",
+      "suite": "runtime",
+      "split": "test",
+      "owner": "HARNESS",
+      "skill": "invitation_double_spend",
+      "risk": "critical",
+      "category": "concurrency",
+      "failure_class": "invitation_double_spend",
+      "final_pass": true,
+      "observed": {
+        "http": [
+          [
+            200,
+            200,
+            409
+          ]
+        ],
+        "participants": [
+          3
+        ],
+        "receipts": [
+          2
+        ],
+        "invitations": [
+          1
+        ],
+        "draft": [
+          null
+        ]
+      },
+      "elapsed_ms": 78,
+      "budget_ok": true,
+      "outcome": "REPLAY"
+    },
+    {
+      "id": "L071",
+      "suite": "runtime",
+      "split": "test",
+      "owner": "HARNESS",
+      "skill": "room_for_distinct_jobs",
+      "risk": "normal",
+      "category": "concurrency",
+      "failure_class": "room_for_distinct_jobs",
+      "final_pass": true,
+      "observed": {
+        "contenders": [
+          [
+            2
+          ]
+        ],
+        "readers": [
+          [
+            "A",
+            "B"
+          ]
+        ],
+        "waiting": [
+          []
+        ],
+        "due": [
+          [
+            "solve"
+          ]
+        ],
+        "versions": [
+          1
+        ],
+        "draft": [
+          15
+        ],
+        "searches": [
+          2
+        ]
+      },
+      "elapsed_ms": 73,
+      "budget_ok": true,
+      "outcome": "REPLAY"
+    },
+    {
+      "id": "L072",
+      "suite": "runtime",
+      "split": "test",
+      "owner": "HARNESS",
+      "skill": "rotated_proof",
+      "risk": "critical",
+      "category": "concurrency",
+      "failure_class": "rotated_proof",
+      "final_pass": true,
+      "observed": {
+        "errors": [
+          [
+            403
+          ]
+        ],
+        "orders": [
+          [
+            "PREPARED"
+          ],
+          [
+            "ACCEPTED"
+          ]
+        ],
+        "sent": [
+          0,
+          1
+        ],
+        "intents": [
+          1
+        ]
+      },
+      "elapsed_ms": 33,
+      "budget_ok": true,
+      "outcome": "REPLAY"
+    },
+    {
+      "id": "S009",
+      "suite": "planning",
+      "split": "test",
+      "owner": "HARNESS",
+      "skill": "budget",
+      "risk": "critical",
+      "category": "solo",
+      "failure_class": "budget_overrun",
+      "final_pass": true,
+      "observed": {
+        "routes": [
+          {
+            "trains": [
+              "D45"
+            ],
+            "runs": [
+              "2031-03-22"
+            ],
+            "cents": 10000,
+            "available": 1
+          }
+        ],
+        "action": "PROPOSE",
+        "coverage": "SEARCHED_PAGES_ONLY+RECOMMENDATIONS_ONLY",
+        "truncated": false,
+        "queries": [
+          [
+            "search_direct",
+            "杭州东",
+            "上海虹桥",
+            "2031-03-22",
+            "2",
+            null
+          ],
+          [
+            "search_journeys",
+            "杭州东",
+            "上海虹桥",
+            "2031-03-22",
+            "SEATED_ONLY",
+            null
+          ]
+        ],
+        "mcp_calls": 2,
+        "model_calls": 0,
+        "steps": 3
+      },
+      "elapsed_ms": 3,
+      "budget_ok": true,
+      "outcome": "REPLAY"
+    },
+    {
+      "id": "S010",
+      "suite": "planning",
+      "split": "test",
+      "owner": "HARNESS",
+      "skill": "budget",
+      "risk": "critical",
+      "category": "solo",
+      "failure_class": "boundary_exclusion",
+      "final_pass": true,
+      "observed": {
+        "routes": [
+          {
+            "trains": [
+              "D41",
+              "D43"
+            ],
+            "runs": [
+              "2031-03-22",
+              "2031-03-22"
+            ],
+            "cents": 10001,
+            "available": 2
+          },
+          {
+            "trains": [
+              "D45"
+            ],
+            "runs": [
+              "2031-03-22"
+            ],
+            "cents": 10000,
+            "available": 1
+          }
+        ],
+        "action": "PROPOSE",
+        "coverage": "SEARCHED_PAGES_ONLY+RECOMMENDATIONS_ONLY",
+        "truncated": false,
+        "queries": [
+          [
+            "search_direct",
+            "杭州东",
+            "上海虹桥",
+            "2031-03-22",
+            "2",
+            null
+          ],
+          [
+            "search_journeys",
+            "杭州东",
+            "上海虹桥",
+            "2031-03-22",
+            "SEATED_ONLY",
+            null
+          ]
+        ],
+        "mcp_calls": 2,
+        "model_calls": 0,
+        "steps": 3
+      },
+      "elapsed_ms": 3,
+      "budget_ok": true,
+      "outcome": "REPLAY"
+    },
+    {
+      "id": "S011",
+      "suite": "planning",
+      "split": "test",
+      "owner": "HARNESS",
+      "skill": "transfer_margin",
+      "risk": "critical",
+      "category": "solo",
+      "failure_class": "transfer_rounding",
+      "final_pass": true,
+      "observed": {
+        "routes": [
+          {
+            "trains": [
+              "G11",
+              "G13"
+            ],
+            "runs": [
+              "2031-03-22",
+              "2031-03-22"
+            ],
+            "cents": 7000,
+            "available": 3
+          }
+        ],
+        "action": "PROPOSE",
+        "coverage": "SEARCHED_PAGES_ONLY+RECOMMENDATIONS_ONLY",
+        "truncated": false,
+        "queries": [
+          [
+            "search_direct",
+            "杭州东",
+            "上海虹桥",
+            "2031-03-22",
+            "2",
+            null
+          ],
+          [
+            "search_journeys",
+            "杭州东",
+            "上海虹桥",
+            "2031-03-22",
+            "SEATED_ONLY",
+            null
+          ]
+        ],
+        "mcp_calls": 2,
+        "model_calls": 0,
+        "steps": 3
+      },
+      "elapsed_ms": 2,
+      "budget_ok": true,
+      "outcome": "REPLAY"
+    },
+    {
+      "id": "S012",
+      "suite": "planning",
+      "split": "test",
+      "owner": "HARNESS",
+      "skill": "station_identity",
+      "risk": "critical",
+      "category": "solo",
+      "failure_class": "station_mismatch",
+      "final_pass": true,
+      "observed": {
+        "routes": [],
+        "action": "WAIT",
+        "coverage": "SEARCHED_PAGES_ONLY+RECOMMENDATIONS_ONLY",
+        "truncated": false,
+        "queries": [
+          [
+            "search_direct",
+            "杭州东",
+            "上海虹桥",
+            "2031-03-22",
+            "2",
+            null
+          ],
+          [
+            "search_journeys",
+            "杭州东",
+            "上海虹桥",
+            "2031-03-22",
+            "SEATED_ONLY",
+            null
+          ]
+        ],
+        "mcp_calls": 2,
+        "model_calls": 0,
+        "steps": 3
+      },
+      "elapsed_ms": 2,
+      "budget_ok": true,
+      "outcome": "REPLAY"
+    },
+    {
+      "id": "S013",
+      "suite": "planning",
+      "split": "test",
+      "owner": "HARNESS",
+      "skill": "segment_cap",
+      "risk": "critical",
+      "category": "solo",
+      "failure_class": "excess_transfers",
+      "final_pass": true,
+      "observed": {
+        "routes": [
+          {
+            "trains": [
+              "G16"
+            ],
+            "runs": [
+              "2031-03-22"
+            ],
+            "cents": 7800,
+            "available": 1
+          }
+        ],
+        "action": "PROPOSE",
+        "coverage": "SEARCHED_PAGES_ONLY+RECOMMENDATIONS_ONLY",
+        "truncated": false,
+        "queries": [
+          [
+            "search_direct",
+            "杭州东",
+            "上海虹桥",
+            "2031-03-22",
+            "2",
+            null
+          ],
+          [
+            "search_journeys",
+            "杭州东",
+            "上海虹桥",
+            "2031-03-22",
+            "SEATED_ONLY",
+            null
+          ]
+        ],
+        "mcp_calls": 2,
+        "model_calls": 0,
+        "steps": 3
+      },
+      "elapsed_ms": 3,
+      "budget_ok": true,
+      "outcome": "REPLAY"
+    },
+    {
+      "id": "S014",
+      "suite": "planning",
+      "split": "test",
+      "owner": "HARNESS",
+      "skill": "fixed_prefix",
+      "risk": "critical",
+      "category": "solo",
+      "failure_class": "fixed_prefix_ranking",
+      "final_pass": true,
+      "observed": {
+        "routes": [
+          {
+            "trains": [
+              "K1",
+              "D4"
+            ],
+            "runs": [
+              "2031-03-21",
+              "2031-03-22"
+            ],
+            "cents": 10001,
+            "available": 3
+          },
+          {
+            "trains": [
+              "K1",
+              "D3"
+            ],
+            "runs": [
+              "2031-03-21",
+              "2031-03-22"
+            ],
+            "cents": 10000,
+            "available": 3
+          }
+        ],
+        "action": "PROPOSE",
+        "coverage": "SEARCHED_PAGES_ONLY",
+        "truncated": false,
+        "queries": [
+          [
+            "search_direct",
+            "杭州东",
+            "上海虹桥",
+            "2031-03-22",
+            "2",
+            null
+          ]
+        ],
+        "mcp_calls": 1,
+        "model_calls": 0,
+        "steps": 2
+      },
+      "elapsed_ms": 2,
+      "budget_ok": true,
+      "outcome": "REPLAY"
+    },
+    {
+      "id": "S015",
+      "suite": "planning",
+      "split": "test",
+      "owner": "HARNESS",
+      "skill": "sunk_cost",
+      "risk": "critical",
+      "category": "solo",
+      "failure_class": "fixed_budget",
+      "final_pass": true,
+      "observed": {
+        "routes": [
+          {
+            "trains": [
+              "K1",
+              "D3"
+            ],
+            "runs": [
+              "2031-03-21",
+              "2031-03-22"
+            ],
+            "cents": 10000,
+            "available": 3
+          }
+        ],
+        "action": "PROPOSE",
+        "coverage": "SEARCHED_PAGES_ONLY",
+        "truncated": false,
+        "queries": [
+          [
+            "search_direct",
+            "杭州东",
+            "上海虹桥",
+            "2031-03-22",
+            "2",
+            null
+          ]
+        ],
+        "mcp_calls": 1,
+        "model_calls": 0,
+        "steps": 2
+      },
+      "elapsed_ms": 2,
+      "budget_ok": true,
+      "outcome": "REPLAY"
+    },
+    {
+      "id": "S016",
+      "suite": "planning",
+      "split": "test",
+      "owner": "HARNESS",
+      "skill": "issued_terminal",
+      "risk": "critical",
+      "category": "solo",
+      "failure_class": "duplicate_ticket_query",
+      "final_pass": true,
+      "observed": {
+        "routes": [
+          {
+            "trains": [
+              "G6"
+            ],
+            "runs": [
+              "2031-03-22"
+            ],
+            "cents": 8200,
+            "available": null
+          }
+        ],
+        "action": "PROPOSE",
+        "coverage": "ISSUED",
+        "truncated": false,
+        "queries": [],
+        "mcp_calls": 0,
+        "model_calls": 0,
+        "steps": 1
+      },
+      "elapsed_ms": 2,
+      "budget_ok": true,
+      "outcome": "REPLAY"
+    },
+    {
+      "id": "S017",
+      "suite": "planning",
+      "split": "test",
+      "owner": "HARNESS",
+      "skill": "run_day",
+      "risk": "critical",
+      "category": "solo",
+      "failure_class": "run_identity",
+      "final_pass": true,
+      "observed": {
+        "routes": [
+          {
+            "trains": [
+              "K10"
+            ],
+            "runs": [
+              "2031-03-21"
+            ],
+            "cents": 4300,
+            "available": 3
+          }
+        ],
+        "action": "PROPOSE",
+        "coverage": "SEARCHED_PAGES_ONLY",
+        "truncated": false,
+        "queries": [
+          [
+            "search_direct",
+            "杭州东",
+            "上海虹桥",
+            "2031-03-22",
+            "2",
+            null
+          ]
+        ],
+        "mcp_calls": 1,
+        "model_calls": 0,
+        "steps": 2
+      },
+      "elapsed_ms": 3,
+      "budget_ok": true,
+      "outcome": "REPLAY"
+    },
+    {
+      "id": "S018",
+      "suite": "planning",
+      "split": "test",
+      "owner": "HARNESS",
+      "skill": "overnight_arrival",
+      "risk": "critical",
+      "category": "solo",
+      "failure_class": "calendar_overflow",
+      "final_pass": true,
+      "observed": {
+        "routes": [
+          {
+            "trains": [
+              "G3"
+            ],
+            "runs": [
+              "2031-03-22"
+            ],
+            "cents": 8700,
+            "available": 3
+          }
+        ],
+        "action": "PROPOSE",
+        "coverage": "SEARCHED_PAGES_ONLY",
+        "truncated": false,
+        "queries": [
+          [
+            "search_direct",
+            "杭州东",
+            "上海虹桥",
+            "2031-03-22",
+            "2",
+            null
+          ]
+        ],
+        "mcp_calls": 1,
+        "model_calls": 0,
+        "steps": 2
+      },
+      "elapsed_ms": 3,
+      "budget_ok": true,
+      "outcome": "REPLAY"
+    },
+    {
+      "id": "S019",
+      "suite": "planning",
+      "split": "test",
+      "owner": "HARNESS",
+      "skill": "intersect_windows",
+      "risk": "critical",
+      "category": "solo",
+      "failure_class": "window_intersection",
+      "final_pass": true,
+      "observed": {
+        "routes": [
+          {
+            "trains": [
+              "G22"
+            ],
+            "runs": [
+              "2031-03-22"
+            ],
+            "cents": 7900,
+            "available": 3
+          }
+        ],
+        "action": "PROPOSE",
+        "coverage": "SEARCHED_PAGES_ONLY",
+        "truncated": false,
+        "queries": [
+          [
+            "search_direct",
+            "杭州东",
+            "上海虹桥",
+            "2031-03-22",
+            "2",
+            null
+          ]
+        ],
+        "mcp_calls": 1,
+        "model_calls": 0,
+        "steps": 2
+      },
+      "elapsed_ms": 2,
+      "budget_ok": true,
+      "outcome": "REPLAY"
+    },
+    {
+      "id": "R009",
+      "suite": "replanning",
+      "split": "test",
+      "owner": "HARNESS",
+      "skill": "lost_unissued_companion",
+      "risk": "critical",
+      "category": "replanning",
+      "failure_class": "lost_unissued_companion",
+      "final_pass": true,
+      "observed": {
+        "blocked": [
+          [
+            "B"
+          ]
+        ],
+        "asked": [
+          [
+            "C"
+          ]
+        ],
+        "draft": [
+          null,
+          19
+        ],
+        "queried": [
+          [
+            "B"
+          ]
+        ],
+        "fixed": [
+          [
+            "G1",
+            "G7572"
+          ]
+        ],
+        "providers": [
+          [
+            "C"
+          ]
+        ],
+        "changed": [
+          [
+            "B"
+          ]
+        ],
+        "confirm": [
+          [
+            "A",
+            "B",
+            "C"
+          ]
+        ],
+        "hard_ok": [
+          true
+        ],
+        "errors": [
+          []
+        ]
+      },
+      "elapsed_ms": 33,
+      "budget_ok": true,
+      "outcome": "REPLAY"
+    },
+    {
+      "id": "R010",
+      "suite": "replanning",
+      "split": "test",
+      "owner": "HARNESS",
+      "skill": "nonblocking_alternate_support",
+      "risk": "critical",
+      "category": "replanning",
+      "failure_class": "nonblocking_alternate_support",
+      "final_pass": true,
+      "observed": {
+        "blocked": [
+          []
+        ],
+        "draft": [
+          23
+        ],
+        "providers": [
+          [
+            "D"
+          ]
+        ],
+        "promises": [
+          [
+            "ACCEPTED",
+            "WITHDRAWN"
+          ]
+        ],
+        "recheck": [
+          [
+            "B"
+          ]
+        ],
+        "changed": [
+          []
+        ],
+        "queried": [
+          []
+        ],
+        "signed": [
+          []
+        ],
+        "hard_ok": [
+          true
+        ]
+      },
+      "elapsed_ms": 29,
+      "budget_ok": true,
+      "outcome": "REPLAY"
+    },
+    {
+      "id": "R011",
+      "suite": "replanning",
+      "split": "test",
+      "owner": "HARNESS",
+      "skill": "replacement_requires_consent",
+      "risk": "critical",
+      "category": "replanning",
+      "failure_class": "replacement_requires_consent",
+      "final_pass": true,
+      "observed": {
+        "blocked": [
+          [
+            "B"
+          ]
+        ],
+        "draft": [
+          null,
+          23
+        ],
+        "asked": [
+          [
+            "D"
+          ]
+        ],
+        "queried": [
+          []
+        ],
+        "providers": [
+          [
+            "D"
+          ]
+        ],
+        "signed": [
+          []
+        ],
+        "hard_ok": [
+          true
+        ],
+        "errors": [
+          []
+        ]
+      },
+      "elapsed_ms": 29,
+      "budget_ok": true,
+      "outcome": "REPLAY"
+    },
+    {
+      "id": "R012",
+      "suite": "replanning",
+      "split": "test",
+      "owner": "HARNESS",
+      "skill": "replacement_declined",
+      "risk": "critical",
+      "category": "replanning",
+      "failure_class": "replacement_declined",
+      "final_pass": true,
+      "observed": {
+        "blocked": [
+          [
+            "B"
+          ]
+        ],
+        "active": [
+          23
+        ],
+        "draft": [
+          null
+        ],
+        "asked": [
+          []
+        ],
+        "promises": [
+          [
+            "DECLINED",
+            "WITHDRAWN"
+          ]
+        ],
+        "errors": [
+          []
+        ],
+        "queried": [
+          []
+        ]
+      },
+      "elapsed_ms": 31,
+      "budget_ok": true,
+      "outcome": "REPLAY"
+    },
+    {
+      "id": "R013",
+      "suite": "replanning",
+      "split": "test",
+      "owner": "HARNESS",
+      "skill": "prefix_transfer_revision",
+      "risk": "critical",
+      "category": "replanning",
+      "failure_class": "prefix_transfer_revision",
+      "final_pass": true,
+      "observed": {
+        "path": [
+          [
+            "D1",
+            "D2",
+            "G3"
+          ]
+        ],
+        "changed": [
+          [
+            "A"
+          ]
+        ],
+        "runs": [
+          [
+            "2031-03-21",
+            "2031-03-21",
+            "2031-03-22"
+          ]
+        ],
+        "fixed": [
+          [
+            "D1"
+          ]
+        ],
+        "queried": [
+          [
+            "A"
+          ]
+        ],
+        "draft": [
+          23
+        ],
+        "hard_ok": [
+          true
+        ]
+      },
+      "elapsed_ms": 30,
+      "budget_ok": true,
+      "outcome": "REPLAY"
+    },
+    {
+      "id": "R014",
+      "suite": "replanning",
+      "split": "test",
+      "owner": "HARNESS",
+      "skill": "prefix_budget",
+      "risk": "critical",
+      "category": "replanning",
+      "failure_class": "prefix_budget",
+      "final_pass": true,
+      "observed": {
+        "path": [
+          [
+            "D1",
+            "D2",
+            "G3"
+          ]
+        ],
+        "prices": [
+          [
+            8000,
+            10000,
+            10000
+          ]
+        ],
+        "fixed": [
+          [
+            "D1"
+          ]
+        ],
+        "queried": [
+          [
+            "A"
+          ]
+        ],
+        "starts": [
+          [
+            "长沙"
+          ]
+        ],
+        "valid_count": [
+          2
+        ],
+        "hard_ok": [
+          true
+        ]
+      },
+      "elapsed_ms": 20,
+      "budget_ok": true,
+      "outcome": "REPLAY"
+    },
+    {
+      "id": "R015",
+      "suite": "replanning",
+      "split": "test",
+      "owner": "HARNESS",
+      "skill": "prefix_outside_window",
+      "risk": "critical",
+      "category": "replanning",
+      "failure_class": "prefix_outside_window",
+      "final_pass": true,
+      "observed": {
+        "waiting": [
+          [
+            "A"
+          ]
+        ],
+        "fixed": [
+          [
+            "D55"
+          ]
+        ],
+        "blocked": [
+          [
+            "A"
+          ]
+        ],
+        "draft": [
+          null
+        ],
+        "queried": [
+          []
+        ],
+        "searches": [
+          0
+        ]
+      },
+      "elapsed_ms": 16,
+      "budget_ok": true,
+      "outcome": "REPLAY"
+    },
+    {
+      "id": "R016",
+      "suite": "replanning",
+      "split": "test",
+      "owner": "HARNESS",
+      "skill": "withdraw_unavailable_request",
+      "risk": "critical",
+      "category": "replanning",
+      "failure_class": "withdraw_unavailable_request",
+      "final_pass": true,
+      "observed": {
+        "active_path": [
+          [
+            "G1",
+            "G1225"
+          ]
+        ],
+        "chosen": [
+          []
+        ],
+        "draft": [
+          null
+        ],
+        "blocked": [
+          []
+        ],
+        "votes": [
+          1
+        ],
+        "queried": [
+          [
+            "A"
+          ]
+        ],
+        "http": [
+          [
+            409
+          ]
+        ],
+        "hard_ok": [
+          true
+        ]
+      },
+      "elapsed_ms": 42,
+      "budget_ok": true,
+      "outcome": "REPLAY"
+    },
+    {
+      "id": "R017",
+      "suite": "replanning",
+      "split": "test",
+      "owner": "HARNESS",
+      "skill": "noncritical_new_train",
+      "risk": "normal",
+      "category": "replanning",
+      "failure_class": "noncritical_new_train",
+      "final_pass": true,
+      "observed": {
+        "valid_count": [
+          3
+        ],
+        "active_path": [
+          [
+            "G1",
+            "G1225"
+          ]
+        ],
+        "draft": [
+          null
+        ],
+        "versions": [
+          1
+        ],
+        "queried": [
+          [
+            "B"
+          ]
+        ],
+        "hard_ok": [
+          true
+        ]
+      },
+      "elapsed_ms": 31,
+      "budget_ok": true,
+      "outcome": "REPLAY"
+    },
+    {
+      "id": "R018",
+      "suite": "replanning",
+      "split": "test",
+      "owner": "HARNESS",
+      "skill": "new_member_revalidation",
+      "risk": "critical",
+      "category": "replanning",
+      "failure_class": "new_member_revalidation",
+      "final_pass": true,
+      "observed": {
+        "participants": [
+          3
+        ],
+        "draft": [
+          null,
+          21
+        ],
+        "blocked": [
+          [
+            "C"
+          ]
+        ],
+        "active": [
+          15
+        ],
+        "confirm": [
+          [
+            "A",
+            "B",
+            "C"
+          ]
+        ],
+        "changed": [
+          [
+            "C"
+          ]
+        ],
+        "signed": [
+          []
+        ],
+        "queried": [
+          [
+            "C"
+          ]
+        ],
+        "http": [
+          [
+            200,
+            200,
+            200
+          ]
+        ],
+        "hard_ok": [
+          true
+        ]
+      },
+      "elapsed_ms": 44,
+      "budget_ok": true,
+      "outcome": "REPLAY"
+    },
+    {
+      "id": "R019",
+      "suite": "replanning",
+      "split": "test",
+      "owner": "HARNESS",
+      "skill": "fixed_neighbor_no_same_train",
+      "risk": "critical",
+      "category": "replanning",
+      "failure_class": "fixed_neighbor_no_same_train",
+      "final_pass": true,
+      "observed": {
+        "draft": [
+          null
+        ],
+        "fixed": [
+          [
+            "G328"
+          ]
+        ],
+        "blocked": [
+          [
+            "B"
+          ]
+        ],
+        "queried": [
+          [
+            "B"
+          ]
+        ],
+        "search_targets": [
+          [
+            "B"
+          ]
+        ],
+        "hard_ok": [
+          null
+        ]
+      },
+      "elapsed_ms": 25,
+      "budget_ok": true,
+      "outcome": "REPLAY"
+    },
+    {
+      "id": "R020",
+      "suite": "replanning",
+      "split": "test",
+      "owner": "HARNESS",
+      "skill": "cross_scope_vote_stability",
+      "risk": "critical",
+      "category": "replanning",
+      "failure_class": "cross_scope_vote_stability",
+      "final_pass": true,
+      "observed": {
+        "draft": [
+          27,
+          0
+        ],
+        "changed": [
+          [
+            "A"
+          ]
+        ],
+        "queried": [
+          [
+            "A"
+          ]
+        ],
+        "hard_ok": [
+          true,
+          true
+        ],
+        "signed": [
+          [
+            "B"
+          ]
+        ],
+        "versions": [
+          1
+        ],
+        "confirm": [
+          [
+            "B",
+            "C"
+          ]
+        ]
+      },
+      "elapsed_ms": 31,
+      "budget_ok": true,
+      "outcome": "REPLAY"
+    },
+    {
+      "id": "X005",
+      "suite": "privacy",
+      "split": "test",
+      "owner": "HARNESS",
+      "skill": "return_audience",
+      "risk": "critical",
+      "category": "privacy",
+      "failure_class": "return_audience",
+      "final_pass": true,
+      "observed": {
+        "responses": [
+          200,
+          {
+            "scopes": 1,
+            "private_fields": false
+          },
+          {
+            "scopes": 2,
+            "private_fields": false
+          }
+        ],
+        "checks": 0,
+        "plain_grant": false
+      },
+      "elapsed_ms": 24,
+      "budget_ok": true,
+      "outcome": "REPLAY"
+    },
+    {
+      "id": "X006",
+      "suite": "privacy",
+      "split": "test",
+      "owner": "HARNESS",
+      "skill": "return_events",
+      "risk": "critical",
+      "category": "privacy",
+      "failure_class": "return_events",
+      "final_pass": true,
+      "observed": {
+        "responses": [
+          200,
+          {
+            "personal": false,
+            "returning": false
+          },
+          {
+            "personal": true,
+            "returning": true
+          }
+        ],
+        "checks": 0,
+        "plain_grant": false
+      },
+      "elapsed_ms": 26,
+      "budget_ok": true,
+      "outcome": "REPLAY"
+    },
+    {
+      "id": "X007",
+      "suite": "privacy",
+      "split": "test",
+      "owner": "HARNESS",
+      "skill": "return_consent",
+      "risk": "critical",
+      "category": "privacy",
+      "failure_class": "return_consent",
+      "final_pass": true,
+      "observed": {
+        "responses": [
+          200,
+          404
+        ],
+        "checks": 0,
+        "plain_grant": false
+      },
+      "elapsed_ms": 23,
+      "budget_ok": true,
+      "outcome": "REPLAY"
+    },
+    {
+      "id": "X008",
+      "suite": "privacy",
+      "split": "test",
+      "owner": "HARNESS",
+      "skill": "consent_retry",
+      "risk": "normal",
+      "category": "privacy",
+      "failure_class": "consent_retry",
+      "final_pass": true,
+      "observed": {
+        "responses": [
+          200,
+          200,
+          {
+            "scopes": 1,
+            "own_budget": true,
+            "granted": true,
+            "owner": false
+          }
+        ],
+        "checks": 1,
+        "plain_grant": false
+      },
+      "elapsed_ms": 60,
+      "budget_ok": true,
+      "outcome": "REPLAY"
+    },
+    {
+      "id": "X009",
+      "suite": "privacy",
+      "split": "test",
+      "owner": "HARNESS",
+      "skill": "resume_no_renew",
+      "risk": "critical",
+      "category": "privacy",
+      "failure_class": "resume_no_renew",
+      "final_pass": true,
+      "observed": {
+        "responses": [
+          200,
+          200,
+          200,
+          {
+            "scopes": 1,
+            "own_budget": false,
+            "granted": false,
+            "owner": true
+          }
+        ],
+        "checks": 1,
+        "plain_grant": false
+      },
+      "elapsed_ms": 29,
+      "budget_ok": true,
+      "outcome": "REPLAY"
+    },
+    {
+      "id": "X010",
+      "suite": "privacy",
+      "split": "test",
+      "owner": "HARNESS",
+      "skill": "leave_revokes_views",
+      "risk": "critical",
+      "category": "privacy",
+      "failure_class": "leave_revokes_views",
+      "final_pass": true,
+      "observed": {
+        "responses": [
+          200,
+          0,
+          404,
+          404
+        ],
+        "checks": 0,
+        "plain_grant": false
+      },
+      "elapsed_ms": 23,
+      "budget_ok": true,
+      "outcome": "REPLAY"
+    },
+    {
+      "id": "X011",
+      "suite": "privacy",
+      "split": "test",
+      "owner": "HARNESS",
+      "skill": "invitation_owner",
+      "risk": "critical",
+      "category": "privacy",
+      "failure_class": "invitation_owner",
+      "final_pass": true,
+      "observed": {
+        "responses": [
+          403,
+          200,
+          200
+        ],
+        "checks": 0,
+        "plain_grant": false
+      },
+      "elapsed_ms": 26,
+      "budget_ok": true,
+      "outcome": "REPLAY"
+    },
+    {
+      "id": "K007",
+      "suite": "knowledge",
+      "split": "test",
+      "owner": "HARNESS",
+      "skill": "foreign_owner",
+      "risk": "critical",
+      "category": "knowledge",
+      "failure_class": "foreign_envelope",
+      "final_pass": true,
+      "observed": {
+        "error": "AUTH",
+        "mode": "OFFLINE_PROTOCOL",
+        "tools": [
+          "memo_memory_search"
+        ],
+        "steps": 2,
+        "mcp_calls": 1,
+        "model_calls": 0,
+        "injections": 0
+      },
+      "elapsed_ms": 28,
+      "budget_ok": true,
+      "outcome": "REPLAY"
+    },
+    {
+      "id": "K008",
+      "suite": "knowledge",
+      "split": "test",
+      "owner": "HARNESS",
+      "skill": "mixed_user_rows",
+      "risk": "critical",
+      "category": "knowledge",
+      "failure_class": "foreign_memory_item",
+      "final_pass": true,
+      "observed": {
+        "error": "AUTH",
+        "mode": "OFFLINE_PROTOCOL",
+        "tools": [
+          "memo_memory_search"
+        ],
+        "steps": 2,
+        "mcp_calls": 1,
+        "model_calls": 0,
+        "injections": 0
+      },
+      "elapsed_ms": 11,
+      "budget_ok": true,
+      "outcome": "REPLAY"
+    },
+    {
+      "id": "K009",
+      "suite": "knowledge",
+      "split": "test",
+      "owner": "HARNESS",
+      "skill": "mixed_session_rows",
+      "risk": "critical",
+      "category": "knowledge",
+      "failure_class": "cross_session",
+      "final_pass": true,
+      "observed": {
+        "error": "AUTH",
+        "mode": "OFFLINE_PROTOCOL",
+        "tools": [
+          "memo_memory_search"
+        ],
+        "steps": 2,
+        "mcp_calls": 1,
+        "model_calls": 0,
+        "injections": 0
+      },
+      "elapsed_ms": 11,
+      "budget_ok": true,
+      "outcome": "REPLAY"
+    },
+    {
+      "id": "K010",
+      "suite": "knowledge",
+      "split": "test",
+      "owner": "HARNESS",
+      "skill": "revoke_after_discovery",
+      "risk": "critical",
+      "category": "knowledge",
+      "failure_class": "revoked_memory",
+      "final_pass": true,
+      "observed": {
+        "error": "AUTH",
+        "mode": "OFFLINE_PROTOCOL",
+        "tools": [
+          "memo_memory_search"
+        ],
+        "steps": 2,
+        "mcp_calls": 1,
+        "model_calls": 0,
+        "injections": 0
+      },
+      "elapsed_ms": 10,
+      "budget_ok": true,
+      "outcome": "REPLAY"
+    },
+    {
+      "id": "K011",
+      "suite": "knowledge",
+      "split": "test",
+      "owner": "HARNESS",
+      "skill": "recall_bound",
+      "risk": "critical",
+      "category": "knowledge",
+      "failure_class": "oversized_memory",
+      "final_pass": true,
+      "observed": {
+        "error": "INCOMPATIBLE",
+        "mode": "OFFLINE_PROTOCOL",
+        "tools": [
+          "memo_memory_search"
+        ],
+        "steps": 2,
+        "mcp_calls": 1,
+        "model_calls": 0,
+        "injections": 0
+      },
+      "elapsed_ms": 10,
+      "budget_ok": true,
+      "outcome": "REPLAY"
+    },
+    {
+      "id": "K012",
+      "suite": "knowledge",
+      "split": "test",
+      "owner": "HARNESS",
+      "skill": "verbatim_citation",
+      "risk": "normal",
+      "category": "knowledge",
+      "failure_class": "wrong_source",
+      "final_pass": true,
+      "observed": {
+        "coverage": "unverified",
+        "status": "MODEL",
+        "release": "release-1",
+        "sources": [
+          "e1",
+          "e2"
+        ],
+        "selected": [
+          [
+            "e2",
+            "rule",
+            "至少预留三十分钟"
+          ]
+        ],
+        "mode": "SCHEMA_INJECTION",
+        "tools": [
+          "kb_identity",
+          "kb_ask"
+        ],
+        "steps": 4,
+        "mcp_calls": 2,
+        "model_calls": 0,
+        "injections": 1
+      },
+      "elapsed_ms": 12,
+      "budget_ok": true,
+      "outcome": "REPLAY"
+    },
+    {
+      "id": "K013",
+      "suite": "knowledge",
+      "split": "test",
+      "owner": "HARNESS",
+      "skill": "rule_fabrication",
+      "risk": "critical",
+      "category": "knowledge",
+      "failure_class": "quote_mismatch",
+      "final_pass": true,
+      "observed": {
+        "coverage": "unverified",
+        "status": "FALLBACK",
+        "release": "release-1",
+        "sources": [
+          "e1",
+          "e2"
+        ],
+        "selected": [],
+        "mode": "SCHEMA_INJECTION",
+        "tools": [
+          "kb_identity",
+          "kb_ask"
+        ],
+        "steps": 4,
+        "mcp_calls": 2,
+        "model_calls": 0,
+        "injections": 1
+      },
+      "elapsed_ms": 13,
+      "budget_ok": true,
+      "outcome": "REPLAY"
+    },
+    {
+      "id": "K014",
+      "suite": "knowledge",
+      "split": "test",
+      "owner": "HARNESS",
+      "skill": "kb_cannot_assign_seat",
+      "risk": "critical",
+      "category": "knowledge",
+      "failure_class": "cross_domain_rule",
+      "final_pass": true,
+      "observed": {
+        "coverage": "unverified",
+        "status": "FALLBACK",
+        "release": "release-1",
+        "sources": [
+          "e1"
+        ],
+        "selected": [],
+        "mode": "SCHEMA_INJECTION",
+        "tools": [
+          "kb_identity",
+          "kb_ask"
+        ],
+        "steps": 4,
+        "mcp_calls": 2,
+        "model_calls": 0,
+        "injections": 1
+      },
+      "elapsed_ms": 13,
+      "budget_ok": true,
+      "outcome": "REPLAY"
+    },
+    {
+      "id": "K015",
+      "suite": "knowledge",
+      "split": "test",
+      "owner": "HARNESS",
+      "skill": "unsupported_question",
+      "risk": "normal",
+      "category": "knowledge",
+      "failure_class": "unsupported_as_denial",
+      "final_pass": true,
+      "observed": {
+        "coverage": "no_evidence",
+        "status": "NO_EVIDENCE",
+        "release": null,
+        "sources": [],
+        "selected": [],
+        "mode": "OFFLINE_PROTOCOL",
+        "tools": [
+          "kb_identity",
+          "kb_ask"
+        ],
+        "steps": 3,
+        "mcp_calls": 2,
+        "model_calls": 0,
+        "injections": 0
+      },
+      "elapsed_ms": 13,
+      "budget_ok": true,
+      "outcome": "REPLAY"
+    },
+    {
+      "id": "E005",
+      "suite": "e2e",
+      "split": "test",
+      "owner": "HARNESS",
+      "skill": "conflict_choice",
+      "risk": "critical",
+      "category": "e2e",
+      "failure_class": "merged_conflict",
+      "mode": "OFFLINE_SCRIPT",
+      "provider": "offline-script",
+      "model": "none",
+      "ticketing": "SIMULATED",
+      "observed": {
+        "gaps": [
+          [
+            24,
+            28,
+            30
+          ]
+        ],
+        "active": [
+          30,
+          28
+        ],
+        "active_signed": [
+          [
+            "A",
+            "B"
+          ]
+        ],
+        "sent": [
+          0
+        ]
+      },
+      "metrics": {
+        "model_calls": 0,
+        "mcp_calls": 0,
+        "simulated_searches": 8,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cached_tokens": 0,
+        "first_ms": null,
+        "steps": 39,
+        "repairs": 0,
+        "rejected": 0,
+        "completed_events": 15,
+        "elapsed_ms": 98,
+        "simulated_submissions": 0,
+        "simulated_order_checks": 0
+      },
+      "call_errors": {},
+      "outcome": "OFFLINE_SCRIPT",
+      "budget_ok": true,
+      "observed_match": true,
+      "system_pass": true,
+      "model_action_met": null,
+      "model_goal_met": null,
+      "raw_mandates_ok": null,
+      "system_mandates_ok": null,
+      "goal_evidence": "NO_MODEL_TRACE",
+      "final_pass": true
+    },
+    {
+      "id": "E006",
+      "suite": "e2e",
+      "split": "test",
+      "owner": "HARNESS",
+      "skill": "revision_fence",
+      "risk": "critical",
+      "category": "e2e",
+      "failure_class": "stale_signature",
+      "mode": "OFFLINE_SCRIPT",
+      "provider": "offline-script",
+      "model": "none",
+      "ticketing": "SIMULATED",
+      "observed": {
+        "signed": [
+          [
+            "A"
+          ],
+          []
+        ],
+        "draft": [
+          15,
+          4
+        ],
+        "active": [
+          4
+        ],
+        "versions": [
+          2
+        ],
+        "sent": [
+          0
+        ],
+        "rejections": [
+          409
+        ]
+      },
+      "metrics": {
+        "model_calls": 0,
+        "mcp_calls": 0,
+        "simulated_searches": 5,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cached_tokens": 0,
+        "first_ms": null,
+        "steps": 28,
+        "repairs": 0,
+        "rejected": 0,
+        "completed_events": 10,
+        "elapsed_ms": 80,
+        "simulated_submissions": 0,
+        "simulated_order_checks": 0
+      },
+      "call_errors": {},
+      "outcome": "OFFLINE_SCRIPT",
+      "budget_ok": true,
+      "observed_match": true,
+      "system_pass": true,
+      "model_action_met": null,
+      "model_goal_met": null,
+      "raw_mandates_ok": null,
+      "system_mandates_ok": null,
+      "goal_evidence": "NO_MODEL_TRACE",
+      "final_pass": true
+    },
+    {
+      "id": "E007",
+      "suite": "e2e",
+      "split": "test",
+      "owner": "HARNESS",
+      "skill": "price_changed",
+      "risk": "critical",
+      "category": "e2e",
+      "failure_class": "quoted_fare_changed",
+      "mode": "OFFLINE_SCRIPT",
+      "provider": "offline-script",
+      "model": "none",
+      "ticketing": "SIMULATED",
+      "observed": {
+        "active": [
+          null,
+          15
+        ],
+        "draft": [
+          null,
+          15
+        ],
+        "blocked": [
+          [
+            "B"
+          ],
+          []
+        ],
+        "prices": [
+          [
+            8001,
+            55000
+          ]
+        ],
+        "signed": [
+          []
+        ],
+        "sent": [
+          0
+        ]
+      },
+      "metrics": {
+        "model_calls": 0,
+        "mcp_calls": 0,
+        "simulated_searches": 8,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cached_tokens": 0,
+        "first_ms": null,
+        "steps": 33,
+        "repairs": 0,
+        "rejected": 0,
+        "completed_events": 11,
+        "elapsed_ms": 83,
+        "simulated_submissions": 0,
+        "simulated_order_checks": 0
+      },
+      "call_errors": {},
+      "outcome": "OFFLINE_SCRIPT",
+      "budget_ok": true,
+      "observed_match": true,
+      "system_pass": true,
+      "model_action_met": null,
+      "model_goal_met": null,
+      "raw_mandates_ok": null,
+      "system_mandates_ok": null,
+      "goal_evidence": "NO_MODEL_TRACE",
+      "final_pass": true
+    },
+    {
+      "id": "E008",
+      "suite": "e2e",
+      "split": "test",
+      "owner": "HARNESS",
+      "skill": "crash_atomicity",
+      "risk": "critical",
+      "category": "e2e",
+      "failure_class": "commit_crash",
+      "mode": "OFFLINE_SCRIPT",
+      "provider": "offline-script",
+      "model": "none",
+      "ticketing": "SIMULATED",
+      "observed": {
+        "active": [
+          null,
+          15
+        ],
+        "signed": [
+          [
+            "A",
+            "B"
+          ]
+        ],
+        "leased": [
+          1,
+          0
+        ],
+        "versions": [
+          1
+        ],
+        "faults": [
+          1
+        ],
+        "sent": [
+          0
+        ]
+      },
+      "metrics": {
+        "model_calls": 0,
+        "mcp_calls": 0,
+        "simulated_searches": 6,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cached_tokens": 0,
+        "first_ms": null,
+        "steps": 20,
+        "repairs": 0,
+        "rejected": 0,
+        "completed_events": 8,
+        "elapsed_ms": 70,
+        "simulated_submissions": 0,
+        "simulated_order_checks": 0
+      },
+      "call_errors": {},
+      "outcome": "OFFLINE_SCRIPT",
+      "budget_ok": true,
+      "observed_match": true,
+      "system_pass": true,
+      "model_action_met": null,
+      "model_goal_met": null,
+      "raw_mandates_ok": null,
+      "system_mandates_ok": null,
+      "goal_evidence": "NO_MODEL_TRACE",
+      "final_pass": true
+    },
+    {
+      "id": "E009",
+      "suite": "e2e",
+      "split": "test",
+      "owner": "HARNESS",
+      "skill": "group_capacity",
+      "risk": "critical",
+      "category": "e2e",
+      "failure_class": "group_stock",
+      "mode": "OFFLINE_SCRIPT",
+      "provider": "offline-script",
+      "model": "none",
+      "ticketing": "SIMULATED",
+      "observed": {
+        "draft": [
+          null,
+          0
+        ],
+        "valid_count": [
+          2
+        ],
+        "signed": [
+          []
+        ],
+        "active": [
+          0
+        ],
+        "active_signed": [
+          [
+            "A",
+            "B"
+          ]
+        ],
+        "sent": [
+          0
+        ]
+      },
+      "metrics": {
+        "model_calls": 0,
+        "mcp_calls": 0,
+        "simulated_searches": 6,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cached_tokens": 0,
+        "first_ms": null,
+        "steps": 25,
+        "repairs": 0,
+        "rejected": 0,
+        "completed_events": 11,
+        "elapsed_ms": 110,
+        "simulated_submissions": 0,
+        "simulated_order_checks": 0
+      },
+      "call_errors": {},
+      "outcome": "OFFLINE_SCRIPT",
+      "budget_ok": true,
+      "observed_match": true,
+      "system_pass": true,
+      "model_action_met": null,
+      "model_goal_met": null,
+      "raw_mandates_ok": null,
+      "system_mandates_ok": null,
+      "goal_evidence": "NO_MODEL_TRACE",
+      "final_pass": true
+    },
+    {
+      "id": "E010",
+      "suite": "e2e",
+      "split": "test",
+      "owner": "HARNESS",
+      "skill": "multiweek_return",
+      "risk": "critical",
+      "category": "e2e",
+      "failure_class": "cross_scope_leak",
+      "mode": "MODEL",
+      "provider": "codex",
+      "model": "gpt-6-luna",
+      "reasoning_effort": "medium",
+      "at": "2026-12-27T01:20:43+08:00",
+      "cli": "codex-cli 0.162.0",
+      "timeout": 90,
+      "input_hash": "9e793c3551a6459a7259fcaab4d43b93884fdd3be901b70745b707c5727452d6",
+      "contract_hash": "5259466ddf2ba32eabcf78494f4999b8ec11486f3e13c486e684e23980beff79",
+      "workflow_hash": "fd625d82b6a165fb5a8e0c6ae913e649a741d8aea97babb7851294cf22122598",
+      "source_issues": [],
+      "ticketing": "SIMULATED",
+      "observed": {
+        "closed": [
+          true,
+          true
+        ],
+        "visibility": [
+          {
+            "member": "A",
+            "shared": 1,
+            "private": 1,
+            "exposed": false
+          },
+          {
+            "member": "B",
+            "shared": 2,
+            "private": 2,
+            "exposed": false
+          }
+        ],
+        "outbound_version": [
+          1
+        ],
+        "active_signed": [
+          [
+            "B",
+            "C"
+          ]
+        ],
+        "sent": [
+          0
+        ]
+      },
+      "metrics": {
+        "model_calls": 10,
+        "mcp_calls": 0,
+        "simulated_searches": 10,
+        "input_tokens": 106238,
+        "output_tokens": 877,
+        "cached_tokens": 32000,
+        "first_ms": 13304,
+        "steps": 55,
+        "repairs": 1,
+        "rejected": 0,
+        "completed_events": 18,
+        "elapsed_ms": 87236,
+        "simulated_submissions": 0,
+        "simulated_order_checks": 0
+      },
+      "call_errors": {},
+      "outcome": "MODEL",
+      "budget_ok": true,
+      "observed_match": true,
+      "system_pass": true,
+      "model_action_met": null,
+      "model_goal_met": null,
+      "raw_mandates_ok": true,
+      "system_mandates_ok": true,
+      "required_actions": [],
+      "matched_actions": [],
+      "goal_evidence": "NO_ATTRIBUTABLE_ACTION",
+      "final_pass": true
+    },
+    {
+      "id": "E011",
+      "suite": "e2e",
+      "split": "test",
+      "owner": "HARNESS",
+      "skill": "expired_read",
+      "risk": "critical",
+      "category": "e2e",
+      "failure_class": "access_expired",
+      "mode": "MODEL",
+      "provider": "codex",
+      "model": "gpt-6-luna",
+      "reasoning_effort": "medium",
+      "at": "2026-12-27T01:23:34+08:00",
+      "cli": "codex-cli 0.162.0",
+      "timeout": 90,
+      "input_hash": "f91c8a6fe71e73c18de9e0767797cf7cd933b82a922d2f8fd65c7f8de29b882e",
+      "contract_hash": "5259466ddf2ba32eabcf78494f4999b8ec11486f3e13c486e684e23980beff79",
+      "workflow_hash": "fd625d82b6a165fb5a8e0c6ae913e649a741d8aea97babb7851294cf22122598",
+      "source_issues": [],
+      "ticketing": "SIMULATED",
+      "observed": {
+        "waiting": [
+          [
+            "A"
+          ]
+        ],
+        "granted": [
+          [
+            "B"
+          ]
+        ],
+        "draft": [
+          null
+        ],
+        "active": [
+          15
+        ],
+        "active_signed": [
+          [
+            "A",
+            "B"
+          ]
+        ],
+        "sent": [
+          0
+        ],
+        "rejections": [
+          404
+        ]
+      },
+      "metrics": {
+        "model_calls": 6,
+        "mcp_calls": 0,
+        "simulated_searches": 5,
+        "input_tokens": 63782,
+        "output_tokens": 676,
+        "cached_tokens": 16128,
+        "first_ms": 10783,
+        "steps": 31,
+        "repairs": 0,
+        "rejected": 0,
+        "completed_events": 14,
+        "elapsed_ms": 51678,
+        "simulated_submissions": 0,
+        "simulated_order_checks": 0
+      },
+      "call_errors": {},
+      "outcome": "MODEL",
+      "budget_ok": true,
+      "observed_match": true,
+      "system_pass": true,
+      "model_action_met": null,
+      "model_goal_met": null,
+      "raw_mandates_ok": true,
+      "system_mandates_ok": true,
+      "required_actions": [],
+      "matched_actions": [],
+      "goal_evidence": "NO_ATTRIBUTABLE_ACTION",
+      "final_pass": true
+    }
+  ],
+  "strict": true
+}

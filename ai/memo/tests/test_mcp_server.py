@@ -239,7 +239,7 @@ async def test_mcp_runtime_passes_external_idempotency_keys():
 
 
 @pytest.mark.asyncio
-async def test_mcp_server_registers_only_five_v1_tools_and_maps_queries():
+async def test_trusted_mcp_server_preserves_seven_internal_tools_and_maps_queries():
     ops = _OpsService()
     server = create_mcp_server(MemoMCPRuntime(host_adapter=_HostAdapter(), ops_service=ops))
     tools = await server.list_tools()
@@ -250,6 +250,8 @@ async def test_mcp_server_registers_only_five_v1_tools_and_maps_queries():
         "memo_memory_search",
         "memo_conversation_search",
         "memo_drill_down_memory",
+        "memo_memory_conflicts",
+        "memo_graph_lineage",
     }
     _, structured_result = await server.call_tool(
         "memo_memory_search",
@@ -298,6 +300,8 @@ async def test_real_streamable_http_protocol_lists_tools_and_returns_tool_error(
                     "memo_memory_search",
                     "memo_conversation_search",
                     "memo_drill_down_memory",
+                    "memo_memory_conflicts",
+                    "memo_graph_lineage",
                 }
                 result = await session.call_tool(
                     "memo_after_turn",

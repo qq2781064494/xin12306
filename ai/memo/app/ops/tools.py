@@ -492,13 +492,19 @@ async def _memory_keyword_fallback(
     query: str,
     session_id: str | None,
     limit: int,
+    private_session: bool = False,
 ) -> list[Memory]:
     """兼容无向量命中等场景的 SQL memory 关键词回退。"""
 
     where_clause = _like_query(Memory.content, query)
     scene_clause = _like_query(Memory.scene_hint, query)
     conditions = [Memory.user_id == user_id]
-    if session_id:
+    if private_session:
+        # 私人委托禁止跨会话召回，同一人的全局记忆也不在授权范围内。
+        if not session_id:
+            raise ValueError("A private memory search requires a session")
+        conditions.extend([Memory.session_id == session_id, Memory.status == "active"])
+    elif session_id:
         conditions.append(or_(Memory.session_id == session_id, Memory.session_id.is_(None)))
     if where_clause is not None and scene_clause is not None:
         conditions.append(or_(where_clause, scene_clause))
@@ -551,6 +557,7 @@ async def memory_search(
     query: str,
     session_id: str | None = None,
     limit: int = 5,
+    private_session: bool = False,
 ) -> dict[str, Any]:
     """搜索 L1 结构化长期记忆。
 
@@ -559,6 +566,16 @@ async def memory_search(
     """
 
     safe_limit = max(1, int(limit))
+    if private_session:
+        # 现有混合召回包含全局条目且会请求外部 embedding；受限只读授权仅允许精确会话内的 SQL 关键词查询。
+        rows = await _memory_keyword_fallback(
+            session, user_id=user_id, query=query, session_id=session_id, limit=safe_limit, private_session=True,
+        )
+        # 数据库的排序规则可能不区分大小写，返回前按原字符串再核验一次。
+        items = [_memory_to_tool_item(row) for row in rows
+                 if row.user_id == user_id and row.session_id == session_id and row.status == "active"]
+        return {"tool": "memo_memory_search", "user_id": user_id, "session_id": session_id,
+                "count": len(items), "items": items}
     limit_by_type = _memory_limit_by_type(safe_limit)
     vector_hits = await search_vectors(
         query,

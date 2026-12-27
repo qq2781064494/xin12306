@@ -45,7 +45,8 @@ public class TicketCompensationService {
         for (var row : inventory) {
             int from = ((Number) row.get("start_index")).intValue();
             int to = ((Number) row.get("end_index")).intValue();
-            int[] counts = new int[4];
+            // 硬座编码为 5；补偿同一车次时也必须恢复该席别，不能因其他车厢有硬座而回滚。
+            int[] counts = new int[5];
             for (var seat : seats) {
                 String bitmap = seat.get("sell").toString();
                 if (bitmap.substring(from, to).indexOf('1') < 0) {
@@ -53,8 +54,8 @@ public class TicketCompensationService {
                     counts[type - 1]++;
                 }
             }
-            jdbc.update("UPDATE daily_train_ticket SET ydz=?,edz=?,rw=?,yw=?,update_time=NOW(3) WHERE id=?",
-                    counts[0], counts[1], counts[2], counts[3], row.get("id"));
+            jdbc.update("UPDATE daily_train_ticket SET ydz=?,edz=?,rw=?,yw=?,yz=?,update_time=NOW(3) WHERE id=?",
+                    counts[0], counts[1], counts[2], counts[3], counts[4], row.get("id"));
         }
         jdbc.update("UPDATE confirm_order SET status='F',update_time=NOW(3) WHERE id=? AND status='W'", batch.getOrderId());
         skTokenService.refund(batch.getOrderId());

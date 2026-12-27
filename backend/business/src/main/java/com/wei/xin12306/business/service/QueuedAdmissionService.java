@@ -61,8 +61,20 @@ public class QueuedAdmissionService {
                                                                        HttpServletRequest request) {
         BeforeConfirmOrderService.validateOrderShape(req);
         BeforeConfirmOrderService.validateCaptchaToken(req.getImageCodeToken());
+        return publish(req, memberId, request, null);
+    }
+
+    DeferredResult<ResponseEntity<CommonResp<Status>>> enqueueBooking(ConfirmOrderDoReq req, long memberId,
+                                                                      String operationId) {
+        BeforeConfirmOrderService.validateOrderShape(req);
+        BookingReceipt.requireHandoff(req, operationId);
+        return publish(req, memberId, null, operationId);
+    }
+
+    private DeferredResult<ResponseEntity<CommonResp<Status>>> publish(ConfirmOrderDoReq req, long memberId,
+                                                                      HttpServletRequest request, String operationId) {
         String requestId = DigestUtil.sha256Hex(memberId + ":" + req.getImageCodeToken());
-        request.setAttribute("queuedRequestId", requestId);
+        if (request != null) { request.setAttribute("queuedRequestId", requestId); }
         trace(requestId, "request.enter");
         var response = new DeferredResult<ResponseEntity<CommonResp<Status>>>(5_000L);
         response.onTimeout(() -> complete(response, requestId, "response.timeout", unavailable(requestId)));
@@ -122,7 +134,7 @@ public class QueuedAdmissionService {
             // The trusted producer vouches for the captcha. Keep its answer and token out of the broker log.
             req.setImageCode(null);
             req.setImageCodeToken(null);
-            String body = mapper.writeValueAsString(new Command(requestId, memberId, req));
+            String body = mapper.writeValueAsString(new Command(requestId, memberId, req, operationId));
             trace(requestId, "publisher.submit");
             // Map the same preferred quota shard to the same broker queue. Pull batches
             // then tend to debit disjoint shard sets across queues. DB constraints still protect retries.
@@ -218,6 +230,11 @@ public class QueuedAdmissionService {
                 new Status(requestId, "UNCONFIRMED", null, null)));
     }
 
-    public record Command(String requestId, long memberId, ConfirmOrderDoReq order) { }
+    /** 旧网页及历史消息没有 operationId，仍然走原受理路径。 */
+    public record Command(String requestId, long memberId, ConfirmOrderDoReq order, String operationId) {
+        public Command(String requestId, long memberId, ConfirmOrderDoReq order) {
+            this(requestId, memberId, order, null);
+        }
+    }
     public record Status(String requestId, String status, String orderId, String message) { }
 }

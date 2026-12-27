@@ -4,3 +4,4 @@
 -e ai/memo
 -r ai/knowledge-base/requirements-mcp.txt
 -r ai/memo/requirements.txt
+-r ai/agents/requirements.txt

@@ -4,13 +4,13 @@
 
 | 任务 | 先读 |
 | --- | --- |
-| 理解文档库、上传、分类、版本和检索 | [文档知识库设计](../docs/文档知识库设计.md) |
+| 理解文档库、上传、分类、版本和检索 | [文档知识库设计](../../docs/模块文档/知识库/文档知识库设计.md) |
 | 加工用户上传的文件与 ICM 概念草稿 | [documents/CONTEXT.md](documents/CONTEXT.md) |
-| 对照原有 12306 离线流程 | [原数据集方案](../docs/12306-知识库-MVP方案.md) |
+| 对照原有 12306 离线流程 | [原数据集方案](../../docs/模块文档/知识库/12306-知识库-MVP方案.md) |
 | 获取、整理或更新数据 | [data/CONTEXT.md](data/CONTEXT.md) |
 | 新增或修订知识条目 | [knowledge/CONTEXT.md](knowledge/CONTEXT.md) |
 | 实现检索和证据缺口判断 | [retrieval/CONTEXT.md](retrieval/CONTEXT.md) |
-| 查看 SAG2/JEV 修复和实际退步 | [修复复测记录](../docs/SAG2-retrieval-repair-2026-12-12.md) |
+| 查看 SAG2/JEV 修复和实际退步 | [修复复测记录](../../docs/模块文档/知识库/SAG2-retrieval-repair-2026-12-12.md) |
 | 修改字段与状态 | [schemas/data-model.md](schemas/data-model.md) |
 | 对照参考实现 | [references/lock.json](references/lock.json) |
 

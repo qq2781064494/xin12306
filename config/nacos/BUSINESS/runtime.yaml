@@ -22,6 +22,7 @@ spring.cache.redis.time-to-live: 60s
 rocketmq.name-server: ${infra.rocketmq.address}
 rocketmq.producer.group: xin12306-business-producer
 railway.fixed-timetable.enabled: true
+orders.booking-intents.enabled: false
 railway.fixed-timetable.horizon-days: 15
 railway.fixed-timetable.cron: '0 10 0 * * *'
 railway.journey.transfer-minutes: 20

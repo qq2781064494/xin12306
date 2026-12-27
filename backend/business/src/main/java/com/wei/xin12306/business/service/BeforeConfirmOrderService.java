@@ -59,6 +59,7 @@ public class BeforeConfirmOrderService {
 
     @Resource private JdbcTemplate jdbc;
     @Resource private MemberFeign member;
+    @Resource private BookingReceipt bookings;
     @Resource private StringRedisTemplate redis;
     private final TransactionTemplate orderTx;
 
@@ -79,7 +80,19 @@ public class BeforeConfirmOrderService {
     public Long beforeDoConfirm(ConfirmOrderDoReq req) {
         validateOrderShape(req);
         validateCaptchaToken(req.getImageCodeToken());
-        return acceptOrder(req, LoginMemberContext.getId());
+        return acceptOrder(req, LoginMemberContext.getId(), null);
+    }
+
+    /** 只允许票务确认服务转交短时凭据；仍走原子验码、额度和受理事务。 */
+    Long acceptBooking(ConfirmOrderDoReq req, long memberId, String operationId) {
+        validateOrderShape(req);
+        BookingReceipt.requireHandoff(req, operationId);
+        return acceptOrder(req, memberId, operationId);
+    }
+
+    void consumeCaptcha(String token, String code) {
+        Long captchaValid = time("redis.captcha", () -> redis.execute(CONSUME_CAPTCHA, List.of(token), code));
+        if (!Long.valueOf(1).equals(captchaValid)) { throw new IllegalArgumentException("验证码不正确或已过期"); }
     }
 
     static void validateCaptchaToken(String token) {
@@ -95,7 +108,11 @@ public class BeforeConfirmOrderService {
         }
     }
 
-    private Long acceptOrder(ConfirmOrderDoReq req, long memberId) {
+    boolean currentQuote(long memberId, String operationId) {
+        return operationId == null || bookings.matches(memberId, operationId);
+    }
+
+    private Long acceptOrder(ConfirmOrderDoReq req, long memberId, String operationId) {
         String requestKey = DigestUtil.sha256Hex(req.getImageCodeToken());
         String fingerprint = requestHash(req);
 
@@ -119,11 +136,11 @@ public class BeforeConfirmOrderService {
         String tickets = JSON.toJSONString(req.getTickets());
         try {
             try {
-                submit(req, memberId, requestKey, orderId, payload, tickets, false);
+                submit(req, memberId, requestKey, orderId, payload, tickets, false, operationId);
             } catch (PreferredShardDepleted depleted) {
                 // The captcha was consumed by this invocation. Keep that proof in memory for this one retry.
                 // The first transaction has rolled back, including any locks taken by the failed UPDATE.
-                submit(req, memberId, requestKey, orderId, payload, tickets, true);
+                submit(req, memberId, requestKey, orderId, payload, tickets, true, operationId);
             }
             return orderId;
         } catch (DataIntegrityViolationException failure) {
@@ -145,6 +162,10 @@ public class BeforeConfirmOrderService {
 
     /** Only the trusted queue consumer calls this after the ingress has bound the captcha to the request. */
     public void acceptQueued(ConfirmOrderDoReq req, long memberId, String requestId) {
+        acceptQueued(req, memberId, requestId, null);
+    }
+
+    void acceptQueued(ConfirmOrderDoReq req, long memberId, String requestId, String operationId) {
         String rejection = null;
         try {
             time("queued.member.validation", () -> validatePassengers(req.getTickets(), memberId));
@@ -162,10 +183,10 @@ public class BeforeConfirmOrderService {
 
         try {
             try {
-                persistQueued(req, memberId, requestId, orderId, payload, tickets, rejectedReason, false);
+                persistQueued(req, memberId, requestId, orderId, payload, tickets, rejectedReason, false, operationId);
             } catch (PreferredShardDepleted depleted) {
                 // Restart the transaction before the ordered multi-shard lock.
-                persistQueued(req, memberId, requestId, orderId, payload, tickets, rejectedReason, true);
+                persistQueued(req, memberId, requestId, orderId, payload, tickets, rejectedReason, true, operationId);
             }
         } catch (DataIntegrityViolationException failure) {
             // An idempotency conflict rolls back every provisional write. Only a committed receipt can ack a replay.
@@ -178,9 +199,11 @@ public class BeforeConfirmOrderService {
     }
 
     private void persistQueued(ConfirmOrderDoReq req, long memberId, String requestId, long orderId,
-                               String payload, String tickets, String rejectedReason, boolean borrowFromShards) {
+                               String payload, String tickets, String rejectedReason, boolean borrowFromShards,
+                               String operationId) {
         time("queued.transaction", () -> orderTx.executeWithoutResult(transaction -> {
             String reason = rejectedReason;
+            if (reason == null && !currentQuote(memberId, operationId)) { reason = "报价或行程已变更"; }
             if (reason == null) {
                 try {
                     persistOrder(req, memberId, requestId, orderId, payload, tickets, borrowFromShards, true);
@@ -197,14 +220,17 @@ public class BeforeConfirmOrderService {
             // Insert the public outcome once, at the end of the same transaction as the debit and Outbox.
             jdbc.update("INSERT INTO queued_order_request(request_id,member_id,status,order_id,message,completed_at) VALUES(?,?,?,?,?,NOW(3))",
                     requestId, memberId, reason == null ? "ACCEPTED" : "REJECTED", reason == null ? orderId : null, reason);
+            BookingReceipt.link(jdbc, operationId, memberId, requestId, req, "QUEUED", reason == null ? orderId : null);
         }));
     }
 
     private void submit(ConfirmOrderDoReq req, long memberId, String requestKey, long orderId, String payload,
-                        String tickets, boolean borrowFromShards) {
+                        String tickets, boolean borrowFromShards, String operationId) {
         time("transaction.total", () -> orderTx.executeWithoutResult(status -> {
             trackCommit();
+            if (!currentQuote(memberId, operationId)) { throw new IllegalArgumentException("报价或行程已变更"); }
             time("transaction.body", () -> persistOrder(req, memberId, requestKey, orderId, payload, tickets, borrowFromShards, false));
+            BookingReceipt.link(jdbc, operationId, memberId, requestKey, req, "ORDINARY", orderId);
         }));
     }
 
@@ -261,8 +287,7 @@ public class BeforeConfirmOrderService {
 
         // Consume the captcha after claiming the key, but before locking the hot admission-budget row.
         if (!borrowFromShards && !queued) {
-            Long captchaValid = time("redis.captcha", () -> redis.execute(CONSUME_CAPTCHA, List.of(req.getImageCodeToken()), req.getImageCode()));
-            if (!Long.valueOf(1).equals(captchaValid)) { throw new IllegalArgumentException("验证码不正确或已过期"); }
+            consumeCaptcha(req.getImageCodeToken(), req.getImageCode());
         }
         int quantity = req.getTickets().size();
         String shares = time("sql.quota", () -> borrowFromShards

@@ -1,0 +1,22 @@
+{
+  "kind": "manual_browser_observations",
+  "at_local": "2026-12-27",
+  "timezone": "Asia/Shanghai",
+  "build": "ea14c0fa7cb8fd6f",
+  "workflow_hash": "784ab57ca03770cb5291d35157f5e164c4d5fde9d8f146df7a94de4241d7d0a0",
+  "ticketing": "ISOLATED_PROJECT_JAVA",
+  "new_model_calls": 0,
+  "replay_calls": 1,
+  "actual_model_response_origin": "luna-v17-postfix-unseen-first.jsonl F004",
+  "ui_label": "Codex 记录回放（本次未调用模型）",
+  "session_result": "browser-local-clarification-v18-first-session.json",
+  "after_extract": {"earliest": "08:10", "start": "", "questions": ["start", "transfer"], "mandate_saved": false, "has_access": false, "operations": 0},
+  "empty_start_save": {"dialog_remained_open": true, "required_validation_visible": true, "time_retained": "08:10"},
+  "owner_actions": ["Entered 青岛北 into start form", "Granted read access explicitly", "Saved own mandate"],
+  "after_save": {"start": "青岛北", "earliest": "08:10", "transfer": false, "share": false, "operations": 0, "public_contains_private_start": false, "coverage": "NOT_COVERED"},
+  "coverage_explanation": "This synthetic Java timetable has no 青岛北 route; UI says data not covered, never sold out or successful trip",
+  "mobile": {"width": 390, "height": 844, "document_width": 390},
+  "screenshots": "Viewed inline; no file generated",
+  "automatic_browser_verdict": false,
+  "original_model_test_F004_still_failed": true
+}

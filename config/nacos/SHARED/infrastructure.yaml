@@ -10,6 +10,10 @@ infra.neo4j.uri: neo4j://127.0.0.1:7687
 services.gateway.host: 127.0.0.1
 services.gateway.port: 8008
 services.gateway.url: http://${services.gateway.host}:${services.gateway.port}
+services.ticketing-mcp.url: http://127.0.0.1:8005
+services.agent.host: 127.0.0.1
+services.agent.port: 8010
+services.agent.url: http://${services.agent.host}:${services.agent.port}
 # 8011 is occupied by another desktop application on this workstation.
 services.knowledge.host: 127.0.0.1
 services.knowledge.port: 8013

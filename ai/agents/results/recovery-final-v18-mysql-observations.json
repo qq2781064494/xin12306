@@ -1,0 +1,12 @@
+{
+  "kind": "observed_process_recovery_run",
+  "workflow_hash": "784ab57ca03770cb5291d35157f5e164c4d5fde9d8f146df7a94de4241d7d0a0",
+  "command": "python -B tests/integration_recovery.py --engine mysql --mysqld /opt/anaconda3/bin/mysqld",
+  "database": "MySQL 5.7.24", "migration": "0001_travel", "worker_processes": 3,
+  "create_receipts": 1, "winners": 1, "rollback": true, "lease_epochs": [1, 2],
+  "takeover_wait_ms": 3415, "stale_commits": 0,
+  "routes_before": ["G1", "G7"], "routes_after": ["G1"],
+  "active": 1, "confirmed": 2, "events": 11, "notifications": 16,
+  "cleaned": true, "model_calls": 0, "mcp_calls": 0,
+  "scope": "Real MySQL clock and child process rollback/takeover; ticketing contract substitute, no external writes"
+}

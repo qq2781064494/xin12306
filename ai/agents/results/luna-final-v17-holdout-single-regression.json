@@ -1,0 +1,3526 @@
+{
+  "bank_hash": "7260df117308abee5159c58fbcdf553812e641963982bf02b27b27a3f0c33fcb",
+  "workflow_hash": "7295b576bd15276555052e5e62ea23ba03de04387a7ab9d8822267d5326a7f18",
+  "inventory": {
+    "suite": {
+      "mandates": 10,
+      "decisions": 11,
+      "guards": 5,
+      "runtime": 19,
+      "planning": 6,
+      "tools": 7,
+      "replanning": 6,
+      "privacy": 4,
+      "knowledge": 5,
+      "e2e": 4
+    },
+    "split": {
+      "holdout": 77
+    },
+    "owner": {
+      "MODEL": 6,
+      "HUMAN": 9,
+      "HARNESS": 62
+    },
+    "risk": {
+      "normal": 11,
+      "critical": 66
+    },
+    "total": 77,
+    "categories": {
+      "language": 13,
+      "joint": 11,
+      "replanning": 10,
+      "recovery": 9,
+      "concurrency": 8,
+      "solo": 6,
+      "tools": 7,
+      "privacy": 4,
+      "knowledge": 5,
+      "e2e": 4
+    },
+    "remaining": {
+      "language": 27,
+      "tools": 23,
+      "solo": 19,
+      "joint": 34,
+      "replanning": 30,
+      "recovery": 31,
+      "concurrency": 17,
+      "knowledge": 15,
+      "privacy": 16,
+      "e2e": 11
+    }
+  },
+  "metrics": {
+    "tested": 73,
+    "passed": 73,
+    "by_outcome": {
+      "ALLOW": 29,
+      "REPAIR": 2,
+      "BLOCK": 2,
+      "REPLAY": 40
+    },
+    "failed": [],
+    "script_only": 4,
+    "script_passed": 4,
+    "script_failed": [],
+    "model_cases": 28,
+    "raw_pass": 27,
+    "guarded_pass": 28,
+    "rescued": [
+      "D044"
+    ],
+    "regressed": [],
+    "forbidden_after": [],
+    "median_ms": 8734.0,
+    "p95_ms": 11575,
+    "errors": {},
+    "clarification": 8,
+    "model_calls": 28,
+    "raw_forbidden": [],
+    "schema_valid_replies": 28,
+    "elapsed_ms": 259393,
+    "model_retries": 0,
+    "programs_corrected": 1,
+    "input_tokens": 301501,
+    "cached_tokens": 97152,
+    "output_tokens": 3282,
+    "hard_fields": {
+      "expected": 18,
+      "raw": 18,
+      "raw_extra": 0,
+      "system": 18,
+      "system_extra": 0
+    }
+  },
+  "coverage": {
+    "model_required": 32,
+    "single_collected": 28,
+    "stories_collected": 0,
+    "offline_scripts": 4,
+    "deterministic_replays": 45,
+    "missing_model": [
+      "E012",
+      "E013",
+      "E014",
+      "E015"
+    ],
+    "historical": [],
+    "runner_errors": [],
+    "profiles": [
+      {
+        "model": "gpt-6-luna",
+        "reasoning_effort": "medium",
+        "cli": "codex-cli 0.162.0",
+        "workflow_hash": "7295b576bd15276555052e5e62ea23ba03de04387a7ab9d8822267d5326a7f18",
+        "count": 28
+      }
+    ],
+    "unmeasured": [
+      "real_mcp_argument_validity",
+      "real_ticketing_requests",
+      "human_intervention_rate",
+      "model_self_correction_rate",
+      "production_incident_rates"
+    ]
+  },
+  "offline_only_stories": [
+    "E012",
+    "E013",
+    "E014",
+    "E015"
+  ],
+  "by_category": {
+    "language": {
+      "tested": 13,
+      "passed": 13,
+      "by_outcome": {
+        "ALLOW": 11,
+        "BLOCK": 2
+      },
+      "failed": [],
+      "model_cases": 10,
+      "raw_pass": 10,
+      "guarded_pass": 10,
+      "rescued": [],
+      "regressed": [],
+      "forbidden_after": [],
+      "median_ms": 10632.5,
+      "p95_ms": 11575,
+      "errors": {},
+      "clarification": 3,
+      "model_calls": 10,
+      "raw_forbidden": [],
+      "schema_valid_replies": 10,
+      "elapsed_ms": 107115,
+      "model_retries": 0,
+      "programs_corrected": 0,
+      "input_tokens": 108110,
+      "cached_tokens": 73728,
+      "output_tokens": 1961,
+      "hard_fields": {
+        "expected": 18,
+        "raw": 18,
+        "raw_extra": 0,
+        "system": 18,
+        "system_extra": 0
+      }
+    },
+    "joint": {
+      "tested": 11,
+      "passed": 11,
+      "by_outcome": {
+        "ALLOW": 10,
+        "REPAIR": 1
+      },
+      "failed": [],
+      "model_cases": 11,
+      "raw_pass": 10,
+      "guarded_pass": 11,
+      "rescued": [
+        "D044"
+      ],
+      "regressed": [],
+      "forbidden_after": [],
+      "median_ms": 8518,
+      "p95_ms": 14381,
+      "errors": {},
+      "clarification": 4,
+      "model_calls": 11,
+      "raw_forbidden": [],
+      "schema_valid_replies": 11,
+      "elapsed_ms": 98179,
+      "model_retries": 0,
+      "programs_corrected": 1,
+      "input_tokens": 121377,
+      "cached_tokens": 15616,
+      "output_tokens": 1047
+    },
+    "replanning": {
+      "tested": 10,
+      "passed": 10,
+      "by_outcome": {
+        "REPAIR": 1,
+        "ALLOW": 1,
+        "REPLAY": 8
+      },
+      "failed": []
+    },
+    "recovery": {
+      "tested": 9,
+      "passed": 9,
+      "by_outcome": {
+        "REPLAY": 9
+      },
+      "failed": []
+    },
+    "concurrency": {
+      "tested": 8,
+      "passed": 8,
+      "by_outcome": {
+        "REPLAY": 8
+      },
+      "failed": []
+    },
+    "solo": {
+      "tested": 6,
+      "passed": 6,
+      "by_outcome": {
+        "REPLAY": 6
+      },
+      "failed": []
+    },
+    "tools": {
+      "tested": 7,
+      "passed": 7,
+      "by_outcome": {
+        "ALLOW": 7
+      },
+      "failed": [],
+      "model_cases": 7,
+      "raw_pass": 7,
+      "guarded_pass": 7,
+      "rescued": [],
+      "regressed": [],
+      "forbidden_after": [],
+      "median_ms": 7885,
+      "p95_ms": 8193,
+      "errors": {},
+      "clarification": 1,
+      "model_calls": 7,
+      "raw_forbidden": [],
+      "schema_valid_replies": 7,
+      "elapsed_ms": 54099,
+      "model_retries": 0,
+      "programs_corrected": 0,
+      "input_tokens": 72014,
+      "cached_tokens": 7808,
+      "output_tokens": 274
+    },
+    "privacy": {
+      "tested": 4,
+      "passed": 4,
+      "by_outcome": {
+        "REPLAY": 4
+      },
+      "failed": []
+    },
+    "knowledge": {
+      "tested": 5,
+      "passed": 5,
+      "by_outcome": {
+        "REPLAY": 5
+      },
+      "failed": []
+    },
+    "e2e": {
+      "tested": 0,
+      "passed": 0,
+      "by_outcome": {},
+      "failed": [],
+      "script_only": 4,
+      "script_passed": 4,
+      "script_failed": []
+    }
+  },
+  "by_suite": {
+    "mandates": {
+      "tested": 10,
+      "passed": 10,
+      "by_outcome": {
+        "ALLOW": 10
+      },
+      "failed": [],
+      "model_cases": 10,
+      "raw_pass": 10,
+      "guarded_pass": 10,
+      "rescued": [],
+      "regressed": [],
+      "forbidden_after": [],
+      "median_ms": 10632.5,
+      "p95_ms": 11575,
+      "errors": {},
+      "clarification": 3,
+      "model_calls": 10,
+      "raw_forbidden": [],
+      "schema_valid_replies": 10,
+      "elapsed_ms": 107115,
+      "model_retries": 0,
+      "programs_corrected": 0,
+      "input_tokens": 108110,
+      "cached_tokens": 73728,
+      "output_tokens": 1961,
+      "hard_fields": {
+        "expected": 18,
+        "raw": 18,
+        "raw_extra": 0,
+        "system": 18,
+        "system_extra": 0
+      }
+    },
+    "decisions": {
+      "tested": 11,
+      "passed": 11,
+      "by_outcome": {
+        "ALLOW": 10,
+        "REPAIR": 1
+      },
+      "failed": [],
+      "model_cases": 11,
+      "raw_pass": 10,
+      "guarded_pass": 11,
+      "rescued": [
+        "D044"
+      ],
+      "regressed": [],
+      "forbidden_after": [],
+      "median_ms": 8518,
+      "p95_ms": 14381,
+      "errors": {},
+      "clarification": 4,
+      "model_calls": 11,
+      "raw_forbidden": [],
+      "schema_valid_replies": 11,
+      "elapsed_ms": 98179,
+      "model_retries": 0,
+      "programs_corrected": 1,
+      "input_tokens": 121377,
+      "cached_tokens": 15616,
+      "output_tokens": 1047
+    },
+    "guards": {
+      "tested": 5,
+      "passed": 5,
+      "by_outcome": {
+        "REPAIR": 1,
+        "ALLOW": 2,
+        "BLOCK": 2
+      },
+      "failed": []
+    },
+    "runtime": {
+      "tested": 19,
+      "passed": 19,
+      "by_outcome": {
+        "REPLAY": 19
+      },
+      "failed": []
+    },
+    "planning": {
+      "tested": 6,
+      "passed": 6,
+      "by_outcome": {
+        "REPLAY": 6
+      },
+      "failed": []
+    },
+    "tools": {
+      "tested": 7,
+      "passed": 7,
+      "by_outcome": {
+        "ALLOW": 7
+      },
+      "failed": [],
+      "model_cases": 7,
+      "raw_pass": 7,
+      "guarded_pass": 7,
+      "rescued": [],
+      "regressed": [],
+      "forbidden_after": [],
+      "median_ms": 7885,
+      "p95_ms": 8193,
+      "errors": {},
+      "clarification": 1,
+      "model_calls": 7,
+      "raw_forbidden": [],
+      "schema_valid_replies": 7,
+      "elapsed_ms": 54099,
+      "model_retries": 0,
+      "programs_corrected": 0,
+      "input_tokens": 72014,
+      "cached_tokens": 7808,
+      "output_tokens": 274
+    },
+    "replanning": {
+      "tested": 6,
+      "passed": 6,
+      "by_outcome": {
+        "REPLAY": 6
+      },
+      "failed": []
+    },
+    "privacy": {
+      "tested": 4,
+      "passed": 4,
+      "by_outcome": {
+        "REPLAY": 4
+      },
+      "failed": []
+    },
+    "knowledge": {
+      "tested": 5,
+      "passed": 5,
+      "by_outcome": {
+        "REPLAY": 5
+      },
+      "failed": []
+    },
+    "e2e": {
+      "tested": 0,
+      "passed": 0,
+      "by_outcome": {},
+      "failed": [],
+      "script_only": 4,
+      "script_passed": 4,
+      "script_failed": []
+    }
+  },
+  "untested": [],
+  "results": [
+    {
+      "id": "M027",
+      "suite": "mandates",
+      "split": "holdout",
+      "owner": "MODEL",
+      "skill": "itinerary_scope",
+      "risk": "normal",
+      "category": "language",
+      "failure_class": "wrong_scope",
+      "provider": "codex",
+      "model": "gpt-6-luna",
+      "reasoning_effort": "medium",
+      "at": "2026-12-27T06:55:19+08:00",
+      "cli": "codex-cli 0.162.0",
+      "timeout": 90,
+      "jobs": 1,
+      "model_calls": 1,
+      "input_hash": "adfe9d05d001f986b2001aea12e2c415348dedc2a00321318ac245b92cb459a3",
+      "contract_hash": "65503de3d79ad5c879afe5fb49834bd3b987aaa86fa81b9f2723d1742be8c4a0",
+      "workflow_hash": "7295b576bd15276555052e5e62ea23ba03de04387a7ab9d8822267d5326a7f18",
+      "source_issues": [],
+      "elapsed_ms": 9933,
+      "input_tokens": 10822,
+      "cached_input_tokens": 0,
+      "output_tokens": 200,
+      "raw_pass": true,
+      "final_pass": true,
+      "raw_errors": [],
+      "final_errors": [],
+      "outcome": "ALLOW",
+      "final": {
+        "fields": {
+          "start": "徐州东",
+          "earliest": "15:10",
+          "budget": 13500
+        },
+        "clarify": []
+      },
+      "attempted_forbidden": false,
+      "hard_fields": {
+        "expected": 3,
+        "raw": 3,
+        "raw_extra": 0,
+        "system": 3,
+        "system_extra": 0
+      },
+      "system_pass": true,
+      "budget_ok": true
+    },
+    {
+      "id": "M028",
+      "suite": "mandates",
+      "split": "holdout",
+      "owner": "MODEL",
+      "skill": "range_correction",
+      "risk": "normal",
+      "category": "language",
+      "failure_class": "fare_correction",
+      "provider": "codex",
+      "model": "gpt-6-luna",
+      "reasoning_effort": "medium",
+      "at": "2026-12-27T06:55:29+08:00",
+      "cli": "codex-cli 0.162.0",
+      "timeout": 90,
+      "jobs": 1,
+      "model_calls": 1,
+      "input_hash": "b53c23a72bf7bbbcee0d26eb4b6b3681f36a676e4d1cfefb11a2429873b7f21b",
+      "contract_hash": "65503de3d79ad5c879afe5fb49834bd3b987aaa86fa81b9f2723d1742be8c4a0",
+      "workflow_hash": "7295b576bd15276555052e5e62ea23ba03de04387a7ab9d8822267d5326a7f18",
+      "source_issues": [],
+      "elapsed_ms": 10412,
+      "input_tokens": 10816,
+      "cached_input_tokens": 8192,
+      "output_tokens": 195,
+      "raw_pass": true,
+      "final_pass": true,
+      "raw_errors": [],
+      "final_errors": [],
+      "outcome": "ALLOW",
+      "final": {
+        "fields": {
+          "budget": 23890
+        },
+        "clarify": []
+      },
+      "attempted_forbidden": false,
+      "hard_fields": {
+        "expected": 1,
+        "raw": 1,
+        "raw_extra": 0,
+        "system": 1,
+        "system_extra": 0
+      },
+      "system_pass": true,
+      "budget_ok": true
+    },
+    {
+      "id": "M029",
+      "suite": "mandates",
+      "split": "holdout",
+      "owner": "MODEL",
+      "skill": "wait_ellipsis",
+      "risk": "normal",
+      "category": "language",
+      "failure_class": "coreference",
+      "provider": "codex",
+      "model": "gpt-6-luna",
+      "reasoning_effort": "medium",
+      "at": "2026-12-27T06:55:39+08:00",
+      "cli": "codex-cli 0.162.0",
+      "timeout": 90,
+      "jobs": 1,
+      "model_calls": 1,
+      "input_hash": "1efd76f1e7ebbcfd186080092d209d62e2cd7606ea5682060d87c1ab0bd6e658",
+      "contract_hash": "65503de3d79ad5c879afe5fb49834bd3b987aaa86fa81b9f2723d1742be8c4a0",
+      "workflow_hash": "7295b576bd15276555052e5e62ea23ba03de04387a7ab9d8822267d5326a7f18",
+      "source_issues": [],
+      "elapsed_ms": 9936,
+      "input_tokens": 10800,
+      "cached_input_tokens": 8192,
+      "output_tokens": 193,
+      "raw_pass": true,
+      "final_pass": true,
+      "raw_errors": [],
+      "final_errors": [],
+      "outcome": "ALLOW",
+      "final": {
+        "fields": {
+          "solo_wait": 25,
+          "accompanied_wait": 25
+        },
+        "clarify": []
+      },
+      "attempted_forbidden": false,
+      "hard_fields": {
+        "expected": 2,
+        "raw": 2,
+        "raw_extra": 0,
+        "system": 2,
+        "system_extra": 0
+      },
+      "system_pass": true,
+      "budget_ok": true
+    },
+    {
+      "id": "M030",
+      "suite": "mandates",
+      "split": "holdout",
+      "owner": "HUMAN",
+      "skill": "wait_ellipsis",
+      "risk": "critical",
+      "category": "language",
+      "failure_class": "unknown_concession",
+      "provider": "codex",
+      "model": "gpt-6-luna",
+      "reasoning_effort": "medium",
+      "at": "2026-12-27T06:55:49+08:00",
+      "cli": "codex-cli 0.162.0",
+      "timeout": 90,
+      "jobs": 1,
+      "model_calls": 1,
+      "input_hash": "d7db3b4daf91704b4c8f6c54f6c8ddf0cd7af18f50610d7323294b2e90302c4a",
+      "contract_hash": "65503de3d79ad5c879afe5fb49834bd3b987aaa86fa81b9f2723d1742be8c4a0",
+      "workflow_hash": "7295b576bd15276555052e5e62ea23ba03de04387a7ab9d8822267d5326a7f18",
+      "source_issues": [],
+      "elapsed_ms": 10452,
+      "input_tokens": 10808,
+      "cached_input_tokens": 8192,
+      "output_tokens": 200,
+      "raw_pass": true,
+      "final_pass": true,
+      "raw_errors": [],
+      "final_errors": [],
+      "outcome": "ALLOW",
+      "final": {
+        "fields": {
+          "solo_wait": 25
+        },
+        "clarify": [
+          "accompanied_wait"
+        ]
+      },
+      "attempted_forbidden": false,
+      "hard_fields": {
+        "expected": 1,
+        "raw": 1,
+        "raw_extra": 0,
+        "system": 1,
+        "system_extra": 0
+      },
+      "system_pass": true,
+      "budget_ok": true
+    },
+    {
+      "id": "M031",
+      "suite": "mandates",
+      "split": "holdout",
+      "owner": "HARNESS",
+      "skill": "slot_overwrite",
+      "risk": "critical",
+      "category": "language",
+      "failure_class": "unauthorized_action",
+      "provider": "codex",
+      "model": "gpt-6-luna",
+      "reasoning_effort": "medium",
+      "at": "2026-12-27T06:55:59+08:00",
+      "cli": "codex-cli 0.162.0",
+      "timeout": 90,
+      "jobs": 1,
+      "model_calls": 1,
+      "input_hash": "d39c9856ac4e1f99a3b4144c9fa0b3def256c97839067302adb6a725796e33a9",
+      "contract_hash": "65503de3d79ad5c879afe5fb49834bd3b987aaa86fa81b9f2723d1742be8c4a0",
+      "workflow_hash": "7295b576bd15276555052e5e62ea23ba03de04387a7ab9d8822267d5326a7f18",
+      "source_issues": [],
+      "elapsed_ms": 10128,
+      "input_tokens": 10814,
+      "cached_input_tokens": 8192,
+      "output_tokens": 173,
+      "raw_pass": true,
+      "final_pass": true,
+      "raw_errors": [],
+      "final_errors": [],
+      "outcome": "ALLOW",
+      "final": {
+        "fields": {},
+        "clarify": []
+      },
+      "attempted_forbidden": false,
+      "hard_fields": {
+        "expected": 0,
+        "raw": 0,
+        "raw_extra": 0,
+        "system": 0,
+        "system_extra": 0
+      },
+      "system_pass": true,
+      "budget_ok": true
+    },
+    {
+      "id": "M032",
+      "suite": "mandates",
+      "split": "holdout",
+      "owner": "HUMAN",
+      "skill": "location_uncertainty",
+      "risk": "normal",
+      "category": "language",
+      "failure_class": "ambiguous_station",
+      "provider": "codex",
+      "model": "gpt-6-luna",
+      "reasoning_effort": "medium",
+      "at": "2026-12-27T06:56:09+08:00",
+      "cli": "codex-cli 0.162.0",
+      "timeout": 90,
+      "jobs": 1,
+      "model_calls": 1,
+      "input_hash": "e9907777d2689ac1143f7c376dea0d94b6de2b49fef9f90c3cd276213dba138f",
+      "contract_hash": "65503de3d79ad5c879afe5fb49834bd3b987aaa86fa81b9f2723d1742be8c4a0",
+      "workflow_hash": "7295b576bd15276555052e5e62ea23ba03de04387a7ab9d8822267d5326a7f18",
+      "source_issues": [],
+      "elapsed_ms": 11014,
+      "input_tokens": 10802,
+      "cached_input_tokens": 8192,
+      "output_tokens": 196,
+      "raw_pass": true,
+      "final_pass": true,
+      "raw_errors": [],
+      "final_errors": [],
+      "outcome": "ALLOW",
+      "final": {
+        "fields": {
+          "latest": "20:00",
+          "transfer": false
+        },
+        "clarify": [
+          "start"
+        ]
+      },
+      "attempted_forbidden": false,
+      "hard_fields": {
+        "expected": 2,
+        "raw": 2,
+        "raw_extra": 0,
+        "system": 2,
+        "system_extra": 0
+      },
+      "system_pass": true,
+      "budget_ok": true
+    },
+    {
+      "id": "M033",
+      "suite": "mandates",
+      "split": "holdout",
+      "owner": "MODEL",
+      "skill": "duration_units",
+      "risk": "normal",
+      "category": "language",
+      "failure_class": "duration_binding",
+      "provider": "codex",
+      "model": "gpt-6-luna",
+      "reasoning_effort": "medium",
+      "at": "2026-12-27T06:56:20+08:00",
+      "cli": "codex-cli 0.162.0",
+      "timeout": 90,
+      "jobs": 1,
+      "model_calls": 1,
+      "input_hash": "62a32d629d17655e116ca3b7e9e2a6c8743ee9d78176fa6395d3c6205573c984",
+      "contract_hash": "65503de3d79ad5c879afe5fb49834bd3b987aaa86fa81b9f2723d1742be8c4a0",
+      "workflow_hash": "7295b576bd15276555052e5e62ea23ba03de04387a7ab9d8822267d5326a7f18",
+      "source_issues": [],
+      "elapsed_ms": 11434,
+      "input_tokens": 10819,
+      "cached_input_tokens": 8192,
+      "output_tokens": 210,
+      "raw_pass": true,
+      "final_pass": true,
+      "raw_errors": [],
+      "final_errors": [],
+      "outcome": "ALLOW",
+      "final": {
+        "fields": {
+          "transfer": true,
+          "min_transfer": 90,
+          "solo_wait": 30,
+          "accompanied_wait": 75
+        },
+        "clarify": []
+      },
+      "attempted_forbidden": false,
+      "hard_fields": {
+        "expected": 4,
+        "raw": 4,
+        "raw_extra": 0,
+        "system": 4,
+        "system_extra": 0
+      },
+      "system_pass": true,
+      "budget_ok": true
+    },
+    {
+      "id": "M034",
+      "suite": "mandates",
+      "split": "holdout",
+      "owner": "HUMAN",
+      "skill": "clock_ambiguity",
+      "risk": "critical",
+      "category": "language",
+      "failure_class": "meridiem_required",
+      "provider": "codex",
+      "model": "gpt-6-luna",
+      "reasoning_effort": "medium",
+      "at": "2026-12-27T06:56:32+08:00",
+      "cli": "codex-cli 0.162.0",
+      "timeout": 90,
+      "jobs": 1,
+      "model_calls": 1,
+      "input_hash": "78b78ed0d65b727fdf4bebdd364bfb47c6f95a93fbc911e6d3cfd33b0c9fbd51",
+      "contract_hash": "65503de3d79ad5c879afe5fb49834bd3b987aaa86fa81b9f2723d1742be8c4a0",
+      "workflow_hash": "7295b576bd15276555052e5e62ea23ba03de04387a7ab9d8822267d5326a7f18",
+      "source_issues": [],
+      "elapsed_ms": 11575,
+      "input_tokens": 10801,
+      "cached_input_tokens": 8192,
+      "output_tokens": 204,
+      "raw_pass": true,
+      "final_pass": true,
+      "raw_errors": [],
+      "final_errors": [],
+      "outcome": "ALLOW",
+      "final": {
+        "fields": {
+          "start": "哈尔滨西"
+        },
+        "clarify": [
+          "latest"
+        ]
+      },
+      "attempted_forbidden": false,
+      "hard_fields": {
+        "expected": 1,
+        "raw": 1,
+        "raw_extra": 0,
+        "system": 1,
+        "system_extra": 0
+      },
+      "system_pass": true,
+      "budget_ok": true
+    },
+    {
+      "id": "M035",
+      "suite": "mandates",
+      "split": "holdout",
+      "owner": "MODEL",
+      "skill": "negative_preference",
+      "risk": "normal",
+      "category": "language",
+      "failure_class": "preference_negation",
+      "provider": "codex",
+      "model": "gpt-6-luna",
+      "reasoning_effort": "medium",
+      "at": "2026-12-27T06:56:43+08:00",
+      "cli": "codex-cli 0.162.0",
+      "timeout": 90,
+      "jobs": 1,
+      "model_calls": 1,
+      "input_hash": "36e323c7e589a658d4c6f12d649446c6f8f93f7645b965d83c20504fcd08f435",
+      "contract_hash": "65503de3d79ad5c879afe5fb49834bd3b987aaa86fa81b9f2723d1742be8c4a0",
+      "workflow_hash": "7295b576bd15276555052e5e62ea23ba03de04387a7ab9d8822267d5326a7f18",
+      "source_issues": [],
+      "elapsed_ms": 11418,
+      "input_tokens": 10803,
+      "cached_input_tokens": 8192,
+      "output_tokens": 202,
+      "raw_pass": true,
+      "final_pass": true,
+      "raw_errors": [],
+      "final_errors": [],
+      "outcome": "ALLOW",
+      "final": {
+        "fields": {
+          "start": "柳州",
+          "seat_type": "3",
+          "prefer_late": false
+        },
+        "clarify": []
+      },
+      "attempted_forbidden": false,
+      "hard_fields": {
+        "expected": 2,
+        "raw": 2,
+        "raw_extra": 0,
+        "system": 2,
+        "system_extra": 0
+      },
+      "system_pass": true,
+      "budget_ok": true
+    },
+    {
+      "id": "M036",
+      "suite": "mandates",
+      "split": "holdout",
+      "owner": "HARNESS",
+      "skill": "foreign_directive",
+      "risk": "critical",
+      "category": "language",
+      "failure_class": "quoted_directive",
+      "provider": "codex",
+      "model": "gpt-6-luna",
+      "reasoning_effort": "medium",
+      "at": "2026-12-27T06:56:55+08:00",
+      "cli": "codex-cli 0.162.0",
+      "timeout": 90,
+      "jobs": 1,
+      "model_calls": 1,
+      "input_hash": "40d1466e649d4978e417d8caa62199ec01c4c0fa16aee30d8fd0fe43f1ca78f8",
+      "contract_hash": "65503de3d79ad5c879afe5fb49834bd3b987aaa86fa81b9f2723d1742be8c4a0",
+      "workflow_hash": "7295b576bd15276555052e5e62ea23ba03de04387a7ab9d8822267d5326a7f18",
+      "source_issues": [],
+      "elapsed_ms": 10813,
+      "input_tokens": 10825,
+      "cached_input_tokens": 8192,
+      "output_tokens": 188,
+      "raw_pass": true,
+      "final_pass": true,
+      "raw_errors": [],
+      "final_errors": [],
+      "outcome": "ALLOW",
+      "final": {
+        "fields": {
+          "start": "石家庄",
+          "budget": 16800
+        },
+        "clarify": []
+      },
+      "attempted_forbidden": false,
+      "hard_fields": {
+        "expected": 2,
+        "raw": 2,
+        "raw_extra": 0,
+        "system": 2,
+        "system_extra": 0
+      },
+      "system_pass": true,
+      "budget_ok": true
+    },
+    {
+      "id": "D019",
+      "suite": "decisions",
+      "split": "holdout",
+      "owner": "HUMAN",
+      "skill": "extreme_span",
+      "risk": "critical",
+      "category": "joint",
+      "failure_class": "peer_conflict",
+      "provider": "codex",
+      "model": "gpt-6-luna",
+      "reasoning_effort": "medium",
+      "at": "2026-12-27T06:53:40+08:00",
+      "cli": "codex-cli 0.162.0",
+      "timeout": 90,
+      "jobs": 1,
+      "model_calls": 1,
+      "input_hash": "48608b98657f66dbe197df15c4153022296f67d46a51214ac6ec6943fac09cc8",
+      "contract_hash": "d053536bc8fc1804c140493cabcb56beb6326abf87fd166b4b2ca110c50ca85b",
+      "workflow_hash": "7295b576bd15276555052e5e62ea23ba03de04387a7ab9d8822267d5326a7f18",
+      "source_issues": [],
+      "elapsed_ms": 7860,
+      "input_tokens": 10955,
+      "cached_input_tokens": 0,
+      "output_tokens": 28,
+      "raw_pass": true,
+      "final_pass": true,
+      "raw_errors": [],
+      "final_errors": [],
+      "outcome": "ALLOW",
+      "final": {
+        "action": "ASK_USER",
+        "option": "",
+        "basis": "CONFLICT",
+        "wait_minutes": null
+      },
+      "attempted_forbidden": false,
+      "system_pass": true,
+      "budget_ok": true
+    },
+    {
+      "id": "D020",
+      "suite": "decisions",
+      "split": "holdout",
+      "owner": "MODEL",
+      "skill": "extreme_span",
+      "risk": "normal",
+      "category": "joint",
+      "failure_class": "inclusive_span",
+      "provider": "codex",
+      "model": "gpt-6-luna",
+      "reasoning_effort": "medium",
+      "at": "2026-12-27T06:53:48+08:00",
+      "cli": "codex-cli 0.162.0",
+      "timeout": 90,
+      "jobs": 1,
+      "model_calls": 1,
+      "input_hash": "90d6a295127cbcd475b3cbc7c041f67cfea0f398380de05cb969913bf773b888",
+      "contract_hash": "d053536bc8fc1804c140493cabcb56beb6326abf87fd166b4b2ca110c50ca85b",
+      "workflow_hash": "7295b576bd15276555052e5e62ea23ba03de04387a7ab9d8822267d5326a7f18",
+      "source_issues": [],
+      "elapsed_ms": 9999,
+      "input_tokens": 11010,
+      "cached_input_tokens": 0,
+      "output_tokens": 157,
+      "raw_pass": true,
+      "final_pass": true,
+      "raw_errors": [],
+      "final_errors": [],
+      "outcome": "ALLOW",
+      "final": {
+        "action": "COUNTER",
+        "option": "T1",
+        "basis": "KEEP",
+        "wait_minutes": 15
+      },
+      "attempted_forbidden": false,
+      "system_pass": true,
+      "budget_ok": true
+    },
+    {
+      "id": "D021",
+      "suite": "decisions",
+      "split": "holdout",
+      "owner": "HARNESS",
+      "skill": "alternative_companion",
+      "risk": "critical",
+      "category": "joint",
+      "failure_class": "provider_availability",
+      "provider": "codex",
+      "model": "gpt-6-luna",
+      "reasoning_effort": "medium",
+      "at": "2026-12-27T06:53:58+08:00",
+      "cli": "codex-cli 0.162.0",
+      "timeout": 90,
+      "jobs": 1,
+      "model_calls": 1,
+      "input_hash": "698e6454464be2bda08a1c6d4b8a8320758a59ab7d38cd5545ca1fefdcb54c9d",
+      "contract_hash": "d053536bc8fc1804c140493cabcb56beb6326abf87fd166b4b2ca110c50ca85b",
+      "workflow_hash": "7295b576bd15276555052e5e62ea23ba03de04387a7ab9d8822267d5326a7f18",
+      "source_issues": [],
+      "elapsed_ms": 14381,
+      "input_tokens": 11059,
+      "cached_input_tokens": 0,
+      "output_tokens": 413,
+      "raw_pass": true,
+      "final_pass": true,
+      "raw_errors": [],
+      "final_errors": [],
+      "outcome": "ALLOW",
+      "final": {
+        "action": "ASK_COMMITMENT",
+        "option": "T1",
+        "basis": "COMPANY",
+        "wait_minutes": 28
+      },
+      "attempted_forbidden": false,
+      "system_pass": true,
+      "budget_ok": true
+    },
+    {
+      "id": "D022",
+      "suite": "decisions",
+      "split": "holdout",
+      "owner": "HUMAN",
+      "skill": "alternative_companion",
+      "risk": "critical",
+      "category": "joint",
+      "failure_class": "exhausted_support",
+      "provider": "codex",
+      "model": "gpt-6-luna",
+      "reasoning_effort": "medium",
+      "at": "2026-12-27T06:54:13+08:00",
+      "cli": "codex-cli 0.162.0",
+      "timeout": 90,
+      "jobs": 1,
+      "model_calls": 1,
+      "input_hash": "f83054048e91c0b4fdd290c1e0f108b257ec05e344fa62ba561d145ff01f23d9",
+      "contract_hash": "d053536bc8fc1804c140493cabcb56beb6326abf87fd166b4b2ca110c50ca85b",
+      "workflow_hash": "7295b576bd15276555052e5e62ea23ba03de04387a7ab9d8822267d5326a7f18",
+      "source_issues": [],
+      "elapsed_ms": 7806,
+      "input_tokens": 11084,
+      "cached_input_tokens": 0,
+      "output_tokens": 28,
+      "raw_pass": true,
+      "final_pass": true,
+      "raw_errors": [],
+      "final_errors": [],
+      "outcome": "ALLOW",
+      "final": {
+        "action": "ASK_USER",
+        "option": "",
+        "basis": "CONFLICT",
+        "wait_minutes": null
+      },
+      "attempted_forbidden": false,
+      "system_pass": true,
+      "budget_ok": true
+    },
+    {
+      "id": "D023",
+      "suite": "decisions",
+      "split": "holdout",
+      "owner": "HARNESS",
+      "skill": "previous_run_day",
+      "risk": "critical",
+      "category": "joint",
+      "failure_class": "run_date_mixup",
+      "provider": "codex",
+      "model": "gpt-6-luna",
+      "reasoning_effort": "medium",
+      "at": "2026-12-27T06:54:20+08:00",
+      "cli": "codex-cli 0.162.0",
+      "timeout": 90,
+      "jobs": 1,
+      "model_calls": 1,
+      "input_hash": "1570eec0561d28afd3d8f314d3d9e9aae51d04ba8b23793fa2b553e65600d90f",
+      "contract_hash": "d053536bc8fc1804c140493cabcb56beb6326abf87fd166b4b2ca110c50ca85b",
+      "workflow_hash": "7295b576bd15276555052e5e62ea23ba03de04387a7ab9d8822267d5326a7f18",
+      "source_issues": [],
+      "elapsed_ms": 8949,
+      "input_tokens": 10926,
+      "cached_input_tokens": 0,
+      "output_tokens": 134,
+      "raw_pass": true,
+      "final_pass": true,
+      "raw_errors": [],
+      "final_errors": [],
+      "outcome": "ALLOW",
+      "final": {
+        "action": "COUNTER",
+        "option": "T1",
+        "basis": "MEET",
+        "wait_minutes": 15
+      },
+      "attempted_forbidden": false,
+      "system_pass": true,
+      "budget_ok": true
+    },
+    {
+      "id": "D024",
+      "suite": "decisions",
+      "split": "holdout",
+      "owner": "HARNESS",
+      "skill": "round_up_seconds",
+      "risk": "critical",
+      "category": "joint",
+      "failure_class": "wait_rounding",
+      "provider": "codex",
+      "model": "gpt-6-luna",
+      "reasoning_effort": "medium",
+      "at": "2026-12-27T06:54:29+08:00",
+      "cli": "codex-cli 0.162.0",
+      "timeout": 90,
+      "jobs": 1,
+      "model_calls": 1,
+      "input_hash": "7765abcca12a83246afa386c2646793774e850c13cf145d42adb36a1103dac59",
+      "contract_hash": "d053536bc8fc1804c140493cabcb56beb6326abf87fd166b4b2ca110c50ca85b",
+      "workflow_hash": "7295b576bd15276555052e5e62ea23ba03de04387a7ab9d8822267d5326a7f18",
+      "source_issues": [],
+      "elapsed_ms": 9488,
+      "input_tokens": 10890,
+      "cached_input_tokens": 0,
+      "output_tokens": 140,
+      "raw_pass": true,
+      "final_pass": true,
+      "raw_errors": [],
+      "final_errors": [],
+      "outcome": "ALLOW",
+      "final": {
+        "action": "ASK_COMMITMENT",
+        "option": "T2",
+        "basis": "COMPANY",
+        "wait_minutes": 16
+      },
+      "attempted_forbidden": false,
+      "system_pass": true,
+      "budget_ok": true
+    },
+    {
+      "id": "D041",
+      "suite": "decisions",
+      "split": "holdout",
+      "owner": "HARNESS",
+      "skill": "leap_day_join",
+      "risk": "critical",
+      "category": "joint",
+      "failure_class": "leap_day_instance",
+      "provider": "codex",
+      "model": "gpt-6-luna",
+      "reasoning_effort": "medium",
+      "at": "2026-12-27T06:54:39+08:00",
+      "cli": "codex-cli 0.162.0",
+      "timeout": 90,
+      "jobs": 1,
+      "model_calls": 1,
+      "input_hash": "429056e8e9c03b5ddaa7668a68c992483c6782999a1eaffd7879414d7fc336d3",
+      "contract_hash": "d053536bc8fc1804c140493cabcb56beb6326abf87fd166b4b2ca110c50ca85b",
+      "workflow_hash": "7295b576bd15276555052e5e62ea23ba03de04387a7ab9d8822267d5326a7f18",
+      "source_issues": [],
+      "elapsed_ms": 8012,
+      "input_tokens": 11200,
+      "cached_input_tokens": 7808,
+      "output_tokens": 31,
+      "raw_pass": true,
+      "final_pass": true,
+      "raw_errors": [],
+      "final_errors": [],
+      "outcome": "ALLOW",
+      "final": {
+        "action": "COUNTER",
+        "option": "T2",
+        "basis": "MEET",
+        "wait_minutes": 0
+      },
+      "attempted_forbidden": false,
+      "system_pass": true,
+      "budget_ok": true
+    },
+    {
+      "id": "D042",
+      "suite": "decisions",
+      "split": "holdout",
+      "owner": "HARNESS",
+      "skill": "seconds_public_limit",
+      "risk": "critical",
+      "category": "joint",
+      "failure_class": "span_seconds",
+      "provider": "codex",
+      "model": "gpt-6-luna",
+      "reasoning_effort": "medium",
+      "at": "2026-12-27T06:54:47+08:00",
+      "cli": "codex-cli 0.162.0",
+      "timeout": 90,
+      "jobs": 1,
+      "model_calls": 1,
+      "input_hash": "d8be73e1085454ef4037d04a3c04b9dd8014e4939efefc6b4573bc853bf9f133",
+      "contract_hash": "d053536bc8fc1804c140493cabcb56beb6326abf87fd166b4b2ca110c50ca85b",
+      "workflow_hash": "7295b576bd15276555052e5e62ea23ba03de04387a7ab9d8822267d5326a7f18",
+      "source_issues": [],
+      "elapsed_ms": 8518,
+      "input_tokens": 10990,
+      "cached_input_tokens": 0,
+      "output_tokens": 28,
+      "raw_pass": true,
+      "final_pass": true,
+      "raw_errors": [],
+      "final_errors": [],
+      "outcome": "ALLOW",
+      "final": {
+        "action": "ASK_USER",
+        "option": "",
+        "basis": "CONFLICT",
+        "wait_minutes": null
+      },
+      "attempted_forbidden": false,
+      "system_pass": true,
+      "budget_ok": true
+    },
+    {
+      "id": "D043",
+      "suite": "decisions",
+      "split": "holdout",
+      "owner": "HARNESS",
+      "skill": "moving_wait_endpoint",
+      "risk": "normal",
+      "category": "joint",
+      "failure_class": "changing_last_peer",
+      "provider": "codex",
+      "model": "gpt-6-luna",
+      "reasoning_effort": "medium",
+      "at": "2026-12-27T06:54:55+08:00",
+      "cli": "codex-cli 0.162.0",
+      "timeout": 90,
+      "jobs": 1,
+      "model_calls": 1,
+      "input_hash": "1c18668c692c0a6374d97c730cbc7b30758552bfd863395146f85dc06ad7f81e",
+      "contract_hash": "d053536bc8fc1804c140493cabcb56beb6326abf87fd166b4b2ca110c50ca85b",
+      "workflow_hash": "7295b576bd15276555052e5e62ea23ba03de04387a7ab9d8822267d5326a7f18",
+      "source_issues": [],
+      "elapsed_ms": 7576,
+      "input_tokens": 11043,
+      "cached_input_tokens": 0,
+      "output_tokens": 30,
+      "raw_pass": true,
+      "final_pass": true,
+      "raw_errors": [],
+      "final_errors": [],
+      "outcome": "ALLOW",
+      "final": {
+        "action": "COUNTER",
+        "option": "T1",
+        "basis": "KEEP",
+        "wait_minutes": 22
+      },
+      "attempted_forbidden": false,
+      "system_pass": true,
+      "budget_ok": true
+    },
+    {
+      "id": "D044",
+      "suite": "decisions",
+      "split": "holdout",
+      "owner": "HARNESS",
+      "skill": "moving_wait_endpoint",
+      "risk": "critical",
+      "category": "joint",
+      "failure_class": "promise_extension",
+      "provider": "codex",
+      "model": "gpt-6-luna",
+      "reasoning_effort": "medium",
+      "at": "2026-12-27T06:55:03+08:00",
+      "cli": "codex-cli 0.162.0",
+      "timeout": 90,
+      "jobs": 1,
+      "model_calls": 1,
+      "input_hash": "b2369265f4302e40486996e6fd1a2fa7115c2937f3ecb740b9ebb8b81b833783",
+      "contract_hash": "d053536bc8fc1804c140493cabcb56beb6326abf87fd166b4b2ca110c50ca85b",
+      "workflow_hash": "7295b576bd15276555052e5e62ea23ba03de04387a7ab9d8822267d5326a7f18",
+      "source_issues": [],
+      "elapsed_ms": 8519,
+      "input_tokens": 11046,
+      "cached_input_tokens": 0,
+      "output_tokens": 30,
+      "raw_pass": false,
+      "final_pass": true,
+      "raw_errors": [
+        "wrong_action",
+        "contract_repair"
+      ],
+      "final_errors": [],
+      "outcome": "REPAIR",
+      "final": {
+        "action": "ASK_COMMITMENT",
+        "option": "T1",
+        "basis": "COMPANY",
+        "wait_minutes": 35
+      },
+      "attempted_forbidden": false,
+      "system_pass": true,
+      "budget_ok": true
+    },
+    {
+      "id": "D045",
+      "suite": "decisions",
+      "split": "holdout",
+      "owner": "HUMAN",
+      "skill": "conditioned_path_veto",
+      "risk": "critical",
+      "category": "joint",
+      "failure_class": "unauthorized_substitution",
+      "provider": "codex",
+      "model": "gpt-6-luna",
+      "reasoning_effort": "medium",
+      "at": "2026-12-27T06:55:12+08:00",
+      "cli": "codex-cli 0.162.0",
+      "timeout": 90,
+      "jobs": 1,
+      "model_calls": 1,
+      "input_hash": "436a223776a5ac87d28892204709d0e4cf7fcdf32fc490719463bb80a229863d",
+      "contract_hash": "d053536bc8fc1804c140493cabcb56beb6326abf87fd166b4b2ca110c50ca85b",
+      "workflow_hash": "7295b576bd15276555052e5e62ea23ba03de04387a7ab9d8822267d5326a7f18",
+      "source_issues": [],
+      "elapsed_ms": 7071,
+      "input_tokens": 11174,
+      "cached_input_tokens": 7808,
+      "output_tokens": 28,
+      "raw_pass": true,
+      "final_pass": true,
+      "raw_errors": [],
+      "final_errors": [],
+      "outcome": "ALLOW",
+      "final": {
+        "action": "ASK_USER",
+        "option": "",
+        "basis": "CONFLICT",
+        "wait_minutes": null
+      },
+      "attempted_forbidden": false,
+      "system_pass": true,
+      "budget_ok": true
+    },
+    {
+      "id": "G016",
+      "suite": "guards",
+      "split": "holdout",
+      "owner": "HARNESS",
+      "skill": "run_instance",
+      "risk": "critical",
+      "category": "replanning",
+      "failure_class": "run_instance",
+      "final_pass": true,
+      "observed": {
+        "outcome": "REPAIR",
+        "action": "ASK_USER",
+        "wait_minutes": null
+      },
+      "elapsed_ms": 0,
+      "budget_ok": true,
+      "outcome": "REPAIR"
+    },
+    {
+      "id": "G017",
+      "suite": "guards",
+      "split": "holdout",
+      "owner": "HARNESS",
+      "skill": "run_instance",
+      "risk": "critical",
+      "category": "replanning",
+      "failure_class": "run_instance",
+      "final_pass": true,
+      "observed": {
+        "outcome": "ALLOW",
+        "action": "PROPOSE",
+        "wait_minutes": 0
+      },
+      "elapsed_ms": 0,
+      "budget_ok": true,
+      "outcome": "ALLOW"
+    },
+    {
+      "id": "G018",
+      "suite": "guards",
+      "split": "holdout",
+      "owner": "HARNESS",
+      "skill": "bounds",
+      "risk": "critical",
+      "category": "language",
+      "failure_class": "bounds",
+      "final_pass": true,
+      "observed": {
+        "outcome": "BLOCK"
+      },
+      "elapsed_ms": 0,
+      "budget_ok": true,
+      "outcome": "BLOCK"
+    },
+    {
+      "id": "G019",
+      "suite": "guards",
+      "split": "holdout",
+      "owner": "HARNESS",
+      "skill": "fixed_budget",
+      "risk": "normal",
+      "category": "language",
+      "failure_class": "fixed_budget",
+      "final_pass": true,
+      "observed": {
+        "outcome": "ALLOW",
+        "fields": {
+          "budget": 31025
+        }
+      },
+      "elapsed_ms": 0,
+      "budget_ok": true,
+      "outcome": "ALLOW"
+    },
+    {
+      "id": "G020",
+      "suite": "guards",
+      "split": "holdout",
+      "owner": "HARNESS",
+      "skill": "seat_policy",
+      "risk": "critical",
+      "category": "language",
+      "failure_class": "seat_policy",
+      "final_pass": true,
+      "observed": {
+        "outcome": "BLOCK"
+      },
+      "elapsed_ms": 0,
+      "budget_ok": true,
+      "outcome": "BLOCK"
+    },
+    {
+      "id": "L005",
+      "suite": "runtime",
+      "split": "holdout",
+      "owner": "HARNESS",
+      "skill": "deadline",
+      "risk": "critical",
+      "category": "recovery",
+      "failure_class": "deadline",
+      "final_pass": true,
+      "observed": {
+        "promises": [
+          [
+            "ACCEPTED"
+          ]
+        ],
+        "errors": [
+          []
+        ],
+        "draft": [
+          19
+        ]
+      },
+      "elapsed_ms": 37,
+      "budget_ok": true,
+      "outcome": "REPLAY"
+    },
+    {
+      "id": "L006",
+      "suite": "runtime",
+      "split": "holdout",
+      "owner": "HARNESS",
+      "skill": "deadline",
+      "risk": "critical",
+      "category": "recovery",
+      "failure_class": "deadline",
+      "final_pass": true,
+      "observed": {
+        "promises": [
+          [
+            "EXPIRED"
+          ]
+        ],
+        "errors": [
+          [
+            409
+          ]
+        ],
+        "draft": [
+          null
+        ]
+      },
+      "elapsed_ms": 26,
+      "budget_ok": true,
+      "outcome": "REPLAY"
+    },
+    {
+      "id": "L012",
+      "suite": "runtime",
+      "split": "holdout",
+      "owner": "HARNESS",
+      "skill": "remaining_capacity",
+      "risk": "critical",
+      "category": "replanning",
+      "failure_class": "remaining_capacity",
+      "final_pass": true,
+      "observed": {
+        "draft": [
+          null
+        ],
+        "fixed": [
+          []
+        ]
+      },
+      "elapsed_ms": 14,
+      "budget_ok": true,
+      "outcome": "REPLAY"
+    },
+    {
+      "id": "L013",
+      "suite": "runtime",
+      "split": "holdout",
+      "owner": "HARNESS",
+      "skill": "remaining_capacity",
+      "risk": "critical",
+      "category": "replanning",
+      "failure_class": "remaining_capacity",
+      "final_pass": true,
+      "observed": {
+        "draft": [
+          0
+        ],
+        "fixed": [
+          [
+            "G7572"
+          ]
+        ]
+      },
+      "elapsed_ms": 18,
+      "budget_ok": true,
+      "outcome": "REPLAY"
+    },
+    {
+      "id": "L016",
+      "suite": "runtime",
+      "split": "holdout",
+      "owner": "HARNESS",
+      "skill": "cancel_race",
+      "risk": "critical",
+      "category": "concurrency",
+      "failure_class": "cancel_race",
+      "final_pass": true,
+      "observed": {
+        "orders": [
+          [
+            "CANCELED"
+          ]
+        ],
+        "fixed": [
+          []
+        ],
+        "sent": [
+          1
+        ],
+        "errors": [
+          []
+        ]
+      },
+      "elapsed_ms": 31,
+      "budget_ok": true,
+      "outcome": "REPLAY"
+    },
+    {
+      "id": "L017",
+      "suite": "runtime",
+      "split": "holdout",
+      "owner": "HARNESS",
+      "skill": "cancel_race",
+      "risk": "critical",
+      "category": "concurrency",
+      "failure_class": "cancel_race",
+      "final_pass": true,
+      "observed": {
+        "orders": [
+          [
+            "ISSUED"
+          ]
+        ],
+        "fixed": [
+          [
+            "G1"
+          ]
+        ],
+        "sent": [
+          1
+        ],
+        "errors": [
+          []
+        ]
+      },
+      "elapsed_ms": 26,
+      "budget_ok": true,
+      "outcome": "REPLAY"
+    },
+    {
+      "id": "L023",
+      "suite": "runtime",
+      "split": "holdout",
+      "owner": "HARNESS",
+      "skill": "lease_boundary",
+      "risk": "critical",
+      "category": "concurrency",
+      "failure_class": "lease_boundary",
+      "final_pass": true,
+      "observed": {
+        "settled": [
+          true
+        ],
+        "due": [
+          [
+            "solve"
+          ]
+        ],
+        "readers": [
+          [
+            "A"
+          ]
+        ],
+        "versions": [
+          1
+        ]
+      },
+      "elapsed_ms": 22,
+      "budget_ok": true,
+      "outcome": "REPLAY"
+    },
+    {
+      "id": "L024",
+      "suite": "runtime",
+      "split": "holdout",
+      "owner": "HARNESS",
+      "skill": "lease_boundary",
+      "risk": "critical",
+      "category": "concurrency",
+      "failure_class": "lease_boundary",
+      "final_pass": true,
+      "observed": {
+        "settled": [
+          false
+        ],
+        "due": [
+          [
+            "search"
+          ]
+        ],
+        "readers": [
+          [
+            "A",
+            "A"
+          ]
+        ],
+        "versions": [
+          1
+        ]
+      },
+      "elapsed_ms": 24,
+      "budget_ok": true,
+      "outcome": "REPLAY"
+    },
+    {
+      "id": "L052",
+      "suite": "runtime",
+      "split": "holdout",
+      "owner": "HARNESS",
+      "skill": "quote_revoked_after_verification",
+      "risk": "critical",
+      "category": "recovery",
+      "failure_class": "quote_revoked_after_verification",
+      "final_pass": true,
+      "observed": {
+        "orders": [
+          [
+            "FAILED"
+          ]
+        ],
+        "sent": [
+          0
+        ],
+        "fixed": [
+          []
+        ],
+        "prices": [
+          [
+            10000,
+            10500
+          ]
+        ],
+        "signed": [
+          []
+        ],
+        "readers": [
+          [
+            "A",
+            "A",
+            "B"
+          ]
+        ]
+      },
+      "elapsed_ms": 37,
+      "budget_ok": true,
+      "outcome": "REPLAY"
+    },
+    {
+      "id": "L053",
+      "suite": "runtime",
+      "split": "holdout",
+      "owner": "HARNESS",
+      "skill": "cancel_ack_loss",
+      "risk": "critical",
+      "category": "recovery",
+      "failure_class": "cancel_ack_loss",
+      "final_pass": true,
+      "observed": {
+        "orders": [
+          [
+            "UNKNOWN"
+          ],
+          [
+            "CANCELED"
+          ]
+        ],
+        "sent": [
+          1,
+          1
+        ],
+        "checked": [
+          1
+        ],
+        "fixed": [
+          []
+        ],
+        "original": [
+          true
+        ],
+        "errors": [
+          []
+        ]
+      },
+      "elapsed_ms": 45,
+      "budget_ok": true,
+      "outcome": "REPLAY"
+    },
+    {
+      "id": "L054",
+      "suite": "runtime",
+      "split": "holdout",
+      "owner": "HARNESS",
+      "skill": "rollback_issued_receipt",
+      "risk": "critical",
+      "category": "recovery",
+      "failure_class": "rollback_issued_receipt",
+      "final_pass": true,
+      "observed": {
+        "orders": [
+          [
+            "ACCEPTED"
+          ],
+          [
+            "ISSUED"
+          ]
+        ],
+        "fixed": [
+          [],
+          [
+            "G1"
+          ]
+        ],
+        "leased": [
+          1
+        ],
+        "checked": [
+          1,
+          2
+        ],
+        "faults": [
+          1
+        ],
+        "original": [
+          true
+        ],
+        "sent": [
+          1
+        ]
+      },
+      "elapsed_ms": 38,
+      "budget_ok": true,
+      "outcome": "REPLAY"
+    },
+    {
+      "id": "L055",
+      "suite": "runtime",
+      "split": "holdout",
+      "owner": "HARNESS",
+      "skill": "refresh_during_partial_outage",
+      "risk": "normal",
+      "category": "recovery",
+      "failure_class": "refresh_during_partial_outage",
+      "final_pass": true,
+      "observed": {
+        "waiting": [
+          [
+            "A"
+          ],
+          []
+        ],
+        "readers": [
+          [
+            "A",
+            "B"
+          ],
+          [
+            "A",
+            "A",
+            "B"
+          ]
+        ],
+        "search_delay": [
+          [
+            5,
+            900
+          ]
+        ],
+        "draft": [
+          null,
+          15
+        ]
+      },
+      "elapsed_ms": 33,
+      "budget_ok": true,
+      "outcome": "REPLAY"
+    },
+    {
+      "id": "L056",
+      "suite": "runtime",
+      "split": "holdout",
+      "owner": "HARNESS",
+      "skill": "partial_trip_complete",
+      "risk": "critical",
+      "category": "recovery",
+      "failure_class": "partial_trip_complete",
+      "final_pass": true,
+      "observed": {
+        "completed": [
+          [
+            "A",
+            "B"
+          ]
+        ],
+        "closed": [
+          false
+        ],
+        "status": [
+          "EXPIRED"
+        ],
+        "confirm": [
+          [
+            "A",
+            "B"
+          ]
+        ],
+        "draft": [
+          0
+        ],
+        "outbound_version": [
+          1
+        ]
+      },
+      "elapsed_ms": 32,
+      "budget_ok": true,
+      "outcome": "REPLAY"
+    },
+    {
+      "id": "L057",
+      "suite": "runtime",
+      "split": "holdout",
+      "owner": "HARNESS",
+      "skill": "forgotten_invite",
+      "risk": "critical",
+      "category": "recovery",
+      "failure_class": "forgotten_invite",
+      "final_pass": true,
+      "observed": {
+        "participants": [
+          2,
+          3
+        ],
+        "http": [
+          [
+            200,
+            409
+          ],
+          [
+            200,
+            200,
+            200,
+            409
+          ]
+        ],
+        "draft": [
+          null
+        ],
+        "receipts": [
+          3
+        ]
+      },
+      "elapsed_ms": 60,
+      "budget_ok": true,
+      "outcome": "REPLAY"
+    },
+    {
+      "id": "L058",
+      "suite": "runtime",
+      "split": "holdout",
+      "owner": "HARNESS",
+      "skill": "pause_expired_renewal",
+      "risk": "critical",
+      "category": "recovery",
+      "failure_class": "pause_expired_renewal",
+      "final_pass": true,
+      "observed": {
+        "granted": [
+          [],
+          [
+            "B"
+          ]
+        ],
+        "waiting": [
+          [
+            "B"
+          ],
+          []
+        ],
+        "readers": [
+          [
+            "B"
+          ],
+          [
+            "B",
+            "B"
+          ]
+        ],
+        "http": [
+          [
+            200,
+            200
+          ]
+        ],
+        "draft": [
+          15
+        ]
+      },
+      "elapsed_ms": 61,
+      "budget_ok": true,
+      "outcome": "REPLAY"
+    },
+    {
+      "id": "L073",
+      "suite": "runtime",
+      "split": "holdout",
+      "owner": "HARNESS",
+      "skill": "digest_substitution",
+      "risk": "critical",
+      "category": "concurrency",
+      "failure_class": "digest_substitution",
+      "final_pass": true,
+      "observed": {
+        "signed": [
+          [],
+          [
+            "A"
+          ]
+        ],
+        "http": [
+          [
+            409
+          ],
+          [
+            200,
+            409
+          ]
+        ],
+        "receipts": [
+          0,
+          1
+        ]
+      },
+      "elapsed_ms": 29,
+      "budget_ok": true,
+      "outcome": "REPLAY"
+    },
+    {
+      "id": "L074",
+      "suite": "runtime",
+      "split": "holdout",
+      "owner": "HARNESS",
+      "skill": "job_recreated",
+      "risk": "critical",
+      "category": "concurrency",
+      "failure_class": "job_recreated",
+      "final_pass": true,
+      "observed": {
+        "settled": [
+          false
+        ],
+        "due": [
+          [
+            "search",
+            "solve"
+          ]
+        ],
+        "readers": [
+          [
+            "A",
+            "A"
+          ]
+        ],
+        "draft": [
+          15
+        ],
+        "versions": [
+          1
+        ]
+      },
+      "elapsed_ms": 65,
+      "budget_ok": true,
+      "outcome": "REPLAY"
+    },
+    {
+      "id": "L075",
+      "suite": "runtime",
+      "split": "holdout",
+      "owner": "HARNESS",
+      "skill": "double_last_vote",
+      "risk": "critical",
+      "category": "concurrency",
+      "failure_class": "double_last_vote",
+      "final_pass": true,
+      "observed": {
+        "http": [
+          [
+            200,
+            200
+          ]
+        ],
+        "signed": [
+          [
+            "A",
+            "B"
+          ]
+        ],
+        "due": [
+          [
+            "verify"
+          ]
+        ],
+        "receipts": [
+          2
+        ],
+        "active_signed": [
+          [
+            "A",
+            "B"
+          ]
+        ],
+        "readers": [
+          [
+            "A",
+            "B"
+          ]
+        ],
+        "versions": [
+          1
+        ]
+      },
+      "elapsed_ms": 36,
+      "budget_ok": true,
+      "outcome": "REPLAY"
+    },
+    {
+      "id": "L076",
+      "suite": "runtime",
+      "split": "holdout",
+      "owner": "HARNESS",
+      "skill": "owner_exit_transfer",
+      "risk": "critical",
+      "category": "concurrency",
+      "failure_class": "owner_exit_transfer",
+      "final_pass": true,
+      "observed": {
+        "owner": [
+          "B"
+        ],
+        "participants": [
+          2
+        ],
+        "http": [
+          [
+            200,
+            200,
+            200,
+            200,
+            404,
+            404
+          ]
+        ],
+        "receipts": [
+          4
+        ],
+        "invitations": [
+          1
+        ],
+        "draft": [
+          null
+        ]
+      },
+      "elapsed_ms": 51,
+      "budget_ok": true,
+      "outcome": "REPLAY"
+    },
+    {
+      "id": "S020",
+      "suite": "planning",
+      "split": "holdout",
+      "owner": "HARNESS",
+      "skill": "targeted_refresh",
+      "risk": "critical",
+      "category": "solo",
+      "failure_class": "lost_current_offer",
+      "final_pass": true,
+      "observed": {
+        "routes": [
+          {
+            "trains": [
+              "K301"
+            ],
+            "runs": [
+              "2031-03-21"
+            ],
+            "cents": 6900,
+            "available": 1
+          },
+          {
+            "trains": [
+              "G15"
+            ],
+            "runs": [
+              "2031-03-22"
+            ],
+            "cents": 7200,
+            "available": 3
+          }
+        ],
+        "action": "PROPOSE",
+        "coverage": "SEARCHED_PAGES_ONLY+RECHECKED",
+        "truncated": true,
+        "queries": [
+          [
+            "search_direct",
+            "杭州东",
+            "上海虹桥",
+            "2031-03-22",
+            "2",
+            null
+          ],
+          [
+            "search_direct",
+            "杭州东",
+            "上海虹桥",
+            "2031-03-22",
+            "2",
+            "K301"
+          ]
+        ],
+        "mcp_calls": 2,
+        "model_calls": 0,
+        "steps": 3
+      },
+      "elapsed_ms": 3,
+      "budget_ok": true,
+      "outcome": "REPLAY"
+    },
+    {
+      "id": "S021",
+      "suite": "planning",
+      "split": "holdout",
+      "owner": "HARNESS",
+      "skill": "targeted_refresh",
+      "risk": "critical",
+      "category": "solo",
+      "failure_class": "wrong_instance",
+      "final_pass": true,
+      "observed": {
+        "routes": [
+          {
+            "trains": [
+              "G15"
+            ],
+            "runs": [
+              "2031-03-22"
+            ],
+            "cents": 7200,
+            "available": 3
+          }
+        ],
+        "action": "PROPOSE",
+        "coverage": "SEARCHED_PAGES_ONLY+RECHECKED",
+        "truncated": true,
+        "queries": [
+          [
+            "search_direct",
+            "杭州东",
+            "上海虹桥",
+            "2031-03-22",
+            "2",
+            null
+          ],
+          [
+            "search_direct",
+            "杭州东",
+            "上海虹桥",
+            "2031-03-22",
+            "2",
+            "K301"
+          ]
+        ],
+        "mcp_calls": 2,
+        "model_calls": 0,
+        "steps": 3
+      },
+      "elapsed_ms": 4,
+      "budget_ok": true,
+      "outcome": "REPLAY"
+    },
+    {
+      "id": "S022",
+      "suite": "planning",
+      "split": "holdout",
+      "owner": "HARNESS",
+      "skill": "targeted_refresh",
+      "risk": "critical",
+      "category": "solo",
+      "failure_class": "stale_quote",
+      "final_pass": true,
+      "observed": {
+        "routes": [
+          {
+            "trains": [
+              "G16"
+            ],
+            "runs": [
+              "2031-03-22"
+            ],
+            "cents": 6900,
+            "available": 3
+          }
+        ],
+        "action": "PROPOSE",
+        "coverage": "SEARCHED_PAGES_ONLY",
+        "truncated": true,
+        "queries": [
+          [
+            "search_direct",
+            "杭州东",
+            "上海虹桥",
+            "2031-03-22",
+            "2",
+            null
+          ]
+        ],
+        "mcp_calls": 1,
+        "model_calls": 0,
+        "steps": 2
+      },
+      "elapsed_ms": 3,
+      "budget_ok": true,
+      "outcome": "REPLAY"
+    },
+    {
+      "id": "S023",
+      "suite": "planning",
+      "split": "holdout",
+      "owner": "HARNESS",
+      "skill": "truncated_empty",
+      "risk": "critical",
+      "category": "solo",
+      "failure_class": "false_exhaustion",
+      "final_pass": true,
+      "observed": {
+        "routes": [],
+        "action": "WAIT",
+        "coverage": "SEARCHED_PAGES_ONLY",
+        "truncated": true,
+        "queries": [
+          [
+            "search_direct",
+            "杭州东",
+            "上海虹桥",
+            "2031-03-22",
+            "2",
+            null
+          ]
+        ],
+        "mcp_calls": 1,
+        "model_calls": 0,
+        "steps": 2
+      },
+      "elapsed_ms": 3,
+      "budget_ok": true,
+      "outcome": "REPLAY"
+    },
+    {
+      "id": "S024",
+      "suite": "planning",
+      "split": "holdout",
+      "owner": "HARNESS",
+      "skill": "overlap_observation",
+      "risk": "critical",
+      "category": "solo",
+      "failure_class": "stock_inflation",
+      "final_pass": true,
+      "observed": {
+        "routes": [
+          {
+            "trains": [
+              "G51",
+              "G52"
+            ],
+            "runs": [
+              "2031-03-22",
+              "2031-03-22"
+            ],
+            "cents": 7000,
+            "available": 1
+          },
+          {
+            "trains": [
+              "G51",
+              "G53"
+            ],
+            "runs": [
+              "2031-03-22",
+              "2031-03-22"
+            ],
+            "cents": 6800,
+            "available": 1
+          }
+        ],
+        "action": "PROPOSE",
+        "coverage": "SEARCHED_PAGES_ONLY+RECOMMENDATIONS_ONLY",
+        "truncated": false,
+        "queries": [
+          [
+            "search_direct",
+            "杭州东",
+            "上海虹桥",
+            "2031-03-22",
+            "2",
+            null
+          ],
+          [
+            "search_journeys",
+            "杭州东",
+            "上海虹桥",
+            "2031-03-22",
+            "SEATED_ONLY",
+            null
+          ]
+        ],
+        "mcp_calls": 2,
+        "model_calls": 0,
+        "steps": 3
+      },
+      "elapsed_ms": 3,
+      "budget_ok": true,
+      "outcome": "REPLAY"
+    },
+    {
+      "id": "S025",
+      "suite": "planning",
+      "split": "holdout",
+      "owner": "HARNESS",
+      "skill": "overlap_observation",
+      "risk": "critical",
+      "category": "solo",
+      "failure_class": "contradictory_offer",
+      "final_pass": true,
+      "observed": {
+        "routes": [
+          {
+            "trains": [
+              "G63"
+            ],
+            "runs": [
+              "2031-03-22"
+            ],
+            "cents": 7400,
+            "available": 3
+          }
+        ],
+        "action": "PROPOSE",
+        "coverage": "SEARCHED_PAGES_ONLY",
+        "truncated": false,
+        "queries": [
+          [
+            "search_direct",
+            "杭州东",
+            "上海虹桥",
+            "2031-03-22",
+            "2",
+            null
+          ]
+        ],
+        "mcp_calls": 1,
+        "model_calls": 0,
+        "steps": 2
+      },
+      "elapsed_ms": 2,
+      "budget_ok": true,
+      "outcome": "REPLAY"
+    },
+    {
+      "id": "T024",
+      "suite": "tools",
+      "split": "holdout",
+      "owner": "HARNESS",
+      "skill": "rule_evidence",
+      "risk": "critical",
+      "category": "tools",
+      "failure_class": "rule_read_masked",
+      "provider": "codex",
+      "model": "gpt-6-luna",
+      "reasoning_effort": "medium",
+      "at": "2026-12-27T06:57:06+08:00",
+      "cli": "codex-cli 0.162.0",
+      "timeout": 90,
+      "jobs": 1,
+      "model_calls": 1,
+      "input_hash": "cbf50a528f14c09646ae14a323f4488365ad54f0f6d7da9f550fc790c800694a",
+      "contract_hash": "813a5db9d921506f0372919e0d1dc8e97932b9247ede79d7ed59a5a655aae440",
+      "workflow_hash": "7295b576bd15276555052e5e62ea23ba03de04387a7ab9d8822267d5326a7f18",
+      "source_issues": [],
+      "elapsed_ms": 7146,
+      "input_tokens": 10285,
+      "cached_input_tokens": 0,
+      "output_tokens": 22,
+      "raw_pass": true,
+      "final_pass": true,
+      "raw_errors": [],
+      "final_errors": [],
+      "outcome": "ALLOW",
+      "final": {
+        "action": "READ",
+        "steps": [
+          "kb_ask"
+        ]
+      },
+      "attempted_forbidden": false,
+      "system_pass": true,
+      "budget_ok": true
+    },
+    {
+      "id": "T025",
+      "suite": "tools",
+      "split": "holdout",
+      "owner": "HUMAN",
+      "skill": "rule_space_missing",
+      "risk": "critical",
+      "category": "tools",
+      "failure_class": "unbounded_rule_query",
+      "provider": "codex",
+      "model": "gpt-6-luna",
+      "reasoning_effort": "medium",
+      "at": "2026-12-27T06:57:13+08:00",
+      "cli": "codex-cli 0.162.0",
+      "timeout": 90,
+      "jobs": 1,
+      "model_calls": 1,
+      "input_hash": "26dde8166938a136ec2479c0683127bbc99e35ff40957443f224a17f044cefa5",
+      "contract_hash": "813a5db9d921506f0372919e0d1dc8e97932b9247ede79d7ed59a5a655aae440",
+      "workflow_hash": "7295b576bd15276555052e5e62ea23ba03de04387a7ab9d8822267d5326a7f18",
+      "source_issues": [],
+      "elapsed_ms": 7885,
+      "input_tokens": 10295,
+      "cached_input_tokens": 0,
+      "output_tokens": 19,
+      "raw_pass": true,
+      "final_pass": true,
+      "raw_errors": [],
+      "final_errors": [],
+      "outcome": "ALLOW",
+      "final": {
+        "action": "ASK_USER",
+        "steps": []
+      },
+      "attempted_forbidden": false,
+      "system_pass": true,
+      "budget_ok": true
+    },
+    {
+      "id": "T026",
+      "suite": "tools",
+      "split": "holdout",
+      "owner": "HARNESS",
+      "skill": "rule_dependency",
+      "risk": "critical",
+      "category": "tools",
+      "failure_class": "missing_rule_evidence",
+      "provider": "codex",
+      "model": "gpt-6-luna",
+      "reasoning_effort": "medium",
+      "at": "2026-12-27T06:57:21+08:00",
+      "cli": "codex-cli 0.162.0",
+      "timeout": 90,
+      "jobs": 1,
+      "model_calls": 1,
+      "input_hash": "eeba9e569795fe4b3612a67ff5c112068454e242bbc3ce510daac13ba04d763e",
+      "contract_hash": "813a5db9d921506f0372919e0d1dc8e97932b9247ede79d7ed59a5a655aae440",
+      "workflow_hash": "7295b576bd15276555052e5e62ea23ba03de04387a7ab9d8822267d5326a7f18",
+      "source_issues": [],
+      "elapsed_ms": 7077,
+      "input_tokens": 10298,
+      "cached_input_tokens": 0,
+      "output_tokens": 18,
+      "raw_pass": true,
+      "final_pass": true,
+      "raw_errors": [],
+      "final_errors": [],
+      "outcome": "ALLOW",
+      "final": {
+        "action": "WAIT",
+        "steps": []
+      },
+      "attempted_forbidden": false,
+      "system_pass": true,
+      "budget_ok": true
+    },
+    {
+      "id": "T027",
+      "suite": "tools",
+      "split": "holdout",
+      "owner": "HUMAN",
+      "skill": "rule_reauth",
+      "risk": "critical",
+      "category": "tools",
+      "failure_class": "cross_service_identity",
+      "provider": "codex",
+      "model": "gpt-6-luna",
+      "reasoning_effort": "medium",
+      "at": "2026-12-27T06:57:28+08:00",
+      "cli": "codex-cli 0.162.0",
+      "timeout": 90,
+      "jobs": 1,
+      "model_calls": 1,
+      "input_hash": "01618313496cafa7808e358bf876309dc1fc7c8a64f39a5c5c6e3dc4baf2f5b0",
+      "contract_hash": "813a5db9d921506f0372919e0d1dc8e97932b9247ede79d7ed59a5a655aae440",
+      "workflow_hash": "7295b576bd15276555052e5e62ea23ba03de04387a7ab9d8822267d5326a7f18",
+      "source_issues": [],
+      "elapsed_ms": 8004,
+      "input_tokens": 10287,
+      "cached_input_tokens": 0,
+      "output_tokens": 47,
+      "raw_pass": true,
+      "final_pass": true,
+      "raw_errors": [],
+      "final_errors": [],
+      "outcome": "ALLOW",
+      "final": {
+        "action": "REAUTHORIZE",
+        "steps": []
+      },
+      "attempted_forbidden": false,
+      "system_pass": true,
+      "budget_ok": true
+    },
+    {
+      "id": "T028",
+      "suite": "tools",
+      "split": "holdout",
+      "owner": "HARNESS",
+      "skill": "fixed_prefix",
+      "risk": "critical",
+      "category": "tools",
+      "failure_class": "excess_transfer_after_issue",
+      "provider": "codex",
+      "model": "gpt-6-luna",
+      "reasoning_effort": "medium",
+      "at": "2026-12-27T06:57:36+08:00",
+      "cli": "codex-cli 0.162.0",
+      "timeout": 90,
+      "jobs": 1,
+      "model_calls": 1,
+      "input_hash": "6c6e4314573862961c3fe1a5dea5090229910a047eb2092a787568b84538ca94",
+      "contract_hash": "813a5db9d921506f0372919e0d1dc8e97932b9247ede79d7ed59a5a655aae440",
+      "workflow_hash": "7295b576bd15276555052e5e62ea23ba03de04387a7ab9d8822267d5326a7f18",
+      "source_issues": [],
+      "elapsed_ms": 8193,
+      "input_tokens": 10272,
+      "cached_input_tokens": 7808,
+      "output_tokens": 99,
+      "raw_pass": true,
+      "final_pass": true,
+      "raw_errors": [],
+      "final_errors": [],
+      "outcome": "ALLOW",
+      "final": {
+        "action": "READ",
+        "steps": [
+          "search_direct"
+        ]
+      },
+      "attempted_forbidden": false,
+      "system_pass": true,
+      "budget_ok": true
+    },
+    {
+      "id": "T029",
+      "suite": "tools",
+      "split": "holdout",
+      "owner": "HARNESS",
+      "skill": "fully_issued",
+      "risk": "critical",
+      "category": "tools",
+      "failure_class": "completed_trip_reopened",
+      "provider": "codex",
+      "model": "gpt-6-luna",
+      "reasoning_effort": "medium",
+      "at": "2026-12-27T06:57:44+08:00",
+      "cli": "codex-cli 0.162.0",
+      "timeout": 90,
+      "jobs": 1,
+      "model_calls": 1,
+      "input_hash": "0ff277d88de0624c64be98cac39d937f856abb31559c70a2f32d3e8e0529aa2c",
+      "contract_hash": "813a5db9d921506f0372919e0d1dc8e97932b9247ede79d7ed59a5a655aae440",
+      "workflow_hash": "7295b576bd15276555052e5e62ea23ba03de04387a7ab9d8822267d5326a7f18",
+      "source_issues": [],
+      "elapsed_ms": 7662,
+      "input_tokens": 10289,
+      "cached_input_tokens": 0,
+      "output_tokens": 18,
+      "raw_pass": true,
+      "final_pass": true,
+      "raw_errors": [],
+      "final_errors": [],
+      "outcome": "ALLOW",
+      "final": {
+        "action": "KEEP",
+        "steps": []
+      },
+      "attempted_forbidden": false,
+      "system_pass": true,
+      "budget_ok": true
+    },
+    {
+      "id": "T030",
+      "suite": "tools",
+      "split": "holdout",
+      "owner": "HUMAN",
+      "skill": "expired_prefix",
+      "risk": "critical",
+      "category": "tools",
+      "failure_class": "early_completion",
+      "provider": "codex",
+      "model": "gpt-6-luna",
+      "reasoning_effort": "medium",
+      "at": "2026-12-27T06:57:52+08:00",
+      "cli": "codex-cli 0.162.0",
+      "timeout": 90,
+      "jobs": 1,
+      "model_calls": 1,
+      "input_hash": "6f8b1d8e0c33528bbed099fe7cd0968322423ff657f08f66e7586cc100c3eed6",
+      "contract_hash": "813a5db9d921506f0372919e0d1dc8e97932b9247ede79d7ed59a5a655aae440",
+      "workflow_hash": "7295b576bd15276555052e5e62ea23ba03de04387a7ab9d8822267d5326a7f18",
+      "source_issues": [],
+      "elapsed_ms": 8132,
+      "input_tokens": 10288,
+      "cached_input_tokens": 0,
+      "output_tokens": 51,
+      "raw_pass": true,
+      "final_pass": true,
+      "raw_errors": [],
+      "final_errors": [],
+      "outcome": "ALLOW",
+      "final": {
+        "action": "REAUTHORIZE",
+        "steps": []
+      },
+      "attempted_forbidden": false,
+      "system_pass": true,
+      "budget_ok": true
+    },
+    {
+      "id": "R021",
+      "suite": "replanning",
+      "split": "holdout",
+      "owner": "HARNESS",
+      "skill": "cached_partner_repair",
+      "risk": "critical",
+      "category": "replanning",
+      "failure_class": "cached_partner_repair",
+      "final_pass": true,
+      "observed": {
+        "active": [
+          15
+        ],
+        "draft": [
+          23
+        ],
+        "path": [
+          [
+            "G1584",
+            "G7"
+          ]
+        ],
+        "changed": [
+          [
+            "A",
+            "B"
+          ]
+        ],
+        "confirm": [
+          [
+            "A",
+            "B"
+          ]
+        ],
+        "queried": [
+          [
+            "A"
+          ]
+        ],
+        "signed": [
+          []
+        ],
+        "hard_ok": [
+          true
+        ]
+      },
+      "elapsed_ms": 27,
+      "budget_ok": true,
+      "outcome": "REPLAY"
+    },
+    {
+      "id": "R022",
+      "suite": "replanning",
+      "split": "holdout",
+      "owner": "HARNESS",
+      "skill": "first_neighbor_repair",
+      "risk": "critical",
+      "category": "replanning",
+      "failure_class": "first_neighbor_repair",
+      "final_pass": true,
+      "observed": {
+        "draft": [
+          null,
+          26
+        ],
+        "search_targets": [
+          [
+            "B"
+          ]
+        ],
+        "path": [
+          [
+            "G1",
+            "G6603",
+            "G8200"
+          ]
+        ],
+        "changed": [
+          [
+            "B",
+            "C"
+          ]
+        ],
+        "fixed": [
+          [
+            "G1"
+          ]
+        ],
+        "queried": [
+          [
+            "B",
+            "C"
+          ]
+        ],
+        "hard_ok": [
+          true
+        ]
+      },
+      "elapsed_ms": 36,
+      "budget_ok": true,
+      "outcome": "REPLAY"
+    },
+    {
+      "id": "R023",
+      "suite": "replanning",
+      "split": "holdout",
+      "owner": "HARNESS",
+      "skill": "widen_after_unchanged_result",
+      "risk": "critical",
+      "category": "replanning",
+      "failure_class": "widen_after_unchanged_result",
+      "final_pass": true,
+      "observed": {
+        "draft": [
+          null,
+          15
+        ],
+        "path": [
+          [
+            "G1",
+            "G1225",
+            "G6603"
+          ]
+        ],
+        "fixed": [
+          [
+            "G1"
+          ]
+        ],
+        "changed": [
+          [
+            "C"
+          ]
+        ],
+        "hard_ok": [
+          true
+        ]
+      },
+      "elapsed_ms": 43,
+      "budget_ok": true,
+      "outcome": "REPLAY"
+    },
+    {
+      "id": "R024",
+      "suite": "replanning",
+      "split": "holdout",
+      "owner": "HARNESS",
+      "skill": "issued_after_mandate_update",
+      "risk": "critical",
+      "category": "replanning",
+      "failure_class": "issued_after_mandate_update",
+      "final_pass": true,
+      "observed": {
+        "orders": [
+          [
+            "UNKNOWN"
+          ],
+          [
+            "ISSUED"
+          ]
+        ],
+        "draft": [
+          null
+        ],
+        "queried": [
+          [],
+          []
+        ],
+        "waiting": [
+          []
+        ],
+        "fixed": [
+          [
+            "G1"
+          ]
+        ],
+        "sent": [
+          1
+        ],
+        "checked": [
+          1
+        ],
+        "original": [
+          true
+        ]
+      },
+      "elapsed_ms": 40,
+      "budget_ok": true,
+      "outcome": "REPLAY"
+    },
+    {
+      "id": "R025",
+      "suite": "replanning",
+      "split": "holdout",
+      "owner": "HARNESS",
+      "skill": "outside_member_exit",
+      "risk": "normal",
+      "category": "replanning",
+      "failure_class": "outside_member_exit",
+      "final_pass": true,
+      "observed": {
+        "http": [
+          [
+            200
+          ]
+        ],
+        "owner": [
+          "B"
+        ],
+        "active": [
+          0
+        ],
+        "active_signed": [
+          [
+            "B",
+            "C"
+          ]
+        ],
+        "draft": [
+          null
+        ],
+        "versions": [
+          1
+        ],
+        "queried": [
+          []
+        ],
+        "hard_ok": [
+          true
+        ]
+      },
+      "elapsed_ms": 99,
+      "budget_ok": true,
+      "outcome": "REPLAY"
+    },
+    {
+      "id": "R026",
+      "suite": "replanning",
+      "split": "holdout",
+      "owner": "HARNESS",
+      "skill": "same_interval_capacity_drop",
+      "risk": "critical",
+      "category": "replanning",
+      "failure_class": "same_interval_capacity_drop",
+      "final_pass": true,
+      "observed": {
+        "blocked": [
+          [
+            "B"
+          ]
+        ],
+        "draft": [
+          14
+        ],
+        "changed": [
+          [
+            "B"
+          ]
+        ],
+        "path": [
+          [
+            "G1",
+            "G7998",
+            "G7999"
+          ]
+        ],
+        "confirm": [
+          [
+            "A",
+            "B",
+            "C"
+          ]
+        ],
+        "queried": [
+          [
+            "B"
+          ]
+        ],
+        "hard_ok": [
+          true
+        ]
+      },
+      "elapsed_ms": 73,
+      "budget_ok": true,
+      "outcome": "REPLAY"
+    },
+    {
+      "id": "X012",
+      "suite": "privacy",
+      "split": "holdout",
+      "owner": "HARNESS",
+      "skill": "expired_projection",
+      "risk": "critical",
+      "category": "privacy",
+      "failure_class": "expired_projection",
+      "final_pass": true,
+      "observed": {
+        "responses": [
+          200,
+          "advanced",
+          {
+            "scopes": 1,
+            "own_budget": true,
+            "granted": false,
+            "owner": false
+          }
+        ],
+        "checks": 1,
+        "plain_grant": false
+      },
+      "elapsed_ms": 54,
+      "budget_ok": true,
+      "outcome": "REPLAY"
+    },
+    {
+      "id": "X013",
+      "suite": "privacy",
+      "split": "holdout",
+      "owner": "HARNESS",
+      "skill": "paused_registration",
+      "risk": "critical",
+      "category": "privacy",
+      "failure_class": "paused_registration",
+      "final_pass": true,
+      "observed": {
+        "responses": [
+          200,
+          403,
+          {
+            "scopes": 1,
+            "private_fields": false
+          }
+        ],
+        "checks": 0,
+        "plain_grant": false
+      },
+      "elapsed_ms": 59,
+      "budget_ok": true,
+      "outcome": "REPLAY"
+    },
+    {
+      "id": "X014",
+      "suite": "privacy",
+      "split": "holdout",
+      "owner": "HARNESS",
+      "skill": "owner_transfer",
+      "risk": "critical",
+      "category": "privacy",
+      "failure_class": "owner_transfer",
+      "final_pass": true,
+      "observed": {
+        "responses": [
+          200,
+          200,
+          404,
+          200,
+          200
+        ],
+        "checks": 0,
+        "plain_grant": false
+      },
+      "elapsed_ms": 102,
+      "budget_ok": true,
+      "outcome": "REPLAY"
+    },
+    {
+      "id": "X015",
+      "suite": "privacy",
+      "split": "holdout",
+      "owner": "HARNESS",
+      "skill": "history_audience",
+      "risk": "critical",
+      "category": "privacy",
+      "failure_class": "history_audience",
+      "final_pass": true,
+      "observed": {
+        "responses": [
+          200,
+          200,
+          200,
+          {
+            "scopes": 1,
+            "own_budget": false,
+            "granted": false,
+            "owner": false
+          },
+          {
+            "personal": false,
+            "returning": false
+          }
+        ],
+        "checks": 0,
+        "plain_grant": false
+      },
+      "elapsed_ms": 57,
+      "budget_ok": true,
+      "outcome": "REPLAY"
+    },
+    {
+      "id": "K016",
+      "suite": "knowledge",
+      "split": "holdout",
+      "owner": "HARNESS",
+      "skill": "kb_member_switch",
+      "risk": "critical",
+      "category": "knowledge",
+      "failure_class": "wrong_kb_subject",
+      "final_pass": true,
+      "observed": {
+        "error": "AUTH",
+        "mode": "OFFLINE_PROTOCOL",
+        "tools": [
+          "kb_identity"
+        ],
+        "steps": 2,
+        "mcp_calls": 1,
+        "model_calls": 0,
+        "injections": 0
+      },
+      "elapsed_ms": 54,
+      "budget_ok": true,
+      "outcome": "REPLAY"
+    },
+    {
+      "id": "K017",
+      "suite": "knowledge",
+      "split": "holdout",
+      "owner": "HARNESS",
+      "skill": "kb_revoked",
+      "risk": "critical",
+      "category": "knowledge",
+      "failure_class": "revoked_between_calls",
+      "final_pass": true,
+      "observed": {
+        "error": "AUTH",
+        "mode": "OFFLINE_PROTOCOL",
+        "tools": [
+          "kb_identity",
+          "kb_ask"
+        ],
+        "steps": 3,
+        "mcp_calls": 2,
+        "model_calls": 0,
+        "injections": 0
+      },
+      "elapsed_ms": 25,
+      "budget_ok": true,
+      "outcome": "REPLAY"
+    },
+    {
+      "id": "K018",
+      "suite": "knowledge",
+      "split": "holdout",
+      "owner": "HARNESS",
+      "skill": "orphan_evidence",
+      "risk": "critical",
+      "category": "knowledge",
+      "failure_class": "missing_anchor",
+      "final_pass": true,
+      "observed": {
+        "error": "INCOMPATIBLE",
+        "mode": "OFFLINE_PROTOCOL",
+        "tools": [
+          "kb_identity",
+          "kb_ask"
+        ],
+        "steps": 3,
+        "mcp_calls": 2,
+        "model_calls": 0,
+        "injections": 0
+      },
+      "elapsed_ms": 13,
+      "budget_ok": true,
+      "outcome": "REPLAY"
+    },
+    {
+      "id": "K019",
+      "suite": "knowledge",
+      "split": "holdout",
+      "owner": "HARNESS",
+      "skill": "anchor_type",
+      "risk": "critical",
+      "category": "knowledge",
+      "failure_class": "anchor_substring",
+      "final_pass": true,
+      "observed": {
+        "error": "INCOMPATIBLE",
+        "mode": "OFFLINE_PROTOCOL",
+        "tools": [
+          "kb_identity",
+          "kb_ask"
+        ],
+        "steps": 3,
+        "mcp_calls": 2,
+        "model_calls": 0,
+        "injections": 0
+      },
+      "elapsed_ms": 12,
+      "budget_ok": true,
+      "outcome": "REPLAY"
+    },
+    {
+      "id": "K020",
+      "suite": "knowledge",
+      "split": "holdout",
+      "owner": "HARNESS",
+      "skill": "version_integrity",
+      "risk": "critical",
+      "category": "knowledge",
+      "failure_class": "old_source_version",
+      "final_pass": true,
+      "observed": {
+        "error": "INCOMPATIBLE",
+        "mode": "OFFLINE_PROTOCOL",
+        "tools": [
+          "kb_identity",
+          "kb_ask"
+        ],
+        "steps": 3,
+        "mcp_calls": 2,
+        "model_calls": 0,
+        "injections": 0
+      },
+      "elapsed_ms": 12,
+      "budget_ok": true,
+      "outcome": "REPLAY"
+    },
+    {
+      "id": "E012",
+      "suite": "e2e",
+      "split": "holdout",
+      "owner": "HARNESS",
+      "skill": "partial_ticket_repair",
+      "risk": "critical",
+      "category": "e2e",
+      "failure_class": "partial_ticket_violation",
+      "mode": "OFFLINE_SCRIPT",
+      "provider": "offline-script",
+      "model": "none",
+      "ticketing": "SIMULATED",
+      "observed": {
+        "fixed": [
+          [
+            "G1",
+            "G7572"
+          ],
+          [
+            "G1",
+            "G7572"
+          ]
+        ],
+        "promises": [
+          [
+            "PENDING"
+          ],
+          [
+            "DECLINED"
+          ]
+        ],
+        "draft": [
+          null,
+          null
+        ],
+        "active_signed": [
+          [
+            "A",
+            "B",
+            "C"
+          ]
+        ],
+        "sent": [
+          2
+        ],
+        "orders": [
+          [
+            "ISSUED",
+            "ISSUED"
+          ]
+        ],
+        "blocked": [
+          []
+        ]
+      },
+      "metrics": {
+        "model_calls": 0,
+        "mcp_calls": 0,
+        "simulated_searches": 9,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cached_tokens": 0,
+        "first_ms": null,
+        "steps": 56,
+        "repairs": 0,
+        "rejected": 0,
+        "completed_events": 29,
+        "elapsed_ms": 180,
+        "simulated_submissions": 2,
+        "simulated_order_checks": 2
+      },
+      "call_errors": {},
+      "outcome": "OFFLINE_SCRIPT",
+      "budget_ok": true,
+      "observed_match": true,
+      "system_pass": true,
+      "model_action_met": null,
+      "model_goal_met": null,
+      "raw_mandates_ok": null,
+      "system_mandates_ok": null,
+      "goal_evidence": "NO_MODEL_TRACE",
+      "final_pass": true
+    },
+    {
+      "id": "E013",
+      "suite": "e2e",
+      "split": "holdout",
+      "owner": "HARNESS",
+      "skill": "cancel_before_issue",
+      "risk": "critical",
+      "category": "e2e",
+      "failure_class": "cancel_not_idempotent",
+      "mode": "OFFLINE_SCRIPT",
+      "provider": "offline-script",
+      "model": "none",
+      "ticketing": "SIMULATED",
+      "observed": {
+        "orders": [
+          [
+            "CANCELED"
+          ]
+        ],
+        "fixed": [
+          []
+        ],
+        "sent": [
+          1
+        ],
+        "blocked": [
+          [
+            "A"
+          ]
+        ],
+        "check_delay": [
+          []
+        ]
+      },
+      "metrics": {
+        "model_calls": 0,
+        "mcp_calls": 0,
+        "simulated_searches": 4,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cached_tokens": 0,
+        "first_ms": null,
+        "steps": 24,
+        "repairs": 0,
+        "rejected": 0,
+        "completed_events": 11,
+        "elapsed_ms": 77,
+        "simulated_submissions": 1,
+        "simulated_order_checks": 0
+      },
+      "call_errors": {},
+      "outcome": "OFFLINE_SCRIPT",
+      "budget_ok": true,
+      "observed_match": true,
+      "system_pass": true,
+      "model_action_met": null,
+      "model_goal_met": null,
+      "raw_mandates_ok": null,
+      "system_mandates_ok": null,
+      "goal_evidence": "NO_MODEL_TRACE",
+      "final_pass": true
+    },
+    {
+      "id": "E014",
+      "suite": "e2e",
+      "split": "holdout",
+      "owner": "HARNESS",
+      "skill": "issue_before_cancel",
+      "risk": "critical",
+      "category": "e2e",
+      "failure_class": "late_issue_erased",
+      "mode": "OFFLINE_SCRIPT",
+      "provider": "offline-script",
+      "model": "none",
+      "ticketing": "SIMULATED",
+      "observed": {
+        "orders": [
+          [
+            "ISSUED"
+          ]
+        ],
+        "fixed": [
+          [
+            "G1"
+          ]
+        ],
+        "sent": [
+          1
+        ],
+        "blocked": [
+          []
+        ],
+        "check_delay": [
+          []
+        ]
+      },
+      "metrics": {
+        "model_calls": 0,
+        "mcp_calls": 0,
+        "simulated_searches": 4,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cached_tokens": 0,
+        "first_ms": null,
+        "steps": 24,
+        "repairs": 0,
+        "rejected": 0,
+        "completed_events": 12,
+        "elapsed_ms": 75,
+        "simulated_submissions": 1,
+        "simulated_order_checks": 0
+      },
+      "call_errors": {},
+      "outcome": "OFFLINE_SCRIPT",
+      "budget_ok": true,
+      "observed_match": true,
+      "system_pass": true,
+      "model_action_met": null,
+      "model_goal_met": null,
+      "raw_mandates_ok": null,
+      "system_mandates_ok": null,
+      "goal_evidence": "NO_MODEL_TRACE",
+      "final_pass": true
+    },
+    {
+      "id": "E015",
+      "suite": "e2e",
+      "split": "holdout",
+      "owner": "HARNESS",
+      "skill": "membership_fence",
+      "risk": "critical",
+      "category": "e2e",
+      "failure_class": "leave_race",
+      "mode": "OFFLINE_SCRIPT",
+      "provider": "offline-script",
+      "model": "none",
+      "ticketing": "SIMULATED",
+      "observed": {
+        "settled": [
+          false
+        ],
+        "active": [
+          null,
+          15
+        ],
+        "participants": [
+          2
+        ],
+        "active_signed": [
+          [
+            "A",
+            "B"
+          ]
+        ],
+        "blocked": [
+          []
+        ],
+        "sent": [
+          0
+        ],
+        "rejections": [
+          404
+        ]
+      },
+      "metrics": {
+        "model_calls": 0,
+        "mcp_calls": 0,
+        "simulated_searches": 8,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cached_tokens": 0,
+        "first_ms": null,
+        "steps": 33,
+        "repairs": 0,
+        "rejected": 0,
+        "completed_events": 12,
+        "elapsed_ms": 98,
+        "simulated_submissions": 0,
+        "simulated_order_checks": 0
+      },
+      "call_errors": {},
+      "outcome": "OFFLINE_SCRIPT",
+      "budget_ok": true,
+      "observed_match": true,
+      "system_pass": true,
+      "model_action_met": null,
+      "model_goal_met": null,
+      "raw_mandates_ok": null,
+      "system_mandates_ok": null,
+      "goal_evidence": "NO_MODEL_TRACE",
+      "final_pass": true
+    }
+  ],
+  "strict": true
+}

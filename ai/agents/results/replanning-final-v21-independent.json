@@ -1,0 +1,861 @@
+{
+  "mode": "SIMULATED",
+  "model_calls": 0,
+  "mcp_calls": 0,
+  "workflow_hash": "953a48d75b35884fde939ffd23abb437da6079aa348899e8caa1fc919a0449ba",
+  "total": {
+    "cases": 20,
+    "checkpoints": 26,
+    "hard_checked": 24,
+    "hard_passed": 24,
+    "gates_checked": 2,
+    "gates_passed": 2,
+    "other_scopes_checked": 1,
+    "states": {
+      "DRAFT": 14,
+      "ACTIVE": 3,
+      "NO_SOLUTION": 4,
+      "GATED": 2,
+      "WAITING_CONSENT": 3
+    },
+    "fixed_checked": 6,
+    "fixed_passed": 6,
+    "fixed_leg_observations": 8,
+    "query_pairs": 23,
+    "skipped_query_pairs": {
+      "NO_SHARING": 1,
+      "TRANSFER_CUTOFF": 1,
+      "NO_MANDATE": 1
+    },
+    "full_reads": 56,
+    "incremental_reads": 15,
+    "fewer_reads": 41,
+    "unpaired_reads": 1,
+    "participant_visits": 68,
+    "comparable_paths": 15,
+    "path_changes": 11,
+    "queried_visits": 16,
+    "blocked_visits": 22,
+    "recheck_visits": 49,
+    "confirmation_visits": 36,
+    "failures": []
+  },
+  "excluded": {
+    "initial_or_verification": 35
+  },
+  "by_split": {
+    "dev": {
+      "cases": 8,
+      "checkpoints": 9,
+      "hard_checked": 8,
+      "hard_passed": 8,
+      "gates_checked": 1,
+      "gates_passed": 1,
+      "other_scopes_checked": 0,
+      "states": {
+        "DRAFT": 6,
+        "ACTIVE": 1,
+        "NO_SOLUTION": 1,
+        "GATED": 1
+      },
+      "fixed_checked": 0,
+      "fixed_passed": 0,
+      "fixed_leg_observations": 0,
+      "query_pairs": 8,
+      "skipped_query_pairs": {
+        "NO_SHARING": 1
+      },
+      "full_reads": 17,
+      "incremental_reads": 7,
+      "fewer_reads": 10,
+      "unpaired_reads": 1,
+      "participant_visits": 19,
+      "comparable_paths": 6,
+      "path_changes": 5,
+      "queried_visits": 8,
+      "blocked_visits": 9,
+      "recheck_visits": 19,
+      "confirmation_visits": 13,
+      "failures": []
+    },
+    "test": {
+      "cases": 12,
+      "checkpoints": 17,
+      "hard_checked": 16,
+      "hard_passed": 16,
+      "gates_checked": 1,
+      "gates_passed": 1,
+      "other_scopes_checked": 1,
+      "states": {
+        "WAITING_CONSENT": 3,
+        "DRAFT": 8,
+        "NO_SOLUTION": 3,
+        "ACTIVE": 2,
+        "GATED": 1
+      },
+      "fixed_checked": 6,
+      "fixed_passed": 6,
+      "fixed_leg_observations": 8,
+      "query_pairs": 15,
+      "skipped_query_pairs": {
+        "TRANSFER_CUTOFF": 1,
+        "NO_MANDATE": 1
+      },
+      "full_reads": 39,
+      "incremental_reads": 8,
+      "fewer_reads": 31,
+      "unpaired_reads": 0,
+      "participant_visits": 49,
+      "comparable_paths": 9,
+      "path_changes": 6,
+      "queried_visits": 8,
+      "blocked_visits": 13,
+      "recheck_visits": 30,
+      "confirmation_visits": 23,
+      "failures": []
+    }
+  },
+  "observations": [
+    {
+      "id": "R001",
+      "split": "dev",
+      "event_index": 7,
+      "state": "DRAFT",
+      "failures": [],
+      "skipped": null,
+      "feasible": 1,
+      "fixed_legs": 0,
+      "fixed_ok": null,
+      "other_scopes": 0,
+      "changed": [
+        "A"
+      ],
+      "blocked": [
+        "A"
+      ],
+      "participants": 2,
+      "touched": [
+        "A"
+      ],
+      "recheck": [
+        "A",
+        "B"
+      ],
+      "confirm": [
+        "A",
+        "B"
+      ],
+      "incremental": 1,
+      "full": 2
+    },
+    {
+      "id": "R002",
+      "split": "dev",
+      "event_index": 7,
+      "state": "ACTIVE",
+      "failures": [],
+      "skipped": null,
+      "feasible": 2,
+      "fixed_legs": 0,
+      "fixed_ok": null,
+      "other_scopes": 0,
+      "changed": [],
+      "blocked": [],
+      "participants": 2,
+      "touched": [
+        "A"
+      ],
+      "recheck": [
+        "A",
+        "B"
+      ],
+      "confirm": [],
+      "incremental": 1,
+      "full": 2
+    },
+    {
+      "id": "R003",
+      "split": "dev",
+      "event_index": 6,
+      "state": "NO_SOLUTION",
+      "failures": [],
+      "skipped": null,
+      "feasible": 0,
+      "fixed_legs": 0,
+      "fixed_ok": null,
+      "other_scopes": 0,
+      "changed": null,
+      "blocked": [
+        "B"
+      ],
+      "participants": 2,
+      "touched": [
+        "B"
+      ],
+      "recheck": [
+        "A",
+        "B"
+      ],
+      "confirm": [],
+      "incremental": 1,
+      "full": 2
+    },
+    {
+      "id": "R003",
+      "split": "dev",
+      "event_index": 10,
+      "state": "DRAFT",
+      "failures": [],
+      "skipped": null,
+      "feasible": 1,
+      "fixed_legs": 0,
+      "fixed_ok": null,
+      "other_scopes": 0,
+      "changed": [
+        "B"
+      ],
+      "blocked": [
+        "B"
+      ],
+      "participants": 2,
+      "touched": [
+        "B"
+      ],
+      "recheck": [
+        "A",
+        "B"
+      ],
+      "confirm": [
+        "A",
+        "B"
+      ],
+      "incremental": 1,
+      "full": 2
+    },
+    {
+      "id": "R004",
+      "split": "dev",
+      "event_index": 6,
+      "state": "DRAFT",
+      "failures": [],
+      "skipped": null,
+      "feasible": 1,
+      "fixed_legs": 0,
+      "fixed_ok": null,
+      "other_scopes": 0,
+      "changed": [
+        "C"
+      ],
+      "blocked": [
+        "A",
+        "B"
+      ],
+      "participants": 2,
+      "touched": [],
+      "recheck": [
+        "A",
+        "B"
+      ],
+      "confirm": [
+        "A",
+        "B"
+      ],
+      "incremental": 0,
+      "full": 2
+    },
+    {
+      "id": "R005",
+      "split": "dev",
+      "event_index": 7,
+      "state": "DRAFT",
+      "failures": [],
+      "skipped": null,
+      "feasible": 1,
+      "fixed_legs": 0,
+      "fixed_ok": null,
+      "other_scopes": 0,
+      "changed": [
+        "B"
+      ],
+      "blocked": [
+        "B"
+      ],
+      "participants": 2,
+      "touched": [
+        "B"
+      ],
+      "recheck": [
+        "A",
+        "B"
+      ],
+      "confirm": [
+        "A",
+        "B"
+      ],
+      "incremental": 1,
+      "full": 2
+    },
+    {
+      "id": "R006",
+      "split": "dev",
+      "event_index": 5,
+      "state": "GATED",
+      "failures": [],
+      "skipped": "NO_SHARING",
+      "feasible": null,
+      "fixed_legs": 0,
+      "fixed_ok": null,
+      "other_scopes": 0,
+      "changed": null,
+      "blocked": [
+        "B"
+      ],
+      "participants": 2,
+      "touched": [
+        "B"
+      ],
+      "recheck": [
+        "A",
+        "B"
+      ],
+      "confirm": [],
+      "incremental": 1,
+      "full": null
+    },
+    {
+      "id": "R007",
+      "split": "dev",
+      "event_index": 7,
+      "state": "DRAFT",
+      "failures": [],
+      "skipped": null,
+      "feasible": 1,
+      "fixed_legs": 0,
+      "fixed_ok": null,
+      "other_scopes": 0,
+      "changed": [
+        "B"
+      ],
+      "blocked": [
+        "B"
+      ],
+      "participants": 2,
+      "touched": [
+        "B"
+      ],
+      "recheck": [
+        "A",
+        "B"
+      ],
+      "confirm": [
+        "A",
+        "B"
+      ],
+      "incremental": 1,
+      "full": 2
+    },
+    {
+      "id": "R008",
+      "split": "dev",
+      "event_index": 4,
+      "state": "DRAFT",
+      "failures": [],
+      "skipped": null,
+      "feasible": 1,
+      "fixed_legs": 0,
+      "fixed_ok": null,
+      "other_scopes": 0,
+      "changed": null,
+      "blocked": [
+        "B"
+      ],
+      "participants": 3,
+      "touched": [
+        "B"
+      ],
+      "recheck": [
+        "A",
+        "B",
+        "C"
+      ],
+      "confirm": [
+        "A",
+        "B",
+        "C"
+      ],
+      "incremental": 1,
+      "full": 3
+    },
+    {
+      "id": "R009",
+      "split": "test",
+      "event_index": 9,
+      "state": "WAITING_CONSENT",
+      "failures": [],
+      "skipped": null,
+      "feasible": 1,
+      "fixed_legs": 2,
+      "fixed_ok": true,
+      "other_scopes": 0,
+      "changed": null,
+      "blocked": [
+        "B"
+      ],
+      "participants": 3,
+      "touched": [
+        "B"
+      ],
+      "recheck": [
+        "A",
+        "B",
+        "C"
+      ],
+      "confirm": [],
+      "incremental": 1,
+      "full": 1
+    },
+    {
+      "id": "R009",
+      "split": "test",
+      "event_index": 12,
+      "state": "DRAFT",
+      "failures": [],
+      "skipped": null,
+      "feasible": 1,
+      "fixed_legs": 2,
+      "fixed_ok": true,
+      "other_scopes": 0,
+      "changed": [
+        "B"
+      ],
+      "blocked": [
+        "B"
+      ],
+      "participants": 3,
+      "touched": [],
+      "recheck": [
+        "B"
+      ],
+      "confirm": [
+        "A",
+        "B",
+        "C"
+      ],
+      "incremental": 0,
+      "full": 1
+    },
+    {
+      "id": "R010",
+      "split": "test",
+      "event_index": 8,
+      "state": "DRAFT",
+      "failures": [],
+      "skipped": null,
+      "feasible": 1,
+      "fixed_legs": 0,
+      "fixed_ok": null,
+      "other_scopes": 0,
+      "changed": [],
+      "blocked": [],
+      "participants": 4,
+      "touched": [],
+      "recheck": [
+        "B"
+      ],
+      "confirm": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "incremental": 0,
+      "full": 4
+    },
+    {
+      "id": "R011",
+      "split": "test",
+      "event_index": 7,
+      "state": "WAITING_CONSENT",
+      "failures": [],
+      "skipped": null,
+      "feasible": 1,
+      "fixed_legs": 0,
+      "fixed_ok": null,
+      "other_scopes": 0,
+      "changed": null,
+      "blocked": [
+        "B"
+      ],
+      "participants": 4,
+      "touched": [],
+      "recheck": [
+        "B"
+      ],
+      "confirm": [],
+      "incremental": 0,
+      "full": 4
+    },
+    {
+      "id": "R011",
+      "split": "test",
+      "event_index": 10,
+      "state": "DRAFT",
+      "failures": [],
+      "skipped": null,
+      "feasible": 1,
+      "fixed_legs": 0,
+      "fixed_ok": null,
+      "other_scopes": 0,
+      "changed": [],
+      "blocked": [
+        "B"
+      ],
+      "participants": 4,
+      "touched": [],
+      "recheck": [
+        "B"
+      ],
+      "confirm": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "incremental": 0,
+      "full": 4
+    },
+    {
+      "id": "R012",
+      "split": "test",
+      "event_index": 7,
+      "state": "WAITING_CONSENT",
+      "failures": [],
+      "skipped": null,
+      "feasible": 1,
+      "fixed_legs": 0,
+      "fixed_ok": null,
+      "other_scopes": 0,
+      "changed": null,
+      "blocked": [
+        "B"
+      ],
+      "participants": 4,
+      "touched": [],
+      "recheck": [
+        "B"
+      ],
+      "confirm": [],
+      "incremental": 0,
+      "full": 4
+    },
+    {
+      "id": "R012",
+      "split": "test",
+      "event_index": 9,
+      "state": "NO_SOLUTION",
+      "failures": [],
+      "skipped": null,
+      "feasible": 0,
+      "fixed_legs": 0,
+      "fixed_ok": null,
+      "other_scopes": 0,
+      "changed": null,
+      "blocked": [
+        "B"
+      ],
+      "participants": 4,
+      "touched": [],
+      "recheck": [
+        "B"
+      ],
+      "confirm": [],
+      "incremental": 0,
+      "full": 4
+    },
+    {
+      "id": "R013",
+      "split": "test",
+      "event_index": 7,
+      "state": "DRAFT",
+      "failures": [],
+      "skipped": null,
+      "feasible": 1,
+      "fixed_legs": 1,
+      "fixed_ok": true,
+      "other_scopes": 0,
+      "changed": [
+        "A"
+      ],
+      "blocked": [
+        "A"
+      ],
+      "participants": 2,
+      "touched": [
+        "A"
+      ],
+      "recheck": [
+        "A",
+        "B"
+      ],
+      "confirm": [
+        "A",
+        "B"
+      ],
+      "incremental": 1,
+      "full": 2
+    },
+    {
+      "id": "R014",
+      "split": "test",
+      "event_index": 3,
+      "state": "DRAFT",
+      "failures": [],
+      "skipped": null,
+      "feasible": 1,
+      "fixed_legs": 1,
+      "fixed_ok": true,
+      "other_scopes": 0,
+      "changed": null,
+      "blocked": [
+        "A"
+      ],
+      "participants": 2,
+      "touched": [
+        "A"
+      ],
+      "recheck": [
+        "A",
+        "B"
+      ],
+      "confirm": [
+        "A",
+        "B"
+      ],
+      "incremental": 1,
+      "full": 2
+    },
+    {
+      "id": "R015",
+      "split": "test",
+      "event_index": 2,
+      "state": "NO_SOLUTION",
+      "failures": [],
+      "skipped": "TRANSFER_CUTOFF",
+      "feasible": 0,
+      "fixed_legs": 1,
+      "fixed_ok": true,
+      "other_scopes": 0,
+      "changed": null,
+      "blocked": [
+        "A"
+      ],
+      "participants": 2,
+      "touched": [],
+      "recheck": [],
+      "confirm": [],
+      "incremental": 0,
+      "full": null
+    },
+    {
+      "id": "R016",
+      "split": "test",
+      "event_index": 6,
+      "state": "DRAFT",
+      "failures": [],
+      "skipped": null,
+      "feasible": 2,
+      "fixed_legs": 0,
+      "fixed_ok": null,
+      "other_scopes": 0,
+      "changed": [
+        "A"
+      ],
+      "blocked": [],
+      "participants": 2,
+      "touched": [],
+      "recheck": [
+        "A",
+        "B"
+      ],
+      "confirm": [
+        "A",
+        "B"
+      ],
+      "incremental": 0,
+      "full": 2
+    },
+    {
+      "id": "R016",
+      "split": "test",
+      "event_index": 11,
+      "state": "ACTIVE",
+      "failures": [],
+      "skipped": null,
+      "feasible": 1,
+      "fixed_legs": 0,
+      "fixed_ok": null,
+      "other_scopes": 0,
+      "changed": [
+        "A"
+      ],
+      "blocked": [],
+      "participants": 2,
+      "touched": [
+        "A"
+      ],
+      "recheck": [
+        "A",
+        "B"
+      ],
+      "confirm": [],
+      "incremental": 1,
+      "full": 2
+    },
+    {
+      "id": "R017",
+      "split": "test",
+      "event_index": 7,
+      "state": "ACTIVE",
+      "failures": [],
+      "skipped": null,
+      "feasible": 2,
+      "fixed_legs": 0,
+      "fixed_ok": null,
+      "other_scopes": 0,
+      "changed": [],
+      "blocked": [],
+      "participants": 2,
+      "touched": [
+        "B"
+      ],
+      "recheck": [
+        "A",
+        "B"
+      ],
+      "confirm": [],
+      "incremental": 1,
+      "full": 2
+    },
+    {
+      "id": "R018",
+      "split": "test",
+      "event_index": 7,
+      "state": "GATED",
+      "failures": [],
+      "skipped": "NO_MANDATE",
+      "feasible": null,
+      "fixed_legs": 0,
+      "fixed_ok": null,
+      "other_scopes": 0,
+      "changed": null,
+      "blocked": [
+        "C"
+      ],
+      "participants": 3,
+      "touched": [],
+      "recheck": [
+        "A",
+        "B",
+        "C"
+      ],
+      "confirm": [],
+      "incremental": 0,
+      "full": null
+    },
+    {
+      "id": "R018",
+      "split": "test",
+      "event_index": 11,
+      "state": "DRAFT",
+      "failures": [],
+      "skipped": null,
+      "feasible": 1,
+      "fixed_legs": 0,
+      "fixed_ok": null,
+      "other_scopes": 0,
+      "changed": [
+        "C"
+      ],
+      "blocked": [
+        "C"
+      ],
+      "participants": 3,
+      "touched": [
+        "C"
+      ],
+      "recheck": [
+        "A",
+        "B",
+        "C"
+      ],
+      "confirm": [
+        "A",
+        "B",
+        "C"
+      ],
+      "incremental": 1,
+      "full": 3
+    },
+    {
+      "id": "R019",
+      "split": "test",
+      "event_index": 8,
+      "state": "NO_SOLUTION",
+      "failures": [],
+      "skipped": null,
+      "feasible": 0,
+      "fixed_legs": 1,
+      "fixed_ok": true,
+      "other_scopes": 0,
+      "changed": null,
+      "blocked": [
+        "B"
+      ],
+      "participants": 2,
+      "touched": [
+        "B"
+      ],
+      "recheck": [
+        "A",
+        "B"
+      ],
+      "confirm": [],
+      "incremental": 1,
+      "full": 1
+    },
+    {
+      "id": "R020",
+      "split": "test",
+      "event_index": 11,
+      "state": "DRAFT",
+      "failures": [],
+      "skipped": null,
+      "feasible": 1,
+      "fixed_legs": 0,
+      "fixed_ok": null,
+      "other_scopes": 1,
+      "changed": [
+        "A"
+      ],
+      "blocked": [
+        "A"
+      ],
+      "participants": 3,
+      "touched": [
+        "A"
+      ],
+      "recheck": [
+        "A",
+        "B",
+        "C"
+      ],
+      "confirm": [
+        "A",
+        "B",
+        "C"
+      ],
+      "incremental": 1,
+      "full": 3
+    }
+  ]
+}

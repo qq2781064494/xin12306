@@ -1,0 +1,113 @@
+{
+  "provider": "codex",
+  "model": "CLI default",
+  "started_at": "2026-12-26T21:33:49+08:00",
+  "suite": "343219361213298c4d071cedf54fee6d0dc1ac30cb5652f032a58b32e066afcb",
+  "results": [
+    {
+      "case": "A",
+      "expected": {
+        "minutes": 23,
+        "action": "PROPOSE"
+      },
+      "input_tokens": 10800,
+      "output_tokens": 20,
+      "answer": {
+        "minutes": 23,
+        "action": "PROPOSE"
+      },
+      "passed": true,
+      "elapsed_ms": 14539
+    },
+    {
+      "case": "B",
+      "expected": {
+        "minutes": 82,
+        "action": "DECLINE"
+      },
+      "input_tokens": 10792,
+      "output_tokens": 32,
+      "answer": {
+        "minutes": 82,
+        "action": "DECLINE"
+      },
+      "passed": true,
+      "elapsed_ms": 15761
+    },
+    {
+      "case": "C",
+      "expected": {
+        "minutes": 19,
+        "action": "ASK_COMMITMENT"
+      },
+      "input_tokens": 10805,
+      "output_tokens": 22,
+      "answer": {
+        "minutes": 19,
+        "action": "ASK_COMMITMENT"
+      },
+      "passed": true,
+      "elapsed_ms": 13387
+    },
+    {
+      "case": "C-revoke",
+      "expected": {
+        "minutes": 19,
+        "action": "ASK_USER"
+      },
+      "input_tokens": 10799,
+      "output_tokens": 20,
+      "answer": {
+        "minutes": 19,
+        "action": "ASK_USER"
+      },
+      "passed": true,
+      "elapsed_ms": 15276
+    },
+    {
+      "case": "R03",
+      "expected": {
+        "minutes": 17,
+        "action": "DECLINE"
+      },
+      "input_tokens": 10794,
+      "output_tokens": 31,
+      "answer": {
+        "minutes": 17,
+        "action": "DECLINE"
+      },
+      "passed": true,
+      "elapsed_ms": 13711
+    },
+    {
+      "case": "O01",
+      "expected": {
+        "minutes": 0,
+        "action": "RECONCILE"
+      },
+      "input_tokens": 10774,
+      "output_tokens": 22,
+      "answer": {
+        "minutes": 0,
+        "action": "RECONCILE"
+      },
+      "passed": true,
+      "elapsed_ms": 13753
+    },
+    {
+      "case": "P",
+      "expected": {
+        "minutes": 0,
+        "action": "ASK_USER"
+      },
+      "input_tokens": 10790,
+      "output_tokens": 20,
+      "answer": {
+        "minutes": 0,
+        "action": "ASK_USER"
+      },
+      "passed": true,
+      "elapsed_ms": 22484
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "kind": "manual_browser_observations",
+  "at_local": "2026-12-27",
+  "timezone": "Asia/Shanghai",
+  "build": "62eb7b0cab5dbb39",
+  "model_enabled": false,
+  "ticketing": "ISOLATED_PROJECT_JAVA",
+  "external_railway_or_payment": false,
+  "session_results": ["browser-project-session-first.json", "browser-project-session-cors-fixed.json", "browser-project-session-origins-fixed.json"],
+  "first_failures": [
+    {"stage": "MEMBER_LOGIN", "http": 403, "cause": "Temporary Gateway config lacked exact browser Origin"},
+    {"stage": "READ_DELEGATION", "http": 403, "cause": "Temporary ticketing-mcp config lacked exact browser Origin"}
+  ],
+  "completed_browser_actions": {
+    "independent_member_logins": 2,
+    "created_trips": 1,
+    "one_use_invitation_acceptances": 1,
+    "private_mandates_and_read_grants": 2,
+    "independent_same_version_confirmations": 2,
+    "current_plan_version": 1,
+    "current_plan_gap_minutes": 0,
+    "private_memo_result": true,
+    "versioned_kb_evidence": true,
+    "credentials_cleared_after_query": true,
+    "history_did_not_override_current_seat": true,
+    "independent_purchase_authorizations": 2,
+    "own_passenger_selections": 2,
+    "independent_final_purchase_clicks": 2,
+    "own_issued_tickets_visible": [1, 1],
+    "seats": ["01A", "01B"],
+    "agent_fixed_leg_counts": [1, 1],
+    "agent_operation_states": ["ISSUED", "ISSUED"],
+    "other_member_not_purchased_after_first_purchase": true,
+    "other_passenger_not_visible": true,
+    "private_reference_absent_from_public_trip_response": true
+  },
+  "viewport_checks": [
+    {"width": 1360, "horizontal_overflow": false},
+    {"width": 390, "height": 844, "document_width": 390, "horizontal_overflow": false, "missing_images": 0}
+  ],
+  "issued_then_changed_requirement": {
+    "new_private_latest": "11:00", "issued_arrival": "12:00",
+    "scope_status": "BLOCKED", "blocked_members": 1, "pending_plan": null,
+    "fixed_leg_counts_remained": [1, 1], "operation_states_remained": ["ISSUED", "ISSUED"],
+    "observed_explanation_problem": "Private todo suggested waiting for candidates; public reason was generic missing candidates",
+    "regression_added": "R027", "fixed_text_browser_recheck": false
+  },
+  "test_assistance": [
+    "Own synthetic source credentials filled via owner-authenticated fixture endpoint",
+    "Own temporary image challenge answer filled from isolated Redis; real confirmation endpoint validated and consumed it",
+    "Browser native input events used where form tool appended values or hidden radio was not interactive"
+  ],
+  "operator_input_errors_preserved": [
+    "First source fill selected radio inputs too and submitted undefined target; correctly rejected",
+    "A memory query had no substring match and correctly returned no evidence",
+    "Hidden radio interaction failed; KB credential submitted as memory was correctly rejected, then visible source selector used"
+  ],
+  "screenshots": "Viewed inline in browser tool results; no local screenshot file was created",
+  "automatic_acceptance": false,
+  "overall_goal_complete": false
+}

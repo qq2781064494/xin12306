@@ -4,7 +4,7 @@
 
 ## 文档知识库
 
-从本地文件开始，依次保存原件、识别格式、选择分类与标签、整理 ICM 笔记、检查、演示发布。查询通过 `kb.search(question, space=..., channel="demo")` 使用 BM25 和 SAG2 算法评分，返回可回溯到文档版本和位置的原文。详见[文档知识库设计与完整命令](../docs/文档知识库设计.md)和[加工契约](documents/CONTEXT.md)。
+从本地文件开始，依次保存原件、识别格式、选择分类与标签、整理 ICM 笔记、检查、演示发布。查询通过 `kb.search(question, space=..., channel="demo")` 使用 BM25 和 SAG2 算法评分，返回可回溯到文档版本和位置的原文。详见[文档知识库设计与完整命令](../../docs/模块文档/知识库/文档知识库设计.md)和[加工契约](documents/CONTEXT.md)。
 
 在仓库根目录查看本地示例。首次部署按下文说明安装分词依赖，在新空间按设计文档的命令上传和发布资料。
 
@@ -29,7 +29,7 @@ ai/knowledge-base/.venv/bin/python ai/knowledge-base/document_server.py --port 8
 
 旧 PPT 需要已安装的 LibreOffice（`soffice`）。图片文字优先使用本地 Tesseract 及对应语言包；macOS 未安装 Tesseract 时，使用 Apple Vision，首次运行由 Command Line Tools 编译识字程序。关闭“识别图片文字”即可仅取原生文字。离线 OCR 仍是文字识别算法，与大模型加工分开。
 
-本次机器的独立依赖下载遇到网络错误，当前 `.venv` 通过 `--system-site-packages` 复用已有 `/opt/anaconda3/envs/ailearn` 的解析与服务依赖；没有修改该环境。迁移机器时按上述 requirements 安装，不依赖这个本机路径。实施与验证结果见[实现记录](../docs/纯算法文档库实现记录.md)。
+本次机器的独立依赖下载遇到网络错误，当前 `.venv` 通过 `--system-site-packages` 复用已有 `/opt/anaconda3/envs/ailearn` 的解析与服务依赖；没有修改该环境。迁移机器时按上述 requirements 安装，不依赖这个本机路径。实施与验证结果见[实现记录](../../docs/模块文档/知识库/文档知识库设计.md#实施与问题复盘)。
 
 ### 检索准备与缓存
 
@@ -44,11 +44,11 @@ ai/knowledge-base/.venv/bin/python ai/knowledge-base/kb.py document --space rail
 
 默认最多缓存 4 份发布、512 MiB 的保留 Python 对象，可通过 `KB_DOCUMENT_CACHE_ENTRIES` 和 `KB_DOCUMENT_CACHE_MB` 调整。超过容量的版本可查询但不保留在缓存；这个上限不包含正在执行或加载的请求、分词器及 SQLite 自身内存，不是整个进程的 RSS 上限。独立 CLI 命令不共享进程缓存，常驻 API 才能持续复用。
 
-查询仍检查发布文件的大小、修改时间、inode 等属性；文件变化会重新校验摘要，不使用旧缓存。新发布、不同空间和不同分类相互隔离。完整对照和边界见[文档检索性能优化记录](../docs/文档检索性能优化.md)。
+查询仍检查发布文件的大小、修改时间、inode 等属性；文件变化会重新校验摘要，不使用旧缓存。新发布、不同空间和不同分类相互隔离。完整对照和边界见[文档检索性能优化记录](../../docs/模块文档/知识库/文档检索性能优化.md)。
 
 ## 12306 数据集
 
-原有设计见 [知识库 MVP 方案](../docs/12306-知识库-MVP方案.md)。
+原有设计见 [知识库 MVP 方案](../../docs/模块文档/知识库/12306-知识库-MVP方案.md)。
 
 默认演示版本使用 [客服知识与场景问答数据集](datasets/railway-customer-service-v1/README.md)。一次 `kb.py ask` 可以检索 263 条官方 FAQ、115 条规程条文和 3,423 条站点记录，共 3,801 条来源依据。130,395 条派生问答用于离线测评，历史车次不在数据包内。
 
@@ -133,13 +133,13 @@ SAG2 保护 BM25 初查前五条和历轮种子，按本轮分数重排，不用
 
 分母只包括有标注依据的题目。三组回归动作及追问均为 61/61，口语题均为 11/12；这批口语改写题由本项目自编，已经参与历史诊断，不再作为未见数据。以上指标只核对标注来源组，不能当作通用客服正确率。旧评测未发生服务降级；未监听端口的独立故障验证能自动返回原算法证据并标明原因。
 
-旧版儿童占座问题共 51 次判断、约 16.69 秒，原算法约 9.2 ms。部分必要证据已评分却被阈值、候选淘汰或先截断后过滤丢弃。修复过程、被撤回的题型特例及同一模型的新实测统一记在[修复记录](../docs/SAG2-retrieval-repair-2026-12-12.md)。旧报告封存在 `runtime/experiments/sag2-repair-20261212-01/before/`，`latest-jev-*` 始终表示最近完成的真实复测。
+旧版儿童占座问题共 51 次判断、约 16.69 秒，原算法约 9.2 ms。部分必要证据已评分却被阈值、候选淘汰或先截断后过滤丢弃。修复过程、被撤回的题型特例及同一模型的新实测统一记在[修复记录](../../docs/模块文档/知识库/SAG2-retrieval-repair-2026-12-12.md)。旧报告封存在 `runtime/experiments/sag2-repair-20261212-01/before/`，`latest-jev-*` 始终表示最近完成的真实复测。
 
 ### 通用机制修复后的复测
 
 同一 BF16 模型及提示、相同来源和题集实测：JEV 回归完整度 **40/51**、P95 **25.52 秒**；口语完整度 **7/10**、P95 **26.45 秒**。均无服务降级。原算法仍为 51/51 与 9/10，P95 分别为 8.67ms、21.24ms。
 
-候选保护、当前分数重评、分词扩展和 DPP 已按固定预算实现；撤回了题型专用停止与候选白名单，58 项测试通过。但候选池保留改善未转化为最终引用改善，通用停止在本轮没有提速收益。当前 JEV 继续作为实验选项，默认原算法保留。所有退步及中间撤回尝试见[修复记录](../docs/SAG2-retrieval-repair-2026-12-12.md)与[73 题逐题对照](runtime/experiments/sag2-repair-20261212-03/comparison.md)。
+候选保护、当前分数重评、分词扩展和 DPP 已按固定预算实现；撤回了题型专用停止与候选白名单，58 项测试通过。但候选池保留改善未转化为最终引用改善，通用停止在本轮没有提速收益。当前 JEV 继续作为实验选项，默认原算法保留。所有退步及中间撤回尝试见[修复记录](../../docs/模块文档/知识库/SAG2-retrieval-repair-2026-12-12.md)与[73 题逐题对照](runtime/experiments/sag2-repair-20261212-03/comparison.md)。
 
 也可以逐阶段执行。每次构建使用新的 `--run-id`。
 
@@ -168,7 +168,7 @@ python3 knowledge-base/kb.py publish \
 
 | 要看什么 | 文件 |
 | --- | --- |
-| 两种方法如何组合 | [总体方案](../docs/12306-知识库-MVP方案.md) |
+| 两种方法如何组合 | [总体方案](../../docs/模块文档/知识库/12306-知识库-MVP方案.md) |
 | 默认数据 | [客服数据说明](datasets/railway-customer-service-v1/README.md)、[数据清单](datasets/railway-customer-service-v1/manifest.json) |
 | 原始数据下载核验 | [获取记录](references/acquisition.md) |
 | 26 条原始问答的可读预览 | [FAQ 预览](data/processed/faq-preview.md) |
@@ -198,7 +198,7 @@ python3 -m unittest discover -s knowledge-base/scripts -p 'test_*.py'
 
 ## 多用户 MCP 与权限
 
-现有文档 HTTP API 现已要求个人凭证，匿名请求返回 401。启动、维护凭证位置、代码来源周期更新、实际工具和剩余范围见[实施记录](../docs/MCP实施记录.md)。首次初始化使用 `mcp_admin.py bootstrap`；凭证只写本机私有文件，不在 URL 或日志中传递。
+现有文档 HTTP API 现已要求个人凭证，匿名请求返回 401。启动、维护凭证位置、代码来源周期更新、实际工具和剩余范围见[实施记录](../../docs/模块文档/知识库/MCP实施记录.md)。首次初始化使用 `mcp_admin.py bootstrap`；凭证只写本机私有文件，不在 URL 或日志中传递。
 
 ```bash
 .venv/bin/python -m pip install -r requirements-mcp.txt
@@ -207,3 +207,13 @@ python3 -m unittest discover -s knowledge-base/scripts -p 'test_*.py'
 ```
 
 文档维护 CLI 使用全局 `--credential-file runtime/bootstrap-credential.json` 参数。内部 `search_documents` 是受信任构建/评测接口，外部调用走已认证的 `ToolService` 或 HTTP/MCP 入口。
+
+### 同行 Agent 读取证据
+
+同行助手使用本人独立的 KB Bearer 凭据，通过 `/mcp` 或 `/mcp/` 连接。两个路径均直接提供 Streamable HTTP，不需要携带凭据跟随重定向。已登录会员可在可信界面通过 `POST /kb-api/auth/exchange` 换取 KB 凭据；换取凭据不会自动授予文档空间或其他会员的权限。
+
+1. 客户端发现只读工具，先调用 `kb_identity({"space":"team"})`。凭据需有 `knowledge.read`、会员绑定及对应空间授权。返回的 `data.member_id` 为字符串，`data.space` 是本次已授权的空间。不能通过参数覆盖会员身份。
+2. [同行连接器](../agents/travel/mcp_clients.py)核对当前会员和空间，匹配后才用同一凭据调用 `kb_ask`。每次请求重新认证，检索独立校验空间权限、文档可见性及引文来源；前一次身份检查不是新授权。
+3. 引文仅代表已检索到的原文，`coverage=unverified` 不表示规则已经核实。票务库存和订单不从此通道读取。
+
+在仓库根目录运行 `.venv/bin/python -m unittest discover -s ai/knowledge-base/scripts -p test_agent_mcp.py -v`。测试使用官方 MCP 客户端和服务端、临时账号与临时私有文档；ASGI 在进程内传输，不访问实际部署或用户资料。

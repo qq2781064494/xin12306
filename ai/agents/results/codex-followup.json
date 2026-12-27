@@ -1,0 +1,73 @@
+{
+  "provider": "codex",
+  "model": "CLI default",
+  "started_at": "2026-12-26T21:42:42+08:00",
+  "suite": "b468a05f81db97a9e9400a371f9b5b80db704166c7c55b8cf419b23bd3027450",
+  "results": [
+    {
+      "case": "withdrawal-race",
+      "withdrawal_ms": 511,
+      "model_was_pending": true,
+      "original_action": "PROPOSE",
+      "stale_saved": false,
+      "after_action": "ASK_USER",
+      "attempts": [
+        {
+          "input_tokens": 11363,
+          "output_tokens": 75,
+          "cached_input_tokens": 8448,
+          "elapsed_ms": 14230
+        },
+        {
+          "input_tokens": 11361,
+          "output_tokens": 28,
+          "cached_input_tokens": 8448,
+          "elapsed_ms": 22645
+        }
+      ],
+      "blocked": [
+        "self"
+      ],
+      "fixed": 2,
+      "calls_for": [
+        "self"
+      ],
+      "passed": true
+    },
+    {
+      "case": "exact-morning",
+      "expected": {
+        "start": "杭州东",
+        "seat_type": "2",
+        "earliest": "08:00",
+        "latest": "11:30",
+        "solo_wait": 15,
+        "accompanied_wait": 30,
+        "budget": 35000
+      },
+      "answer": {
+        "fields": {
+          "start": "杭州东",
+          "seat_type": "2",
+          "earliest": "08:00",
+          "latest": "11:30",
+          "budget": 35000,
+          "solo_wait": 15,
+          "accompanied_wait": 30
+        },
+        "questions": []
+      },
+      "attempts": [
+        {
+          "input_tokens": 11000,
+          "output_tokens": 147,
+          "cached_input_tokens": 8448,
+          "elapsed_ms": 19028
+        }
+      ],
+      "status": "MODEL",
+      "passed": true
+    }
+  ],
+  "experiment": "followup"
+}

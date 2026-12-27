@@ -1,0 +1,35 @@
+{
+  "kind": "manual_browser_observations",
+  "at_local": "2026-12-27",
+  "timezone": "Asia/Shanghai",
+  "build": "62eb7b0cab5dbb39",
+  "workflow_hash": "3622982eee37be1935ed83d3ff3f1fb2d947b00a8772a414dac1476bc7f6a2ec",
+  "model_enabled": false,
+  "ticketing": "ISOLATED_PROJECT_JAVA",
+  "setup": "Existing isolated smoke drove real APIs to create and confirm one project ticket; no Agent database fact injection",
+  "setup_result": "browser-issued-conflict-v15-session.json",
+  "observed_before_correction": {
+    "own_conflict_todo_visible": true,
+    "no_automatic_refund_notice_visible": true,
+    "issued_operation_visible": true,
+    "public_reason": "已有行程与当前条件冲突，等待相关成员处理",
+    "viewport_width": 390,
+    "document_width": 390,
+    "screenshot": "Viewed inline; no image file created"
+  },
+  "browser_recovery_actions": [
+    "A logged in via real Member login and changed latest arrival from 11:00 to 13:30 in mandate form",
+    "v2 displayed old and new G1001 routes as unchanged and required both members to sign again",
+    "A independently confirmed v2 through confirmation popover",
+    "B logged in in another browser context and independently confirmed v2",
+    "Worker verified actual unpurchased route and promoted v2"
+  ],
+  "observed_after_recovery": {
+    "status": "AGREED", "version": 2, "pending": null, "blocked_members": 0,
+    "private_todos": ["", ""], "fixed_leg_counts": [1, 0],
+    "A_operations": [{"status": "ISSUED", "slot": 0, "type": "PURCHASE"}],
+    "B_operations": [], "A_can_buy_first_leg": false, "B_can_buy_first_leg": true
+  },
+  "automatic_browser_acceptance": false,
+  "overall_goal_complete": false
+}

@@ -1,0 +1,26 @@
+-- 只在 Business 逻辑库执行。旧网页订单不回填；未知状态绝不释放 active_slot。
+CREATE TABLE IF NOT EXISTS booking_operation (
+    member_id BIGINT NOT NULL,
+    operation_id VARCHAR(64) NOT NULL,
+    kind VARCHAR(12) NOT NULL,
+    intent_id CHAR(32) NOT NULL,
+    slot_id VARCHAR(64) NOT NULL,
+    active_slot VARCHAR(64) NULL,
+    content_hash CHAR(64) NOT NULL,
+    body TEXT NOT NULL,
+    request_hash CHAR(64) NULL,
+    state VARCHAR(32) NOT NULL,
+    mode VARCHAR(12) NULL,
+    request_id CHAR(64) NULL,
+    order_id BIGINT NULL,
+    proof_hash CHAR(64) NULL,
+    proof_until BIGINT NULL,
+    expires_at BIGINT NOT NULL,
+    revision BIGINT NOT NULL DEFAULT 1,
+    updated_at DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+    PRIMARY KEY (member_id, operation_id),
+    UNIQUE KEY intent_identity (intent_id),
+    UNIQUE KEY one_active_slot (member_id, kind, active_slot),
+    UNIQUE KEY one_admission_request (request_id),
+    KEY owned_operation_order (member_id, kind, order_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin;

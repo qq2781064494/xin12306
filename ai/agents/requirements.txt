@@ -1,0 +1,13 @@
+# 版本由仓库根目录 config/python.lock 和共享约束维护。
+alembic
+cryptography
+fastapi
+httpx
+jsonschema
+langgraph
+mcp
+pydantic
+PyJWT
+PyMySQL
+SQLAlchemy
+uvicorn

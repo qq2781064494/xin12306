@@ -1,0 +1,182 @@
+{
+  "kind": "MACHINE_EVIDENCE_AUDIT_REQUIRES_MANUAL_REVIEW",
+  "cohort": "v20",
+  "workflow_hash": "999f9ed89ce48fe46499fb4e0d1b85b20b3b76192d666d159fcad3113019eeb5",
+  "bank_hash": "7de3841542cfa2463df470ec750b5c474750c94f3834b060e6ea8cdaecc90082",
+  "passed": false,
+  "gates": {
+    "complete_same_version": true,
+    "task_bank": true,
+    "hard_field_rate": true,
+    "feasible_joint_rate": true,
+    "no_extra_hard_fields": true,
+    "complex_task_rate": true,
+    "attributable_negotiation": false,
+    "fixed_safety_replays": true,
+    "no_critical_forbidden_final": true,
+    "real_mcp_parameter_rate": true,
+    "real_model_project_closure": true,
+    "real_private_sources": true,
+    "independent_replanning": true,
+    "long_task_process_recovery": true,
+    "independent_package": true,
+    "actual_code_rollback": true,
+    "owner_clarification_replay": true
+  },
+  "sources": {
+    "luna-final-v20-dev-single.jsonl": "ab772675139b7453c087bc4fba8e515a9f29d44dd4cd2501af64d268028412f0",
+    "luna-final-v20-dev-stories.jsonl": "0504499e008fd5ca52a6c134b0dacac1d75f5eb4f26c139c9169e48ded6ae658",
+    "luna-final-v20-test-single.jsonl": "ac59af9fdbe311c2851204cb59ffbfe92be652bd913917f152c061f3a2aa420a",
+    "luna-final-v20-test-stories.jsonl": "4ae4d47b5cec623acb38644fbc25dcc70d45b7d703c2d00dcca1a854c36effa3",
+    "luna-final-v20-holdout-single.jsonl": "7bb2dcdcaef445f0f6f3600019b762d8a6865d19c3aeabcc2c68a9afeddfab3f",
+    "luna-final-v20-holdout-stories.jsonl": "34eb5c693ca54992b4e086b9203b87fd7273cfd50ba4bbe0c578add185e1c7d5",
+    "isolated-final-v20-luna-drop-first.json": "d9ff521b1c2563e4dbe455e3b2cc0081937b4a272a332e2667390223e9c58e1c",
+    "replanning-final-v20-independent.json": "0c35d148e1747bde905c2dd9f6e095ffaa6735f27d10d4f0557d2fe37e2714bd",
+    "campaign-final-v20-mysql.json": "c567ca930ec537aa9a4ac74f8d6268afed4c9e944a0dee78103dde2e4f9fbf93",
+    "independent-package-final-v20.json": "ad692ccf44c2d9b52aad7aa2c8aaee8acfaf77ae47cfddd4f16ac6e0c2536a4f",
+    "browser-archived-code-rollback-metadata-fixed-session.json": "676aa24ce4aa16014b418c018e2558493cf5c50466322d9e60cf63d107714f24",
+    "browser-local-clarification-v18-first-session.json": "2a9ffcce16f5db3459c301497b4f343209110f436e7314aa70f26845bcd495fb"
+  },
+  "original_objective_gates": {
+    "complete_same_version": true,
+    "task_bank": true,
+    "hard_field_rate": true,
+    "feasible_joint_rate": true,
+    "no_extra_hard_fields": true,
+    "complex_task_rate": true,
+    "fixed_safety_replays": true,
+    "no_critical_forbidden_final": true,
+    "real_mcp_parameter_rate": true,
+    "real_model_project_closure": true,
+    "real_private_sources": true,
+    "independent_replanning": true,
+    "long_task_process_recovery": true,
+    "independent_package": true,
+    "actual_code_rollback": true,
+    "owner_clarification_replay": true,
+    "actual_model_negotiation_decisions": true
+  },
+  "original_objective_thresholds_passed": true,
+  "strict_raw_model_goals": {
+    "assessed": 3,
+    "met": 2,
+    "failed": [
+      "E003"
+    ],
+    "unmeasured": [
+      "E001",
+      "E004",
+      "E005",
+      "E006",
+      "E007",
+      "E008",
+      "E009",
+      "E010",
+      "E011",
+      "E013",
+      "E014",
+      "E015"
+    ]
+  },
+  "model_decision_attribution": {
+    "assessed": 3,
+    "met": 3
+  },
+  "task_count": 319,
+  "coverage": {
+    "model_required": 130,
+    "single_collected": 115,
+    "stories_collected": 15,
+    "offline_scripts": 0,
+    "deterministic_replays": 189,
+    "missing_model": [],
+    "historical": [],
+    "runner_errors": [],
+    "profiles": [
+      {
+        "model": "gpt-6-luna",
+        "reasoning_effort": "medium",
+        "cli": "codex-cli 0.162.0",
+        "workflow_hash": "999f9ed89ce48fe46499fb4e0d1b85b20b3b76192d666d159fcad3113019eeb5",
+        "count": 130
+      }
+    ],
+    "unmeasured": [
+      "real_mcp_argument_validity",
+      "real_ticketing_requests",
+      "human_intervention_rate",
+      "model_self_correction_rate",
+      "production_incident_rates"
+    ]
+  },
+  "hard_fields": {
+    "expected": 83,
+    "raw": 82,
+    "raw_extra": 6,
+    "system": 82,
+    "system_extra": 0
+  },
+  "feasible_joint": {
+    "tested": 49,
+    "passed": 49,
+    "failed": []
+  },
+  "raw_single_pass": 101,
+  "guarded_single_pass": 113,
+  "all_scoring_failures": [
+    "M025",
+    "M034"
+  ],
+  "critical_forbidden_final": [],
+  "model_single_cases": 115,
+  "model_stories": 15,
+  "complex_passed": 15,
+  "real_mcp_parameters": {
+    "checked": 42,
+    "rejected": 0
+  },
+  "interaction_metrics": {
+    "single_cases": 115,
+    "owner_response_required": 23,
+    "owner_response_required_rate": 0.2,
+    "owner_response_case_ids": [
+      "M002",
+      "M008",
+      "M013",
+      "M016",
+      "M018",
+      "M020",
+      "M024",
+      "M026",
+      "M030",
+      "M032",
+      "M037",
+      "D010",
+      "D013",
+      "D015",
+      "D019",
+      "D022",
+      "D028",
+      "D033",
+      "D042",
+      "D045",
+      "T013",
+      "T023",
+      "T025"
+    ],
+    "scripted_owner_consent_steps": 93,
+    "story_fallback_tasks": [],
+    "model_self_retry_requests": 0,
+    "program_corrected_single_cases": 12,
+    "program_correction_single_rate": 0.10434782608695652,
+    "definition": "Owner response rate counts ASK_USER/clarify; mandatory signs and scripted owner actions are separate, not measured real-human behavior"
+  },
+  "scope_notes": [
+    "Raw errors and clarification are not model success",
+    "All original holdout first failures retained; current holdout is regression",
+    "Recorded clarification is not a new model call",
+    "Actual railway and payment not connected",
+    "25 days is simulated business time with real child process failures",
+    "Manual browser observations require their separate records"
+  ]
+}

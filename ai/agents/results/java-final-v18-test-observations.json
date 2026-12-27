@@ -1,0 +1,19 @@
+{
+  "kind": "observed_maven_verification",
+  "at_local": "2026-12-27 07:30:58 to 07:31:17",
+  "timezone": "Asia/Shanghai",
+  "working_directory": "backend",
+  "command": "sh mvnw -o -q -pl gateway,member,business,ticketing-mcp -am package",
+  "exit_code": 0,
+  "modules": {
+    "common": {"tests": 15, "errors": 0, "failures": 0, "skipped": 0},
+    "member": {"tests": 9, "errors": 0, "failures": 0, "skipped": 0},
+    "gateway": {"tests": 5, "errors": 0, "failures": 0, "skipped": 0},
+    "business": {"tests": 60, "errors": 0, "failures": 0, "skipped": 0},
+    "ticketing-mcp": {"tests": 56, "errors": 0, "failures": 0, "skipped": 0}
+  },
+  "total": 145,
+  "excluded_stale_report": {"name": "WeiTest", "reason": "Deleted source, old XML from earlier failed unsafe test, not executed by this Maven invocation", "mtime_epoch": 1798306592.0188687},
+  "current_member_reports_mtime_epoch_range": [1798327860.095706, 1798327860.4673948],
+  "scope": "Module tests include controlled adapters and H2; actual disposable MySQL/Redis/MQ integration recorded separately"
+}

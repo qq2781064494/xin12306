@@ -1,6 +1,6 @@
 # 统一配置入口
 
-Java、知识库、memo 和前端使用相同的 Nacos 约定。地址唯一来源是 `SHARED/infrastructure.yaml`；各应用读取自己组的 runtime/credentials，敏感共享配置单独授权。
+Java、知识库、memo、同行 Agent 和前端使用相同的 Nacos 约定。地址唯一来源是 `SHARED/infrastructure.yaml`；各应用读取自己组的 runtime/credentials，敏感共享配置单独授权。
 
 ## 安装与引导
 
@@ -43,7 +43,56 @@ python3.11 -m venv .venv
 
 记忆 worker 通过 `--services memo-worker` 单独启动，避免维护时自动补跑历史提取任务。启动器只管理自己记录且命令身份匹配的进程，端口冲突时不终止其他应用。
 
+票务 MCP 通过 `--services ticketing-mcp` 单独启停，默认监听 `127.0.0.1:8005/mcp`。已有私有配置使用 `configctl add-ticketing-mcp` 增量加入新组，不需要重新 migrate；新服务需要单独的 Nacos 读取身份。配置和授权步骤见 [MCP 接入与测试](../docs/模块文档/票务MCP/12306票务MCP接入与测试.md)。
+
 本机知识库当前端口为 **8013**：8011 被其他桌面应用占用，未结束那个应用。管理端通过网关代理 `/kb-api`，MCP 检查客户端也从 Nacos 读取地址。前端挂载前只读取 `/app-config.json` 的公开字段；代理配置不包含 Nacos 凭据。
+
+## 同行 Agent
+
+已有私有 bundle 在仓库根目录执行 `.venv/bin/python tools/configctl add-agent`，再执行 `.venv/bin/python tools/configctl validate`。该命令仅更新本地私有 bundle 和校验快照，顺带补齐缺失的票务 MCP 配置。重复执行会保留已有密钥和自定义路由。首次迁移已包含此步骤。
+
+| 服务 | Nacos 只读组 | 私有引导文件（相对 `config/local/`） |
+| --- | --- | --- |
+| `agent` | `SHARED`、`AGENT`、`AGENT-IDENTITY` | `bootstrap-agent.env` |
+| `agent-worker` | `SHARED`、`AGENT` | `bootstrap-agent-worker.env` |
+| `gateway` | 原有组另加 `AGENT-IDENTITY` | `bootstrap-gateway.env` |
+
+两个 Agent 进程分别使用专用账号，缺少账号时不会回落到根目录的引导文件。已启用鉴权的 Nacos 需要维护者为新增服务和分组配置上述权限，并将两个新组加入发布账号权限。Gateway 和 API 共享独立的断言签名密钥；Worker 只读取任务库凭据和委托加密密钥。后者用于解密已保存的票务委托，轮换前需处理已有委托。
+
+在现有 MySQL 创建独立逻辑库和账号（默认均为 `xin12306_agent`），密码与私有 `AGENT/credentials.yaml` 中的 `agent.database.password` 一致，权限仅授予此库。按 [Agent 说明](../ai/agents/README.md) 准备任务表。核对私有配置后按上文流程发布，重新构建并重启 Gateway。日常启停分别使用：
+
+```bash
+.venv/bin/python tools/devctl check --services agent,agent-worker
+.venv/bin/python tools/devctl start --services agent,agent-worker
+.venv/bin/python tools/devctl status --services agent,agent-worker
+.venv/bin/python tools/devctl stop --services agent,agent-worker
+```
+
+Gateway 保留 `/agent-api/**` 前缀转到 `127.0.0.1:8010`。校验会员后只转发最长 60 秒的 `X-Agent-Assertion`，有效期不超过当前登录。另一个入口 `POST /ticketing-auth/delegations` 将本人会员令牌转给票务 MCP 的 `/auth/delegations`，用于换取受限委托。票务工具地址是 `agent.ticketing-url`，默认 `http://127.0.0.1:8005/mcp`。Memo 和 KB 的地址默认留空，待各自身份绑定就绪后再启用。
+
+### 同行模型
+
+API 与 Worker 共用 `AGENT/runtime.yaml`。旧配置和默认模板采用 `agent.model.provider: 'off'`（YAML 中须加引号），继续按规则运行。已有 bundle 再执行一次 `configctl add-agent` 可补齐模型字段，保留已选模型、路由和密钥。启用 Codex CLI 时修改以下三项：
+
+```yaml
+agent.model.provider: codex
+agent.model.name: ''
+agent.model.timeout-seconds: 60
+```
+
+模型名称留空使用 CLI 默认值，单次调用超时可设为 1 至 600 秒。两个进程均需在运行账号的 PATH 中找到 `codex`，并使用该账号已有的 CLI 登录态。Nacos 不保存模型登录凭据，也不提供自定义命令行入口。`devctl check --services agent,agent-worker` 只检查配置、端口和命令是否存在，不调用模型。发布后同时重启两个进程。独立演示和评测入口见 [Agent 说明](../ai/agents/README.md)。
+
+### 可选业务入口
+
+正式部署开启购票前先完成[稳定意图迁移及业务检查](../docs/模块文档/票务MCP/同行购票意图与原单核验.md)。增量命令 `tools/configctl add-agent` 在私有 bundle 内给 Business 和票务 MCP 配置一份独立桥接密钥，原有两份非空密钥冲突时拒绝更新。Agent 不持有该密钥。只在项目隔离服务上按以下顺序启用：
+
+1. `BUSINESS/runtime.yaml` 的 `orders.booking-intents.enabled`，与 `BUSINESS/credentials.yaml` 的 `orders.booking-intents.bridge-key`。
+2. `TICKETING-MCP/runtime.yaml` 的 `ticketing.mcp.booking-enabled`，与 `TICKETING-MCP/credentials.yaml` 的 `ticketing.mcp.booking-bridge-key`。
+3. `AGENT/runtime.yaml` 的 `agent.booking-enabled` 和 `agent.planning-enabled`。先验证核单入口，再开放新增购买。回退时先关新写入口，保留原密钥与 Worker 核对能力，直到未决交易清零。
+
+可选个人资料入口 `agent.memo-url` 使用[会员独立只读服务](../ai/memo/README.md)的 `http://127.0.0.1:8014/mcp`，不得指向内部 8012。文档入口 `agent.kb-url` 使用[KB MCP](../ai/knowledge-base/README.md)的 `http://127.0.0.1:8013/mcp/`。两者默认留空。仅本人授权的会话或空间可查，一次性凭据不存入任务库。
+
+评测使用与业务进程分开的配置。三个评测入口均显式选择 `gpt-6-luna` 和 `medium`。CLI 默认模型和用户的私有登录配置不需要修改。
 
 ## 生效和边界
 
@@ -51,4 +100,4 @@ python3.11 -m venv .venv
 
 **本次交付统一为重启生效，未交付自动热更新或完整跨服务发布事务。** 文档、记忆、分类、授权、Token、任务及发布状态保留在原数据存储。旧 `.env`/JSON 作为本机备份保留；生产入口已切到 Nacos，临时测试可显式注入 fixture。
 
-中间件见 [infra/README.md](../infra/README.md)，过程与验证见 [实施记录](../ai/docs/统一配置重构实施记录.md)。
+中间件见 [infra/README.md](../infra/README.md)，过程与验证见 [实施记录](../docs/模块文档/配置与记忆/统一配置与记忆模块重构.md#实施与验证)。

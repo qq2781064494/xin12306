@@ -73,10 +73,19 @@ class Snapshot:
 
 def bootstrap(path: Path | None = None, *, service=None):
     service_path = project_root() / "config/local" / ("bootstrap-" + service + ".env") if service else None
-    path = Path(path) if path else service_path if service_path and service_path.is_file() else project_root() / ".env.bootstrap.local"
+    # Agent 和 Worker 各用独立的只读身份；缺失时不能回落到默认维护账号。
+    isolated = service in ("agent", "agent-worker")
+    if path is not None:
+        path = Path(path)
+    elif service_path and (isolated or service_path.is_file()):
+        path = service_path
+    else:
+        path = project_root() / ".env.bootstrap.local"
     allowed = ("APP_ENV", "NACOS_SERVER_ADDR", "NACOS_NAMESPACE", "NACOS_USERNAME", "NACOS_PASSWORD")
     file_values = dotenv_values(path, interpolate=False) if path.is_file() else {}
     values = {key: os.environ.get(key, file_values.get(key, "")) or "" for key in allowed}
+    if isolated and (not values["NACOS_USERNAME"] or not values["NACOS_PASSWORD"]):
+        raise ConfigError("Configure dedicated read-only Nacos credentials for " + service)
     if not values["NACOS_SERVER_ADDR"] or not values["NACOS_NAMESPACE"]:
         raise ConfigError("Configure NACOS_SERVER_ADDR and a non-public NACOS_NAMESPACE in .env.bootstrap.local")
     if bool(values["NACOS_USERNAME"]) != bool(values["NACOS_PASSWORD"]):
@@ -121,6 +130,14 @@ def resolve(values):
     return {key: setting(key, ()) for key in values}
 
 
+def gateway_uses_agent(values):
+    # 旧网关没有此路由，升级前无需读取新增的敏感组或申请相应的 Nacos ACL。
+    routes = values.get("spring.cloud.gateway.routes", [])
+    if not isinstance(routes, list) or any(not isinstance(route, dict) for route in routes):
+        raise ConfigError("Invalid gateway route configuration")
+    return any(route.get("id") == "agent-api" for route in routes)
+
+
 def load(service: str, *, fixture: Path | None = None, client=None, bootstrap_path=None) -> Snapshot:
     root = project_root()
     manifest = json.loads((root / "config/nacos/manifest.json").read_text())
@@ -134,6 +151,8 @@ def load(service: str, *, fixture: Path | None = None, client=None, bootstrap_pa
         client = client or nacos_client(bootstrap(bootstrap_path, service=service))
         values = {}
         for group, data_id in manifest["services"][service]:
+            if service == "gateway" and group == "AGENT-IDENTITY" and not gateway_uses_agent(values):
+                continue
             try:
                 raw = client.get_config(data_id, group, timeout=5, no_snapshot=True)
                 if raw is None:
@@ -153,6 +172,11 @@ def load(service: str, *, fixture: Path | None = None, client=None, bootstrap_pa
     if not isinstance(values, dict):
         raise ConfigError("Configuration must be a mapping")
     values = resolve(values)
+    if service in ("agent", "agent-worker"):
+        # 旧版同行配置不带模型设置，升级时保留原规则流程，避免无意调用本机 CLI。
+        values.setdefault("agent.model.provider", "off")
+        values.setdefault("agent.model.name", "")
+        values.setdefault("agent.model.timeout-seconds", 60)
     schema = json.loads((root / "config/schemas/runtime.json").read_text())
     errors = list(Draft202012Validator(schema).iter_errors(values))
     if errors:
@@ -160,8 +184,20 @@ def load(service: str, *, fixture: Path | None = None, client=None, bootstrap_pa
         paths = [".".join(map(str, e.absolute_path)) or "<root>" for e in errors]
         raise ConfigError("Invalid configuration fields: " + ", ".join(sorted(set(paths))))
     required = manifest["required"][service]
+    if service == "gateway" and gateway_uses_agent(values):
+        required.append("agent.assertion-secret")
     if any(key not in values or values[key] in (None, "", "CHANGE_ME") for key in required):
         raise ConfigError("Required settings missing for " + service)
+    if service in ("agent", "agent-worker"):
+        # 即使有人将其他组的私密字段误放进服务文档或 fixture，也不能让 Agent 接收。
+        if any(not key.startswith(("agent.", "infra.", "services.")) for key in values) or (
+                service == "agent-worker" and "agent.assertion-secret" in values):
+            raise ConfigError("Unexpected configuration scope for " + service)
+        if values["agent.lease-seconds"] <= values["agent.timeout-seconds"]:
+            raise ConfigError("Agent lease must exceed the MCP timeout")
+    if "agent.assertion-secret" in values and values["agent.assertion-secret"] in (
+            values.get("auth.jwt-secret"), values.get("agent.vault-secret")):
+        raise ConfigError("Agent assertion signing key must be independent")
     encoded = json.dumps(values, sort_keys=True, ensure_ascii=True).encode()
     revision = hashlib.sha256(encoded).hexdigest()[:16]
     return Snapshot(service, revision, source, _freeze(values))

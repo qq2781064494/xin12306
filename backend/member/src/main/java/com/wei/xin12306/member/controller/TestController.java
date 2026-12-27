@@ -1,14 +1,8 @@
 package com.wei.xin12306.member.controller;
 
-import com.wei.xin12306.member.entity.Member;
-import com.wei.xin12306.member.service.MemberService;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
-
-import java.util.List;
 
 /**
  * @author wjx
@@ -21,21 +15,13 @@ import java.util.List;
 @RequestMapping("test")
 public class TestController {
 
-    @Autowired
-    private MemberService memberService;
-
     @GetMapping("hello")
     public String hello(){
         System.out.println("llll");
         return "hello";
     }
 
-    @PostMapping("test")
-    public String test(){
-        List<Member> list = memberService.list();
-        boolean b = memberService.removeBatchByIds(list);
-        return String.valueOf(b);
-    }
+    // 调试入口仅保留连通性探测，不能提供跨会员批量删除等业务写操作。
 
 
 }

@@ -63,6 +63,7 @@ public class QueuedAdmissionBatchService {
         for (Command command : commands) {
             Command previous = unique.putIfAbsent(command.requestId(), command);
             if (previous != null && (previous.memberId() != command.memberId()
+                    || !java.util.Objects.equals(previous.operationId(), command.operationId())
                     || !BeforeConfirmOrderService.requestHash(previous.order())
                     .equals(BeforeConfirmOrderService.requestHash(command.order())))) {
                 throw new IllegalArgumentException("Inconsistent commands for one request ID");
@@ -154,7 +155,7 @@ public class QueuedAdmissionBatchService {
         // The failed transaction has released every lock. Isolate depleted shards and concurrent replays.
         if (rows.size() == 1) {
             Command command = rows.get(0).command;
-            single.acceptQueued(command.order(), command.memberId(), command.requestId());
+            single.acceptQueued(command.order(), command.memberId(), command.requestId(), command.operationId());
             return;
         }
         int middle = rows.size() / 2;
@@ -172,6 +173,9 @@ public class QueuedAdmissionBatchService {
             String rejection = row.rejection;
             Train train = intervals.get(command.requestId());
             if (rejection == null && train == null) { rejection = "车次或区间参数不一致"; }
+            if (rejection == null && !single.currentQuote(command.memberId(), command.operationId())) {
+                rejection = "报价或行程已变更";
+            }
             if (rejection == null) {
                 int shard = SkTokenService.preferredShard(command.requestId());
                 int quantity = request.getTickets().size();
@@ -187,6 +191,9 @@ public class QueuedAdmissionBatchService {
             }
             add(receipts, command.requestId(), command.memberId(), rejection == null ? "ACCEPTED" : "REJECTED",
                     rejection == null ? row.orderId : null, rejection);
+            // 按每条命令绑定，拆批/重试失败时和整批受理一起回滚，不能按数组位置猜订单。
+            BookingReceipt.link(jdbc, command.operationId(), command.memberId(), command.requestId(),
+                    request, "QUEUED", rejection == null ? row.orderId : null);
         }
 
         // Claim the request and insert the order before locking quota. A failed debit rolls

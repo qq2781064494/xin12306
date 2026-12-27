@@ -1,0 +1,26 @@
+{
+  "kind": "manual_browser_observations",
+  "at_local": "2026-12-27",
+  "timezone": "Asia/Shanghai",
+  "workflow_hash": "999f9ed89ce48fe46499fb4e0d1b85b20b3b76192d666d159fcad3113019eeb5",
+  "build": "ea14c0fa7cb8fd6f",
+  "model": "gpt-6-luna",
+  "reasoning_effort": "medium",
+  "identity": "SIMULATED",
+  "ticketing": "SIMULATED",
+  "base_url": "http://127.0.0.1:18024",
+  "members": [
+    {"entry": "/demo/1", "action": "COUNTER", "source": "MODEL", "train": "G7"},
+    {"entry": "/demo/2", "action": "COUNTER", "source": "MODEL", "train": "G1584"}
+  ],
+  "shared": {"active_version": 1, "pending_version": 2, "pending_gap_minutes": 23, "pending_confirmed": 0},
+  "presentation": {"real_model_label": true, "simulation_label": true, "next_check_visible": true, "private_assistant_visible": true},
+  "desktop": {"viewport_width": 1360, "document_width": 1345, "unloaded_images": 0},
+  "mobile": {"viewport_width": 390, "height": 844, "document_width": 390, "images_complete": true},
+  "screenshots": "Viewed inline; no file generated",
+  "automatic_browser_verdict": false,
+  "usage_included_in_formal_cohort": false,
+  "usage_scope": "Demo uses real ModelClient; per-wake usage is persisted in its temporary Agent database and not pooled into the formal 130-task cohort",
+  "left_running_for_user": true,
+  "previous_demo_sessions_unchanged": [18010, 18011]
+}

@@ -10,6 +10,8 @@ export async function loadPublicConfig() {
     throw new Error('Invalid application API prefix');
   }
   Object.assign(publicConfig, { apiBase: value.apiBase, knowledgeBase: value.knowledgeBase,
-    features: { queuedAdmission: value.features?.queuedAdmission === true } });
+    // 独立同行页只用公开的导航标记；能否操作始终由会员网关与业务 API 判断。
+    features: { queuedAdmission: value.features?.queuedAdmission === true,
+      localPlanning: value.features?.localPlanning === true } });
   return publicConfig;
 }

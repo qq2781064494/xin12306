@@ -72,7 +72,7 @@ def main():
                         raise ConfigError("Cannot provision Nacos read permission")
             if name != "config-admin":
                 # Java naming registration is separate from configuration read access.
-                if name in ("gateway", "member", "business", "batch"):
+                if name in ("gateway", "member", "business", "batch", "ticketing-mcp"):
                     response = http.post(base + "/v1/auth/permissions", data={"role":role,"resource":namespace+":DEFAULT_GROUP:*", "action":"rw"})
                     if response.status_code not in (200, 409):
                         raise ConfigError("Cannot provision naming permission")

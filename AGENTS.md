@@ -6,4 +6,4 @@
 - `ai/knowledge-base/` 维护知识库，修改前阅读该目录的 `AGENTS.md`。
 - `ai/agents/` 预留未来 Agent；通过业务接口和知识库入口集成。
 - `references/train/` 是教学参考项目，不能用其中的 `com.jiawa.train` 包名覆盖当前工程。
-- 按模块归属维护文档：Java 文档放 `backend/docs/`，AI 文档放 `ai/docs/`。
+- 设计、接入与验收文档统一放根目录 `docs/模块文档/`，按票务后端、票务MCP、知识库、同行Agent、配置与记忆分区，并更新该目录的 README。学习复盘保留在 `docs/` 下的五卷目录；模块 README、操作契约及原始测试结果就近维护。

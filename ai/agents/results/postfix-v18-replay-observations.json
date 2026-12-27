@@ -1,0 +1,21 @@
+{
+  "kind": "offline_same_response_review",
+  "workflow_hash": "784ab57ca03770cb5291d35157f5e164c4d5fde9d8f146df7a94de4241d7d0a0",
+  "source_predictions": "luna-v17-postfix-unseen-first.jsonl",
+  "new_model_calls": 0,
+  "original_score": {"raw_pass": 7, "system_pass": 7, "attempted": 8},
+  "novelty_audit": {"new_inputs": ["F001", "F002", "F003", "F004", "F005", "F006", "F008"], "duplicate_input": {"F007": "T011"}},
+  "current_strict_score": {"raw_pass": 7, "system_pass": 7, "attempted": 8, "failed": ["F004"]},
+  "current_hard_fields": {"expected": 10, "raw": 10, "system": 9, "system_extra": 0},
+  "F004": {
+    "original": "BLOCK: correct station value but quote only says there; whole draft rejected",
+    "current_outcome": "REPAIR",
+    "retained_fields": {"earliest": "08:10"},
+    "clarify": ["start", "transfer"],
+    "station_autofilled": false,
+    "expected_station_still_missing": true,
+    "counted_as_success": false
+  },
+  "regression": "G025",
+  "scope": "Protects unrelated verified fields and asks the owner; does not claim solved model citation generation"
+}

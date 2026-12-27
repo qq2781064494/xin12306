@@ -10,7 +10,7 @@ from fastapi import Request
 from mcp import types
 from mcp.server import Server
 from mcp.server.streamable_http_manager import StreamableHTTPSessionManager
-from starlette.routing import Mount
+from starlette.routing import Route
 
 from kb_access import AccessDenied
 from kb_business_queries import DependencyUnavailable, self_query
@@ -36,6 +36,8 @@ class ToolService:
         self.root = access.root
         query = schema({"question": TEXT, "space": SPACE, "category": SPACE}, ("question", "space"))
         self.registry = {
+            "kb_identity": ("knowledge.read", "Check the current member binding for one authorized space.",
+                            schema({"space": SPACE}, ("space",))),
             "kb_ask": ("knowledge.read", "Find original evidence with bounded multi-hop retrieval.", query),
             "semantic_search": ("knowledge.read", "Search authorized documents with lexical multi-hop retrieval.",
                                 schema({"query": TEXT, "space": SPACE, "category": SPACE}, ("query", "space"))),
@@ -67,6 +69,7 @@ class ToolService:
         return [types.Tool(name=name, description=description, inputSchema=definition,
                            annotations=types.ToolAnnotations(readOnlyHint=True, destructiveHint=False))
                 for name, (capability, description, definition) in self.registry.items()
+                if name != "kb_identity" or context.member_id is not None
                 if capability is None or capability in context.capabilities]
 
     def visible(self, context, catalog):
@@ -121,9 +124,20 @@ class ToolService:
             raise AccessDenied()
         # Validate only after authorization, including when an SDK has a shared schema cache.
         jsonschema.validate(arguments, spec[2])
+        if name == "kb_identity":
+            # 会员号仅来自本次凭据的受信绑定。身份校验不能扩大文档权限，后续检索仍须独立验权。
+            try:
+                if context.member_id is None:
+                    raise AccessDenied()
+                self.access.require_space(context, arguments["space"])
+            except AccessDenied:
+                self.access.audit(context, "tool.kb_identity", space=arguments["space"], verdict="denied")
+                raise
         self.access.audit(context, "tool." + name, space=arguments.get("space"))
         started = time.monotonic()
-        if name in {"kb_ask", "semantic_search"}:
+        if name == "kb_identity":
+            data = {"member_id": context.member_id, "space": arguments["space"]}
+        elif name in {"kb_ask", "semantic_search"}:
             data = self.search(context, arguments["space"], arguments.get("question", arguments.get("query")),
                                category=arguments.get("category"))
         elif name == "db_query":
@@ -174,6 +188,9 @@ def install_mcp(app, access):
                 raise AccessDenied("Authentication required", status=401)
             return await anyio.to_thread.run_sync(service.call, identity, name, arguments)
         except (AccessDenied, ValueError, jsonschema.ValidationError) as error:
+            if name == "kb_identity" and isinstance(error, AccessDenied):
+                return types.CallToolResult(isError=True, content=[types.TextContent(type="text", text="Access denied")],
+                                            structuredContent={"status": "denied", "nextAction": "REAUTHORIZE"})
             message = "Invalid tool arguments" if isinstance(error, jsonschema.ValidationError) else str(error)
             return types.CallToolResult(isError=True, content=[types.TextContent(type="text", text=message)])
         except DependencyUnavailable as error:
@@ -185,19 +202,21 @@ def install_mcp(app, access):
     manager = StreamableHTTPSessionManager(server, json_response=True, stateless=True)
     app.state.mcp_manager = manager
 
-    async def endpoint(scope, receive, send):
-        # Each HTTP request carries its own bearer; protocol session IDs never convey identity.
-        from starlette.requests import Request as StarletteRequest
-        from kb_http_access import bearer
-        request = StarletteRequest(scope)
-        context = access.authenticate(bearer(request))
-        marker = CURRENT_IDENTITY.set(context)
-        try:
-            await manager.handle_request(scope, receive, send)
-        finally:
-            CURRENT_IDENTITY.reset(marker)
+    class MemberEndpoint:
+        async def __call__(self, scope, receive, send):
+            # Each HTTP request carries its own bearer; protocol session IDs never convey identity.
+            from kb_http_access import bearer
+            context = access.authenticate(bearer(Request(scope)))
+            marker = CURRENT_IDENTITY.set(context)
+            try:
+                await manager.handle_request(scope, receive, send)
+            finally:
+                CURRENT_IDENTITY.reset(marker)
 
-    app.router.routes.append(Mount("/mcp", app=endpoint))
+    # 用两个精确的 ASGI 路由避免 Mount 对 /mcp 产生 307，客户端无需携带凭据跟随重定向。
+    endpoint = MemberEndpoint()
+    for path in ("/mcp", "/mcp/"):
+        app.router.routes.append(Route(path, endpoint=endpoint, name="kb-mcp"))
 
     @app.get("/kb-api/tools")
     def available_tools(request: Request):

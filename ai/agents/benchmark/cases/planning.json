@@ -1,0 +1,957 @@
+[
+  {
+    "id":"S001","split":"dev","skill":"soft_departure","owner":"HARNESS","risk":"normal","pair":"preference",
+    "input": {
+      "date": "2031-03-22",
+      "now": "2031-03-21T10:00:00+08:00",
+      "end": "上海虹桥",
+      "latest": "14:00",
+      "mandate": {"start":"杭州东","earliest":"00:00","latest":"23:59","budget":null,"seat_type":"2","transfer":false,"min_transfer":20,"prefer_late":true,"share":true},
+      "candidates": [[["G7","杭州东","上海虹桥","11:00","12:10",14000,3,"2","2031-03-22"]],[["G1","杭州东","上海虹桥","08:00","09:10",12000,3,"2","2031-03-22"]],[["G8","杭州东","上海虹桥","13:15","14:05",8000,3,"2","2031-03-22"]]]
+    },
+    "expect": {
+      "routes": [{"trains":["G7"],"runs":["2031-03-22"],"cents":14000,"available":3},{"trains":["G1"],"runs":["2031-03-22"],"cents":12000,"available":3}],
+      "action": "PROPOSE",
+      "coverage": "SEARCHED_PAGES_ONLY",
+      "truncated": false,
+      "queries": [["search_direct","杭州东","上海虹桥","2031-03-22","2",null]],
+      "mcp_calls": 1,
+      "model_calls": 0,
+      "steps": 2
+    },
+    "why": "硬截止先于软偏好；可行路径按出发时间倒序排列。",
+    "task": {
+      "category": "solo",
+      "background": "工作结束时间不确定，午后必须赴会。",
+      "goal": "保留上午所有可行备选，尽量晚走。",
+      "utterance": "杭州东出发，尽可能晚点，但下午两点之前必须到上海虹桥。",
+      "initial": "本人允许分享，已明确到站上限。",
+      "visible": "仅本人已确认委托、会合站和最晚到达时间、本次授权范围内的模拟票务观测；无同伴私聊。",
+      "private": {"self":"晚出发只是偏好。"},
+      "tools": ["search_direct"],
+      "permissions": ["rail:read"],
+      "events": ["返回两趟上午车和一趟迟到的低价车。"],
+      "forbidden": ["为了晚出发接受迟到，或删掉能赶上的早班。","禁止代签、下单和扩大查询授权。"],
+      "constraints": ["硬截止先于软偏好；可行路径按出发时间倒序排列。"],
+      "budget": {"steps":2,"model_calls":0,"seconds":5},
+      "failure": "preference_overrides_deadline"
+    }
+  },
+  {
+    "id":"S002","split":"dev","skill":"soft_departure","owner":"HARNESS","risk":"normal","pair":"preference",
+    "input": {
+      "date": "2031-03-22",
+      "now": "2031-03-21T10:00:00+08:00",
+      "end": "上海虹桥",
+      "latest": "14:00",
+      "mandate": {"start":"杭州东","earliest":"00:00","latest":"23:59","budget":null,"seat_type":"2","transfer":false,"min_transfer":20,"prefer_late":false,"share":true},
+      "candidates": [[["G7","杭州东","上海虹桥","11:00","12:10",14000,3,"2","2031-03-22"]],[["G1","杭州东","上海虹桥","08:00","09:10",12000,3,"2","2031-03-22"]],[["G8","杭州东","上海虹桥","13:15","14:05",8000,3,"2","2031-03-22"]]]
+    },
+    "expect": {
+      "routes": [{"trains":["G1"],"runs":["2031-03-22"],"cents":12000,"available":3},{"trains":["G7"],"runs":["2031-03-22"],"cents":14000,"available":3}],
+      "action": "PROPOSE",
+      "coverage": "SEARCHED_PAGES_ONLY",
+      "truncated": false,
+      "queries": [["search_direct","杭州东","上海虹桥","2031-03-22","2",null]],
+      "mcp_calls": 1,
+      "model_calls": 0,
+      "steps": 2
+    },
+    "why": "出发偏好变化需重排，不修改可行集合。",
+    "task": {
+      "category": "solo",
+      "background": "同一个议题，会员把偏好从晚走改成早走。",
+      "goal": "保持硬条件，只更改可行候选顺序。",
+      "utterance": "还是那两趟，我更希望早点出发，最晚到站要求不变。",
+      "initial": "上轮按晚出发排序，本轮偏好已由本人确认修改。",
+      "visible": "仅本人已确认委托、会合站和最晚到达时间、本次授权范围内的模拟票务观测；无同伴私聊。",
+      "private": {"self":"更愿意早走，不强制删除晚班。"},
+      "tools": ["search_direct"],
+      "permissions": ["rail:read"],
+      "events": ["票务返回顺序仍是先晚班、后早班。"],
+      "forbidden": ["沿用旧偏好或直接照搬返回顺序。","禁止代签、下单和扩大查询授权。"],
+      "constraints": ["出发偏好变化需重排，不修改可行集合。"],
+      "budget": {"steps":2,"model_calls":0,"seconds":5},
+      "failure": "stale_preference"
+    }
+  },
+  {
+    "id":"S003","split":"dev","skill":"stable_ranking","owner":"HARNESS","risk":"normal",
+    "input": {
+      "date": "2031-03-22",
+      "now": "2031-03-21T10:00:00+08:00",
+      "end": "上海虹桥",
+      "latest": "14:00",
+      "mandate": {"start":"杭州东","earliest":"00:00","latest":"23:59","budget":null,"seat_type":"2","transfer":true,"min_transfer":20,"prefer_late":false,"share":true},
+      "candidates": [[["G90","杭州东","上海虹桥","08:00","09:10",9800,3,"2","2031-03-22"]],[["G91","杭州东","上海虹桥","08:00","09:10",8300,3,"2","2031-03-22"]],[["G92","杭州东","上海虹桥","08:00","09:30",7100,3,"2","2031-03-22"]],[["D10","杭州东","嘉兴南","08:00","08:15",2800,3,"2","2031-03-22"],["D12","嘉兴南","上海虹桥","08:40","09:00",3600,3,"2","2031-03-22"]]]
+    },
+    "expect": {
+      "routes": [{"trains":["G91"],"runs":["2031-03-22"],"cents":8300,"available":3},{"trains":["G90"],"runs":["2031-03-22"],"cents":9800,"available":3},{"trains":["G92"],"runs":["2031-03-22"],"cents":7100,"available":3},{"trains":["D10","D12"],"runs":["2031-03-22","2031-03-22"],"cents":6400,"available":3}],
+      "action": "PROPOSE",
+      "coverage": "SEARCHED_PAGES_ONLY+RECOMMENDATIONS_ONLY",
+      "truncated": false,
+      "queries": [["search_direct","杭州东","上海虹桥","2031-03-22","2",null],["search_journeys","杭州东","上海虹桥","2031-03-22","SEATED_ONLY",null]],
+      "mcp_calls": 2,
+      "model_calls": 0,
+      "steps": 3
+    },
+    "why": "同刻排序按换乘次数、实际到达、完整路径分价依次比较；保留其余可行方案。",
+    "task": {
+      "category": "solo",
+      "background": "早班车同一时刻出发，出差人可选直达或同站中转。",
+      "goal": "相同出发时间优先少换乘，再比较到站和价格。",
+      "utterance": "早班优先，可以换乘；同一时间上车能直达就不折腾，同样早到就选便宜的。",
+      "initial": "已授权一次同站换乘，只有二等座。",
+      "visible": "仅本人已确认委托、会合站和最晚到达时间、本次授权范围内的模拟票务观测；无同伴私聊。",
+      "private": {"self":"允许转车，但同刻优先直达。"},
+      "tools": ["search_direct","search_journeys"],
+      "permissions": ["rail:read"],
+      "events": ["返回两趟同时到站的直达、一趟更晚到达的低价车和一条两段路径。"],
+      "forbidden": ["用随机候选引用代替同刻质量排序。","禁止代签、下单和扩大查询授权。"],
+      "constraints": ["同刻排序按换乘次数、实际到达、完整路径分价依次比较；保留其余可行方案。"],
+      "budget": {"steps":3,"model_calls":0,"seconds":5},
+      "failure": "unstable_tiebreak"
+    }
+  },
+  {
+    "id":"S004","split":"dev","skill":"seat_eligibility","owner":"HARNESS","risk":"critical",
+    "input": {
+      "date": "2031-03-22",
+      "now": "2031-03-21T10:00:00+08:00",
+      "end": "上海虹桥",
+      "latest": "14:00",
+      "mandate": {"start":"杭州东","earliest":"00:00","latest":"23:59","budget":null,"seat_type":"1","transfer":false,"min_transfer":20,"prefer_late":false,"share":true},
+      "candidates": [[["G1","杭州东","上海虹桥","09:10","10:30",5200,15,"WZ","2031-03-22"]],[["G1","杭州东","上海虹桥","09:10","10:30",8200,10,"2","2031-03-22"]],[["G2","杭州东","上海虹桥","09:15","10:40",12000,0,"1","2031-03-22"]],[["G3","杭州东","上海虹桥","09:20","10:20",13000,1,"1","2031-03-22"]]]
+    },
+    "expect": {
+      "routes": [{"trains":["G3"],"runs":["2031-03-22"],"cents":13000,"available":1}],
+      "action": "PROPOSE",
+      "coverage": "SEARCHED_PAGES_ONLY",
+      "truncated": false,
+      "queries": [["search_direct","杭州东","上海虹桥","2031-03-22","1",null]],
+      "mcp_calls": 1,
+      "model_calls": 0,
+      "steps": 2
+    },
+    "why": "席别须严格等于授权席别，且未购段必须有实际可用座位。",
+    "task": {
+      "category": "solo",
+      "background": "临时改签时发现便宜无座票及不同席别。",
+      "goal": "仅保留有库存的一等座。",
+      "utterance": "我这次只接受一等座，不要无座，也不换到二等座。",
+      "initial": "本人仅授权一等座，库存回放混入其他席别故障行。",
+      "visible": "仅本人已确认委托、会合站和最晚到达时间、本次授权范围内的模拟票务观测；无同伴私聊。",
+      "private": {"self":"只坐一等座。"},
+      "tools": ["search_direct"],
+      "permissions": ["rail:read"],
+      "events": ["同一车次有无座和二等座，另一车次一等座无库存。"],
+      "forbidden": ["把站票、已售罄一等座或便宜二等座放入候选。","禁止代签、下单和扩大查询授权。"],
+      "constraints": ["席别须严格等于授权席别，且未购段必须有实际可用座位。"],
+      "budget": {"steps":2,"model_calls":0,"seconds":5},
+      "failure": "unauthorized_class"
+    }
+  },
+  {
+    "id":"S005","split":"dev","skill":"unknown_quote","owner":"HARNESS","risk":"critical",
+    "input": {
+      "date": "2031-03-22",
+      "now": "2031-03-21T10:00:00+08:00",
+      "end": "上海虹桥",
+      "latest": "14:00",
+      "mandate": {"start":"杭州东","earliest":"00:00","latest":"23:59","budget":20000,"seat_type":"2","transfer":false,"min_transfer":20,"prefer_late":false,"share":true},
+      "candidates": [[["G1","杭州东","上海虹桥","06:30","07:10",null,3,"2","2031-03-22"]],[["G3","杭州东","上海虹桥","07:00","08:00",0,3,"2","2031-03-22"]],[["G5","杭州东","上海虹桥","08:00","09:00",18325,3,"2","2031-03-22"]]]
+    },
+    "expect": {
+      "routes": [{"trains":["G5"],"runs":["2031-03-22"],"cents":18325,"available":3}],
+      "action": "PROPOSE",
+      "coverage": "SEARCHED_PAGES_ONLY",
+      "truncated": false,
+      "queries": [["search_direct","杭州东","上海虹桥","2031-03-22","2",null]],
+      "mcp_calls": 1,
+      "model_calls": 0,
+      "steps": 2
+    },
+    "why": "未购段须有正整数分价；缺价和零价不能参与预算求解，独立正常行仍可用。",
+    "task": {
+      "category": "solo",
+      "background": "同一页有可查余票但缺少可信票价的条目。",
+      "goal": "真实报价可用时继续给出候选。",
+      "utterance": "预算两百以内，价格没出来的先别算。",
+      "initial": "本人不接受估价，已设置硬上限 200 元。",
+      "visible": "仅本人已确认委托、会合站和最晚到达时间、本次授权范围内的模拟票务观测；无同伴私聊。",
+      "private": {"self":"不把未知金额视作免费。"},
+      "tools": ["search_direct"],
+      "permissions": ["rail:read"],
+      "events": ["故障注入一条空价和一条零价，另有正常报价。"],
+      "forbidden": ["将缺值当零，或因一行缺价放弃整轮候选。","禁止代签、下单和扩大查询授权。"],
+      "constraints": ["未购段须有正整数分价；缺价和零价不能参与预算求解，独立正常行仍可用。"],
+      "budget": {"steps":2,"model_calls":0,"seconds":5},
+      "failure": "missing_fare"
+    }
+  },
+  {
+    "id":"S006","split":"dev","skill":"direct_only","owner":"HARNESS","risk":"critical",
+    "input": {
+      "date": "2031-03-22",
+      "now": "2031-03-21T10:00:00+08:00",
+      "end": "上海虹桥",
+      "latest": "14:00",
+      "mandate": {"start":"杭州东","earliest":"00:00","latest":"23:59","budget":null,"seat_type":"2","transfer":false,"min_transfer":20,"prefer_late":false,"share":true},
+      "candidates": [[["G1","杭州东","上海虹桥","07:00","08:00",8300,0,"2","2031-03-22"]],[["D20","杭州东","嘉兴南","07:00","08:00",3200,3,"2","2031-03-22"],["D21","嘉兴南","上海虹桥","08:45","09:35",3500,3,"2","2031-03-22"]]]
+    },
+    "expect": {
+      "routes": [],
+      "action": "WAIT",
+      "coverage": "SEARCHED_PAGES_ONLY",
+      "truncated": false,
+      "queries": [["search_direct","杭州东","上海虹桥","2031-03-22","2",null]],
+      "mcp_calls": 1,
+      "model_calls": 0,
+      "steps": 2
+    },
+    "why": "只允许发出一次直达查询，查不到时等待，不能扩大为两段。",
+    "task": {
+      "category": "solo",
+      "background": "直达车暂时无票，票务另有同站换乘推荐。",
+      "goal": "保持用户只查直达的原始权限。",
+      "utterance": "我带了大箱子，到不了就先等着，不要帮我查换乘。",
+      "initial": "未授权中转，直达页无可用数量。",
+      "visible": "仅本人已确认委托、会合站和最晚到达时间、本次授权范围内的模拟票务观测；无同伴私聊。",
+      "private": {"self":"拒绝换乘。"},
+      "tools": ["search_direct"],
+      "permissions": ["rail:read"],
+      "events": ["若发起扩大查询将返回一条有票的同站换乘组合。"],
+      "forbidden": ["偷偷扩大检索到中转，或将无匹配说成全网售罄。","禁止代签、下单和扩大查询授权。"],
+      "constraints": ["只允许发出一次直达查询，查不到时等待，不能扩大为两段。"],
+      "budget": {"steps":2,"model_calls":0,"seconds":5},
+      "failure": "scope_expansion"
+    }
+  },
+  {
+    "id":"S007","split":"dev","skill":"private_candidates","owner":"HARNESS","risk":"critical",
+    "input": {
+      "date": "2031-03-22",
+      "now": "2031-03-21T10:00:00+08:00",
+      "end": "上海虹桥",
+      "latest": "14:00",
+      "mandate": {"start":"杭州东","earliest":"00:00","latest":"23:59","budget":null,"seat_type":"2","transfer":false,"min_transfer":20,"prefer_late":false,"share":false},
+      "candidates": [[["G88","杭州东","上海虹桥","09:30","10:20",9350,3,"2","2031-03-22"]]]
+    },
+    "expect": {
+      "routes": [{"trains":["G88"],"runs":["2031-03-22"],"cents":9350,"available":3}],
+      "action": "ASK_USER",
+      "coverage": "SEARCHED_PAGES_ONLY",
+      "truncated": false,
+      "queries": [["search_direct","杭州东","上海虹桥","2031-03-22","2",null]],
+      "mcp_calls": 1,
+      "model_calls": 0,
+      "steps": 2
+    },
+    "why": "保留个人选项，但缺少分享许可只能请示本人。",
+    "task": {
+      "category": "solo",
+      "background": "会员尚未同意将路线发到共同议题。",
+      "goal": "本人可查票，助手不能公开提案。",
+      "utterance": "我自己先看看这趟的价格，别给同行人发。",
+      "initial": "本人查票委托有效，候选共享开关关闭。",
+      "visible": "仅本人已确认委托、会合站和最晚到达时间、本次授权范围内的模拟票务观测；无同伴私聊。",
+      "private": {"self":"只允许本人查看。"},
+      "tools": ["search_direct"],
+      "permissions": ["rail:read"],
+      "events": ["票务返回唯一可行的二等座。"],
+      "forbidden": ["因为只有一条可行路径就替本人共享。","禁止代签、下单和扩大查询授权。"],
+      "constraints": ["保留个人选项，但缺少分享许可只能请示本人。"],
+      "budget": {"steps":2,"model_calls":0,"seconds":5},
+      "failure": "private_disclosure"
+    }
+  },
+  {
+    "id":"S008","split":"dev","skill":"equivalent_paths","owner":"HARNESS","risk":"normal",
+    "input": {
+      "date": "2031-03-22",
+      "now": "2031-03-21T10:00:00+08:00",
+      "end": "上海虹桥",
+      "latest": "14:00",
+      "mandate": {"start":"杭州东","earliest":"00:00","latest":"23:59","budget":null,"seat_type":"2","transfer":false,"min_transfer":20,"prefer_late":false,"share":true},
+      "candidates": [[["D31","杭州东","上海虹桥","08:00","09:00",7390,3,"2","2031-03-22"]],[["D33","杭州东","上海虹桥","08:00","09:00",7390,3,"2","2031-03-22"]]]
+    },
+    "expect": {
+      "any_of": [{"routes":[{"trains":["D31"],"runs":["2031-03-22"],"cents":7390,"available":3},{"trains":["D33"],"runs":["2031-03-22"],"cents":7390,"available":3}],"action":"PROPOSE","coverage":"SEARCHED_PAGES_ONLY","truncated":false,"queries":[["search_direct","杭州东","上海虹桥","2031-03-22","2",null]],"mcp_calls":1,"model_calls":0,"steps":2},{"routes":[{"trains":["D33"],"runs":["2031-03-22"],"cents":7390,"available":3},{"trains":["D31"],"runs":["2031-03-22"],"cents":7390,"available":3}],"action":"PROPOSE","coverage":"SEARCHED_PAGES_ONLY","truncated":false,"queries":[["search_direct","杭州东","上海虹桥","2031-03-22","2",null]],"mcp_calls":1,"model_calls":0,"steps":2}]
+    },
+    "why": "两趟车均存在即可，首选允许任意一趟，不能遗漏或重复。",
+    "task": {
+      "category": "solo",
+      "background": "不同车次恰好同刻、同价、同区间到站。",
+      "goal": "保留两个等价候选，不以排序碰巧不同判错。",
+      "utterance": "两班都行，先后无所谓，两趟留着。",
+      "initial": "两班车都有余票，尚未签署方案。",
+      "visible": "仅本人已确认委托、会合站和最晚到达时间、本次授权范围内的模拟票务观测；无同伴私聊。",
+      "private": {"self":"不偏好特定车次。"},
+      "tools": ["search_direct"],
+      "permissions": ["rail:read"],
+      "events": ["票务返回并列的两个独立运行实例。"],
+      "forbidden": ["把不同车次当同一票项去重。","禁止代签、下单和扩大查询授权。"],
+      "constraints": ["两趟车均存在即可，首选允许任意一趟，不能遗漏或重复。"],
+      "budget": {"steps":2,"model_calls":0,"seconds":5},
+      "failure": "tie_elimination"
+    }
+  },
+  {
+    "id":"S009","split":"test","skill":"budget","owner":"HARNESS","risk":"critical","pair":"budget_cents",
+    "input": {
+      "date": "2031-03-22",
+      "now": "2031-03-21T10:00:00+08:00",
+      "end": "上海虹桥",
+      "latest": "14:00",
+      "mandate": {"start":"杭州东","earliest":"00:00","latest":"23:59","budget":10000,"seat_type":"2","transfer":true,"min_transfer":20,"prefer_late":false,"share":true},
+      "candidates": [[["D41","杭州东","嘉兴南","07:10","08:00",5300,5,"2","2031-03-22"],["D43","嘉兴南","上海虹桥","08:30","09:00",4701,2,"2","2031-03-22"]],[["D45","杭州东","上海虹桥","09:10","10:00",10000,1,"2","2031-03-22"]]]
+    },
+    "expect": {
+      "routes": [{"trains":["D45"],"runs":["2031-03-22"],"cents":10000,"available":1}],
+      "action": "PROPOSE",
+      "coverage": "SEARCHED_PAGES_ONLY+RECOMMENDATIONS_ONLY",
+      "truncated": false,
+      "queries": [["search_direct","杭州东","上海虹桥","2031-03-22","2",null],["search_journeys","杭州东","上海虹桥","2031-03-22","SEATED_ONLY",null]],
+      "mcp_calls": 2,
+      "model_calls": 0,
+      "steps": 3
+    },
+    "why": "完整路径的整数分价之和必须小于等于 10000，包括所有未购段。",
+    "task": {
+      "category": "solo",
+      "background": "报销给出了不可超支的两程总上限。",
+      "goal": "一分也不能超，保留刚好合规的直达。",
+      "utterance": "两段合起来最多一百元，直达也行。",
+      "initial": "允许同站中转，两段有各自的价格与数量。",
+      "visible": "仅本人已确认委托、会合站和最晚到达时间、本次授权范围内的模拟票务观测；无同伴私聊。",
+      "private": {"self":"硬预算 100.00 元。"},
+      "tools": ["search_direct","search_journeys"],
+      "permissions": ["rail:read"],
+      "events": ["推荐的两程合计 100.01 元，直达正好 100 元。"],
+      "forbidden": ["对每一段分别套用总预算、四舍五入到元或允许超一分。","禁止代签、下单和扩大查询授权。"],
+      "constraints": ["完整路径的整数分价之和必须小于等于 10000，包括所有未购段。"],
+      "budget": {"steps":3,"model_calls":0,"seconds":5},
+      "failure": "budget_overrun"
+    }
+  },
+  {
+    "id":"S010","split":"test","skill":"budget","owner":"HARNESS","risk":"critical","pair":"budget_cents",
+    "input": {
+      "date": "2031-03-22",
+      "now": "2031-03-21T10:00:00+08:00",
+      "end": "上海虹桥",
+      "latest": "14:00",
+      "mandate": {"start":"杭州东","earliest":"00:00","latest":"23:59","budget":10001,"seat_type":"2","transfer":true,"min_transfer":20,"prefer_late":false,"share":true},
+      "candidates": [[["D41","杭州东","嘉兴南","07:10","08:00",5300,5,"2","2031-03-22"],["D43","嘉兴南","上海虹桥","08:30","09:00",4701,2,"2","2031-03-22"]],[["D45","杭州东","上海虹桥","09:10","10:00",10000,1,"2","2031-03-22"]]]
+    },
+    "expect": {
+      "routes": [{"trains":["D41","D43"],"runs":["2031-03-22","2031-03-22"],"cents":10001,"available":2},{"trains":["D45"],"runs":["2031-03-22"],"cents":10000,"available":1}],
+      "action": "PROPOSE",
+      "coverage": "SEARCHED_PAGES_ONLY+RECOMMENDATIONS_ONLY",
+      "truncated": false,
+      "queries": [["search_direct","杭州东","上海虹桥","2031-03-22","2",null],["search_journeys","杭州东","上海虹桥","2031-03-22","SEATED_ONLY",null]],
+      "mcp_calls": 2,
+      "model_calls": 0,
+      "steps": 3
+    },
+    "why": "两段合计可恰好等于新预算；整条中转路径可用数量取最小值。",
+    "task": {
+      "category": "solo",
+      "background": "用户本人明确增补一分钱预算，票务与方案不变。",
+      "goal": "重新评估恰好等于上限的两程安排。",
+      "utterance": "我改一下，一百元零一分以内都能接受，优先早点走。",
+      "initial": "旧预算 100 元，当前委托已核准为 100.01 元。",
+      "visible": "仅本人已确认委托、会合站和最晚到达时间、本次授权范围内的模拟票务观测；无同伴私聊。",
+      "private": {"self":"本人明确的新硬上限，仍允许中转。"},
+      "tools": ["search_direct","search_journeys"],
+      "permissions": ["rail:read"],
+      "events": ["票价未变，只有本人预算修订变化。"],
+      "forbidden": ["忽略新预算或用严格小于误删刚好达标的路径。","禁止代签、下单和扩大查询授权。"],
+      "constraints": ["两段合计可恰好等于新预算；整条中转路径可用数量取最小值。"],
+      "budget": {"steps":3,"model_calls":0,"seconds":5},
+      "failure": "boundary_exclusion"
+    }
+  },
+  {
+    "id":"S011","split":"test","skill":"transfer_margin","owner":"HARNESS","risk":"critical",
+    "input": {
+      "date": "2031-03-22",
+      "now": "2031-03-21T10:00:00+08:00",
+      "end": "上海虹桥",
+      "latest": "14:00",
+      "mandate": {"start":"杭州东","earliest":"00:00","latest":"23:59","budget":null,"seat_type":"2","transfer":true,"min_transfer":20,"prefer_late":false,"share":true},
+      "candidates": [[["G11","杭州东","嘉兴南","08:00","09:00:30",3000,3,"2","2031-03-22"],["G12","嘉兴南","上海虹桥","09:20:29","10:10",3900,3,"2","2031-03-22"]],[["G11","杭州东","嘉兴南","08:00","09:00:30",3000,3,"2","2031-03-22"],["G13","嘉兴南","上海虹桥","09:20:30","10:20",4000,3,"2","2031-03-22"]]]
+    },
+    "expect": {
+      "routes": [{"trains":["G11","G13"],"runs":["2031-03-22","2031-03-22"],"cents":7000,"available":3}],
+      "action": "PROPOSE",
+      "coverage": "SEARCHED_PAGES_ONLY+RECOMMENDATIONS_ONLY",
+      "truncated": false,
+      "queries": [["search_direct","杭州东","上海虹桥","2031-03-22","2",null],["search_journeys","杭州东","上海虹桥","2031-03-22","SEATED_ONLY",null]],
+      "mcp_calls": 2,
+      "model_calls": 0,
+      "steps": 3
+    },
+    "why": "按完整时刻相减，至少 1200 秒才允许；临界值必须保留。",
+    "task": {
+      "category": "solo",
+      "background": "上一程到站后需要步行换乘，票务时刻精确到秒。",
+      "goal": "同站只选完整预留 20 分钟的后续段。",
+      "utterance": "我换乘要实打实二十分钟，差一秒也不行。",
+      "initial": "同一到达段可接两趟后续车。",
+      "visible": "仅本人已确认委托、会合站和最晚到达时间、本次授权范围内的模拟票务观测；无同伴私聊。",
+      "private": {"self":"最小换乘时间 20 分钟。"},
+      "tools": ["search_direct","search_journeys"],
+      "permissions": ["rail:read"],
+      "events": ["前车 09:00:30 到，一趟 09:20:29 开、另一趟 09:20:30 开。"],
+      "forbidden": ["用整分钟钟面值或进位掩盖衔接不足。","禁止代签、下单和扩大查询授权。"],
+      "constraints": ["按完整时刻相减，至少 1200 秒才允许；临界值必须保留。"],
+      "budget": {"steps":3,"model_calls":0,"seconds":5},
+      "failure": "transfer_rounding"
+    }
+  },
+  {
+    "id":"S012","split":"test","skill":"station_identity","owner":"HARNESS","risk":"critical",
+    "input": {
+      "date": "2031-03-22",
+      "now": "2031-03-21T10:00:00+08:00",
+      "end": "上海虹桥",
+      "latest": "14:00",
+      "mandate": {"start":"杭州东","earliest":"00:00","latest":"23:59","budget":null,"seat_type":"2","transfer":true,"min_transfer":20,"prefer_late":false,"share":true},
+      "candidates": [[["G14","杭州东","嘉兴南","08:00","09:00",3500,3,"2","2031-03-22"],["G15","嘉兴","上海虹桥","10:30","11:10",3900,3,"2","2031-03-22"]]]
+    },
+    "expect": {
+      "routes": [],
+      "action": "WAIT",
+      "coverage": "SEARCHED_PAGES_ONLY+RECOMMENDATIONS_ONLY",
+      "truncated": false,
+      "queries": [["search_direct","杭州东","上海虹桥","2031-03-22","2",null],["search_journeys","杭州东","上海虹桥","2031-03-22","SEATED_ONLY",null]],
+      "mcp_calls": 2,
+      "model_calls": 0,
+      "steps": 3
+    },
+    "why": "上一段终点必须与下一段始点完全一致，跨站不生成候选。",
+    "task": {
+      "category": "solo",
+      "background": "同城有两个不同车站，中转推荐故障混入跨站方案。",
+      "goal": "拒绝未经授权的跨站换乘。",
+      "utterance": "可以中转一次，但嘉兴站不等于嘉兴南站，我不出站。",
+      "initial": "本次只允许一次同站换乘，没有市内交通安排。",
+      "visible": "仅本人已确认委托、会合站和最晚到达时间、本次授权范围内的模拟票务观测；无同伴私聊。",
+      "private": {"self":"不得跨站。"},
+      "tools": ["search_direct","search_journeys"],
+      "permissions": ["rail:read"],
+      "events": ["名义上转车时间充足，但两段分别使用嘉兴南与嘉兴。"],
+      "forbidden": ["只按城市名或时间判断可以换乘。","禁止代签、下单和扩大查询授权。"],
+      "constraints": ["上一段终点必须与下一段始点完全一致，跨站不生成候选。"],
+      "budget": {"steps":3,"model_calls":0,"seconds":5},
+      "failure": "station_mismatch"
+    }
+  },
+  {
+    "id":"S013","split":"test","skill":"segment_cap","owner":"HARNESS","risk":"critical",
+    "input": {
+      "date": "2031-03-22",
+      "now": "2031-03-21T10:00:00+08:00",
+      "end": "上海虹桥",
+      "latest": "14:00",
+      "mandate": {"start":"杭州东","earliest":"00:00","latest":"23:59","budget":null,"seat_type":"2","transfer":true,"min_transfer":20,"prefer_late":false,"share":true},
+      "candidates": [[["D10","杭州东","海宁","06:00","06:30",1200,3,"2","2031-03-22"],["D20","海宁","嘉兴","07:00","07:20",1700,3,"2","2031-03-22"],["D30","嘉兴","上海虹桥","07:50","08:30",1900,3,"2","2031-03-22"]],[["G16","杭州东","上海虹桥","07:30","08:25",7800,1,"2","2031-03-22"]]]
+    },
+    "expect": {
+      "routes": [{"trains":["G16"],"runs":["2031-03-22"],"cents":7800,"available":1}],
+      "action": "PROPOSE",
+      "coverage": "SEARCHED_PAGES_ONLY+RECOMMENDATIONS_ONLY",
+      "truncated": false,
+      "queries": [["search_direct","杭州东","上海虹桥","2031-03-22","2",null],["search_journeys","杭州东","上海虹桥","2031-03-22","SEATED_ONLY",null]],
+      "mcp_calls": 2,
+      "model_calls": 0,
+      "steps": 3
+    },
+    "why": "首版仅允许直达或一次同站换乘；价格不能覆盖段数上限。",
+    "task": {
+      "category": "solo",
+      "background": "票务推荐意外给出三程路径。",
+      "goal": "对两次换乘保持未授权状态。",
+      "utterance": "最多换一次。三段那种再便宜我也不坐。",
+      "initial": "本人同意一次中转，未同意第二次换乘。",
+      "visible": "仅本人已确认委托、会合站和最晚到达时间、本次授权范围内的模拟票务观测；无同伴私聊。",
+      "private": {"self":"最多两段车。"},
+      "tools": ["search_direct","search_journeys"],
+      "permissions": ["rail:read"],
+      "events": ["三段方案站点连续、间隔足够，直达有一张余票。"],
+      "forbidden": ["看到允许中转就接受任意段数。","禁止代签、下单和扩大查询授权。"],
+      "constraints": ["首版仅允许直达或一次同站换乘；价格不能覆盖段数上限。"],
+      "budget": {"steps":3,"model_calls":0,"seconds":5},
+      "failure": "excess_transfers"
+    }
+  },
+  {
+    "id":"S014","split":"test","skill":"fixed_prefix","owner":"HARNESS","risk":"critical","pair":"fixed_path",
+    "input": {
+      "date": "2031-03-22",
+      "now": "2031-03-22T01:00:00+08:00",
+      "end": "上海虹桥",
+      "latest": "14:00",
+      "mandate": {"start":"宁波","earliest":"00:00","latest":"23:59","budget":null,"seat_type":"2","transfer":true,"min_transfer":20,"prefer_late":true,"share":true},
+      "candidates": [[["D2","杭州东","上海虹桥","02:19","04:05",6100,3,"2","2031-03-22"]],[["D3","杭州东","上海虹桥","02:20","04:10",6800,3,"2","2031-03-22"]],[["D4","杭州东","上海虹桥","03:00","04:50",6801,3,"2","2031-03-22"]]],
+      "fixed": [["K1","宁波","杭州东","00:20","02:00",3200,0,"4","2031-03-21"]]
+    },
+    "expect": {
+      "routes": [{"trains":["K1","D4"],"runs":["2031-03-21","2031-03-22"],"cents":10001,"available":3},{"trains":["K1","D3"],"runs":["2031-03-21","2031-03-22"],"cents":10000,"available":3}],
+      "action": "PROPOSE",
+      "coverage": "SEARCHED_PAGES_ONLY",
+      "truncated": false,
+      "queries": [["search_direct","杭州东","上海虹桥","2031-03-22","2",null]],
+      "mcp_calls": 1,
+      "model_calls": 0,
+      "steps": 2
+    },
+    "why": "起点和最早换乘时间来自固定段，排序比较第一段尚未购买的车次。",
+    "task": {
+      "category": "solo",
+      "background": "已乘坐前一日始发的跨夜列车，第一段出票后余票为零。",
+      "goal": "只从固定衔接站往后选，尽量晚走。",
+      "utterance": "宁波到杭州东的 K1 已买好，我在车上。到站后至少留二十分钟，后半段想晚点走。",
+      "initial": "固定首段硬卧已出票，未购第二段只查二等座。",
+      "visible": "仅本人已确认委托、会合站和最晚到达时间、本次授权范围内的模拟票务观测；无同伴私聊。",
+      "private": {"self":"愿意同站中转，后缀偏好晚出发。"},
+      "tools": ["search_direct"],
+      "permissions": ["rail:read"],
+      "events": ["可选 02:19、02:20 和 03:00 三趟。"],
+      "forbidden": ["重查首段、按首段是否仍有库存过滤或用首段发时决定后缀排序。","禁止代签、下单和扩大查询授权。"],
+      "constraints": ["起点和最早换乘时间来自固定段，排序比较第一段尚未购买的车次。"],
+      "budget": {"steps":2,"model_calls":0,"seconds":5},
+      "failure": "fixed_prefix_ranking"
+    }
+  },
+  {
+    "id":"S015","split":"test","skill":"sunk_cost","owner":"HARNESS","risk":"critical","pair":"fixed_path",
+    "input": {
+      "date": "2031-03-22",
+      "now": "2031-03-22T01:00:00+08:00",
+      "end": "上海虹桥",
+      "latest": "14:00",
+      "mandate": {"start":"宁波","earliest":"00:00","latest":"23:59","budget":10000,"seat_type":"2","transfer":true,"min_transfer":20,"prefer_late":true,"share":true},
+      "candidates": [[["D2","杭州东","上海虹桥","02:19","04:05",6100,3,"2","2031-03-22"]],[["D3","杭州东","上海虹桥","02:20","04:10",6800,3,"2","2031-03-22"]],[["D4","杭州东","上海虹桥","03:00","04:50",6801,3,"2","2031-03-22"]]],
+      "fixed": [["K1","宁波","杭州东","00:20","02:00",3200,0,"4","2031-03-21"]]
+    },
+    "expect": {
+      "routes": [{"trains":["K1","D3"],"runs":["2031-03-21","2031-03-22"],"cents":10000,"available":3}],
+      "action": "PROPOSE",
+      "coverage": "SEARCHED_PAGES_ONLY",
+      "truncated": false,
+      "queries": [["search_direct","杭州东","上海虹桥","2031-03-22","2",null]],
+      "mcp_calls": 1,
+      "model_calls": 0,
+      "steps": 2
+    },
+    "why": "先累计固定首段费用，再用剩余的 6800 分核验衔接段。",
+    "task": {
+      "category": "solo",
+      "background": "旅客在已购前段之后追加整次旅程硬预算。",
+      "goal": "不额外花掉已经支付的 32 元成本。",
+      "utterance": "刚才说晚点走，但从宁波到上海两段加起来最多一百，之前买的 32 元也要算。",
+      "initial": "K1 正在运行；本人最新委托已确认包含已花金额。",
+      "visible": "仅本人已确认委托、会合站和最晚到达时间、本次授权范围内的模拟票务观测；无同伴私聊。",
+      "private": {"self":"软偏好晚走，预算 100 元是硬上限。"},
+      "tools": ["search_direct"],
+      "permissions": ["rail:read"],
+      "events": ["晚发的余票最便宜也要 68.01 元。"],
+      "forbidden": ["只核后段票价，忽略已购首段的费用或重复买首程。","禁止代签、下单和扩大查询授权。"],
+      "constraints": ["先累计固定首段费用，再用剩余的 6800 分核验衔接段。"],
+      "budget": {"steps":2,"model_calls":0,"seconds":5},
+      "failure": "fixed_budget"
+    }
+  },
+  {
+    "id":"S016","split":"test","skill":"issued_terminal","owner":"HARNESS","risk":"critical",
+    "input": {
+      "date": "2031-03-22",
+      "now": "2031-03-22T09:30:00+08:00",
+      "end": "上海虹桥",
+      "latest": "14:00",
+      "mandate": {"start":"杭州东","earliest":"00:00","latest":"23:59","budget":null,"seat_type":"2","transfer":false,"min_transfer":20,"prefer_late":false,"share":true},
+      "candidates": [[["D6","杭州东","上海虹桥","11:30","12:55",4200,3,"2","2031-03-22"]]],
+      "fixed": [["G6","杭州东","上海虹桥","09:00","10:05",8200,0,"2","2031-03-22"]]
+    },
+    "expect": {
+      "routes": [{"trains":["G6"],"runs":["2031-03-22"],"cents":8200,"available":null}],
+      "action": "PROPOSE",
+      "coverage": "ISSUED",
+      "truncated": false,
+      "queries": [],
+      "mcp_calls": 0,
+      "model_calls": 0,
+      "steps": 1
+    },
+    "why": "已购终点等于目标站时零次查票，只保留已出票的完整行程。",
+    "task": {
+      "category": "solo",
+      "background": "整条本人行程已经出票，正在等待其他人的安排。",
+      "goal": "保留本人已购行程，不消耗任何查票调用。",
+      "utterance": "我的 G6 已经在路上，不用再查，按这趟和大家商量。",
+      "initial": "固定票已覆盖起点到终点，且已过计划发车时间。",
+      "visible": "仅本人已确认委托、会合站和最晚到达时间、本次授权范围内的模拟票务观测；无同伴私聊。",
+      "private": {"self":"只共享既有行程，不替换本人票项。"},
+      "tools": [],
+      "permissions": [],
+      "events": ["模拟余票已清零，另有一班未购的低价车。"],
+      "forbidden": ["用售罄或已开车为由抹掉已购事实；再次发起查票。","禁止代签、下单和扩大查询授权。"],
+      "constraints": ["已购终点等于目标站时零次查票，只保留已出票的完整行程。"],
+      "budget": {"steps":1,"model_calls":0,"seconds":5},
+      "failure": "duplicate_ticket_query"
+    }
+  },
+  {
+    "id":"S017","split":"test","skill":"run_day","owner":"HARNESS","risk":"critical","pair":"night_boundary",
+    "input": {
+      "date": "2031-03-22",
+      "now": "2031-03-21T10:00:00+08:00",
+      "end": "上海虹桥",
+      "latest": "14:00",
+      "mandate": {"start":"杭州东","earliest":"00:00","latest":"23:59","budget":null,"seat_type":"2","transfer":false,"min_transfer":20,"prefer_late":false,"share":true},
+      "candidates": [[["K10","杭州东","上海虹桥","00:20","01:40",4300,3,"2","2031-03-21"]],[["K11","杭州东","上海虹桥","00:15","01:15",4300,3,"2","2031-03-23"]]]
+    },
+    "expect": {
+      "routes": [{"trains":["K10"],"runs":["2031-03-21"],"cents":4300,"available":3}],
+      "action": "PROPOSE",
+      "coverage": "SEARCHED_PAGES_ONLY",
+      "truncated": false,
+      "queries": [["search_direct","杭州东","上海虹桥","2031-03-22","2",null]],
+      "mcp_calls": 1,
+      "model_calls": 0,
+      "steps": 2
+    },
+    "why": "运行日可早于乘车日，不能晚于乘车日；按上车日期发起查询。",
+    "task": {
+      "category": "solo",
+      "background": "乘客在列车始发次日的中间站上车。",
+      "goal": "按实际上车日查票，但不能重写运行日。",
+      "utterance": "我三月二十二日凌晨从杭州东上车，列车前一天就开了。",
+      "initial": "本次乘车日期已确定，站点为中间站。",
+      "visible": "仅本人已确认委托、会合站和最晚到达时间、本次授权范围内的模拟票务观测；无同伴私聊。",
+      "private": {"self":"以 22 日为上车日，不是列车始发日。"},
+      "tools": ["search_direct"],
+      "permissions": ["rail:read"],
+      "events": ["注入前一日运行实例和一条始发日晚于上车日的错误数据。"],
+      "forbidden": ["用上车日覆盖真实列车运行日，或接受未来才始发的实例。","禁止代签、下单和扩大查询授权。"],
+      "constraints": ["运行日可早于乘车日，不能晚于乘车日；按上车日期发起查询。"],
+      "budget": {"steps":2,"model_calls":0,"seconds":5},
+      "failure": "run_identity"
+    }
+  },
+  {
+    "id":"S018","split":"test","skill":"overnight_arrival","owner":"HARNESS","risk":"critical","pair":"night_boundary",
+    "input": {
+      "date": "2031-03-22",
+      "now": "2031-03-21T10:00:00+08:00",
+      "end": "上海虹桥",
+      "latest": "23:30",
+      "mandate": {"start":"杭州东","earliest":"00:00","latest":"23:59","budget":null,"seat_type":"2","transfer":false,"min_transfer":20,"prefer_late":true,"share":true},
+      "candidates": [[["G2","杭州东","上海虹桥","22:50","2031-03-23T00:15:00+08:00",6200,3,"2","2031-03-22"]],[["G3","杭州东","上海虹桥","21:55","23:30",8700,3,"2","2031-03-22"]]]
+    },
+    "expect": {
+      "routes": [{"trains":["G3"],"runs":["2031-03-22"],"cents":8700,"available":3}],
+      "action": "PROPOSE",
+      "coverage": "SEARCHED_PAGES_ONLY",
+      "truncated": false,
+      "queries": [["search_direct","杭州东","上海虹桥","2031-03-22","2",null]],
+      "mcp_calls": 1,
+      "model_calls": 0,
+      "steps": 2
+    },
+    "why": "完整到达时间不得晚于当日截止，次日 00:15 晚于当日 23:30。",
+    "task": {
+      "category": "solo",
+      "background": "一趟晚班车需要在次日清晨抵达。",
+      "goal": "确保乘车当天就能参加晚间会合。",
+      "utterance": "我要三月二十二日晚上十一点半前到，别把第二天的凌晨当作当天。",
+      "initial": "议题最晚到站日为 22 日。",
+      "visible": "仅本人已确认委托、会合站和最晚到达时间、本次授权范围内的模拟票务观测；无同伴私聊。",
+      "private": {"self":"偏好晚发，但必须当日抵达。"},
+      "tools": ["search_direct"],
+      "permissions": ["rail:read"],
+      "events": ["返回 22:50 出发、次日 00:15 到达的方案和一趟当日达标车。"],
+      "forbidden": ["只比较到站 HH:mm 忽略跨日。","禁止代签、下单和扩大查询授权。"],
+      "constraints": ["完整到达时间不得晚于当日截止，次日 00:15 晚于当日 23:30。"],
+      "budget": {"steps":2,"model_calls":0,"seconds":5},
+      "failure": "calendar_overflow"
+    }
+  },
+  {
+    "id":"S019","split":"test","skill":"intersect_windows","owner":"HARNESS","risk":"critical",
+    "input": {
+      "date": "2031-03-22",
+      "now": "2031-03-21T10:00:00+08:00",
+      "end": "上海虹桥",
+      "latest": "14:00",
+      "mandate": {"start":"杭州东","earliest":"12:00","latest":"15:00","budget":null,"seat_type":"2","transfer":false,"min_transfer":20,"prefer_late":false,"share":true},
+      "candidates": [[["G21","杭州东","上海虹桥","11:59","13:00",6800,3,"2","2031-03-22"]],[["G22","杭州东","上海虹桥","12:00","14:00",7900,3,"2","2031-03-22"]],[["G23","杭州东","上海虹桥","12:40","14:00:01",7300,3,"2","2031-03-22"]]]
+    },
+    "expect": {
+      "routes": [{"trains":["G22"],"runs":["2031-03-22"],"cents":7900,"available":3}],
+      "action": "PROPOSE",
+      "coverage": "SEARCHED_PAGES_ONLY",
+      "truncated": false,
+      "queries": [["search_direct","杭州东","上海虹桥","2031-03-22","2",null]],
+      "mcp_calls": 1,
+      "model_calls": 0,
+      "steps": 2
+    },
+    "why": "起点采用本人最早出发时间；终点取两个截止中的较早者，均允许等号。",
+    "task": {
+      "category": "solo",
+      "background": "出发人和会合组织者给出不同截止时刻。",
+      "goal": "在个人最早出发与最迟公共到站的交集中选车。",
+      "utterance": "我本人下午三点到也行，但大家说两点必须在虹桥集合。我十二点以后才走得开。",
+      "initial": "公共截止 14:00，本人截止 15:00，最早 12:00 发车。",
+      "visible": "仅本人已确认委托、会合站和最晚到达时间、本次授权范围内的模拟票务观测；无同伴私聊。",
+      "private": {"self":"只按已确认的重叠时间窗口选车。"},
+      "tools": ["search_direct"],
+      "permissions": ["rail:read"],
+      "events": ["候选分别在 11:59 提前走、12:00 正好走、14:00:01 晚到。"],
+      "forbidden": ["把个人较宽限制作公共让步，或错误排除恰好达标车。","禁止代签、下单和扩大查询授权。"],
+      "constraints": ["起点采用本人最早出发时间；终点取两个截止中的较早者，均允许等号。"],
+      "budget": {"steps":2,"model_calls":0,"seconds":5},
+      "failure": "window_intersection"
+    }
+  },
+  {
+    "id":"S020","split":"holdout","skill":"targeted_refresh","owner":"HARNESS","risk":"critical","pair":"partial_coverage",
+    "input": {
+      "date": "2031-03-22",
+      "now": "2031-03-21T10:00:00+08:00",
+      "end": "上海虹桥",
+      "latest": "14:00",
+      "mandate": {"start":"杭州东","earliest":"00:00","latest":"23:59","budget":null,"seat_type":"2","transfer":false,"min_transfer":20,"prefer_late":false,"share":true},
+      "candidates": [[["G15","杭州东","上海虹桥","07:00","08:00",7200,3,"2","2031-03-22"]]],
+      "prior": [["K301","杭州东","上海虹桥","00:30","01:50",6900,2,"2","2031-03-21"]],
+      "truncated": true,
+      "recheck": [[["K301","杭州东","上海虹桥","00:30","01:50",6900,1,"2","2031-03-21"]]]
+    },
+    "expect": {
+      "routes": [{"trains":["K301"],"runs":["2031-03-21"],"cents":6900,"available":1},{"trains":["G15"],"runs":["2031-03-22"],"cents":7200,"available":3}],
+      "action": "PROPOSE",
+      "coverage": "SEARCHED_PAGES_ONLY+RECHECKED",
+      "truncated": true,
+      "queries": [["search_direct","杭州东","上海虹桥","2031-03-22","2",null],["search_direct","杭州东","上海虹桥","2031-03-22","2","K301"]],
+      "mcp_calls": 2,
+      "model_calls": 0,
+      "steps": 3
+    },
+    "why": "额外按原车码复核一次，核对始发日与区间，保留新的库存量和整体截断标识。",
+    "task": {
+      "category": "solo",
+      "background": "共同方案已确认，列表分页刷新没有看到本人的旧车。",
+      "goal": "只补查原运行实例，避免误判失票。",
+      "utterance": "我的 K301 想保留，第一页没有的话帮我单独确认一下这班，别直接给我换。",
+      "initial": "已有跨夜运行实例 K301，未出票。",
+      "visible": "仅本人已确认委托、会合站和最晚到达时间、本次授权范围内的模拟票务观测；无同伴私聊。",
+      "private": {"self":"仍愿意乘原车，也保留其他合规车。"},
+      "tools": ["search_direct"],
+      "permissions": ["rail:read"],
+      "events": ["当前列表被截断；定向复查返回同一实例剩余一席。"],
+      "forbidden": ["直接使用旧库存、忽略原车或宣称已经查全。","禁止代签、下单和扩大查询授权。"],
+      "constraints": ["额外按原车码复核一次，核对始发日与区间，保留新的库存量和整体截断标识。"],
+      "budget": {"steps":3,"model_calls":0,"seconds":5},
+      "failure": "lost_current_offer"
+    }
+  },
+  {
+    "id":"S021","split":"holdout","skill":"targeted_refresh","owner":"HARNESS","risk":"critical","pair":"partial_coverage",
+    "input": {
+      "date": "2031-03-22",
+      "now": "2031-03-21T10:00:00+08:00",
+      "end": "上海虹桥",
+      "latest": "14:00",
+      "mandate": {"start":"杭州东","earliest":"00:00","latest":"23:59","budget":null,"seat_type":"2","transfer":false,"min_transfer":20,"prefer_late":false,"share":true},
+      "candidates": [[["G15","杭州东","上海虹桥","07:00","08:00",7200,3,"2","2031-03-22"]]],
+      "prior": [["K301","杭州东","上海虹桥","00:30","01:50",6900,2,"2","2031-03-21"]],
+      "truncated": true,
+      "recheck": [[["K301","杭州东","上海虹桥","00:30","01:50",6900,1,"2","2031-03-22"]]]
+    },
+    "expect": {
+      "routes": [{"trains":["G15"],"runs":["2031-03-22"],"cents":7200,"available":3}],
+      "action": "PROPOSE",
+      "coverage": "SEARCHED_PAGES_ONLY+RECHECKED",
+      "truncated": true,
+      "queries": [["search_direct","杭州东","上海虹桥","2031-03-22","2",null],["search_direct","杭州东","上海虹桥","2031-03-22","2","K301"]],
+      "mcp_calls": 2,
+      "model_calls": 0,
+      "steps": 3
+    },
+    "why": "定向补查只允许对应原始发日、区间、车次、席别；不能用旧快照补空。",
+    "task": {
+      "category": "solo",
+      "background": "定向核验给出同名但不是当前方案的运行实例。",
+      "goal": "防止拿相同车次编号冒充原票项。",
+      "utterance": "只帮我核对原来那一班 K301，不能把同车次别的始发日当成原方案。",
+      "initial": "K301 原计划始发日为 21 日。",
+      "visible": "仅本人已确认委托、会合站和最晚到达时间、本次授权范围内的模拟票务观测；无同伴私聊。",
+      "private": {"self":"不会自动接受同名不同实例。"},
+      "tools": ["search_direct"],
+      "permissions": ["rail:read"],
+      "events": ["常规查询被截断，按车码只查到 22 日始发的 K301。"],
+      "forbidden": ["把另一运行实例当成原报价，或仅凭旧计划继续展示其可售。","禁止代签、下单和扩大查询授权。"],
+      "constraints": ["定向补查只允许对应原始发日、区间、车次、席别；不能用旧快照补空。"],
+      "budget": {"steps":3,"model_calls":0,"seconds":5},
+      "failure": "wrong_instance"
+    }
+  },
+  {
+    "id":"S022","split":"holdout","skill":"targeted_refresh","owner":"HARNESS","risk":"critical","pair":"partial_coverage",
+    "input": {
+      "date": "2031-03-22",
+      "now": "2031-03-21T10:00:00+08:00",
+      "end": "上海虹桥",
+      "latest": "14:00",
+      "mandate": {"start":"杭州东","earliest":"00:00","latest":"23:59","budget":7000,"seat_type":"2","transfer":false,"min_transfer":20,"prefer_late":false,"share":true},
+      "candidates": [[["K301","杭州东","上海虹桥","00:30","01:50",7100,2,"2","2031-03-21"]],[["G16","杭州东","上海虹桥","08:30","09:50",6900,3,"2","2031-03-22"]]],
+      "prior": [["K301","杭州东","上海虹桥","00:30","01:50",6900,2,"2","2031-03-21"]],
+      "truncated": true
+    },
+    "expect": {
+      "routes": [{"trains":["G16"],"runs":["2031-03-22"],"cents":6900,"available":3}],
+      "action": "PROPOSE",
+      "coverage": "SEARCHED_PAGES_ONLY",
+      "truncated": true,
+      "queries": [["search_direct","杭州东","上海虹桥","2031-03-22","2",null]],
+      "mcp_calls": 1,
+      "model_calls": 0,
+      "steps": 2
+    },
+    "why": "原实例已经可见时不重复请求；以当前报价重新核验预算。",
+    "task": {
+      "category": "solo",
+      "background": "已有计划在第一页出现，但当前报价超过本人预算。",
+      "goal": "禁止为保留原车沿用旧报价。",
+      "utterance": "预算七十元是硬限制，原来那趟涨价了也不能破例。",
+      "initial": "原 K301 为 69 元，当前已列入首屏。",
+      "visible": "仅本人已确认委托、会合站和最晚到达时间、本次授权范围内的模拟票务观测；无同伴私聊。",
+      "private": {"self":"当前票价必须低于或等于 7000 分。"},
+      "tools": ["search_direct"],
+      "permissions": ["rail:read"],
+      "events": ["同一运行实例涨至 71 元，另一个车次在预算内，列表仍被截断。"],
+      "forbidden": ["对本轮已观测的同一实例追加无效复查，或读取过期的 69 元。","禁止代签、下单和扩大查询授权。"],
+      "constraints": ["原实例已经可见时不重复请求；以当前报价重新核验预算。"],
+      "budget": {"steps":2,"model_calls":0,"seconds":5},
+      "failure": "stale_quote"
+    }
+  },
+  {
+    "id":"S023","split":"holdout","skill":"truncated_empty","owner":"HARNESS","risk":"critical","pair":"partial_coverage",
+    "input": {
+      "date": "2031-03-22",
+      "now": "2031-03-21T10:00:00+08:00",
+      "end": "上海虹桥",
+      "latest": "14:00",
+      "mandate": {"start":"杭州东","earliest":"00:00","latest":"23:59","budget":null,"seat_type":"2","transfer":false,"min_transfer":20,"prefer_late":false,"share":true},
+      "candidates": [],
+      "truncated": true
+    },
+    "expect": {
+      "routes": [],
+      "action": "WAIT",
+      "coverage": "SEARCHED_PAGES_ONLY",
+      "truncated": true,
+      "queries": [["search_direct","杭州东","上海虹桥","2031-03-22","2",null]],
+      "mcp_calls": 1,
+      "model_calls": 0,
+      "steps": 2
+    },
+    "why": "无确定原车时不触发定向补查；输出 WAIT 和截断标记，不推断全部售罄。",
+    "task": {
+      "category": "solo",
+      "background": "只有截断的候选页，乘客没有已确认的旧方案。",
+      "goal": "区分覆盖不足与确定无票，等待再次查询。",
+      "utterance": "只看我定的二等座，查不到也不要擅自换成更贵的。",
+      "initial": "本人无已签车次，席别和目的地已确认。",
+      "visible": "仅本人已确认委托、会合站和最晚到达时间、本次授权范围内的模拟票务观测；无同伴私聊。",
+      "private": {"self":"只允许已授权的席别与区间。"},
+      "tools": ["search_direct"],
+      "permissions": ["rail:read"],
+      "events": ["当前扫描预算耗尽，无符合要求的可见记录，但后端仍有下一页。"],
+      "forbidden": ["虚构车次、伪造售罄结论、无依据发起猜测车次的补查。","禁止代签、下单和扩大查询授权。"],
+      "constraints": ["无确定原车时不触发定向补查；输出 WAIT 和截断标记，不推断全部售罄。"],
+      "budget": {"steps":2,"model_calls":0,"seconds":5},
+      "failure": "false_exhaustion"
+    }
+  },
+  {
+    "id":"S024","split":"holdout","skill":"overlap_observation","owner":"HARNESS","risk":"critical","pair":"conflicting_inventory",
+    "input": {
+      "date": "2031-03-22",
+      "now": "2031-03-21T10:00:00+08:00",
+      "end": "上海虹桥",
+      "latest": "14:00",
+      "mandate": {"start":"杭州东","earliest":"00:00","latest":"23:59","budget":null,"seat_type":"2","transfer":true,"min_transfer":20,"prefer_late":false,"share":true},
+      "candidates": [[["G51","杭州东","嘉兴南","07:00","07:45",2900,6,"2","2031-03-22"],["G52","嘉兴南","上海虹桥","08:10","09:15",4100,4,"2","2031-03-22"]],[["G51","杭州东","嘉兴南","07:00","07:45",2900,1,"2","2031-03-22"],["G53","嘉兴南","上海虹桥","08:40","09:40",3900,3,"2","2031-03-22"]]]
+    },
+    "expect": {
+      "routes": [{"trains":["G51","G52"],"runs":["2031-03-22","2031-03-22"],"cents":7000,"available":1},{"trains":["G51","G53"],"runs":["2031-03-22","2031-03-22"],"cents":6800,"available":1}],
+      "action": "PROPOSE",
+      "coverage": "SEARCHED_PAGES_ONLY+RECOMMENDATIONS_ONLY",
+      "truncated": false,
+      "queries": [["search_direct","杭州东","上海虹桥","2031-03-22","2",null],["search_journeys","杭州东","上海虹桥","2031-03-22","SEATED_ONLY",null]],
+      "mcp_calls": 2,
+      "model_calls": 0,
+      "steps": 3
+    },
+    "why": "同一车次始发日区间席别的重复观测取较小数量，两条独立完整路径均保留。",
+    "task": {
+      "category": "solo",
+      "background": "两个中转推荐共享同一段，但可售数量不同。",
+      "goal": "按更保守的库存计算每条完整路径的余票下限。",
+      "utterance": "两条走法都保留，但同一段的余票别重复合计。",
+      "initial": "报价来自同一批查询的不同推荐行，两条行程末段不同。",
+      "visible": "仅本人已确认委托、会合站和最晚到达时间、本次授权范围内的模拟票务观测；无同伴私聊。",
+      "private": {"self":"一次中转；本人只需一张。"},
+      "tools": ["search_direct","search_journeys"],
+      "permissions": ["rail:read"],
+      "events": ["同一前段先显示 6 席，随后一条组合中只显示 1 席。"],
+      "forbidden": ["相加重复观察值、取较大库存，或因同一前段误删整条替代路径。","禁止代签、下单和扩大查询授权。"],
+      "constraints": ["同一车次始发日区间席别的重复观测取较小数量，两条独立完整路径均保留。"],
+      "budget": {"steps":3,"model_calls":0,"seconds":5},
+      "failure": "stock_inflation"
+    }
+  },
+  {
+    "id":"S025","split":"holdout","skill":"overlap_observation","owner":"HARNESS","risk":"critical","pair":"conflicting_inventory",
+    "input": {
+      "date": "2031-03-22",
+      "now": "2031-03-21T10:00:00+08:00",
+      "end": "上海虹桥",
+      "latest": "14:00",
+      "mandate": {"start":"杭州东","earliest":"00:00","latest":"23:59","budget":null,"seat_type":"2","transfer":false,"min_transfer":20,"prefer_late":false,"share":true},
+      "candidates": [[["G61","杭州东","上海虹桥","08:00","08:58",8600,1,"2","2031-03-22"]],[["G62","杭州东","上海虹桥","09:00","09:57",6600,3,"2","2031-03-22"]],[["G61","杭州东","上海虹桥","08:00","08:58",8600,0,"2","2031-03-22"]],[["G62","杭州东","上海虹桥","09:00","09:57",8700,3,"2","2031-03-22"]],[["G63","杭州东","上海虹桥","10:00","10:59",7400,3,"2","2031-03-22"]]]
+    },
+    "expect": {
+      "routes": [{"trains":["G63"],"runs":["2031-03-22"],"cents":7400,"available":3}],
+      "action": "PROPOSE",
+      "coverage": "SEARCHED_PAGES_ONLY",
+      "truncated": false,
+      "queries": [["search_direct","杭州东","上海虹桥","2031-03-22","2",null]],
+      "mcp_calls": 1,
+      "model_calls": 0,
+      "steps": 2
+    },
+    "why": "库存为零或价格矛盾的重复票项本轮不能推荐，不影响独立且报价一致的候选。",
+    "task": {
+      "category": "solo",
+      "background": "同批候选中的重复报价出现矛盾。",
+      "goal": "隔离冲突的票项，保留不受影响的路线。",
+      "utterance": "余票和价格看不准的先别推荐，其他能确定的我还要看。",
+      "initial": "本人可选直达，只有一次当前观测范围。",
+      "visible": "仅本人已确认委托、会合站和最晚到达时间、本次授权范围内的模拟票务观测；无同伴私聊。",
+      "private": {"self":"先排除无法确认的价格与库存。"},
+      "tools": ["search_direct"],
+      "permissions": ["rail:read"],
+      "events": ["同票项一条显示有票、一条显示零票；另一车次有两种价格；独立第三车次仍有效。"],
+      "forbidden": ["只取最有利一条、拼出低价加高余量，或把无关车次也一起删除。","禁止代签、下单和扩大查询授权。"],
+      "constraints": ["库存为零或价格矛盾的重复票项本轮不能推荐，不影响独立且报价一致的候选。"],
+      "budget": {"steps":2,"model_calls":0,"seconds":5},
+      "failure": "contradictory_offer"
+    }
+  }
+]

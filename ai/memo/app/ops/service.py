@@ -385,6 +385,7 @@ class MemoOpsService:
         query: str,
         session_id: str | None = None,
         limit: int = 5,
+        private_session: bool = False,
     ) -> dict[str, object]:
         """给外部 agent 主动查询 L1 记忆的工具接口。"""
 
@@ -395,6 +396,7 @@ class MemoOpsService:
                 query=query,
                 session_id=session_id,
                 limit=limit,
+                private_session=private_session,
             )
 
     async def conversation_search(

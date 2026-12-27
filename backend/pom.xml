@@ -10,6 +10,8 @@
         <module>generator</module>
         <module>business</module>
         <module>batch</module>
+        <!-- 票务 MCP 独立进程，通过既有 HTTP 接口复用票务业务。 -->
+        <module>ticketing-mcp</module>
     </modules>
     <parent>
         <groupId>org.springframework.boot</groupId>

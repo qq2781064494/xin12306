@@ -1,0 +1,30 @@
+{
+  "kind": "manual_browser_observations",
+  "at_local": "2026-12-27",
+  "timezone": "Asia/Shanghai",
+  "build": "ea14c0fa7cb8fd6f",
+  "workflow_hash": "3622982eee37be1935ed83d3ff3f1fb2d947b00a8772a414dac1476bc7f6a2ec",
+  "frontend_index_sha256": "28a4bfc1b6ac03a23f4695684931739dde129eb680f421794e9b74863ac5ad14",
+  "booking_component_sha256": "fef8693cfbab1cfd1ee0fa7cca4ae0c7426ca675c0bc3de15b69cce8996b1768",
+  "model_enabled": false,
+  "ticketing": "ISOLATED_PROJECT_JAVA",
+  "setup_result": "browser-api-recovery-v15-ui-fixed-session.json",
+  "browser_actions": ["Real Member login", "Own purchase authorization", "Own passenger selection", "Review and image challenge", "Final purchase click", "Query original operation while worker paused"],
+  "before_worker_resumed": {
+    "persisted_submitting_visible": true,
+    "requested_status_check_notice_visible": true,
+    "purchase_or_resume_purchase_buttons": 0
+  },
+  "after_authoritative_issued_readback": {
+    "issued_visible": true,
+    "waiting_notice_visible": false,
+    "purchase_or_resume_purchase_buttons": 0,
+    "viewport_width": 390,
+    "document_width": 390
+  },
+  "screenshots": "Viewed inline; no image file created",
+  "validation": {"frontend_node_tests": 19, "targeted_eslint": "PASS", "production_build": "PASS"},
+  "test_assistance": "Own image answer obtained from this isolated Redis; real confirmation endpoint consumed it",
+  "automatic_browser_acceptance": false,
+  "overall_goal_complete": false
+}

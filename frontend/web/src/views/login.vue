@@ -1,6 +1,6 @@
 <template>
   <a-row class="login">
-    <a-col :span="8" :offset="8" class="login-main">
+    <a-col :xs="{span: 22, offset: 1}" :sm="{span: 16, offset: 4}" :lg="{span: 8, offset: 8}" class="login-main">
       <h1 style="text-align: center"><rocket-two-tone />&nbsp;甲蛙12306售票系统</h1>
       <a-form
           :model="loginForm"
@@ -43,6 +43,7 @@ import axios from 'axios';
 import { notification } from 'ant-design-vue';
 import { useRouter } from 'vue-router'
 import store from "@/store";
+import {publicConfig} from '../../../runtime-config';
 
 export default defineComponent({
   name: "login-view",
@@ -73,9 +74,10 @@ export default defineComponent({
         let data = response.data;
         if (data.success) {
           notification.success({ description: '登录成功！' });
-          // 登录成功，跳到控台主页
-          router.push("/welcome");
+          // 先更新当前标签页的登录状态，路由守卫才可放行私人委托。
           store.commit("setMember", data.content);
+          const trip = publicConfig.features.localPlanning || router.currentRoute.value.query.from === 'trips';
+          router.push(trip ? '/trips' : '/welcome');
         } else {
           notification.error({ description: data.message });
         }
