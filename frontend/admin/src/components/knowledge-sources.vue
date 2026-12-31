@@ -20,6 +20,9 @@
 </template>
 
 <script setup>
+// 随当前路由加载重型控件，首屏不再统一注册。
+import ATable from 'ant-design-vue/es/table';
+import 'ant-design-vue/es/table/style/css';
 import { computed, onMounted, onUnmounted, ref } from "vue";
 const props = defineProps({ api: Object, identity: Object });
 const emit = defineEmits(["updated", "task"]);

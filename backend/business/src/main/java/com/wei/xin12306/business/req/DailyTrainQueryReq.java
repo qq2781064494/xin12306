@@ -1,32 +1,20 @@
 package com.wei.xin12306.business.req;
 
+import lombok.Getter;
+import lombok.Setter;
 import com.wei.xin12306.common.req.PageReq;
 import org.springframework.format.annotation.DateTimeFormat;
 
 import java.util.Date;
 
+@Getter
+@Setter
 public class DailyTrainQueryReq extends PageReq {
 
     @DateTimeFormat(pattern = "yyyy-MM-dd")
     private Date date;
 
     private String code;
-
-    public Date getDate() {
-        return date;
-    }
-
-    public void setDate(Date date) {
-        this.date = date;
-    }
-
-    public String getCode() {
-        return code;
-    }
-
-    public void setCode(String code) {
-        this.code = code;
-    }
 
     @Override
     public String toString() {

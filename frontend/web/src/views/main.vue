@@ -39,6 +39,16 @@ import TheHeaderView from "@/components/the-header";
 import TheSiderView from "@/components/the-sider";
 import {publicConfig} from '../../../runtime-config';
 
+// 会员页路由首次打开时一次性注册；表格、日期选择仍由具体页面加载。
+import controls from '../../../rail-controls';
+import app from '../app';
+import { Spin, Switch, Timeline, Typography } from 'ant-design-vue';
+import 'ant-design-vue/es/switch/style/css';
+import 'ant-design-vue/es/timeline/style/css';
+import 'ant-design-vue/es/typography/style/css';
+
+for (const group of [...controls, Spin, Switch, Timeline, Typography]) app.use(group);
+
 export default defineComponent({
   components: {
     TheSiderView,

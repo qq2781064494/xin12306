@@ -48,8 +48,8 @@ npm run build-web-prod
 | [personal.py](travel/personal.py)、[negotiation.py](travel/negotiation.py) | 个人 LangGraph 负责查票和初筛，独立模型回合提出建议与反提。支持直达和一次同站中转，保留运行日与上车日。正式求解覆盖已查的全部合法候选，按窗口和排名下界剪枝，每轮最多扩展 16,384 个分支、完整检查 1,024 组，截断须说明。模型和界面的展示上限不截断求解域。反提和条件请求不计作签名。 |
 | [providers.py](travel/providers.py)、[advisor.py](travel/advisor.py)、[interpret.py](travel/interpret.py) | 统一 ModelProvider 当前只实现 Codex CLI。私人草稿逐字段填写类型化槽位，区分明确值、待澄清、他人、群体和未涉及；0/false 是有效值，群体条件不分摊成本人授权。本人条件、可见时刻、候选和承诺决定后续校验；无法用布尔值表达的条件性中转交本人。模型超时不重发购票，保留规则求解和结构化表单。 |
 | [replanning.py](travel/replanning.py) | 按议题维护依赖、候选和不可变条款，先冻结受影响的动作，再查相关人员。默认同议题条款变更需全员重签。确认后逐段重查原车次、时间、席别与价格，再核对修订切换版本。 |
-| [storage.py](travel/storage.py)、[worker.py](travel/worker.py) | 事务内保存旅行聚合、操作收据、工作、事件和站内收件记录。工作按稳定键合并，数据库时钟、租约代次和输入修订阻止迟到覆盖。工具调用在事务外；查询失败按 5、30、120、900 秒退避。承诺默认 30 分钟、待签最多 1 小时。 |
-| [mcp_clients.py](travel/mcp_clients.py)、[references.py](travel/references.py) | 逐次核验工具和主体。查询窗口、原段报价及组合容量均以票务 MCP 为准。个人资料需显式提供本人凭据和目标会话或文档空间；勾选模型使用后才发送必要片段。 |
+| [storage.py](travel/storage.py)、[worker.py](travel/worker.py) | 事务内保存旅行聚合、操作收据、工作、事件和站内收件记录。工作按稳定键合并，数据库时钟、租约代次和输入修订阻止迟到覆盖。[本机提示](travel/wakeup.py)只在事务提交、连接归还后发出。四个执行槽共用一个空闲领取循环；没有提示时按 `agent.poll-seconds / 4` 继续查库。工具调用在事务外；查询失败按 5、30、120、900 秒退避。承诺默认 30 分钟、待签最多 1 小时。 |
+| [mcp_clients.py](travel/mcp_clients.py)、[references.py](travel/references.py) | 同一成员同一未购段的原车复核只初始化一次会话，两次工具调用均校验并计入预算；跨成员和写操作另建会话。查询窗口、原段报价及组合容量均以票务 MCP 为准。个人资料需显式提供本人凭据和目标会话或文档空间；勾选模型使用后才发送必要片段。 |
 | [booking.py](travel/booking.py)、[booking_client.py](travel/booking_client.py) | 独立委托、逐段意图、受控提交、按操作号恢复、单独取消。与 SQLite [执行回放](travel/execution.py) 分开，共用准入与固定事实处理。 |
 | [budget.py](travel/budget.py)、[tool_plan.py](travel/tool_plan.py) | 每次唤醒共享调用、时间和上下文预算；保留最近 64 条摘要。只有存在多个获准选择时才由模型选择工具顺序。 |
 
@@ -61,6 +61,7 @@ npm run build-web-prod
 
 - [联合协商与增量修复](tests/test_negotiation.py)：A/B 四格组合、循环承诺、撤回顺序、部分返程隔离、固定首程、跨夜及合计余票。
 - [端到端任务回放](tests/test_application.py)：真实 HTTP 应用、迁移和 Worker，25 天模拟、并发签字、授权交换与过期、响应迟到、重启抢占、超时与新唤醒。
+- [同行规划与复核性能复测](../../docs/模块文档/同行Agent/同行规划与复核性能复测.md)：同机 API 提交后通过私有命名管道通知 Worker，异机或通知不可用时仍从自有库按期领取。另见[同行页回查](../../docs/模块文档/同行Agent/同行页面刷新复测.md)。
 - [MCP 契约](tests/test_mcp_clients.py)：三套服务目录、入参和响应校验、错误降级、禁止串用凭据。
 - [模拟票务一致性](tests/test_execution.py)：原操作号核对、队列和普通受理、抢占与换码、旧方案迟到出票、取消约束。测试的是 Agent 在模拟回执下的行为，不等于真实 Java 购票联调。
 - [25 天独立进程回放](../../docs/模块文档/同行Agent/同行25天独立进程回放.md)：临时 SQLite 或 MySQL、独立 HTTP API、双 Worker，窗口等待、陪同撤回、重签、断网、真实进程崩溃及返程完成。模型关闭，时间和票务为模拟，结果含首次失败记录。

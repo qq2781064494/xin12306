@@ -6,11 +6,12 @@ from contextlib import suppress
 
 from .budget import metered
 from .common import deadline, epoch, iso, uid
-from .mcp_clients import ToolError
-from .negotiation import capacity, current, departure, option, terms
+from .mcp_clients import ToolError, recheck_leg
+from .negotiation import capacity, current, departure, option
 from .personal import PersonalAgent
 from .replanning import change, closed, invalidate, promote, reconcile, revise_commitment
 from .tool_plan import STOP, TRANSFER, select_search
+from .wakeup import listen
 
 log = logging.getLogger(__name__)
 
@@ -38,15 +39,12 @@ class Worker:
         legs = list(fixed)
         try:
             for leg in path["legs"][len(fixed):]:
-                result = await self.tickets.search(self.token(trip, mid, now), date=leg["departure"][:10],
-                    start=leg["start"], end=leg["end"], train_code=leg["train"], seat_type=leg["seat"], transfer=False)
-                # 重新查具体车次；同车次不同运行日、价格或实际到发变化都不能沿用确认。
-                found = next((p["legs"][0] for p in result["options"] if len(p["legs"]) == 1
-                              and terms(p["legs"][0]) == terms(leg)), None)
+                # 核价前再次检查委托，不能让另一份授权沿用当前 MCP 会话。
+                found, quote = await recheck_leg(self.tickets, self.token(trip, mid, now), leg,
+                                                 current_token=lambda: self.token(trip, mid, now))
                 if not found:
                     return mid, None, "CHANGED"
                 if "offer_ref" in found:
-                    quote = await self.tickets.quote(self.token(trip, mid, now), found)
                     if not quote:
                         return mid, None, "CHANGED"
                     found = dict(found, **quote)
@@ -364,13 +362,29 @@ class Worker:
         return True
 
     async def serve(self, poll_seconds):
-        # 每次只领取能立即执行的工作；故障保留原租约，过期由任一实例接管。
+        slots = 4
+        idle = asyncio.Lock()
+
+        async def take():
+            # 只有一个空闲槽负责等通知和查库。领取成功就让下一槽接手，不提前占用租约。
+            async with idle:
+                while True:
+                    ready.clear()  # 先清提示，再查已提交的工作，查询期间的新提示会保留。
+                    lease = await asyncio.to_thread(self.store.claim, uid())
+                    if lease:
+                        return lease
+                    # 将原来每轮集中发出的四次空查均匀分布，未来任务和异机提交也会被发现。
+                    with suppress(TimeoutError):
+                        async with asyncio.timeout(poll_seconds / slots):
+                            await ready.wait()
+
         async def consume():
             while True:
                 try:
-                    if await self.once():
-                        continue
+                    await self.process(await take())
                 except Exception as exc:
                     log.error("任务未结算，将在租约到期后恢复：%s", type(exc).__name__)
-                await asyncio.sleep(poll_seconds)
-        await asyncio.gather(*(consume() for _ in range(4)))
+                    await asyncio.sleep(poll_seconds)
+
+        with listen(self.store.wake_path) as ready:
+            await asyncio.gather(*(consume() for _ in range(slots)))

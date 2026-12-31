@@ -5,8 +5,6 @@ import cn.hutool.core.date.DateTime;
 import cn.hutool.core.date.DateUtil;
 import cn.hutool.core.util.ObjectUtil;
 import com.alibaba.fastjson.JSON;
-import com.github.pagehelper.PageHelper;
-import com.github.pagehelper.PageInfo;
 import com.wei.xin12306.business.domain.SkToken;
 import com.wei.xin12306.business.domain.SkTokenExample;
 import com.wei.xin12306.business.mapper.SkTokenMapper;
@@ -15,6 +13,7 @@ import com.wei.xin12306.business.req.SkTokenQueryReq;
 import com.wei.xin12306.business.req.SkTokenSaveReq;
 import com.wei.xin12306.business.resp.SkTokenQueryResp;
 import com.wei.xin12306.common.resp.PageResp;
+import com.wei.xin12306.common.util.PageQuery;
 import com.wei.xin12306.common.util.SnowUtil;
 import jakarta.annotation.Resource;
 import org.slf4j.Logger;
@@ -38,6 +37,9 @@ public class SkTokenService {
 
     private static final Logger LOG = LoggerFactory.getLogger(SkTokenService.class);
     private static final int SHARD_COUNT = 32;
+    // MySQL 默认不重写 JDBC 批次；同一车次的分片固定为一条参数化插入。
+    private static final String INSERT_SHARDS = "INSERT INTO sk_token_shard(date,train_code,shard_no,remaining) VALUES "
+            + String.join(",", java.util.Collections.nCopies(SHARD_COUNT, "(?,?,?,?)"));
 
     @Resource
     private SkTokenMapper skTokenMapper;
@@ -58,6 +60,13 @@ public class SkTokenService {
      */
     @Transactional(propagation = Propagation.MANDATORY)
     public void genDaily(Date date, String trainCode) {
+        genDaily(date, trainCode, dailyTrainSeatService.countSeat(date, trainCode),
+                dailyTrainStationService.countByTrainCode(date, trainCode));
+    }
+
+    /** 整趟生成传入已核对行数的座位和经停总数，令牌仍须在本趟事务中初始化。 */
+    @Transactional(propagation = Propagation.MANDATORY)
+    public void genDaily(Date date, String trainCode, int seatCount, long stationCount) {
         LOG.info("删除日期【{}】车次【{}】的令牌记录", DateUtil.formatDate(date), trainCode);
         SkTokenExample skTokenExample = new SkTokenExample();
         skTokenExample.createCriteria().andDateEqualTo(date).andTrainCodeEqualTo(trainCode);
@@ -71,15 +80,8 @@ public class SkTokenService {
         skToken.setCreateTime(now);
         skToken.setUpdateTime(now);
 
-        int seatCount = dailyTrainSeatService.countSeat(date, trainCode);
-        LOG.info("车次【{}】座位数：{}", trainCode, seatCount);
-
-        long stationCount = dailyTrainStationService.countByTrainCode(date, trainCode);
-        LOG.info("车次【{}】到站数：{}", trainCode, stationCount);
-
-        // 3/4需要根据实际卖票比例来定，一趟火车最多可以卖（seatCount * stationCount）张火车票
         int count = Math.toIntExact(seatCount * stationCount);
-        LOG.info("车次【{}】初始生成令牌数：{}", trainCode, count);
+        LOG.info("车次【{}】座位数：{}，到站数：{}，初始令牌数：{}", trainCode, seatCount, stationCount, count);
         // The parent is metadata for sharded trains. A zero balance prevents legacy debits.
         skToken.setCount(0);
 
@@ -114,31 +116,8 @@ public class SkTokenService {
     }
 
     public PageResp<SkTokenQueryResp> queryList(SkTokenQueryReq req) {
-        SkTokenExample skTokenExample = new SkTokenExample();
-        skTokenExample.setOrderByClause("id desc");
-        SkTokenExample.Criteria criteria = skTokenExample.createCriteria();
-
-        LOG.info("查询页码：{}", req.getPage());
-        LOG.info("每页条数：{}", req.getSize());
-        PageHelper.startPage(req.getPage(), req.getSize());
-        List<SkToken> skTokenList = skTokenMapper.selectByExample(skTokenExample);
-
-        PageInfo<SkToken> pageInfo = new PageInfo<>(skTokenList);
-        LOG.info("总行数：{}", pageInfo.getTotal());
-        LOG.info("总页数：{}", pageInfo.getPages());
-
-        // Compute the balance for the admin view without rewriting a shared total on every debit.
-        for (SkToken token : skTokenList) {
-            Integer remaining = jdbc.queryForObject("SELECT SUM(remaining) FROM sk_token_shard WHERE date=? AND train_code=?",
-                    Integer.class, token.getDate(), token.getTrainCode());
-            if (remaining != null) { token.setCount(remaining); }
-        }
-        List<SkTokenQueryResp> list = BeanUtil.copyToList(skTokenList, SkTokenQueryResp.class);
-
-        PageResp<SkTokenQueryResp> pageResp = new PageResp<>();
-        pageResp.setTotal(pageInfo.getTotal());
-        pageResp.setList(list);
-        return pageResp;
+        // 分页和分片余额来自同一条数据查询；独立计数仍只统计令牌主表。
+        return PageQuery.mapped(req, SkTokenQueryResp.class, skTokenMapperCust::selectPage);
     }
 
     @Transactional(isolation = Isolation.READ_COMMITTED)
@@ -168,12 +147,17 @@ public class SkTokenService {
 
     private void replaceShards(Date date, String trainCode, int quota) {
         jdbc.update("DELETE FROM sk_token_shard WHERE date=? AND train_code=?", date, trainCode);
-        List<Object[]> rows = new ArrayList<>(SHARD_COUNT);
+        Object[] values = new Object[SHARD_COUNT * 4];
         for (int shard = 0; shard < SHARD_COUNT; shard++) {
-            int remaining = quota / SHARD_COUNT + (shard < quota % SHARD_COUNT ? 1 : 0);
-            rows.add(new Object[]{date, trainCode, shard, remaining});
+            int at = shard * 4;
+            values[at] = date;
+            values[at + 1] = trainCode;
+            values[at + 2] = shard;
+            values[at + 3] = quota / SHARD_COUNT + (shard < quota % SHARD_COUNT ? 1 : 0);
         }
-        jdbc.batchUpdate("INSERT INTO sk_token_shard(date,train_code,shard_no,remaining) VALUES(?,?,?,?)", rows);
+        if (jdbc.update(INSERT_SHARDS, values) != SHARD_COUNT) {
+            throw new IllegalStateException("准入额度分片写入不完整");
+        }
     }
 
     /** Returns allocation JSON, or null to retry with a fresh transaction and try the other shards. */

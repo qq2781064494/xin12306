@@ -6,6 +6,7 @@ import unittest
 from pathlib import Path
 
 from kb_access import AccessDenied, AccessStore, bootstrap
+from kb_code_extract import mapper_facts
 from kb_sources import SourceService
 
 
@@ -69,6 +70,42 @@ class SourceTest(unittest.TestCase):
             self.assertIn("demo.Orders.find(Long)", methods)
             self.assertIn("demo.Orders.find(String)", methods)
 
+    def test_multiline_sql_is_not_decoded_as_a_route_literal(self):
+        # 票据批量插入的注解由常量与文本块组成，同次发布仍须包含独立控制器。
+        (self.repo / "Batch.java").write_text('''package demo;
+interface Batch {
+    @Insert(PREFIX + """
+        (#{id}, #{name})
+        """)
+    int insert(Ticket ticket);
+}''')
+        published = self.service.refresh(self.context(), "demo")
+        self.assertEqual(published["java_parse_warnings"], 0)
+        self.assertEqual(self.code("query_class", query="Batch")["matches"][0]["qualified"], "demo.Batch")
+        self.assertEqual(self.code("find_endpoints", query="orders")["matches"][0]["path"], "/orders/{id}")
+
+    def test_language_driver_keeps_table_but_marks_dynamic_sql(self):
+        # 索引器只读 XML；即使驱动未安装，也不能把运行时列清单误报为固定列。
+        text = XML.replace("</mapper>", '<insert id="save" lang="demo.Driver">'
+                           'insert into orders <trim prefix="(" suffix=")"/></insert></mapper>')
+        self.assertEqual([(item["table"], item["dynamic"]) for item in mapper_facts(text)["tables"]],
+                         [("confirm_order", False), ("orders", True)])
+
+    def test_included_filters_preserve_fixed_tables_and_warn_about_unresolved_sql(self):
+        # 互斥条件不能拼成一个可运行的 WHERE；静态列片段本身不应被标为动态。
+        xml = """<mapper namespace="demo.Query">
+          <sql id="columns">id, name</sql>
+          <sql id="filters"><where><if test="a">AND id = #{id}</if></where></sql>
+          <sql id="rows">SELECT <include refid="columns"/> FROM station <include refid="filters"/></sql>
+          <select id="page"><include refid="rows"/> ORDER BY id</select>
+          <select id="all">SELECT <include refid="columns"/> FROM station</select>
+          <select id="unknown">SELECT id FROM ${table} <include refid="filters"/></select>
+        </mapper>"""
+        facts = mapper_facts(xml)
+        self.assertEqual([(r["statement"], r["table"], r["dynamic"]) for r in facts["tables"]],
+                         [("page", "station", True), ("all", "station", False)])
+        self.assertIn("Unresolved dynamic SQL: page", facts["warnings"])
+
     def test_changes_and_history_use_different_frozen_snapshots(self):
         first = self.service.refresh(self.context(), "demo")
         unchanged = self.service.refresh(self.context(), "demo")
@@ -79,6 +116,53 @@ class SourceTest(unittest.TestCase):
         self.assertIn("second", json.dumps(self.code("code_read", path="Orders.java")))
         self.assertIn("first", json.dumps(self.code("code_read", path="Orders.java", release_id=first["release_id"])))
 
+    def test_incremental_release_matches_full_rebuild_after_rename_delete_and_secret_change(self):
+        import sqlite3
+        from contextlib import closing
+        from kb_sources import build_index
+        # 包含两类警告的未改文件，及内容相同但路径不同的文件，检查排序和数量。
+        (self.repo / "Broken.xml").write_text("<mapper>")
+        (self.repo / "Dynamic.xml").write_text('<mapper><select id="bad">SELECT * FROM (</select></mapper>')
+        (self.repo / "Gone.js").write_text("removedWord")
+        (self.repo / "Other.java").write_text(JAVA.replace("Orders", "Extra").replace("secret", "value"))
+        first = self.service.refresh(self.context(), "demo")
+        (self.repo / "Gone.js").unlink()
+        (self.repo / "OrdersMapper.xml").rename(self.repo / "NewMapper.xml")
+        (self.repo / "Orders.java").write_text(JAVA.replace("test-only-secret", "new-only-secret"))
+        (self.repo / "Added.js").write_text("addedWord")
+        second = self.service.refresh(self.context(), "demo")
+        self.assertNotEqual(first["release_id"], second["release_id"])
+        self.assertGreater(second["xml_parse_warnings"], 0)
+        self.assertGreater(second["sql_parse_warnings"], 0)
+        self.assertEqual(self.code("code_search", query="removedWord")["matches"], [])
+        self.assertEqual(self.code("code_search", query="addedWord")["matches"][0]["path"], "Added.js")
+        self.assertNotIn("new-only-secret", str(self.code("code_read", path="Orders.java")))
+        self.assertEqual(self.code("query_table", query="confirm_order")["matches"][0]["file"], "NewMapper.xml")
+        files, _, _ = self.service.collect(self.service.configurations()["demo"])
+        full = self.root / "full.sqlite"
+        counts = build_index(full, files)
+        self.assertEqual(counts, {k: second[k] for k in counts})
+        with closing(sqlite3.connect(full)) as rebuilt, closing(self.service.open_index(
+                self.access.authenticate(self.developer["token"]), "demo")[2]) as published:
+            for query in ["* FROM files", "* FROM symbols", "* FROM endpoints", "* FROM tables_map",
+                          "path,bm25(code_fts) FROM code_fts WHERE code_fts MATCH 'String OR class' ORDER BY 2"]:
+                self.assertEqual(list(rebuilt.execute("SELECT " + query)),
+                                 [tuple(r) for r in published.execute("SELECT " + query)])
+
+    def test_corrupt_previous_index_cannot_supply_facts_for_changed_release(self):
+        import sqlite3
+        from contextlib import closing
+        first = self.service.refresh(self.context(), "demo")
+        folder = self.service.directory(self.service.list(self.context())[0], first["release_id"])
+        with closing(sqlite3.connect(folder / "index.sqlite")) as db, db:
+            db.execute("UPDATE tables_map SET table_name='tampered'")
+        (self.repo / "Added.js").write_text("changed")
+        self.service.refresh(self.context(), "demo")
+        self.assertEqual(self.code("query_table", query="tampered")["matches"], [])
+        self.assertEqual(len(self.code("query_table", query="confirm_order")["matches"]), 1)
+        with self.assertRaisesRegex(ValueError, "integrity"):
+            self.code("query_table", query="confirm_order", release_id=first["release_id"])
+
     def test_project_permission_and_developer_role_are_both_required(self):
         self.service.refresh(self.context(), "demo")
         with self.assertRaises(AccessDenied):
@@ -87,6 +171,52 @@ class SourceTest(unittest.TestCase):
             db.execute("DELETE FROM project_grants WHERE principal='developer'")
         with self.assertRaises(AccessDenied):
             self.code("code_read", path="Orders.java")
+
+    def test_tool_reads_exact_line_windows_and_rechecks_project_on_each_call(self):
+        from jsonschema import ValidationError
+        from kb_mcp_transport import ToolService
+        # 不同换行符、末尾换行与行号超出文件末尾的语义应与 splitlines 一致。
+        (self.repo / "Rows.js").write_text("甲\r\n乙\n\n丙\u2028丁\n")
+        release = self.service.refresh(self.context(), "demo")["release_id"]
+        tools = ToolService(self.access)
+        reader = self.access.authenticate(self.developer["token"])
+        def read(**params):
+            return tools.call(reader, "code_read", dict(source_id="demo", path="Rows.js", **params))["data"]
+
+        output = read(line_start=2.0, line_end=4.0)
+        self.assertEqual(output["lines"], [{"line": 2, "text": "乙"}, {"line": 3, "text": ""}, {"line": 4, "text": "丙"}])
+        self.assertEqual(output["release_id"], release)
+        self.assertEqual(read(line_start=6)["lines"], [])
+        self.assertEqual(read(line_start=5, line_end=1004)["line_end"], 5)
+        with self.assertRaisesRegex(ValueError, "line budget"):
+            read(line_start=5, line_end=1005)
+        with self.assertRaises(ValidationError):
+            read(line_start=1.5)
+        with self.assertRaises(ValidationError):
+            read(project="other")
+        with self.access.connect() as db:
+            db.execute("DELETE FROM project_grants WHERE principal='developer'")
+        with self.assertRaises(AccessDenied):
+            read()
+
+    def test_project_revoked_during_lookup_never_returns_found_or_missing(self):
+        from unittest.mock import patch
+        from kb_mcp_transport import ToolService
+        self.service.refresh(self.context(), "demo")
+        tools = ToolService(self.access)
+        original = tools.sources.open_index
+        def revoke_after_open(*args):
+            result = original(*args)
+            # 使用另一个连接模拟索引打开后管理员撤权，避免只测试请求开始时的权限。
+            with AccessStore(self.root).connect() as db:
+                db.execute("DELETE FROM project_grants WHERE principal='developer'")
+            return result
+
+        for name in ("Orders.java", "Missing.java"):
+            self.access.grant_project("developer", "demo", "read")
+            ctx = self.access.authenticate(self.developer["token"])
+            with patch.object(tools.sources, "open_index", side_effect=revoke_after_open), self.assertRaises(AccessDenied):
+                tools.call(ctx, "code_read", {"source_id": "demo", "path": name})
 
     def test_tampering_with_both_index_and_manifest_is_rejected(self):
         publication = self.service.refresh(self.context(), "demo")
@@ -116,6 +246,40 @@ class SourceTest(unittest.TestCase):
         self.assertEqual(published["files"], 2)
         self.assertTrue((self.root / "runtime" / "repos" / "demo.git" / "HEAD").exists())
         self.assertEqual((self.repo / "Orders.java").read_text(), JAVA)
+
+    def test_git_batch_preserves_binary_boundaries_skip_order_and_unusual_paths(self):
+        import subprocess
+        from kb_sources import MAX_SOURCE_BYTES
+        # 多个相同 blob 跨过 8 MiB，正文与路径都可以含有协议分隔符。
+        large = b"\n" * MAX_SOURCE_BYTES
+        for i in range(5):
+            (self.repo / f"{i}.js").write_bytes(large)
+        (self.repo / "a\n\tb.js").write_text("甲\n乙")
+        (self.repo / "empty.js").write_bytes(b"")
+        (self.repo / "bad.js").write_bytes(b"\xff")
+        (self.repo / "huge.js").write_bytes(large + b"x")
+        (self.repo / "test_ignored.js").write_text("ignored")
+        for args in (["init", "--initial-branch=main"], ["add", "."],
+                     ["-c", "user.name=Fixture", "-c", "user.email=fixture@example.invalid", "commit", "-m", "batch"]):
+            subprocess.run(["git", "-C", str(self.repo), *args], capture_output=True, check=True)
+        source = {"prefixes": [""], "id": "demo", "kind": "git", "url": self.repo.as_uri()}
+        files, _, skipped = self.service.collect(source)
+        local, _, ignored = self.service.collect(dict(source, kind="workspace", path=str(self.repo)))
+        self.assertEqual(files, local)
+        self.assertEqual(list(files), list(local))
+        self.assertEqual(skipped, ignored)
+        self.assertEqual(skipped, ["bad.js", "huge.js"])
+        self.assertEqual(files["a\n\tb.js"], "甲\n乙")
+        self.assertEqual(files["empty.js"], "")
+        self.assertEqual(len(files["4.js"]), MAX_SOURCE_BYTES)
+
+    def test_invalid_git_batch_stops_publication(self):
+        from unittest.mock import patch
+        from kb_sources import DependencyUnavailable, git_blobs
+        tree = b"100644 blob 0123 4\tfile.js\0"
+        for response in (b"0123 missing\n", b"0123 blob 4\nabc\n", b"0123 blob 4\nabcd\nextra"):
+            with patch("kb_sources.git", side_effect=[tree, response]), self.assertRaises(DependencyUnavailable):
+                list(git_blobs(self.root, "commit", lambda path: True))
 
     def test_scheduler_has_refresh_scope_and_cannot_read_code(self):
         self.access.create_principal("scheduler", roles=["scheduler"])

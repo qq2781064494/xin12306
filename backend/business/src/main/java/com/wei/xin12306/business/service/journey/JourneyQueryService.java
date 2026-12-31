@@ -44,12 +44,13 @@ public class JourneyQueryService {
         var query = new Query(request.getStart(), request.getEnd(), start, last, until,
                 request.getTrainCategory(), request.getSeatPolicy(), request.getPassengers());
         Snapshot snapshot = index.snapshot();
-        List<Path> paths = planner.search(snapshot, query);
+        // limit 只影响展示；相同快照和完整查询条件可共用候选，库存仍逐请求复核。
+        List<Path> paths = snapshot.candidates(planner, query);
         List<Path> verified = verify(paths, query, request.getLimit());
         if (verified.size() < Math.min(paths.size(), request.getLimit() + 1)) {
             // 售票可能发生在后台快照刷新之后。重载并重搜，避免仅删除最快无票路线而漏掉备选。
             snapshot = index.refresh();
-            verified = verify(planner.search(snapshot, query), query, request.getLimit());
+            verified = verify(snapshot.candidates(planner, query), query, request.getLimit());
         }
         var items = verified.stream().limit(request.getLimit()).map(path -> response(path, query)).toList();
         return new JourneyQueryResp(items, verified.size() > request.getLimit(), at(until).toString(),

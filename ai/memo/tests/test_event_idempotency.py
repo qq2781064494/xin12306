@@ -21,6 +21,11 @@ class FakeWriteSession:
     def add(self, item):
         self.added.append(item)
 
+    async def execute(self, query):
+        # 新事件在同一事务里查询图投影队列；两个独立写入会话都没有历史记录。
+        assert query.column_descriptions[0]["entity"] is storage_module.GraphOutbox
+        return SimpleNamespace(scalar_one_or_none=lambda: None)
+
     async def flush(self):
         self.flushed = True
         for index, item in enumerate(self.added, start=1):

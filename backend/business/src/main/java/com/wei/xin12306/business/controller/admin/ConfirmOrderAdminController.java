@@ -25,8 +25,7 @@ public class ConfirmOrderAdminController {
 
     @GetMapping("/query-list")
     public CommonResp<PageResp<ConfirmOrderQueryResp>> queryList(@Valid ConfirmOrderQueryReq req) {
-        PageResp<ConfirmOrderQueryResp> list = confirmOrderService.queryList(req);
-        return new CommonResp<>(list);
+        return new CommonResp<>(confirmOrderService.queryList(req));
     }
 
     @DeleteMapping("/delete/{id}")

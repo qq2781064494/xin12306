@@ -8,6 +8,8 @@
 
 配置来自 Nacos `SHARED`、`MEMO`；异步数据库 URL 与 Alembic URL 从同一连接派生。正常入口不再读取本目录 `.env` 或个人 opencode 文件。旧 `.env` 只留作本机迁移备份，不提交。
 
+向量化在同一批内复用 HTTP 连接。可选配置 `MEMO/runtime.yaml` 下的 `memo.settings.EMBEDDING_BATCH_SIZE` 默认为 1，兼容只收字符串的服务。仅在后端支持数组输入和逐条返回从 0 开始的 `index` 时调大（上限 128）；按模型输入限制选值，更新后重启使用该配置的进程。详见[分块与向量化复测](../../docs/模块文档/配置与记忆/Memo向量化与分块复测.md)。
+
 从仓库根目录执行：
 
 ```bash
@@ -25,7 +27,13 @@ MCP 地址由 Nacos 配置，当前为 `http://127.0.0.1:8012/mcp`。worker 会�
 
 保留七个 MCP 工具：`memo_before_turn`、`memo_after_turn`、`memo_memory_search`、`memo_conversation_search`、`memo_drill_down_memory`、`memo_memory_conflicts`、`memo_graph_lineage`。后两项来自现有图投影实现。
 
+内部七项工具的参数、运行环境和会员端差异见 [MCP 使用手册](<memo MCP 使用手册.md>)。向量接口报错、关键词库首次升级或需核验回表时，先看[排障路径](OPERATIONS_RUNBOOK.md#检索与向量化排障)。
+
 上述七个工具属于受信内部入口，单轮上下文保存在内部进程中，不向同行 Agent 开放。Nacos 配置权限不替代记忆数据权限。目录迁移不自动执行 Alembic 迁移、清空数据库、重建向量或提取记忆。
+
+LIKE 和 MySQL FULLTEXT 的候选读取按层选择必要字段，复用同一会话已命中的原文候选，摘要不足时单独补查。无需追加迁移，详见[联合候选与全文召回复测](../../docs/模块文档/配置与记忆/Memo联合候选与全文召回复测.md)。
+
+本地 SQLite 关键词索引会在连接时补齐文档 ID 和有效文档长度索引，旧副本无需重新向量化。大库首次打开要为建索引留出时间和磁盘空间。读优化适用于 `external_bm25`，不改变默认关键词查询或下方的私人查询。详见[关键词索引与更新复测](../../docs/模块文档/配置与记忆/Memo关键词索引与更新复测.md)。
 
 ## 同行 Agent 私人查询
 

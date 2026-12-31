@@ -1,22 +1,21 @@
 """Versioned document search data: publish-time statistics and a bounded, thread-safe release cache."""
 
 import json
-import math
-import os
 import sqlite3
 import sys
 import tempfile
 from collections import Counter, OrderedDict, defaultdict
+from collections.abc import Mapping
 from concurrent.futures import Future
 from contextlib import closing
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 from threading import RLock
 
 from kb_core import encode, load, sha
 from kb_documents import file_digest
 from kb_lexical import lexical_terms
-from kb_keywords import literal
+from kb_keywords import lexical_idf, lexical_statistics, literal
 
 # Bump when tokenization or the statistics format changes; never reuse incompatible derived data.
 STATISTICS_VERSION = "document-lexical-1"
@@ -24,21 +23,15 @@ STATISTICS_VERSION = "document-lexical-1"
 
 def compile_statistics(records):
     """Compute each source's word counts once and scope-specific IDF using the original formula."""
-    counts = {key: dict(Counter(lexical_terms(row.get('article', row['title']) + '\n' + row['text'])))
-              for key, row in sorted(records.items())}
-    groups = {None: list(sorted(records))}
+    counts, groups = {}, {None: []}
     for key, row in sorted(records.items()):
+        counts[key] = dict(Counter(lexical_terms(row.get('article', row['title']) + '\n' + row['text'])))
+        groups[None].append(key)
         groups.setdefault(row['source']['category'], []).append(key)
     scopes = []
     for category, ids in groups.items():
-        postings = defaultdict(list)
-        for key in ids:
-            for term in counts[key]:
-                postings[term].append(key)
-        total = len(ids)
-        scopes.append({'category': category, 'ids': ids, 'postings': dict(postings),
-            'idf': {term: math.log(1 + (total-len(keys)+.5)/(len(keys)+.5))
-                    for term, keys in postings.items()}})
+        postings, idf = lexical_statistics(counts, ids)
+        scopes.append({'category': category, 'ids': ids, 'postings': postings, 'idf': idf})
     return {'version': STATISTICS_VERSION, 'counts': counts, 'scopes': scopes}
 
 
@@ -53,18 +46,19 @@ def write_statistics(path, records):
 
 @dataclass
 class KeywordData:
-    texts: dict
-    counts: dict
-    postings: dict
-    idf: dict
-    normalized_texts: dict
+    texts: Mapping
+    counts: Mapping
+    postings: Mapping
+    idf: Mapping
+    normalized_texts: Mapping
 
 
 @dataclass
 class SearchScope:
-    records: dict
+    records: Mapping
     allowed: frozenset
     keywords: KeywordData
+    by_document: dict | None = None
 
 
 @dataclass
@@ -73,41 +67,123 @@ class SearchRelease:
     scopes: dict
     signature: tuple
     size: int = 0
+    paths: tuple = ()
+
+    def __post_init__(self):
+        # 只保留发布快照中的反向文档关系；目标块失效时由 None 触发整条依赖链失效。
+        records = self.scopes[None].records
+        self.dependents = defaultdict(set)
+        # 每份发布只建一次文档到原文块的映射，根空间和分类共用，纳入原 LRU 容量计量。
+        by_document = defaultdict(list)
+        for key, record in records.items():
+            owner = record['source']['document_id']
+            by_document[owner].append(key)
+            for edge in record['references']:
+                target = records.get(edge['target'])
+                dependency = target['source']['document_id'] if target else None
+                if dependency != owner:
+                    self.dependents[dependency].add(owner)
+
+        for scope in self.scopes.values():
+            scope.by_document = by_document
+
+    def visible_documents(self, allowed):
+        """Start from inaccessible targets and propagate to each dependent at most once."""
+        blocked = self.dependents.keys() - allowed
+        pending = list(blocked)
+        while pending:
+            for document in self.dependents.get(pending.pop(), ()):
+                if document not in blocked:
+                    blocked.add(document)
+                    pending.append(document)
+        return allowed - blocked if blocked else allowed
 
     def scope(self, category):
         return self.scopes.get(category, SearchScope({}, frozenset(), KeywordData({}, {}, {}, {}, {})))
 
 
+@dataclass(eq=False)
+class _VisibleBlocks(Mapping):
+    """只读视图：访问原文或统计都须经过本次请求的块级授权。"""
+
+    source: Mapping
+    allowed: frozenset
+
+    def __getitem__(self, key):
+        if key not in self.allowed:
+            raise KeyError(key)
+        return self.source[key]
+
+    def __iter__(self):
+        return iter(self.allowed)
+
+    def __len__(self):
+        return len(self.allowed)
+
+
+@dataclass(eq=False)
+class _VisibleTerms(Mapping):
+    """只计算实际用到的词；私有文档独有的词不出现在视图中。"""
+
+    source: Mapping
+    allowed: frozenset
+    idf: bool = False
+    all_blocks: frozenset | None = None
+    values_by_term: dict = field(default_factory=dict)
+
+    def __getitem__(self, term):
+        if term not in self.values_by_term:
+            matches = self.source[term]
+            if not self.idf:
+                # 发布加载时已验证与整个分类完全相同的倒排集合，不必再遍历全库做交集。
+                matches = self.allowed if matches is self.all_blocks else matches & self.allowed
+            if not matches:
+                raise KeyError(term)
+            self.values_by_term[term] = lexical_idf(len(self.allowed), len(matches)) if self.idf else matches
+        return self.values_by_term[term]
+
+    def __iter__(self):
+        return (term for term in self.source if term in self)
+
+    def __len__(self):
+        return sum(1 for _ in self)
+
+
 def restrict_scope(scope, document_ids):
-    """Recompute only visible IDF/postings using cached counts, never another user's words."""
-    if document_ids is None:
+    """权限范围不跨请求保存；分类与文档授权取交集后再做召回。"""
+    if document_ids is None or not scope.allowed:
         return scope
-    ids = frozenset(key for key, row in scope.records.items()
-                    if row['source']['document_id'] in document_ids)
+    docs = frozenset(document_ids)
+    if scope.by_document is None:
+        ids = frozenset(k for k, r in scope.records.items() if r['source']['document_id'] in docs)
+    else:
+        # 发布时已将每个块归到唯一文档。只遍历较少的一侧；两条路径都以当前分类为上界。
+        if len(docs) * 2 > len(scope.by_document):
+            excluded = scope.by_document.keys() - docs
+            if not excluded:
+                return scope
+            ids = scope.allowed.difference(*(scope.by_document[doc] for doc in excluded))
+        else:
+            ids = scope.allowed.intersection(key for doc in docs for key in scope.by_document.get(doc, ()))
     if ids == scope.allowed:
         return scope
-    counts = {key: scope.keywords.counts[key] for key in ids}
-    postings = defaultdict(list)
-    for key in sorted(ids):
-        for term in counts[key]:
-            postings[term].append(key)
-    total = len(ids)
-    keywords = KeywordData(
-        {key: scope.keywords.texts[key] for key in ids}, counts,
-        {term: frozenset(keys) for term, keys in postings.items()},
-        {term: math.log(1 + (total-len(keys)+.5)/(len(keys)+.5)) for term, keys in postings.items()},
-        {key: scope.keywords.normalized_texts[key] for key in ids})
-    return SearchScope({key: scope.records[key] for key in ids}, ids, keywords)
+    original = scope.keywords
+    postings = _VisibleTerms(original.postings, ids, all_blocks=scope.allowed)
+    keywords = KeywordData(_VisibleBlocks(original.texts, ids), _VisibleBlocks(original.counts, ids),
+                           postings, _VisibleTerms(postings, ids, idf=True),
+                           _VisibleBlocks(original.normalized_texts, ids))
+    return SearchScope(_VisibleBlocks(scope.records, ids), ids, keywords)
 
 
-def signature(paths):
+def signature(paths, *, follow_symlinks=True):
     """Stat immutable artifacts cheaply; normal replacement or modification forces full revalidation."""
     result = []
     for path in paths:
-        if not path.exists():
+        try:
+            stat = path.stat(follow_symlinks=follow_symlinks)
+        except (FileNotFoundError, NotADirectoryError):
             result.append(None)
             continue
-        stat = path.stat()
         result.append((stat.st_dev, stat.st_ino, stat.st_size, stat.st_mtime_ns, stat.st_ctime_ns))
     return tuple(result)
 
@@ -209,16 +285,20 @@ class DocumentSearchCache:
                     raise ValueError('Statistics do not match the document release')
                 ids = [canonical_ids[key] for key in item['ids']]
                 scoped = records if item['category'] is None else {key: records[key] for key in ids}
-                scopes[item['category']] = SearchScope(scoped, frozenset(ids), KeywordData(
+                allowed = frozenset(ids)
+                postings = {}
+                for term, keys in item['postings'].items():
+                    matches = frozenset(canonical_ids[key] for key in keys)
+                    # 复用原范围而非仅比较长度，避免把其他分类的同大小集合误当作本分类。
+                    postings[term] = allowed if matches == allowed else matches
+                scopes[item['category']] = SearchScope(scoped, allowed, KeywordData(
                     {key: texts[key] for key in ids}, {key: payload['counts'][key] for key in ids},
-                    # Posting lists share the canonical ID strings instead of retaining JSON duplicates.
-                    {term: frozenset(canonical_ids[key] for key in keys)
-                     for term, keys in item['postings'].items()}, item['idf'],
+                    postings, item['idf'],
                     {key: normalized[key] for key in ids}))
             final = signature(paths)
             if current[:2] != final[:2]:
                 raise ValueError('Document release changed while loading')
-            cached = SearchRelease(folder, scopes, final)
+            cached = SearchRelease(folder, scopes, final, paths=paths)
             cached.size = retained_size(cached)
             with self._lock:
                 old = self._entries.pop(cache_key, None)

@@ -6,6 +6,7 @@ import re
 import unicodedata
 from collections import defaultdict
 from datetime import date
+from functools import cached_property
 from pathlib import Path
 from time import perf_counter
 
@@ -110,24 +111,51 @@ def departure_context(question: str, supplied: dict) -> tuple[bool | None, bool]
     return value if value is not None else next(iter(states), None), False
 
 
-class CustomerRetriever:
-    """Use one release for policy retrieval and structured station lookup."""
+class CustomerCatalog:
+    """Release-only data; no question, SQLite connection, credential or model state."""
 
-    def __init__(self, bundle: dict, manifest: dict, index_path: Path, *, evidence_judge=None):
+    def __init__(self, bundle, manifest):
         self.bundle, self.manifest = bundle, manifest
         self.records = bundle["records"]
         self.sources = {item["source_id"]: item for item in bundle["sources"]}
         self.policy = {key for key, row in self.records.items() if row["record_type"] != "station"}
+        self.eligible = defaultdict(set)
         self.station_keys = {field: defaultdict(list) for field in ("name", "telecode", "pinyin", "abbreviation")}
         for key, row in self.records.items():
             if row["record_type"] == "station":
                 for field, mapping in self.station_keys.items():
                     if row[field]:
                         mapping[normalized(row[field])].append(key)
-        self.index = BM25Index(index_path)
-        self._keywords = None
+            # 本次发布只接受快照当天的查询，按该日期预先筛去不生效的规则。
+            elif (row.get("effective_from") or "0000") <= bundle["as_of"] <= (row.get("effective_to") or "9999"):
+                self.eligible[row.get("scope", CURRENT_SCOPE)].add(key)
+        self.name_lengths = {len(name) for name in self.station_keys["name"] if len(name) > 1}
+
+    @cached_property
+    def keywords(self):
+        # 第一次需要关键词补查时才建立词项；每次调用都显式传入本次只读索引。
+        return KeywordExpander(None, self.records, self.policy)
+
+
+class CustomerRetriever:
+    """Use one release for policy retrieval and structured station lookup."""
+
+    def __init__(self, bundle: dict, manifest: dict, index_path: Path, *, evidence_judge=None, catalog=None):
+        self.catalog = catalog or CustomerCatalog(bundle, manifest)
+        self.bundle, self.manifest = self.catalog.bundle, self.catalog.manifest
+        self.records, self.sources = self.catalog.records, self.catalog.sources
+        self.policy, self.station_keys = self.catalog.policy, self.catalog.station_keys
+        self.index_path = index_path
+        # 显式 open_search 会话可能在首次提问前换工作目录，必须现在绑定已核验的索引。
+        if catalog is None:
+            self.index = BM25Index(index_path, read_only=True)
         self.evidence_judge = evidence_judge
         self._sag2 = SAG2Search(self.index, self.records, self.policy, evidence_judge) if evidence_judge else None
+
+    @cached_property
+    def index(self):
+        # 一次性查询中的站点和实时分流不需要全文索引。
+        return BM25Index(self.index_path, read_only=True)
 
     def close(self):
         """Close the index and any local model loaded for this search session."""
@@ -135,7 +163,8 @@ class CustomerRetriever:
             if self.evidence_judge is not None:
                 self.evidence_judge.close()
         finally:
-            self.index.close()
+            if "index" in vars(self):
+                self.index.close()
 
     def _stations(self, question: str) -> list[list[str]]:
         """Resolve an exact key or the longest non-overlapping names in a station query."""
@@ -160,11 +189,10 @@ class CustomerRetriever:
                     break
         if direct:
             return direct
-        # Select longer names at each span so 北京南 does not also pick 北京 and 南.
-        spans = sorted(
-            (start, -len(name), name) for name in keys["name"] if len(name) > 1
-            for start in (question.find(name),) if start != -1
-        )
+        # 按站名实际长度查问句子串，不逐站扫描。仍只取每个名字首次出现的位置，同位置先取长名。
+        names = {question[i:i + size] for size in self.catalog.name_lengths
+                 for i in range(len(question) - size + 1)} & keys["name"].keys()
+        spans = sorted((question.find(name), -len(name), name) for name in names)
         seen, end = [], -1
         for start, neg_length, name in spans:
             if start >= end:
@@ -239,11 +267,9 @@ class CustomerRetriever:
                     break
             keyword_trace = {}
             if not frontier and hop == 1 and expand_keywords and not mode:
-                if self._keywords is None:
-                    self._keywords = KeywordExpander(self.index, self.records, self.policy)
-                frontier, searches, scoring = self._keywords.search(
+                frontier, searches, scoring = self.catalog.keywords.search(
                     [hit["id"] for hit in seeds], question, terms - COMMON_TERMS, allowed,
-                    retained, candidate_k, original_question=original_question,
+                    retained, candidate_k, original_question=original_question, index=self.index,
                 )
                 if searches:
                     keyword_trace = {"keyword_queries": searches, "keyword_scoring": scoring}
@@ -376,11 +402,7 @@ class CustomerRetriever:
             return {**result, "stop_reason": "no_international_rail_policy"}
 
         scope = "cross_border_rail" if CROSS_BORDER.search(text) else CURRENT_SCOPE
-        allowed = {
-            key for key in self.policy if self.records[key].get("scope", CURRENT_SCOPE) == scope
-            and (self.records[key].get("effective_from") or "0000") <= as_of
-            and as_of <= (self.records[key].get("effective_to") or "9999")
-        }
+        allowed = self.catalog.eligible.get(scope, frozenset())
         query = text + (" 联程车票 退票" if mode else "")
         hits = self.index.search(query, allowed, candidate_k)
         result["raw_bm25_candidate_ids"] = [hit["id"] for hit in hits]

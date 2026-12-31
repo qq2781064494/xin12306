@@ -6,7 +6,8 @@ from time import perf_counter
 from unittest.mock import patch
 
 from travel import negotiation
-from .test_joint_search import examples, five_members, reference
+from travel.common import digest
+from .test_joint_search import at, examples, five_members, leg, reference, scope_for
 
 
 def compare(seed, count):
@@ -30,8 +31,22 @@ def compare(seed, count):
     return dict(seed=seed, count=count, feasible=feasible, truncated=truncated, **results)
 
 
+def expired_requests():
+    # 四人先到，一人晚到。每人 101 条候选，另有过去 25 轮未获答复的陪同请求。
+    scope = scope_for({m: [leg(f"G{i}{j:03}", j + (120 if m == "E" else 0)) for j in range(101)]
+                       for i, m in enumerate("ABCDE")}, gap=300)
+    for limits in scope["mandates"].values():
+        limits.update(solo_wait=0, accompanied_wait=300)
+    scope["commitments"] = {
+        f"{mid}-{i}": {"beneficiary": mid, "provider": peer, "place": scope["destination"],
+                       "status": "EXPIRED", "from": at(i), "until": at(i + 10)}
+        for i in range(25) for mid, peer in zip("ABCD", "BCDA")
+    }
+    return scope
+
+
 def stress(profile):
-    scope = five_members(dense=profile in ("dense", "active_tail"))
+    scope = expired_requests() if profile == "expired" else five_members(dense=profile in ("dense", "active_tail"))
     if profile == "same_train":
         scope["same_train"] = True
     if profile == "active_tail":
@@ -52,13 +67,13 @@ def stress(profile):
         if result != baseline:
             raise AssertionError("同一候选矩阵产生不同输出")
     plans, reason = baseline
-    return dict(profile=profile, plans=len(plans), checks=check.call_count, reason=reason,
+    return dict(profile=profile, plans=len(plans), checks=check.call_count, reason=reason, output=digest(baseline),
                 p50_ms=round(median(times), 2), p95_ms=round(sorted(times)[18], 2))
 
 
 if __name__ == "__main__":
     checks = [compare(20261226, 160), compare(90210, 2000)]
-    loads = [stress(name) for name in ("sparse", "dense", "same_train", "wide", "no_solo", "active_tail")]
+    loads = [stress(name) for name in ("sparse", "dense", "same_train", "wide", "no_solo", "active_tail", "expired")]
     print(json.dumps(dict(comparison=checks, five_members=loads), ensure_ascii=False, indent=2))
     if any(r["truncated"] or any(r["solver"].values()) for r in checks):
         raise SystemExit("独立穷举与实际求解不一致，或发生搜索截断")

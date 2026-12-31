@@ -12,11 +12,41 @@ from unittest.mock import patch
 
 from kb_core import load
 from kb_document_icm import check_draft, prepare
-from kb_document_runtime import DOCUMENT_CACHE, DocumentSearchCache
+from kb_document_runtime import DOCUMENT_CACHE, DocumentSearchCache, SearchRelease, SearchScope
 from kb_document_search import materialize, publish_demo, search_documents
 from kb_documents import file_digest, library
 from kb_keywords import SAG2KeywordExpander
 from kb_retrieval import BM25Index
+
+
+class VisibilityTest(TestCase):
+    def test_missing_block_hidden_dependencies_and_cycles(self):
+        # 引用按块定位、按整份文档收回；断链与隐藏来源都要传播，完好的环不应误删。
+        edges = {'source': [], 'a1': ['a2'], 'a2': ['source'], 'b': ['a1', 'c'], 'c': ['b'],
+                 'd': ['missing'], 'e': ['d'], 'good': []}
+        records = {block: {'source': {'document_id': block[0] if block in ('a1', 'a2') else block},
+                           'references': [{'target': target} for target in targets]}
+                   for block, targets in edges.items()}
+        release = SearchRelease(Path('.'), {None: SearchScope(records, frozenset(records), None)}, ())
+        granted = frozenset({'source', 'a', 'b', 'c', 'd', 'e', 'good', 'draft'})
+        self.assertEqual(release.visible_documents(granted), granted - {'d', 'e'})
+        self.assertEqual(release.visible_documents(granted - {'source'}), {'good', 'draft'})
+        self.assertEqual(release.visible_documents(granted - {'b'}), {'source', 'a', 'good', 'draft'})
+        self.assertEqual(release.visible_documents(granted), granted - {'d', 'e'})
+
+    def test_large_bm25_scope_is_replaced_before_each_limit(self):
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / 'index.sqlite'
+            BM25Index.build_documents(path, ((str(i), 'reference', 'manual') for i in range(3)))
+            index = BM25Index(path, read_only=True)
+            try:
+                # 权限规模可以超过 SQLite 绑定参数上限。同分时先过滤，再按 ID 截断。
+                scope = frozenset(str(i) for i in range(1, 40000))
+                self.assertEqual(index.search('reference', scope, 1)[0]['id'], '1')
+                self.assertFalse(index.search('reference', set(), 1))
+                self.assertEqual(index.search('reference', {'2'}, 1)[0]['id'], '2')
+            finally:
+                index.close()
 
 
 class DocumentRuntimeTest(TestCase):
@@ -79,6 +109,54 @@ class DocumentRuntimeTest(TestCase):
                 index.close()
         self.assertFalse(self.ask(category='absent')['citations'])
 
+    def test_partial_visibility_matches_full_recount_and_keeps_hidden_terms_out(self):
+        from kb_document_runtime import restrict_scope
+
+        other, _ = self.publish('# Companion\nQ-910 also applies to loyalty.', category='Support')
+        hidden, latest = self.publish('# Hidden\nPrivateOrion mentions Q-910 and Vega.')
+        cached = DOCUMENT_CACHE.get(self.store, self.row(latest), materialize)
+        docs = {self.version['document_id'], other['document_id']}
+        for category in (None, 'Guides', 'Support', 'absent'):
+            scope = cached.scope(category)
+            ids = frozenset(k for k, row in scope.records.items() if row['source']['document_id'] in docs)
+            # 新旧统计都用实际可见原文；文档授权与分类必须同时成立。
+            visible = restrict_scope(scope, docs)
+            self.assertEqual(visible.allowed, ids)
+            self.assertEqual(set(visible.records), ids)
+            expected = SAG2KeywordExpander(None, scope.records, ids)
+            for field in ('texts', 'counts', 'postings', 'idf'):
+                self.assertEqual(getattr(expected, field), getattr(visible.keywords, field))
+            self.assertNotIn('privateorion', visible.keywords.idf)
+            self.assertNotIn('privateorion', visible.keywords.postings)
+            for key in scope.allowed - ids:
+                self.assertNotIn(key, visible.records)
+                self.assertNotIn(key, visible.keywords.normalized_texts)
+        # 切换授权不能复用另一个请求的词频；单次检索没有重算全部词的必要。
+        with patch('kb_document_runtime.lexical_statistics', side_effect=AssertionError('recounted')):
+            self.assertFalse(self.ask('PrivateOrion', document_ids=docs)['citations'])
+            self.assertTrue(self.ask('PrivateOrion', document_ids={hidden['document_id']})['citations'])
+            self.assertFalse(self.ask('PrivateOrion', document_ids=docs)['citations'])
+
+    def test_common_terms_never_expand_beyond_category_or_visible_documents(self):
+        from kb_document_runtime import restrict_scope
+
+        # 共同词覆盖整个分类，稀有词只在被排除的文档中出现。另一个分类也含相同的共同词。
+        documents = []
+        for category, term in [('shared', 'Maple'), ('shared', 'Lake'), ('other', 'Hill')]:
+            version, latest = self.publish(f'# Orbit\nOrbit {term} reference.', category=category)
+            documents.append(version['document_id'])
+        release = DOCUMENT_CACHE.get(self.store, self.row(latest), materialize)
+        scope = release.scope('shared')
+        for granted in ({documents[0]}, {documents[0], documents[2], self.version['document_id']},
+                        {documents[1]}, set()):
+            visible = restrict_scope(scope, granted)
+            expected = {k for k, row in scope.records.items() if row['source']['document_id'] in granted}
+            self.assertEqual(visible.allowed, expected)
+            self.assertEqual(visible.keywords.postings.get('orbit', set()), expected)
+            self.assertNotIn('hill', visible.keywords.idf)
+            if documents[1] not in granted:
+                self.assertNotIn('lake', visible.keywords.postings)
+
     def test_publication_changes_latest_results_without_changing_a_pinned_release(self):
         first = self.ask()
         _, newer = self.publish('# Vega\nVega now follows Q-820.', document=self.version['document_id'])
@@ -87,6 +165,104 @@ class DocumentRuntimeTest(TestCase):
         self.assertEqual(latest['release_id'], newer)
         self.assertIn('Q-820', str(latest['citations']))
         self.assertEqual(historical['citations'], first['citations'])
+
+    def test_authorized_read_pins_release_and_rejects_concurrent_publication(self):
+        from kb_access import AccessDenied, AccessStore, bootstrap
+        from kb_mcp_transport import ToolService
+
+        access = AccessStore(self.root)
+        admin = access.authenticate(bootstrap(self.root)['token'])
+        service = ToolService(access)
+
+        def publish_between_authorization_and_search(*args, **options):
+            # 用另一个目录连接在选版后发布同一文档的新版本，文档授权集合保持不变。
+            self.publish('# Vega\nVega now uses Q-820.', document=self.version['document_id'])
+            result = search_documents(*args, **options)
+            self.assertEqual(result['release_id'], self.release)
+            return result
+
+        with patch('kb_mcp_transport.search_documents', publish_between_authorization_and_search):
+            with self.assertRaisesRegex(AccessDenied, 'release changed'):
+                service.search(admin, 'manuals', 'Vega')
+        self.assertIn('Q-820', str(service.search(admin, 'manuals', 'Vega')['citations']))
+
+    def test_search_rechecks_authorization_after_collecting_citations(self):
+        from kb_access import AccessDenied, AccessStore, bootstrap
+        from kb_mcp_transport import ToolService
+
+        access = AccessStore(self.root)
+        owner = access.authenticate(bootstrap(self.root)['token'])
+        access.create_principal('reader')
+        access.grant_space('reader', 'manuals')
+        reader = access.authenticate(access.issue('reader')['token'])
+        doc = self.version['document_id']
+        access.set_visibility(owner, 'manuals', doc, 'space')
+        service = ToolService(access)
+
+        def revoke_after_search(*args, **kwargs):
+            result = search_documents(*args, **kwargs)
+            self.assertTrue(result['citations'])
+            access.set_visibility(owner, 'manuals', doc, 'private')
+            return result
+
+        # 已有结果也要在返回前整体复查；误带非授权文档的引文同样不能放行。
+        with patch('kb_mcp_transport.search_documents', revoke_after_search), self.assertRaises(AccessDenied):
+            service.search(reader, 'manuals', 'Vega')
+        with patch('kb_mcp_transport.search_documents', return_value={'citations': [{'document_id': doc}]}), \
+                self.assertRaises(AccessDenied):
+            service.search(reader, 'manuals', 'Vega')
+
+    def test_tool_call_observes_external_revocation_after_search_and_keeps_both_audits(self):
+        from kb_access import AccessDenied, AccessStore, bootstrap
+        from kb_mcp_transport import ToolService
+
+        access = AccessStore(self.root)
+        external = AccessStore(self.root)
+        owner = external.authenticate(bootstrap(self.root)['token'])
+        external.create_principal('reader')
+        external.grant_space('reader', 'manuals')
+        reader = access.authenticate(external.issue('reader')['token'])
+        external.set_visibility(owner, 'manuals', self.version['document_id'], 'space')
+        service = ToolService(access)
+
+        def revoke(*args, **kwargs):
+            result = search_documents(*args, **kwargs)
+            self.assertTrue(result['citations'])
+            # 别的连接在响应产生前就要看见已提交的审计，也必须能立刻完成撤权。
+            with external.connect() as db:
+                events = db.execute("SELECT action FROM audit_events WHERE principal='reader'").fetchall()
+            self.assertCountEqual([row[0] for row in events], ['tool.kb_ask', 'knowledge.search'])
+            external.revoke(owner, reader.credential_id)
+            return result
+
+        with patch('kb_mcp_transport.search_documents', revoke), self.assertRaisesRegex(AccessDenied, 'Authorization changed'):
+            service.call(reader, 'kb_ask', {'space': 'manuals', 'question': 'Vega'})
+        self.assertEqual(service.call(owner, 'kb_status', {'space': 'manuals'})['data']['documents'], 1)
+
+    def test_status_rechecks_visibility_even_without_citations(self):
+        from kb_access import AccessDenied, AccessStore, bootstrap
+        from kb_mcp_transport import ToolService
+
+        access = AccessStore(self.root)
+        owner = access.authenticate(bootstrap(self.root)['token'])
+        access.create_principal('reader')
+        access.grant_space('reader', 'manuals')
+        reader = access.authenticate(access.issue('reader')['token'])
+        document = self.version['document_id']
+        access.set_visibility(owner, 'manuals', document, 'space')
+        service = ToolService(access)
+        visible = access.visible_documents
+
+        def revoke_after_read(*args):
+            granted = visible(*args)
+            if document in granted:
+                access.set_visibility(owner, 'manuals', document, 'private')
+            return granted
+
+        with patch.object(access, 'visible_documents', revoke_after_read):
+            with self.assertRaisesRegex(AccessDenied, 'authorization changed'):
+                service.status(reader, 'manuals')
+        self.assertEqual(service.status(reader, 'manuals')['documents'], 0)
 
     def test_changed_bundle_and_index_are_revalidated_even_when_cached(self):
         self.ask()

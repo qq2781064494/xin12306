@@ -2,7 +2,8 @@
 
 import asyncio
 import re
-from contextlib import asynccontextmanager
+import ssl
+from contextlib import asynccontextmanager, nullcontext
 from datetime import date as Date, datetime, timezone
 
 import httpx
@@ -69,7 +70,7 @@ class _ReadClient:
         _require(hints and hints.readOnlyHint is True and not hints.destructiveHint)
 
     @asynccontextmanager
-    async def _http(self, token):
+    async def _http(self, token, *, deadline=None):
         _require(self.url.host, "UNAVAILABLE")
         _require(self.url.scheme == "https" or (
             self.url.scheme == "http" and self.url.host in {"localhost", "127.0.0.1", "::1"}
@@ -78,8 +79,10 @@ class _ReadClient:
         _require(isinstance(token, str) and re.fullmatch(self.credential, token), "AUTH")
         try:
             # 超时覆盖初始化、目录发现和全部查询，禁止凭据随代理或重定向发送到别处。
-            async with asyncio.timeout(self.timeout), httpx.AsyncClient(
+            async with deadline or asyncio.timeout(self.timeout), httpx.AsyncClient(
                 headers={"Authorization": f"Bearer {token}"}, timeout=self.timeout,
+                # 仅回环明文 HTTP 免加载根证书；每次新建的空信任库仍要求证书和主机名，意外 TLS 连接会失败。
+                verify=ssl.SSLContext(ssl.PROTOCOL_TLS_CLIENT) if self.url.scheme == "http" else True,
                 trust_env=False, follow_redirects=False,
             ) as http:
                 yield http
@@ -87,8 +90,9 @@ class _ReadClient:
             raise ToolError(_code(exc)) from None
 
     @asynccontextmanager
-    async def _session(self, token):
-        async with self._http(token) as http, streamable_http_client(
+    async def _session(self, token, *, deadline=None):
+        transport = self._http(token) if deadline is None else self._http(token, deadline=deadline)
+        async with transport as http, streamable_http_client(
             str(self.url), http_client=http
         ) as (reader, writer, _), ClientSession(reader, writer) as session:
             server = (await session.initialize()).serverInfo
@@ -223,73 +227,88 @@ class TicketingClient(_ReadClient):
 
     async def search(self, token: str, *, date: str, start: str, end: str, seat_type: str,
                      transfer: bool, train_code: str | None = None) -> dict:
+        args = self._query(date, start, end, seat_type, train_code)
+        async with self._session(token) as call:
+            return await self._search(call, *args, transfer=transfer)
+
+    @staticmethod
+    def _query(date, start, end, seat_type, train_code):
         _require(seat_type in {"1", "2", "3", "4", "5"} and start != end)
         _require(train_code is None or TRAIN.fullmatch(train_code))
         query = {"date": date, "start": _text(start, 20), "end": _text(end, 20), "passengers": 1}
         direct_args = {**query, "seatType": seat_type, "page": 1, "size": 50}
         if train_code:
             direct_args["trainCode"] = train_code
-        options = []
-        async with self._session(token) as call:
-            _require(Date.fromisoformat(date).isoformat() == date)
-            if not train_code:
-                # 无直达模板不等于无中转。允许中转时只查日期覆盖，不能按直达区间提前判空。
-                bounds = {"date": date} if transfer else {"date": date, "start": start, "end": end}
-                window = await call("get_search_window", bounds, optional=True)
-                if window:
-                    span = _checked_data(window)
-                    _require(span["status"] in ("READY", "OUTSIDE_WINDOW", "PENDING_GENERATION",
-                                                "NOT_COVERED", "UNKNOWN"))
-                    if span["status"] in ("OUTSIDE_WINDOW", "PENDING_GENERATION", "NOT_COVERED"):
-                        when = span.get("nextCheckAt")
-                        return dict(options=[], observed_at=window["observedAt"], coverage=span["status"],
-                                    truncated=False, next_check=_instant(when).isoformat() if when else None)
-            data, observed = _rail_result(await call("search_direct", direct_args), direct=True)
-            coverage, truncated = data["coverage"], data["hasMore"]
-            for row in data["items"]:
-                leg = _leg(row, seat_type, direct=True, inventory_at=row.get("inventoryUpdatedAt"))
-                if leg:
-                    _require(leg["start"] == start and leg["end"] == end and leg["departure"][:10] == date)
-                    _require(not train_code or leg["train"] == train_code)
-                    options.append({"legs": [leg]})
+        return query, direct_args
 
-            # 复核按原车、原段查询；中转推荐不能替代原车，也不代表已核验联合容量。
-            if transfer and not train_code:
-                journeys, when = _rail_result(await call("search_journeys", {
-                    **query, "seatPolicy": "SEATED_ONLY", "limit": 50,
-                }), direct=False)
-                coverage += "+" + journeys["coverage"]
-                truncated |= journeys["hasMore"]
-                observed = min(observed, when)
-                for journey in journeys["items"]:
-                    if journey["transferCount"] != 1:
-                        continue
-                    _require(len(journey["legs"]) == 2)
-                    first, last = (
-                        _leg(row, seat_type, direct=False, inventory_at=journeys.get("inventoryUpdatedAt"))
-                        for row in journey["legs"]
-                    )
-                    if not first or not last or first["end"] != last["start"] or first["arrival"] >= last["departure"]:
-                        continue
-                    _require(first["start"] == start and last["end"] == end and first["departure"][:10] == date)
-                    options.append({"legs": [first, last]})
-            return {"options": options, "observed_at": observed.isoformat(),
-                    "coverage": coverage, "truncated": truncated}
+    @staticmethod
+    async def _search(call, query, direct_args, *, transfer):
+        date, start, end = query["date"], query["start"], query["end"]
+        seat_type, train_code = direct_args["seatType"], direct_args.get("trainCode")
+        options = []
+        _require(Date.fromisoformat(date).isoformat() == date)
+        if not train_code:
+            # 无直达模板不等于无中转。允许中转时只查日期覆盖，不能按直达区间提前判空。
+            bounds = {"date": date} if transfer else {"date": date, "start": start, "end": end}
+            window = await call("get_search_window", bounds, optional=True)
+            if window:
+                span = _checked_data(window)
+                _require(span["status"] in ("READY", "OUTSIDE_WINDOW", "PENDING_GENERATION",
+                                            "NOT_COVERED", "UNKNOWN"))
+                if span["status"] in ("OUTSIDE_WINDOW", "PENDING_GENERATION", "NOT_COVERED"):
+                    when = span.get("nextCheckAt")
+                    return dict(options=[], observed_at=window["observedAt"], coverage=span["status"],
+                                truncated=False, next_check=_instant(when).isoformat() if when else None)
+        data, observed = _rail_result(await call("search_direct", direct_args), direct=True)
+        coverage, truncated = data["coverage"], data["hasMore"]
+        for row in data["items"]:
+            leg = _leg(row, seat_type, direct=True, inventory_at=row.get("inventoryUpdatedAt"))
+            if leg:
+                _require(leg["start"] == start and leg["end"] == end and leg["departure"][:10] == date)
+                _require(not train_code or leg["train"] == train_code)
+                options.append({"legs": [leg]})
+
+        # 复核按原车、原段查询；中转推荐不能替代原车，也不代表已核验联合容量。
+        if transfer and not train_code:
+            journeys, when = _rail_result(await call("search_journeys", {
+                **query, "seatPolicy": "SEATED_ONLY", "limit": 50,
+            }), direct=False)
+            coverage += "+" + journeys["coverage"]
+            truncated |= journeys["hasMore"]
+            observed = min(observed, when)
+            for journey in journeys["items"]:
+                if journey["transferCount"] != 1:
+                    continue
+                _require(len(journey["legs"]) == 2)
+                first, last = (
+                    _leg(row, seat_type, direct=False, inventory_at=journeys.get("inventoryUpdatedAt"))
+                    for row in journey["legs"]
+                )
+                if not first or not last or first["end"] != last["start"] or first["arrival"] >= last["departure"]:
+                    continue
+                _require(first["start"] == start and last["end"] == end and first["departure"][:10] == date)
+                options.append({"legs": [first, last]})
+        return {"options": options, "observed_at": observed.isoformat(),
+                "coverage": coverage, "truncated": truncated}
 
     async def quote(self, token, leg):
         async with self._session(token) as call:
-            result = _checked_data(await call("check_offer", {"offerRef": _text(leg["offer_ref"], 2048)}))
-            state = result["status"]
-            _require(state in ("AVAILABLE", "INSUFFICIENT", "PRICE_CHANGED", "SCHEDULE_CHANGED",
-                               "EXPIRED", "QUERY_ONLY", "UNKNOWN"))
-            if state in ("UNKNOWN", "EXPIRED"):
-                raise ToolError("UNAVAILABLE")
-            if state != "AVAILABLE":
-                return None
-            _require(type(result["quantity"]) is int and result["quantity"] == 1
-                     and result["unitPriceCents"] == leg["price"] == result["totalPriceCents"])
-            return dict(quote_ref=_text(result["quoteRef"], 2048),
-                        quote_until=_instant(result["expiresAt"]).isoformat())
+            return await self._quote(call, leg)
+
+    @staticmethod
+    async def _quote(call, leg):
+        result = _checked_data(await call("check_offer", {"offerRef": _text(leg["offer_ref"], 2048)}))
+        state = result["status"]
+        _require(state in ("AVAILABLE", "INSUFFICIENT", "PRICE_CHANGED", "SCHEDULE_CHANGED",
+                           "EXPIRED", "QUERY_ONLY", "UNKNOWN"))
+        if state in ("UNKNOWN", "EXPIRED"):
+            raise ToolError("UNAVAILABLE")
+        if state != "AVAILABLE":
+            return None
+        _require(type(result["quantity"]) is int and result["quantity"] == 1
+                 and result["unitPriceCents"] == leg["price"] == result["totalPriceCents"])
+        return dict(quote_ref=_text(result["quoteRef"], 2048),
+                    quote_until=_instant(result["expiresAt"]).isoformat())
 
     async def capacity(self, token, references):
         # 同一段的双人需求不能去重。只有匿名、不可购票的 capacityRef 进入联合核验。
@@ -304,6 +323,34 @@ class TicketingClient(_ReadClient):
             status = items[0]["status"]
             _require(status in ("FEASIBLE_AT_CHECK", "INFEASIBLE", "UNVERIFIED"))
             return status
+
+
+async def recheck_leg(client, token, leg, *, require_capacity=False, current_token=None):
+    """同一成员的一段只读复核共用会话。不同成员、下一段和后续写入重新建立会话。"""
+    from .negotiation import terms
+
+    query = dict(date=leg["departure"][:10], start=leg["start"], end=leg["end"],
+                 seat_type=leg["seat"], train_code=leg["train"])
+    # 离线回放连接器只提供 search 和 quote，和正式路径共用原条款匹配。
+    session = nullcontext()
+    if isinstance(client, TicketingClient):
+        args = client._query(**query)
+        deadline = asyncio.timeout(client.timeout)
+        session = client._session(token, deadline=deadline)
+    async with session as call:
+        result = (await client._search(call, *args, transfer=False) if call else
+                  await client.search(token, **query, transfer=False))
+        actual = next((p["legs"][0] for p in result["options"]
+                       if len(p["legs"]) == 1 and terms(p["legs"][0]) == terms(leg)), None)
+        if not actual or "offer_ref" not in actual or (require_capacity and not actual.get("capacity_ref")):
+            return actual, None
+        if current_token:
+            _require(current_token() == token, "AUTH")
+        if call:
+            # 第二次调用仍独立核价、验参和计费；维持原报价超时窗口。
+            deadline.reschedule(asyncio.get_running_loop().time() + client.timeout)
+            return actual, await client._quote(call, actual)
+        return actual, await client.quote(token, actual)
 
 
 class MemoClient(_ReadClient):

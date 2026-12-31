@@ -2,7 +2,7 @@
 
 from datetime import datetime, timezone
 
-from .mcp_clients import TicketingClient, ToolError, _checked_data, _instant, _require, _text
+from .mcp_clients import TicketingClient, ToolError, _checked_data, _instant, _require, _text, recheck_leg
 
 
 class BookingClient(TicketingClient):
@@ -73,18 +73,8 @@ class BookingClient(TicketingClient):
             return await self._operation(token, "prepare_queue_cancel", op["id"],
                                          orderRef=_text(original["orderRef"], 2048))
         # 重新查询原车次与个人报价：过期的行程页面、换码或换授权都不能改变原始价格。
-        from .negotiation import terms
-        leg = op["leg"]
         try:
-            observed = await self.search(token, date=leg["departure"][:10], start=leg["start"],
-                                         end=leg["end"], seat_type=leg["seat"], transfer=False, train_code=leg["train"])
-        except ToolError as exc:
-            raise ToolError("BEFORE_WRITE") from exc
-        actual = next((p["legs"][0] for p in observed["options"] if terms(p["legs"][0]) == terms(leg)), None)
-        if not actual or "offer_ref" not in actual:
-            raise ToolError("CHANGED")
-        try:
-            quote = await self.quote(token, actual)
+            _, quote = await recheck_leg(self, token, op["leg"])
         except ToolError as exc:
             raise ToolError("BEFORE_WRITE") from exc
         _require(quote is not None, "CHANGED")

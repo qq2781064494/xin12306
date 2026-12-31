@@ -6,7 +6,7 @@ from .booking_state import CHECK, IN_FLIGHT, LOCAL, finalize, next_leg
 from .budget import metered
 from .commands import member
 from .common import Problem, digest, epoch, iso, require, uid
-from .mcp_clients import ToolError
+from .mcp_clients import ToolError, recheck_leg
 from .negotiation import terms
 
 TERMINAL = {"ISSUED", "FAILED", "CANCELED", "CANCEL_DENIED", "EXPIRED"}
@@ -137,13 +137,9 @@ class BookingExecution:
                 token = buyer if mid == op["member_id"] else self.vault.open(trip, mid, now)
                 refs = []
                 for leg in pending:
-                    result = await self.client.search(token, date=leg["departure"][:10], train_code=leg["train"],
-                        start=leg["start"], end=leg["end"], seat_type=leg["seat"], transfer=False)
-                    actual = next((p["legs"][0] for p in result["options"]
-                                   if len(p["legs"]) == 1 and terms(p["legs"][0]) == terms(leg)), None)
+                    actual, quote = await recheck_leg(self.client, token, leg, require_capacity=True)
                     require(actual and actual.get("capacity_ref") and actual.get("offer_ref"),
                             "行程或报价已变化，请刷新候选", 409)
-                    quote = await self.client.quote(token, actual)
                     require(quote, "报价已变化，请重新协商", 409)
                     refs.append((actual["capacity_ref"], epoch(quote["quote_until"])))
                 return refs

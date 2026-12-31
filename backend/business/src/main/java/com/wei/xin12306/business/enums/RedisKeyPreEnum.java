@@ -1,5 +1,8 @@
 package com.wei.xin12306.business.enums;
 
+// 内部前缀保持只读，避免与用户验证码键混用。
+@lombok.Getter
+@lombok.AllArgsConstructor
 public enum RedisKeyPreEnum {
 
     CONFIRM_ORDER("LOCK_CONFIRM_ORDER", "购票锁"),
@@ -12,19 +15,6 @@ public enum RedisKeyPreEnum {
     private final String code;
 
     private final String desc;
-
-    RedisKeyPreEnum(String code, String desc) {
-        this.code = code;
-        this.desc = desc;
-    }
-
-    public String getCode() {
-        return code;
-    }
-
-    public String getDesc() {
-        return desc;
-    }
 
     public static boolean isInternalAdmissionKey(String key) {
         return key.startsWith(SOLD_OUT_HINT.code) || key.startsWith(ADMISSION_PERMIT.code)

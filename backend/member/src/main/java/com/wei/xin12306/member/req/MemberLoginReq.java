@@ -1,8 +1,12 @@
 package com.wei.xin12306.member.req;
 
+import lombok.Getter;
+import lombok.Setter;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;
 
+@Getter
+@Setter
 public class MemberLoginReq {
 
     @NotBlank(message = "【手机号】不能为空")
@@ -11,22 +15,6 @@ public class MemberLoginReq {
 
     @NotBlank(message = "【短信验证码】不能为空")
     private String code;
-
-    public String getMobile() {
-        return mobile;
-    }
-
-    public void setMobile(String mobile) {
-        this.mobile = mobile;
-    }
-
-    public String getCode() {
-        return code;
-    }
-
-    public void setCode(String code) {
-        this.code = code;
-    }
 
     @Override
     public String toString() {

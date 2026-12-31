@@ -2,6 +2,7 @@ package com.wei.xin12306.business.mapper;
 
 import com.wei.xin12306.business.domain.DailyTrainCarriage;
 import com.wei.xin12306.business.domain.DailyTrainCarriageExample;
+import com.wei.xin12306.business.resp.DailyTrainCarriageQueryResp;
 import java.util.List;
 import org.apache.ibatis.annotations.Param;
 
@@ -14,9 +15,14 @@ public interface DailyTrainCarriageMapper {
 
     int insert(DailyTrainCarriage record);
 
+    /** 日批按模板车厢顺序写入，调用者核对实际写入行数。 */
+    int insertMany(@Param("records") List<DailyTrainCarriage> records);
+
     int insertSelective(DailyTrainCarriage record);
 
     List<DailyTrainCarriage> selectByExample(DailyTrainCarriageExample example);
+
+    List<DailyTrainCarriageQueryResp> selectForDisplay(DailyTrainCarriageExample example);
 
     DailyTrainCarriage selectByPrimaryKey(Long id);
 

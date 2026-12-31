@@ -2,6 +2,7 @@ package com.wei.xin12306.business.mapper;
 
 import com.wei.xin12306.business.domain.Station;
 import com.wei.xin12306.business.domain.StationExample;
+import com.wei.xin12306.business.resp.StationQueryResp;
 import java.util.List;
 import org.apache.ibatis.annotations.Param;
 
@@ -17,6 +18,10 @@ public interface StationMapper {
     int insertSelective(Station record);
 
     List<Station> selectByExample(StationExample example);
+
+    List<StationQueryResp> selectForDisplay(StationExample example);
+
+    List<StationQueryResp> selectAllForDisplay();
 
     Station selectByPrimaryKey(Long id);
 

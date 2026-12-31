@@ -2,6 +2,17 @@
 
 本清单配套[MCP 融合实施计划](MCP融合实施计划.md)。下表归档的是规划范围和目标契约。2026 年 12 月 22 日的[首轮实施记录](MCP实施记录.md)列出当时的 13 个入口。后来增加了本人空间核验 `kb_identity`；实际工具随身份、授权和版本变化，以[注册表](../../../ai/knowledge-base/scripts/kb_mcp_transport.py)与当前身份的 `tools/list` 为准。
 
+## 当前可调用范围
+
+| 已实现分组 | 工具名 | 调用前提 |
+|---|---|---|
+| 状态和空间 | `health`、`kb_projects_list`、`coverage`、`kb_status` | HTTP 身份认证；除健康检查外还校验知识读取能力，空间工具核对授权 |
+| 个人与文档 | `kb_identity`、`kb_ask`、`semantic_search` | 身份核对要求本人会员绑定；文档查询还要按可见文档及引用依赖过滤 |
+| 个人业务数据 | `db_query` | 本人绑定与 `database.self`，仅 `my_passengers`、`my_tickets`、`my_orders`，不接受 SQL 或指定他人身份 |
+| 代码快照 | `code_read`、`code_search`、`query_class`、`query_table`、`find_endpoints`、`find_source_endpoints` | `code.read` 加项目 read 或 manage；两种端点工具同一实现 |
+
+以上 14 项以[注册表](../../../ai/knowledge-base/scripts/kb_mcp_transport.py)为准。[代码查询实测](源码同步与快照复测.md#从-mcp-查询冻结源码)另列文件大小和权限边界。以下为规划清单，不能直接据此生成客户端。
+
 参考 HTML 中的 `tool-*` 条目有 69 个，以下逐项对应；后文另外明确命名的 3 个工具另列。未列出的所谓另外 11 个工具与其他 MCP 全部 222 个工具不能凭总数补全。
 
 本轮约定：`smart_ask` 的多轮对话能力延后到未来 Agent 阶段，保留这一行仅作参考对照，不在当前实施与验收范围。因此是 72 个已知名称、71 个当前范围工具。定时拉代码等后台维护不依赖 Agent，随代码索引实施。

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>com.wei</groupId>
+        <artifactId>xin12306</artifactId>
+        <version>0.0.1-SNAPSHOT</version>
+    </parent>
+    <artifactId>criteria-processor</artifactId>
+    <build>
+        <plugins>
+            <plugin>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <!-- 处理器自身不能在编译完成前被 ServiceLoader 加载。 -->
+                <configuration>
+                    <proc>none</proc>
+                    <!-- 处理器读取的 .template 变化也必须触发本模块及依赖方重编译，保留默认的 class/jar。 -->
+                    <fileExtensions>
+                        <fileExtension>class</fileExtension>
+                        <fileExtension>jar</fileExtension>
+                        <fileExtension>template</fileExtension>
+                    </fileExtensions>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+</project>

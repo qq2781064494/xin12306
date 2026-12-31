@@ -28,27 +28,51 @@
     <result column="departure_date" jdbcType="DATE" property="departureDate" />
     <result column="arrival_date" jdbcType="DATE" property="arrivalDate" />
   </resultMap>
+  <resultMap id="TicketDisplay" extends="BaseResultMap" type="com.wei.xin12306.business.resp.DailyTrainTicketQueryResp" />
+  <!-- 指定日期时排序首列是常量；公众乘车日相同的不同始发日仍按发车时刻混排。 -->
+  <sql id="PageOrder">
+    ORDER BY <if test="example == null">`date` DESC,</if> start_time, train_code, start_index, end_index
+  </sql>
+  <select id="pageById" resultMap="TicketDisplay">
+    SELECT <include refid="Base_Column_List" /> FROM daily_train_ticket t
+    JOIN (
+      SELECT id AS ticket_id FROM daily_train_ticket
+      <if test="last != null">
+        <!-- 浅页仅排序覆盖本页的完整日期；日期边界、票号与库存来自同一条 SELECT。 -->
+        /*! FORCE INDEX (date_train_code_start_end_unique) */
+        WHERE `date` >= COALESCE(
+          (SELECT `date` FROM daily_train_ticket ORDER BY `date` DESC LIMIT #{last}, 1),
+          (SELECT MIN(`date`) FROM daily_train_ticket))
+      </if>
+      <if test="example != null"><include refid="Update_By_Example_Where_Clause" /></if>
+      <include refid="PageOrder" /> LIMIT #{offset}, #{size}
+    ) picked ON picked.ticket_id = t.id
+    <include refid="PageOrder" />
+  </select>
+  <!-- 两类 Example 参数层级不同；只有属性路径在加载时展开，值仍由 MyBatis 绑定。 -->
+  <!-- 跨日查询直用 Criteria，必须传入 example；普通 Example 方法才允许空参。 -->
   <sql id="Example_Where_Clause">
+    <if test="_parameter != null">
+      <include refid="Criteria"><property name="groups" value="oredCriteria"/></include>
+    </if>
+  </sql>
+  <sql id="Update_By_Example_Where_Clause">
+    <if test="_parameter != null">
+      <include refid="Criteria"><property name="groups" value="example.oredCriteria"/></include>
+    </if>
+  </sql>
+  <sql id="Criteria">
     <where>
-      <foreach collection="oredCriteria" item="criteria" separator="or">
+      <foreach collection="${groups}" item="criteria" separator="or">
         <if test="criteria.valid">
           <trim prefix="(" prefixOverrides="and" suffix=")">
             <foreach collection="criteria.criteria" item="criterion">
               <choose>
-                <when test="criterion.noValue">
-                  and ${criterion.condition}
-                </when>
-                <when test="criterion.singleValue">
-                  and ${criterion.condition} #{criterion.value}
-                </when>
-                <when test="criterion.betweenValue">
-                  and ${criterion.condition} #{criterion.value} and #{criterion.secondValue}
-                </when>
-                <when test="criterion.listValue">
-                  and ${criterion.condition}
-                  <foreach close=")" collection="criterion.value" item="listItem" open="(" separator=",">
-                    #{listItem}
-                  </foreach>
+                <when test="criterion.noValue">and ${criterion.condition}</when>
+                <when test="criterion.singleValue">and ${criterion.condition} #{criterion.value}</when>
+                <when test="criterion.betweenValue">and ${criterion.condition} #{criterion.value} and #{criterion.secondValue}</when>
+                <when test="criterion.listValue">and ${criterion.condition}
+                  <foreach collection="criterion.value" item="listItem" open="(" separator="," close=")">#{listItem}</foreach>
                 </when>
               </choose>
             </foreach>
@@ -57,40 +81,39 @@
       </foreach>
     </where>
   </sql>
-  <sql id="Update_By_Example_Where_Clause">
-    <where>
-      <foreach collection="example.oredCriteria" item="criteria" separator="or">
-        <if test="criteria.valid">
-          <trim prefix="(" prefixOverrides="and" suffix=")">
-            <foreach collection="criteria.criteria" item="criterion">
-              <choose>
-                <when test="criterion.noValue">
-                  and ${criterion.condition}
-                </when>
-                <when test="criterion.singleValue">
-                  and ${criterion.condition} #{criterion.value}
-                </when>
-                <when test="criterion.betweenValue">
-                  and ${criterion.condition} #{criterion.value} and #{criterion.secondValue}
-                </when>
-                <when test="criterion.listValue">
-                  and ${criterion.condition}
-                  <foreach close=")" collection="criterion.value" item="listItem" open="(" separator=",">
-                    #{listItem}
-                  </foreach>
-                </when>
-              </choose>
-            </foreach>
-          </trim>
-        </if>
-      </foreach>
-    </where>
+  <!-- 保留扩展字段参与非空写入的顺序。 -->
+  <sql id="Selective_Column_List">
+    yz, yz_price, departure_date, arrival_date, id, `date`, train_code, `start`, start_pinyin, start_time, start_index, `end`, end_pinyin, end_time, end_index, ydz, ydz_price, edz, edz_price, rw, rw_price, yw, yw_price, create_time, update_time
   </sql>
   <sql id="Base_Column_List">
     id, `date`, train_code, `start`, start_pinyin, start_time, start_index, `end`, end_pinyin, 
     end_time, end_index, ydz, ydz_price, edz, edz_price, rw, rw_price, yw, yw_price, 
     create_time, update_time, departure_date, arrival_date, yz, yz_price
   </sql>
+  <!-- 复用 (始发日,车次,...) 和 (乘车日,出发站,到达站,...) 两个索引的首列。
+       DISTINCT 保证一次匹配；旧票的空乘车日也必须归入唯一一组。 -->
+  <sql id="Across_Days">
+    FROM daily_train_ticket t
+    <choose>
+      <when test="train">
+        JOIN (SELECT DISTINCT `date` AS day_value FROM daily_train_ticket) d
+          ON t.`date` = d.day_value
+      </when>
+      <otherwise>
+        JOIN (SELECT DISTINCT departure_date AS day_value FROM daily_train_ticket) d
+          ON t.departure_date = d.day_value OR (t.departure_date IS NULL AND d.day_value IS NULL)
+      </otherwise>
+    </choose>
+    <include refid="Criteria"><property name="groups" value="example.oredCriteria"/></include>
+  </sql>
+  <select id="selectAcrossDays" resultMap="TicketDisplay">
+    SELECT <include refid="Base_Column_List" />
+    <include refid="Across_Days" />
+    ORDER BY ${example.orderByClause}
+  </select>
+  <select id="selectAcrossDays_COUNT" resultType="java.lang.Long">
+    SELECT COUNT(*) <include refid="Across_Days" />
+  </select>
   <select id="selectByExample" parameterType="com.wei.xin12306.business.domain.DailyTrainTicketExample" resultMap="BaseResultMap">
     select
     <if test="distinct">
@@ -98,9 +121,7 @@
     </if>
     <include refid="Base_Column_List" />
     from daily_train_ticket
-    <if test="_parameter != null">
-      <include refid="Example_Where_Clause" />
-    </if>
+    <include refid="Example_Where_Clause" />
     <if test="orderByClause != null">
       order by ${orderByClause}
     </if>
@@ -117,18 +138,10 @@
   </delete>
   <delete id="deleteByExample" parameterType="com.wei.xin12306.business.domain.DailyTrainTicketExample">
     delete from daily_train_ticket
-    <if test="_parameter != null">
-      <include refid="Example_Where_Clause" />
-    </if>
+    <include refid="Example_Where_Clause" />
   </delete>
   <insert id="insert" parameterType="com.wei.xin12306.business.domain.DailyTrainTicket">
-    insert into daily_train_ticket (id, `date`, train_code, 
-      `start`, start_pinyin, start_time, 
-      start_index, `end`, end_pinyin, 
-      end_time, end_index, ydz, 
-      ydz_price, edz, edz_price, 
-      rw, rw_price, yw, yw_price, 
-      create_time, update_time, departure_date, arrival_date, yz, yz_price)
+    insert into daily_train_ticket (<include refid="Base_Column_List" />)
     values (#{id,jdbcType=BIGINT}, #{date,jdbcType=DATE}, #{trainCode,jdbcType=VARCHAR}, 
       #{start,jdbcType=VARCHAR}, #{startPinyin,jdbcType=VARCHAR}, #{startTime,jdbcType=TIME}, 
       #{startIndex,jdbcType=INTEGER}, #{end,jdbcType=VARCHAR}, #{endPinyin,jdbcType=VARCHAR}, 
@@ -138,7 +151,7 @@
       #{createTime,jdbcType=TIMESTAMP}, #{updateTime,jdbcType=TIMESTAMP}, #{departureDate,jdbcType=DATE}, #{arrivalDate,jdbcType=DATE},
       COALESCE(#{yz,jdbcType=INTEGER},0), COALESCE(#{yzPrice,jdbcType=DECIMAL},0))
   </insert>
-  <insert id="insertMany">
+  <insert id="insertMany" lang="com.wei.xin12306.common.util.WriteLanguageDriver">
     INSERT INTO daily_train_ticket (<include refid="Base_Column_List" />)
     VALUES
     <foreach collection="records" item="r" separator=",">
@@ -151,355 +164,70 @@
        COALESCE(#{r.yz,jdbcType=INTEGER},0),COALESCE(#{r.yzPrice,jdbcType=DECIMAL},0))
     </foreach>
   </insert>
-  <insert id="insertSelective" parameterType="com.wei.xin12306.business.domain.DailyTrainTicket">
+  <insert id="insertSelective" lang="com.wei.xin12306.common.util.WriteLanguageDriver" parameterType="com.wei.xin12306.business.domain.DailyTrainTicket">
     insert into daily_train_ticket
-    <trim prefix="(" suffix=")" suffixOverrides=",">
-      <if test="yz != null">yz,</if>
-      <if test="yzPrice != null">yz_price,</if>
-      <if test="departureDate != null">departure_date,</if>
-      <if test="arrivalDate != null">arrival_date,</if>
-      <if test="id != null">
-        id,
-      </if>
-      <if test="date != null">
-        `date`,
-      </if>
-      <if test="trainCode != null">
-        train_code,
-      </if>
-      <if test="start != null">
-        `start`,
-      </if>
-      <if test="startPinyin != null">
-        start_pinyin,
-      </if>
-      <if test="startTime != null">
-        start_time,
-      </if>
-      <if test="startIndex != null">
-        start_index,
-      </if>
-      <if test="end != null">
-        `end`,
-      </if>
-      <if test="endPinyin != null">
-        end_pinyin,
-      </if>
-      <if test="endTime != null">
-        end_time,
-      </if>
-      <if test="endIndex != null">
-        end_index,
-      </if>
-      <if test="ydz != null">
-        ydz,
-      </if>
-      <if test="ydzPrice != null">
-        ydz_price,
-      </if>
-      <if test="edz != null">
-        edz,
-      </if>
-      <if test="edzPrice != null">
-        edz_price,
-      </if>
-      <if test="rw != null">
-        rw,
-      </if>
-      <if test="rwPrice != null">
-        rw_price,
-      </if>
-      <if test="yw != null">
-        yw,
-      </if>
-      <if test="ywPrice != null">
-        yw_price,
-      </if>
-      <if test="createTime != null">
-        create_time,
-      </if>
-      <if test="updateTime != null">
-        update_time,
-      </if>
-    </trim>
-    <trim prefix="values (" suffix=")" suffixOverrides=",">
-      <if test="yz != null">#{yz,jdbcType=INTEGER},</if>
-      <if test="yzPrice != null">#{yzPrice,jdbcType=DECIMAL},</if>
-      <if test="departureDate != null">#{departureDate,jdbcType=DATE},</if>
-      <if test="arrivalDate != null">#{arrivalDate,jdbcType=DATE},</if>
-      <if test="id != null">
-        #{id,jdbcType=BIGINT},
-      </if>
-      <if test="date != null">
-        #{date,jdbcType=DATE},
-      </if>
-      <if test="trainCode != null">
-        #{trainCode,jdbcType=VARCHAR},
-      </if>
-      <if test="start != null">
-        #{start,jdbcType=VARCHAR},
-      </if>
-      <if test="startPinyin != null">
-        #{startPinyin,jdbcType=VARCHAR},
-      </if>
-      <if test="startTime != null">
-        #{startTime,jdbcType=TIME},
-      </if>
-      <if test="startIndex != null">
-        #{startIndex,jdbcType=INTEGER},
-      </if>
-      <if test="end != null">
-        #{end,jdbcType=VARCHAR},
-      </if>
-      <if test="endPinyin != null">
-        #{endPinyin,jdbcType=VARCHAR},
-      </if>
-      <if test="endTime != null">
-        #{endTime,jdbcType=TIME},
-      </if>
-      <if test="endIndex != null">
-        #{endIndex,jdbcType=INTEGER},
-      </if>
-      <if test="ydz != null">
-        #{ydz,jdbcType=INTEGER},
-      </if>
-      <if test="ydzPrice != null">
-        #{ydzPrice,jdbcType=DECIMAL},
-      </if>
-      <if test="edz != null">
-        #{edz,jdbcType=INTEGER},
-      </if>
-      <if test="edzPrice != null">
-        #{edzPrice,jdbcType=DECIMAL},
-      </if>
-      <if test="rw != null">
-        #{rw,jdbcType=INTEGER},
-      </if>
-      <if test="rwPrice != null">
-        #{rwPrice,jdbcType=DECIMAL},
-      </if>
-      <if test="yw != null">
-        #{yw,jdbcType=INTEGER},
-      </if>
-      <if test="ywPrice != null">
-        #{ywPrice,jdbcType=DECIMAL},
-      </if>
-      <if test="createTime != null">
-        #{createTime,jdbcType=TIMESTAMP},
-      </if>
-      <if test="updateTime != null">
-        #{updateTime,jdbcType=TIMESTAMP},
-      </if>
-    </trim>
+    <trim prefix="(" suffix=")" suffixOverrides="," />
+    <trim prefix="values (" suffix=")" suffixOverrides="," />
   </insert>
-  <select id="countByExample" parameterType="com.wei.xin12306.business.domain.DailyTrainTicketExample" resultType="java.lang.Long">
+  <sql id="Ticket_Count">
     select count(*) from daily_train_ticket
-    <if test="_parameter != null">
-      <include refid="Example_Where_Clause" />
-    </if>
+    <include refid="Example_Where_Clause" />
+  </sql>
+  <select id="countByExample" parameterType="com.wei.xin12306.business.domain.DailyTrainTicketExample" resultType="java.lang.Long">
+    <include refid="Ticket_Count" />
   </select>
-  <update id="updateByExampleSelective" parameterType="map">
+  <!-- PageHelper 按原语句 ID 加 _COUNT 查找手写计数，复用同一过滤条件，免去每页解析排序 SQL。 -->
+  <select id="selectByExample_COUNT" parameterType="com.wei.xin12306.business.domain.DailyTrainTicketExample" resultType="java.lang.Long">
+    <include refid="Ticket_Count" />
+  </select>
+  <!-- 加载时根据固定参数路径展开全量更新列；主键及 WHERE 条件由各入口单独绑定。 -->
+  <sql id="Full_Update_Columns">
+      `date` = #{${bindingPath}date,jdbcType=DATE},
+      train_code = #{${bindingPath}trainCode,jdbcType=VARCHAR},
+      `start` = #{${bindingPath}start,jdbcType=VARCHAR},
+      start_pinyin = #{${bindingPath}startPinyin,jdbcType=VARCHAR},
+      start_time = #{${bindingPath}startTime,jdbcType=TIME},
+      start_index = #{${bindingPath}startIndex,jdbcType=INTEGER},
+      `end` = #{${bindingPath}end,jdbcType=VARCHAR},
+      end_pinyin = #{${bindingPath}endPinyin,jdbcType=VARCHAR},
+      end_time = #{${bindingPath}endTime,jdbcType=TIME},
+      end_index = #{${bindingPath}endIndex,jdbcType=INTEGER},
+      ydz = #{${bindingPath}ydz,jdbcType=INTEGER},
+      ydz_price = #{${bindingPath}ydzPrice,jdbcType=DECIMAL},
+      edz = #{${bindingPath}edz,jdbcType=INTEGER},
+      edz_price = #{${bindingPath}edzPrice,jdbcType=DECIMAL},
+      rw = #{${bindingPath}rw,jdbcType=INTEGER},
+      rw_price = #{${bindingPath}rwPrice,jdbcType=DECIMAL},
+      yw = #{${bindingPath}yw,jdbcType=INTEGER},
+      yw_price = #{${bindingPath}ywPrice,jdbcType=DECIMAL},
+      create_time = #{${bindingPath}createTime,jdbcType=TIMESTAMP},
+      update_time = #{${bindingPath}updateTime,jdbcType=TIMESTAMP},
+      departure_date = #{${bindingPath}departureDate,jdbcType=DATE},
+      arrival_date = #{${bindingPath}arrivalDate,jdbcType=DATE}
+  </sql>
+  <update id="updateByExampleSelective" lang="com.wei.xin12306.common.util.WriteLanguageDriver" parameterType="map">
     update daily_train_ticket
-    <set>
-      <if test="record.yz != null">yz = #{record.yz,jdbcType=INTEGER},</if>
-      <if test="record.yzPrice != null">yz_price = #{record.yzPrice,jdbcType=DECIMAL},</if>
-      <if test="record.departureDate != null">departure_date = #{record.departureDate,jdbcType=DATE},</if>
-      <if test="record.arrivalDate != null">arrival_date = #{record.arrivalDate,jdbcType=DATE},</if>
-      <if test="record.id != null">
-        id = #{record.id,jdbcType=BIGINT},
-      </if>
-      <if test="record.date != null">
-        `date` = #{record.date,jdbcType=DATE},
-      </if>
-      <if test="record.trainCode != null">
-        train_code = #{record.trainCode,jdbcType=VARCHAR},
-      </if>
-      <if test="record.start != null">
-        `start` = #{record.start,jdbcType=VARCHAR},
-      </if>
-      <if test="record.startPinyin != null">
-        start_pinyin = #{record.startPinyin,jdbcType=VARCHAR},
-      </if>
-      <if test="record.startTime != null">
-        start_time = #{record.startTime,jdbcType=TIME},
-      </if>
-      <if test="record.startIndex != null">
-        start_index = #{record.startIndex,jdbcType=INTEGER},
-      </if>
-      <if test="record.end != null">
-        `end` = #{record.end,jdbcType=VARCHAR},
-      </if>
-      <if test="record.endPinyin != null">
-        end_pinyin = #{record.endPinyin,jdbcType=VARCHAR},
-      </if>
-      <if test="record.endTime != null">
-        end_time = #{record.endTime,jdbcType=TIME},
-      </if>
-      <if test="record.endIndex != null">
-        end_index = #{record.endIndex,jdbcType=INTEGER},
-      </if>
-      <if test="record.ydz != null">
-        ydz = #{record.ydz,jdbcType=INTEGER},
-      </if>
-      <if test="record.ydzPrice != null">
-        ydz_price = #{record.ydzPrice,jdbcType=DECIMAL},
-      </if>
-      <if test="record.edz != null">
-        edz = #{record.edz,jdbcType=INTEGER},
-      </if>
-      <if test="record.edzPrice != null">
-        edz_price = #{record.edzPrice,jdbcType=DECIMAL},
-      </if>
-      <if test="record.rw != null">
-        rw = #{record.rw,jdbcType=INTEGER},
-      </if>
-      <if test="record.rwPrice != null">
-        rw_price = #{record.rwPrice,jdbcType=DECIMAL},
-      </if>
-      <if test="record.yw != null">
-        yw = #{record.yw,jdbcType=INTEGER},
-      </if>
-      <if test="record.ywPrice != null">
-        yw_price = #{record.ywPrice,jdbcType=DECIMAL},
-      </if>
-      <if test="record.createTime != null">
-        create_time = #{record.createTime,jdbcType=TIMESTAMP},
-      </if>
-      <if test="record.updateTime != null">
-        update_time = #{record.updateTime,jdbcType=TIMESTAMP},
-      </if>
-    </set>
-    <if test="_parameter != null">
-      <include refid="Update_By_Example_Where_Clause" />
-    </if>
+    <set />
+    <include refid="Update_By_Example_Where_Clause" />
   </update>
   <update id="updateByExample" parameterType="map">
     update daily_train_ticket
     set yz = COALESCE(#{record.yz,jdbcType=INTEGER},yz),
       yz_price = COALESCE(#{record.yzPrice,jdbcType=DECIMAL},yz_price),
       id = #{record.id,jdbcType=BIGINT},
-      `date` = #{record.date,jdbcType=DATE},
-      train_code = #{record.trainCode,jdbcType=VARCHAR},
-      `start` = #{record.start,jdbcType=VARCHAR},
-      start_pinyin = #{record.startPinyin,jdbcType=VARCHAR},
-      start_time = #{record.startTime,jdbcType=TIME},
-      start_index = #{record.startIndex,jdbcType=INTEGER},
-      `end` = #{record.end,jdbcType=VARCHAR},
-      end_pinyin = #{record.endPinyin,jdbcType=VARCHAR},
-      end_time = #{record.endTime,jdbcType=TIME},
-      end_index = #{record.endIndex,jdbcType=INTEGER},
-      ydz = #{record.ydz,jdbcType=INTEGER},
-      ydz_price = #{record.ydzPrice,jdbcType=DECIMAL},
-      edz = #{record.edz,jdbcType=INTEGER},
-      edz_price = #{record.edzPrice,jdbcType=DECIMAL},
-      rw = #{record.rw,jdbcType=INTEGER},
-      rw_price = #{record.rwPrice,jdbcType=DECIMAL},
-      yw = #{record.yw,jdbcType=INTEGER},
-      yw_price = #{record.ywPrice,jdbcType=DECIMAL},
-      create_time = #{record.createTime,jdbcType=TIMESTAMP},
-      update_time = #{record.updateTime,jdbcType=TIMESTAMP},
-      departure_date = #{record.departureDate,jdbcType=DATE},
-      arrival_date = #{record.arrivalDate,jdbcType=DATE}
-    <if test="_parameter != null">
-      <include refid="Update_By_Example_Where_Clause" />
-    </if>
+      <include refid="Full_Update_Columns"><property name="bindingPath" value="record."/></include>
+    <include refid="Update_By_Example_Where_Clause" />
   </update>
-  <update id="updateByPrimaryKeySelective" parameterType="com.wei.xin12306.business.domain.DailyTrainTicket">
+  <update id="updateByPrimaryKeySelective" lang="com.wei.xin12306.common.util.WriteLanguageDriver" parameterType="com.wei.xin12306.business.domain.DailyTrainTicket">
     update daily_train_ticket
-    <set>
-      <if test="yz != null">yz = #{yz,jdbcType=INTEGER},</if>
-      <if test="yzPrice != null">yz_price = #{yzPrice,jdbcType=DECIMAL},</if>
-      <if test="departureDate != null">departure_date = #{departureDate,jdbcType=DATE},</if>
-      <if test="arrivalDate != null">arrival_date = #{arrivalDate,jdbcType=DATE},</if>
-      <if test="date != null">
-        `date` = #{date,jdbcType=DATE},
-      </if>
-      <if test="trainCode != null">
-        train_code = #{trainCode,jdbcType=VARCHAR},
-      </if>
-      <if test="start != null">
-        `start` = #{start,jdbcType=VARCHAR},
-      </if>
-      <if test="startPinyin != null">
-        start_pinyin = #{startPinyin,jdbcType=VARCHAR},
-      </if>
-      <if test="startTime != null">
-        start_time = #{startTime,jdbcType=TIME},
-      </if>
-      <if test="startIndex != null">
-        start_index = #{startIndex,jdbcType=INTEGER},
-      </if>
-      <if test="end != null">
-        `end` = #{end,jdbcType=VARCHAR},
-      </if>
-      <if test="endPinyin != null">
-        end_pinyin = #{endPinyin,jdbcType=VARCHAR},
-      </if>
-      <if test="endTime != null">
-        end_time = #{endTime,jdbcType=TIME},
-      </if>
-      <if test="endIndex != null">
-        end_index = #{endIndex,jdbcType=INTEGER},
-      </if>
-      <if test="ydz != null">
-        ydz = #{ydz,jdbcType=INTEGER},
-      </if>
-      <if test="ydzPrice != null">
-        ydz_price = #{ydzPrice,jdbcType=DECIMAL},
-      </if>
-      <if test="edz != null">
-        edz = #{edz,jdbcType=INTEGER},
-      </if>
-      <if test="edzPrice != null">
-        edz_price = #{edzPrice,jdbcType=DECIMAL},
-      </if>
-      <if test="rw != null">
-        rw = #{rw,jdbcType=INTEGER},
-      </if>
-      <if test="rwPrice != null">
-        rw_price = #{rwPrice,jdbcType=DECIMAL},
-      </if>
-      <if test="yw != null">
-        yw = #{yw,jdbcType=INTEGER},
-      </if>
-      <if test="ywPrice != null">
-        yw_price = #{ywPrice,jdbcType=DECIMAL},
-      </if>
-      <if test="createTime != null">
-        create_time = #{createTime,jdbcType=TIMESTAMP},
-      </if>
-      <if test="updateTime != null">
-        update_time = #{updateTime,jdbcType=TIMESTAMP},
-      </if>
-    </set>
+    <set />
     where id = #{id,jdbcType=BIGINT}
   </update>
   <update id="updateByPrimaryKey" parameterType="com.wei.xin12306.business.domain.DailyTrainTicket">
     update daily_train_ticket
     set yz = COALESCE(#{yz,jdbcType=INTEGER},yz),
       yz_price = COALESCE(#{yzPrice,jdbcType=DECIMAL},yz_price),
-      `date` = #{date,jdbcType=DATE},
-      train_code = #{trainCode,jdbcType=VARCHAR},
-      `start` = #{start,jdbcType=VARCHAR},
-      start_pinyin = #{startPinyin,jdbcType=VARCHAR},
-      start_time = #{startTime,jdbcType=TIME},
-      start_index = #{startIndex,jdbcType=INTEGER},
-      `end` = #{end,jdbcType=VARCHAR},
-      end_pinyin = #{endPinyin,jdbcType=VARCHAR},
-      end_time = #{endTime,jdbcType=TIME},
-      end_index = #{endIndex,jdbcType=INTEGER},
-      ydz = #{ydz,jdbcType=INTEGER},
-      ydz_price = #{ydzPrice,jdbcType=DECIMAL},
-      edz = #{edz,jdbcType=INTEGER},
-      edz_price = #{edzPrice,jdbcType=DECIMAL},
-      rw = #{rw,jdbcType=INTEGER},
-      rw_price = #{rwPrice,jdbcType=DECIMAL},
-      yw = #{yw,jdbcType=INTEGER},
-      yw_price = #{ywPrice,jdbcType=DECIMAL},
-      create_time = #{createTime,jdbcType=TIMESTAMP},
-      update_time = #{updateTime,jdbcType=TIMESTAMP},
-      departure_date = #{departureDate,jdbcType=DATE},
-      arrival_date = #{arrivalDate,jdbcType=DATE}
+      <include refid="Full_Update_Columns"><property name="bindingPath" value=""/></include>
     where id = #{id,jdbcType=BIGINT}
   </update>
 </mapper>

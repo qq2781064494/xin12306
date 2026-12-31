@@ -514,7 +514,7 @@ memo 的召回不是只靠向量，也不是只靠关键词，而是组合：
 | SQL fallback | 外部索引不可用时仍可工作 |
 | RRF fusion | 融合多个候选排序 |
 
-RRF 的价值在于，它不要求不同检索器的分数在同一尺度上，而是基于排名融合，适合把向量命中和关键词命中统一排序。
+RRF 以名次而非原始分数融合不同检索器。向量与关键词索引先取各自的全局 top_k，再通过[同一分层限额](app/integrations/hit_limits.py)控制类别数量。默认 `like_bm25` 和 MySQL FULLTEXT 共用窄字段候选查询；事件候选足够时复用它们筛选摘要，不足再补查，两个层次独立评分。其他路径见[关键词索引对照](../../docs/模块文档/配置与记忆/Memo关键词索引与更新复测.md)和[原文窗口](../../docs/模块文档/配置与记忆/Memo请求性能复测.md)。
 
 ### 9.5 上下文组装
 
@@ -791,7 +791,7 @@ A：Demo 是可视化验证环境，重点是展示召回、模型输入、工�
 
 #### Q5：如果换成别的 Agent 框架，需要重写哪些部分？
 
-A：不需要重写 L0/L1/L2/L3 和 MemoService。需要重写的是框架适配层：把新框架的 before/after/tool/error 生命周期映射到 HostAdapter，或者直接通过 MCP 调用五个工具。
+A：不需要重写 L0/L1/L2/L3 和 MemoService。需要重写的是框架适配层：把新框架的 before/after/tool/error 生命周期映射到 HostAdapter，或者由可信调用方接入内部 MCP；同行只使用受限搜索。
 
 #### Q6：Demo 的最大难点和解决方案是什么？
 
@@ -828,12 +828,12 @@ MCP 的价值是让 memo 不只服务自己的 Demo，而是变成其他 Agent �
 它的原则是：
 
 1. 只做协议适配。
-2. 只包装 `MemoHostAdapter` 和 `MemoOpsService`。
+2. 会话和记忆工具复用 `MemoHostAdapter` 与 `MemoOpsService`，图来源查询调用 Neo4j 存储。
 3. 不复制 L0/L1/L2/L3 业务逻辑。
 4. stdout/HTTP 响应只承载协议结果，应用日志不能污染协议。
 5. 当前主验证方式是 Streamable HTTP。
 
-### 13.3 暴露的五个工具
+### 13.3 内部服务七个工具与会员只读入口
 
 | 工具 | 作用 |
 |---|---|
@@ -842,6 +842,10 @@ MCP 的价值是让 memo 不只服务自己的 Demo，而是变成其他 Agent �
 | `memo_memory_search` | 搜索 L1 长期记忆 |
 | `memo_conversation_search` | 搜索历史会话/事件 |
 | `memo_drill_down_memory` | 对某条 memory 下钻查看来源证据 |
+| `memo_graph_lineage` | 查询图节点的来源路径 |
+| `memo_memory_conflicts` | 查询 L1 自动冲突裁决 |
+
+这七项属于受信内部进程。同行用独立的[会员只读入口](app/adapters/member_mcp.py)，不复用内部工具目录，只能按本人授权会话查有效 L1。
 
 ### 13.4 一轮 MCP 调用链
 
@@ -891,23 +895,11 @@ Streamable HTTP 是 MCP 的一种传输方式。它不像 stdio 那样要求 cli
 | stdio | Client 启动 Server 子进程，通过 stdin/stdout 传协议消息 | 本机 CLI、桌面 Agent、最简单私有集成 |
 | Streamable HTTP | Server 独立运行，Client 通过 HTTP endpoint 调用 | Demo、多个本机 Agent 共用、未来远程化 |
 
-当前默认端点形态：
-
-```bash
-python -m app.adapters.mcp_server --host 127.0.0.1 --port 8000 --path /mcp
-```
-
-客户端通过：
-
-```bash
-MEMO_MCP_URL=http://127.0.0.1:8000/mcp
-```
-
-连接。
+本工程的模板地址为 `http://127.0.0.1:8012/mcp`。客户端从 `services.memo.url` 与 `memo.server.path` 组装完整地址；会员委托另用 `127.0.0.1:8014/mcp`。见[两种 MCP 的配置与参数](<memo MCP 使用手册.md>)。
 
 ### 13.7 面试表达
 
-> 我把 memo 做成 MCP，不是把业务逻辑搬进 MCP Server，而是把 MCP 当协议适配层。Server 只暴露五个最小闭环工具：before、after、memory search、conversation search、drill-down。真正的记忆写入、召回和流水线仍然走 HostAdapter 和 MemoService。这样其他 Agent 能用标准协议接入，同时项目内部逻辑不会分叉。
+> 内部服务保留对话前后处理、记忆搜索、历史搜索、证据下钻五项核心能力，另提供图来源和冲突查询。同行应用只获授权的私人记忆搜索，不能下钻原对话。
 
 ### 本模块延伸面试题与参考答案
 
@@ -941,23 +933,7 @@ A：最大难点是 before 和 after 跨两次协议调用，但它们必须共�
 
 ### 14.1 启动 MCP Server
 
-进入项目目录：
-
-```bash
-cd ai/memo
-```
-
-启动：
-
-```bash
-python -m app.adapters.mcp_server --host 127.0.0.1 --port 8000 --path /mcp
-```
-
-或使用命令入口：
-
-```bash
-memo-mcp --host 127.0.0.1 --port 8000 --path /mcp
-```
+从仓库根目录执行 `.venv/bin/python tools/devctl start --services memo`。首次启动前按[统一配置入口](../../config/README.md)安装依赖并核对引导和服务配置。单独启动内部端也可在 `ai/memo/` 执行 `../../.venv/bin/python -m app.adapters.mcp_server`，两种方式选一。
 
 ### 14.2 启动 Demo
 
@@ -965,8 +941,7 @@ memo-mcp --host 127.0.0.1 --port 8000 --path /mcp
 
 ```bash
 cd ai/memo
-export MEMO_MCP_URL=http://127.0.0.1:8000/mcp
-streamlit run demo/streamlit_app.py
+../../.venv/bin/python -m streamlit run demo/streamlit_app.py
 ```
 
 ### 14.3 如何知道 Demo 用的是 MCP
@@ -983,7 +958,7 @@ streamlit run demo/streamlit_app.py
 from mcp import ClientSession
 from mcp.client.streamable_http import streamablehttp_client
 
-async with streamablehttp_client("http://127.0.0.1:8000/mcp") as (read_stream, write_stream, _):
+async with streamablehttp_client("http://127.0.0.1:8012/mcp") as (read_stream, write_stream, _):
     async with ClientSession(read_stream, write_stream) as session:
         await session.initialize()
         tools = await session.list_tools()
@@ -1059,6 +1034,8 @@ memo 的核心数据在关系数据库里，尤其是：
 | Pipeline | `memo_pipeline_states`、`memo_tasks` |
 
 ### 16.2 Milvus / 向量索引作为增强
+
+[向量构建](app/memo/vector_index.py)以同批 HTTP 客户端依次请求。`memo.settings.EMBEDDING_BATCH_SIZE` 默认为 1，服务支持数组和逐条 index 时可设到 128。批响应缺项、编号冲突、模型或向量维度变化会在写入两个索引前失败。SQL 事件和分块有自己的事务，不能把索引失败解释成原文已回滚。见[分块与向量化](../../docs/模块文档/配置与记忆/Memo向量化与分块复测.md)。
 
 向量库用于语义召回和相似去重，但不应该成为唯一事实源。
 
@@ -1247,7 +1224,7 @@ Ops 不是给普通模型随便调用的“管理后台”，而是给开发者�
 
 ## 22. 30 秒项目介绍模板
 
-> 我做的 memo 是一个面向 Agent 的长期记忆系统。它不是简单把聊天记录塞进向量库，而是先用 L0 事件层保存所有用户消息、助手回答和工具调用，再异步提取 L1 长期记忆，聚合成 L2 场景，最后生成 L3 用户画像。每轮模型调用前，系统会根据问题类型做分层召回，把 persona、场景、长期记忆和原文证据组装成 model_input。为了让其他 Agent 使用，我还把它封装成 MCP Server，暴露 before/after/search/drill-down 五个工具，通过 Streamable HTTP 做真实协议验证。
+> 我做的 memo 是一个面向 Agent 的长期记忆系统。它不是简单把聊天记录塞进向量库，而是先用 L0 事件层保存所有用户消息、助手回答和工具调用，再异步提取 L1 长期记忆，聚合成 L2 场景，最后生成 L3 用户画像。每轮模型调用前，系统会根据问题类型做分层召回，把 persona、场景、长期记忆和原文证据组装成 model_input。为了让其他 Agent 使用，我还把它封装成 MCP Server，提供前后处理、搜索、下钻、图来源与冲突查询七个工具，通过 Streamable HTTP 做真实协议验证。
 
 ---
 
@@ -1261,7 +1238,7 @@ Ops 不是给普通模型随便调用的“管理后台”，而是给开发者�
 >
 > 召回时，系统会先判断当前问题是 persona、scenario、fact 还是 evidence 类型，再分别召回 L3/L2/L1/summary/raw chunk。底层使用向量和关键词混合检索，通过 RRF 做候选融合，并按上下文预算组装 model_input。每次注入都会写 memory_injection 事件，方便后续解释模型为什么看到这些记忆。
 >
-> 工程接入上，我做了 HostAdapter 和 LangGraph Demo。最近又把 memo 封装成 MCP Server，通过 Streamable HTTP 暴露五个最小工具：before_turn、after_turn、memory_search、conversation_search、drill_down_memory。这样其他 Agent 不需要 import 项目内部 Python 代码，也能用标准协议接入 memo。
+> 工程接入上，我做了 HostAdapter 和 LangGraph Demo。内部 MCP 通过 Streamable HTTP 提供七个工具，其中五项覆盖对话前后处理、两种搜索和证据下钻，另外两项查图来源与冲突。这样其他 Agent 不需要 import 项目内部 Python 代码，也能用标准协议接入 memo。
 
 ---
 
@@ -1301,11 +1278,11 @@ A：召回结果会按层预算组装。persona、scenario、memory、summary、
 
 ### Q9：MCP Server 做了什么？
 
-A：MCP Server 是协议适配层。它暴露五个工具，让外部 Agent 通过标准协议调用 memo 的 before、after、search 和 drill-down 能力。内部仍然走 HostAdapter 和 MemoService，不复制业务逻辑。
+A：内部 MCP 沿用 HostAdapter、MemoService 和 Ops 实现。前后处理、两种搜索、证据下钻是五个基本工具，另有图来源及冲突查询。
 
-### Q10：为什么 MCP 只暴露五个工具？
+### Q10：为什么同行只看到一个工具？
 
-A：五个工具已经覆盖普通 Agent 使用记忆的闭环：模型前召回、模型后沉淀、主动搜索、历史搜索和证据下钻。管理员能力比如 rollback、cleanup、reindex 风险更高，首版不暴露给普通 Agent。
+A：同行连接的是独立受限服务。它验证身份与授权会话，仅提供 `memo_memory_search`，不接受把读取委托变成写入、下钻或后台管理的请求。
 
 ### Q11：context_key 是什么？
 
@@ -1395,46 +1372,18 @@ A：我会优先做三件事：第一是补远程 MCP 鉴权和 user_id 绑定�
 
 ## 26. 启动命令速查
 
-### 26.1 安装依赖
+在仓库根目录按[配置入口](../../config/README.md)安装依赖，核对 Nacos 引导后启动内部服务：
 
-```bash
-cd ai/memo
-pip install -e ".[dev]"
+```sh
+.venv/bin/python tools/devctl check --services memo
+.venv/bin/python tools/devctl start --services memo
 ```
 
-如果缺 MCP SDK：
+[Demo](demo/README.md) 和[会员只读服务](README.md#同行-agent-私人查询)按需启动。测试从 `ai/memo/` 执行：
 
-```bash
-pip install "mcp>=1.27,<2"
-```
-
-### 26.2 启动 MCP Server
-
-```bash
-cd ai/memo
-python -m app.adapters.mcp_server --host 127.0.0.1 --port 8000 --path /mcp
-```
-
-### 26.3 启动 Demo
-
-```bash
-cd ai/memo
-export MEMO_MCP_URL=http://127.0.0.1:8000/mcp
-streamlit run demo/streamlit_app.py
-```
-
-### 26.4 运行 MCP 测试
-
-```bash
-cd ai/memo
-pytest tests/test_mcp_server.py
-```
-
-### 26.5 运行完整测试
-
-```bash
-cd ai/memo
-pytest
+```sh
+../../.venv/bin/python -m pytest -q tests/test_member_mcp.py tests/test_mcp_server.py tests/test_memo_tools.py
+../../.venv/bin/python -m pytest -q -rs
 ```
 
 ---
@@ -1478,7 +1427,7 @@ pytest
 | 能解释 memory_injection 和 trace |  |
 | 能讲清后台 pipeline 为什么异步 |  |
 | 能说明 HostAdapter before/after 生命周期 |  |
-| 能讲清 MCP 五个工具 |  |
+| 能区分内部 MCP 的七个工具和会员只读端的一个工具 |  |
 | 能解释 Streamable HTTP 和 stdio 区别 |  |
 | 能说出当前限制和改进方向 |  |
 | 能现场启动 MCP Server 和 Demo |  |
@@ -1752,7 +1701,7 @@ MCP Server 的目标是让其他 Agent 通过标准协议使用 memo 的记忆�
 
 如果 MCP Server 里重新实现 capture、recall、search，后续会出现两套逻辑。
 
-解决方案是 MCP Server 只包装 `MemoHostAdapter` 和 `MemoOpsService`。五个工具只是协议入口，真正业务仍走已有实现。
+内部服务使用 `MemoHostAdapter` 和 `MemoOpsService`，图来源查询另走 Neo4j 存储。会员受限查询独立注册，不能从工具名称推断授权等价。
 
 面试回答可以这样说：
 

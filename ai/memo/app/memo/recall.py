@@ -16,12 +16,13 @@
 from __future__ import annotations
 
 from collections import defaultdict
+from functools import lru_cache
 import math
 import re
 from types import SimpleNamespace
 from typing import Any
 
-from sqlalchemy import or_, select
+from sqlalchemy import bindparam, or_, select
 from sqlalchemy.dialects.mysql import match
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -204,13 +205,6 @@ def _query_terms(query: str) -> list[str]:
 # ---------------------------------------------------------------------------
 
 
-def _like_any(column, terms: list[str]):
-    """构造多个 LIKE 条件；terms 为空时返回 None 方便调用方跳过 SQL。"""
-    if not terms:
-        return None
-    return or_(*[column.like(f"%{term}%") for term in terms])
-
-
 def _fulltext_query(query: str, terms: list[str]) -> str:
     """构造 MySQL FULLTEXT 使用的查询文本。
 
@@ -243,8 +237,9 @@ def _bm25_doc_length(text: str) -> int:
     中文没有空格分词时，先按连续中文片段/英文词粗切；这不是完美分词，
     但已经比“命中一次就同分”更稳定，后续可以无缝替换成 jieba/Tantivy。
     """
-    tokens = re.findall(r"[A-Za-z0-9_]{2,}|[\u4e00-\u9fff]{1,}", text.lower())
-    return max(1, sum(len(token) if re.fullmatch(r"[\u4e00-\u9fff]+", token) else 1 for token in tokens))
+    tokens = re.findall(r"[A-Za-z0-9_]{2,}|[\u4e00-\u9fff]+", text.lower())
+    # 上面的两类匹配互斥，按首字符即可区分英文词与连续汉字。
+    return max(1, sum(1 if token.isascii() else len(token) for token in tokens))
 
 
 def _bm25_scores(texts: list[str], terms: list[str]) -> list[float]:
@@ -260,440 +255,144 @@ def _bm25_scores(texts: list[str], terms: list[str]) -> list[float]:
 
     lowered_texts = [(text or "").lower() for text in texts]
     doc_lengths = [_bm25_doc_length(text) for text in lowered_texts]
-    avg_doc_length = sum(doc_lengths) / max(1, len(doc_lengths))
-    scores: list[float] = []
-    for doc_index, text in enumerate(lowered_texts):
-        score = 0.0
-        doc_length = doc_lengths[doc_index]
-        for term in normalized_terms:
-            term_frequency = text.count(term)
-            if term_frequency <= 0:
-                continue
-            doc_frequency = sum(1 for candidate in lowered_texts if term in candidate)
-            # doc_frequency / idf 在当前候选集内部计算，目标是做本地重排，而不是全库精确 BM25。
-            idf = max(0.0, math.log(1 + (len(lowered_texts) - doc_frequency + 0.5) / (doc_frequency + 0.5)))
-            denominator = term_frequency + BM25_K1 * (1 - BM25_B + BM25_B * doc_length / max(1.0, avg_doc_length))
-            score += idf * (term_frequency * (BM25_K1 + 1)) / max(denominator, 1e-9)
-        scores.append(score)
+    size = len(texts)
+    avg = sum(doc_lengths) / size
+    norms = [BM25_K1 * (1 - BM25_B + BM25_B * length / avg) for length in doc_lengths]
+    scores = [0.0] * size
+    # 每个词只扫描一次当前候选集。仍按输入顺序累加，保留重复词权重和浮点顺序。
+    for term in normalized_terms:
+        counts = [text.count(term) for text in lowered_texts]
+        df = size - counts.count(0)
+        if not df:
+            continue
+        idf = math.log(1 + (size - df + 0.5) / (df + 0.5))
+        for i, count in enumerate(counts):
+            if count:
+                scores[i] += idf * (count * (BM25_K1 + 1)) / (count + norms[i])
     return scores
 
 
-async def _like_bm25_persona_hits(
-    session: AsyncSession,
-    *,
-    terms: list[str],
-    user_id: str,
-    limit: int,
-) -> list[VectorSearchHit]:
-    """LIKE/BM25 检索 L3 persona。
+# 两个 SQL 后端共用投影和排序。这里只缓存语句形状，条件、会员及查询文本逐次绑定。
+@lru_cache(maxsize=64)
+def _keyword_statement(kind: str, term_count: int, fulltext: bool):
+    conditions = []
+    if kind == "persona":
+        model = Persona
+        search = [model.content]
+        extra = []
+        conditions.append(model.status == "active")
+        order = [model.version.desc()]
+    elif kind == "scenario":
+        model = Scenario
+        search = [model.title, model.summary]
+        extra = [model.session_id, model.scenario_type, model.heat]
+        conditions.append(model.status == "active")
+        order = [model.heat.desc(), model.updated_at.desc()]
+    elif kind == "memory":
+        model = Memory
+        search = [model.content, model.scene_hint]
+        extra = [model.session_id, model.priority]
+        order = [model.priority.desc(), model.updated_at.desc()]
+    else:
+        model = MemoryEvent
+        search = [model.content_text, model.summary_text]
+        extra = [model.session_id, model.event_id, model.event_type, model.source, model.actor]
+        conditions.append(model.session_id == bindparam("scope_session"))
+        if kind == "conversation_summary":
+            conditions.append(model.summary_text.is_not(None))
+        order = []
 
-    Persona 是最高层画像，数量很少，所以这里只取 active 版本并给 BM25 分。
-    """
-    where_clause = _like_any(Persona.content, terms)
-    if where_clause is None or limit <= 0:
-        return []
-
-    result = await session.execute(
-        select(Persona)
-        .where(Persona.user_id == user_id, Persona.status == "active", where_clause)
-        .order_by(Persona.version.desc(), Persona.id.desc())
-        .limit(max(1, limit * 2))
-    )
-    rows = list(result.scalars())
-    scores = _bm25_scores([row.content for row in rows], terms)
-    return [
-        VectorSearchHit(
-            doc_type="persona",
-            sql_id=row.id,
-            event_id=None,
-            user_id=row.user_id,
-            session_id=None,
-            chunk_index=0,
-            role=None,
-            score=bm25_score,
-            content_hash=f"keyword:persona:{row.id}",
-        )
-        for row, bm25_score in zip(rows, scores, strict=False)
-        if bm25_score > 0
-    ]
-
-
-async def _like_bm25_scenario_hits(
-    session: AsyncSession,
-    *,
-    terms: list[str],
-    user_id: str,
-    limit: int,
-) -> list[VectorSearchHit]:
-    """LIKE/BM25 检索 L2 scenario，标题和摘要都参与候选召回。"""
-    if limit <= 0:
-        return []
-
-    scenario_where = or_(*[condition for condition in [_like_any(Scenario.title, terms), _like_any(Scenario.summary, terms)] if condition is not None])
-    result = await session.execute(
-        select(Scenario)
-        .where(Scenario.user_id == user_id, Scenario.status == "active", scenario_where)
-        .order_by(Scenario.heat.desc(), Scenario.updated_at.desc(), Scenario.id.desc())
-        .limit(max(2, limit * 3))
-    )
-    rows = list(result.scalars())
-    texts = [f"{row.title}\n{row.summary}\n{getattr(row, 'scenario_type', '')}" for row in rows]
-    scores = _bm25_scores(texts, terms)
-    return [
-        VectorSearchHit(
-            doc_type="scenario",
-            sql_id=row.id,
-            event_id=None,
-            user_id=row.user_id,
-            session_id=row.session_id,
-            chunk_index=0,
-            role=None,
-            score=bm25_score + (row.heat or 0) * 0.01,
-            content_hash=f"keyword:scenario:{row.id}",
-        )
-        for row, bm25_score in zip(rows, scores, strict=False)
-        if bm25_score > 0
-    ]
+    # 评分不需要 content_json、历史版本、证据数组等；入选后仍按原步骤回表。
+    fields = [model.id, model.user_id, *search, *extra]
+    if fulltext:
+        relevance = _fulltext_score_expr(*search, query=bindparam("search_text"))
+        fields.append(relevance.label("keyword_score"))
+        conditions.append(relevance > 0)
+        order.insert(0, relevance.desc())
+    else:
+        conditions.append(or_(*(column.like(bindparam(f"term_{i}"))
+                                for column in search for i in range(term_count))))
+    return (select(*fields)
+            .where(model.user_id == bindparam("scope_user"), *conditions)
+            .order_by(*order, model.id.desc())
+            .limit(bindparam("candidate_limit")))
 
 
-async def _like_bm25_memory_hits(
-    session: AsyncSession,
-    *,
-    terms: list[str],
-    user_id: str,
-    limit: int,
-) -> list[VectorSearchHit]:
-    """LIKE/BM25 检索 L1 memory，并用 priority 做轻量加权。"""
-    if limit <= 0:
-        return []
+def _keyword_hits(rows, kind: str, terms: list[str], *, fulltext: bool) -> list[VectorSearchHit]:
+    """独立计算每层的文档频率；保留原有分数、标签和优先级的浮点累加顺序。"""
+    if kind == "persona":
+        texts = [row.content for row in rows]
+    elif kind == "scenario":
+        texts = [f"{row.title}\n{row.summary}\n{row.scenario_type}" for row in rows]
+    elif kind == "memory":
+        texts = [f"{row.content}\n{row.scene_hint}" for row in rows]
+    elif kind == "conversation_summary":
+        texts = [f"{row.summary_text}\n{row.content_text}" for row in rows]
+    else:
+        texts = [row.content_text or "" for row in rows]
 
-    memory_where = or_(*[condition for condition in [_like_any(Memory.content, terms), _like_any(Memory.scene_hint, terms)] if condition is not None])
-    result = await session.execute(
-        select(Memory)
-        .where(Memory.user_id == user_id, memory_where)
-        .order_by(Memory.priority.desc(), Memory.updated_at.desc(), Memory.id.desc())
-        .limit(max(3, limit * 4))
-    )
-    rows = list(result.scalars())
-    texts = [f"{row.content}\n{getattr(row, 'scene_hint', '')}" for row in rows]
-    scores = _bm25_scores(texts, terms)
-    return [
-        VectorSearchHit(
-            doc_type="memory",
-            sql_id=row.id,
-            event_id=None,
-            user_id=row.user_id,
-            session_id=row.session_id,
-            chunk_index=0,
-            role=None,
-            score=bm25_score + row.priority * 0.005,
-            content_hash=f"keyword:memory:{row.id}",
-        )
-        for row, bm25_score in zip(rows, scores, strict=False)
-        if bm25_score > 0
-    ]
-
-
-async def _like_bm25_event_hits(
-    session: AsyncSession,
-    *,
-    terms: list[str],
-    user_id: str,
-    session_id: str,
-    limit: int,
-    doc_type: str,
-) -> list[VectorSearchHit]:
-    """LIKE/BM25 检索 L0 事件摘要或原文 chunk。
-
-    摘要和原文共用同一张 `memory_events` 真源表，只是 doc_type 和候选字段不同。
-    """
-    if limit <= 0:
-        return []
-
-    event_where = or_(*[condition for condition in [_like_any(MemoryEvent.content_text, terms), _like_any(MemoryEvent.summary_text, terms)] if condition is not None])
-    is_summary = doc_type == "conversation_summary"
-    result = await session.execute(
-        select(MemoryEvent)
-        .where(
-            MemoryEvent.user_id == user_id,
-            MemoryEvent.session_id == session_id,
-            *( [MemoryEvent.summary_text.is_not(None)] if is_summary else [] ),
-            event_where,
-        )
-        .order_by(MemoryEvent.id.desc())
-        .limit(max(2 if is_summary else 4, limit * 3))
-    )
-    rows = list(result.scalars())
-    texts = [f"{row.summary_text}\n{row.content_text}" if is_summary else (row.content_text or "") for row in rows]
-    scores = _bm25_scores(texts, terms)
-    hash_prefix = "summary" if is_summary else "chunk"
-    return [
-        VectorSearchHit(
-            doc_type=doc_type,
-            sql_id=row.id,
-            event_id=row.event_id,
-            user_id=row.user_id,
-            session_id=row.session_id,
-            chunk_index=0,
-            role=_event_role_label(row),
-            score=bm25_score,
-            content_hash=f"keyword:{hash_prefix}:{row.id}",
-        )
-        for row, bm25_score in zip(rows, scores, strict=False)
-        if bm25_score > 0
-    ]
-
-
-async def _search_keyword_hits_like_bm25(
-    session: AsyncSession,
-    *,
-    terms: list[str],
-    user_id: str,
-    session_id: str,
-    limit_by_type: dict[str, int],
-) -> list[VectorSearchHit]:
-    """使用 LIKE 取候选，再用本地 BM25 重排。
-
-    这是开发期最稳的关键词兜底实现：不要求数据库有 FULLTEXT 索引，
-    也不依赖 MySQL 分词配置。正式线上可通过 `mysql_fulltext` 后端升级。
-    """
-    hits: list[VectorSearchHit] = []
-    # 各层统一输出 VectorSearchHit，后面的 RRF、回表和 trace 就不必区分关键词后端实现。
-    hits.extend(await _like_bm25_persona_hits(session, terms=terms, user_id=user_id, limit=limit_by_type.get("persona", 0)))
-    hits.extend(await _like_bm25_scenario_hits(session, terms=terms, user_id=user_id, limit=limit_by_type.get("scenario", 0)))
-    hits.extend(await _like_bm25_memory_hits(session, terms=terms, user_id=user_id, limit=limit_by_type.get("memory", 0)))
-    hits.extend(
-        await _like_bm25_event_hits(
-            session,
-            terms=terms,
-            user_id=user_id,
-            session_id=session_id,
-            limit=limit_by_type.get("conversation_summary", 0),
-            doc_type="conversation_summary",
-        )
-    )
-    hits.extend(
-        await _like_bm25_event_hits(
-            session,
-            terms=terms,
-            user_id=user_id,
-            session_id=session_id,
-            limit=limit_by_type.get("conversation_chunk", 0),
-            doc_type="conversation_chunk",
-        )
-    )
+    prefix = "keyword:mysql_fulltext:" if fulltext else "keyword:"
+    is_event = kind.startswith("conversation_")
+    hits = []
+    for row, bm25 in zip(rows, _bm25_scores(texts, terms), strict=True):
+        score = float(row.keyword_score or 0.0) + bm25 * 0.2 if fulltext else bm25
+        if score <= 0:
+            continue
+        if kind == "memory":
+            score += row.priority * 0.005
+        elif kind == "scenario":
+            score += (row.heat or 0) * 0.01
+        hits.append(VectorSearchHit(
+            doc_type=kind, sql_id=row.id, event_id=row.event_id if is_event else None,
+            user_id=row.user_id, session_id=None if kind == "persona" else row.session_id,
+            chunk_index=0, role=_event_role_label(row) if is_event else None,
+            score=score, content_hash=f"{prefix}{kind.removeprefix('conversation_')}:{row.id}",
+        ))
     return hits
 
 
-async def _fulltext_persona_hits(
+async def _search_keyword_sql(
     session: AsyncSession,
     *,
-    fulltext_query: str,
-    terms: list[str],
-    user_id: str,
-    limit: int,
-) -> list[VectorSearchHit]:
-    """MySQL FULLTEXT 检索 L3 persona。"""
-    if limit <= 0:
-        return []
-
-    score_expr = _fulltext_score_expr(Persona.content, query=fulltext_query)
-    result = await session.execute(
-        select(Persona, score_expr.label("keyword_score"))
-        .where(Persona.user_id == user_id, Persona.status == "active", score_expr > 0)
-        .order_by(score_expr.desc(), Persona.version.desc(), Persona.id.desc())
-        .limit(max(1, limit * 2))
-    )
-    rows = list(result.all())
-    bm25_scores = _bm25_scores([row.content for row, _ in rows], terms)
-    return [
-        VectorSearchHit(
-            doc_type="persona",
-            sql_id=row.id,
-            event_id=None,
-            user_id=row.user_id,
-            session_id=None,
-            chunk_index=0,
-            role=None,
-            score=float(fulltext_score or 0.0) + bm25_score * 0.2,
-            content_hash=f"keyword:mysql_fulltext:persona:{row.id}",
-        )
-        for (row, fulltext_score), bm25_score in zip(rows, bm25_scores, strict=False)
-        if float(fulltext_score or 0.0) + bm25_score * 0.2 > 0
-    ]
-
-
-async def _fulltext_scenario_hits(
-    session: AsyncSession,
-    *,
-    fulltext_query: str,
-    terms: list[str],
-    user_id: str,
-    limit: int,
-) -> list[VectorSearchHit]:
-    """MySQL FULLTEXT 检索 L2 scenario。"""
-    if limit <= 0:
-        return []
-
-    score_expr = _fulltext_score_expr(Scenario.title, Scenario.summary, query=fulltext_query)
-    result = await session.execute(
-        select(Scenario, score_expr.label("keyword_score"))
-        .where(Scenario.user_id == user_id, Scenario.status == "active", score_expr > 0)
-        .order_by(score_expr.desc(), Scenario.heat.desc(), Scenario.updated_at.desc(), Scenario.id.desc())
-        .limit(max(2, limit * 3))
-    )
-    rows = list(result.all())
-    texts = [f"{row.title}\n{row.summary}\n{getattr(row, 'scenario_type', '')}" for row, _ in rows]
-    bm25_scores = _bm25_scores(texts, terms)
-    return [
-        VectorSearchHit(
-            doc_type="scenario",
-            sql_id=row.id,
-            event_id=None,
-            user_id=row.user_id,
-            session_id=row.session_id,
-            chunk_index=0,
-            role=None,
-            score=float(fulltext_score or 0.0) + bm25_score * 0.2 + (row.heat or 0) * 0.01,
-            content_hash=f"keyword:mysql_fulltext:scenario:{row.id}",
-        )
-        for (row, fulltext_score), bm25_score in zip(rows, bm25_scores, strict=False)
-        if float(fulltext_score or 0.0) + bm25_score * 0.2 > 0
-    ]
-
-
-async def _fulltext_memory_hits(
-    session: AsyncSession,
-    *,
-    fulltext_query: str,
-    terms: list[str],
-    user_id: str,
-    limit: int,
-) -> list[VectorSearchHit]:
-    """MySQL FULLTEXT 检索 L1 memory，并保留 priority 加权。"""
-    if limit <= 0:
-        return []
-
-    score_expr = _fulltext_score_expr(Memory.content, Memory.scene_hint, query=fulltext_query)
-    result = await session.execute(
-        select(Memory, score_expr.label("keyword_score"))
-        .where(Memory.user_id == user_id, score_expr > 0)
-        .order_by(score_expr.desc(), Memory.priority.desc(), Memory.updated_at.desc(), Memory.id.desc())
-        .limit(max(3, limit * 4))
-    )
-    rows = list(result.all())
-    texts = [f"{row.content}\n{getattr(row, 'scene_hint', '')}" for row, _ in rows]
-    bm25_scores = _bm25_scores(texts, terms)
-    return [
-        VectorSearchHit(
-            doc_type="memory",
-            sql_id=row.id,
-            event_id=None,
-            user_id=row.user_id,
-            session_id=row.session_id,
-            chunk_index=0,
-            role=None,
-            score=float(fulltext_score or 0.0) + bm25_score * 0.2 + row.priority * 0.005,
-            content_hash=f"keyword:mysql_fulltext:memory:{row.id}",
-        )
-        for (row, fulltext_score), bm25_score in zip(rows, bm25_scores, strict=False)
-        if float(fulltext_score or 0.0) + bm25_score * 0.2 > 0
-    ]
-
-
-async def _fulltext_event_hits(
-    session: AsyncSession,
-    *,
-    fulltext_query: str,
-    terms: list[str],
-    user_id: str,
-    session_id: str,
-    limit: int,
-    doc_type: str,
-) -> list[VectorSearchHit]:
-    """MySQL FULLTEXT 检索 L0 摘要或原文事件。"""
-    if limit <= 0:
-        return []
-
-    is_summary = doc_type == "conversation_summary"
-    event_score_expr = _fulltext_score_expr(MemoryEvent.content_text, MemoryEvent.summary_text, query=fulltext_query)
-    result = await session.execute(
-        select(MemoryEvent, event_score_expr.label("keyword_score"))
-        .where(
-            MemoryEvent.user_id == user_id,
-            MemoryEvent.session_id == session_id,
-            *( [MemoryEvent.summary_text.is_not(None)] if is_summary else [] ),
-            event_score_expr > 0,
-        )
-        .order_by(event_score_expr.desc(), MemoryEvent.id.desc())
-        .limit(max(2 if is_summary else 4, limit * 3))
-    )
-    rows = list(result.all())
-    texts = [f"{row.summary_text}\n{row.content_text}" if is_summary else (row.content_text or "") for row, _ in rows]
-    bm25_scores = _bm25_scores(texts, terms)
-    hash_prefix = "summary" if is_summary else "chunk"
-    return [
-        VectorSearchHit(
-            doc_type=doc_type,
-            sql_id=row.id,
-            event_id=row.event_id,
-            user_id=row.user_id,
-            session_id=row.session_id,
-            chunk_index=0,
-            role=_event_role_label(row),
-            score=float(fulltext_score or 0.0) + bm25_score * 0.2,
-            content_hash=f"keyword:mysql_fulltext:{hash_prefix}:{row.id}",
-        )
-        for (row, fulltext_score), bm25_score in zip(rows, bm25_scores, strict=False)
-        if float(fulltext_score or 0.0) + bm25_score * 0.2 > 0
-    ]
-
-
-async def _search_keyword_hits_mysql_fulltext(
-    session: AsyncSession,
-    *,
-    query: str,
     terms: list[str],
     user_id: str,
     session_id: str,
     limit_by_type: dict[str, int],
+    fulltext_query: str | None = None,
 ) -> list[VectorSearchHit]:
-    """使用 MySQL FULLTEXT 做正式关键词 lane。
-
-    FULLTEXT 负责候选召回和基础相关性分数，本地 BM25 只作为同分/短文本场景的
-    辅助补强。这样能更贴近 TencentDB-Agent-Memory 的 keyword lane，而不是
-    永远停留在 `LIKE` 扫描。
-    """
-    fulltext_query = _fulltext_query(query, terms)
-    if not fulltext_query:
+    """按原始上限取候选；同一用户同一会话的摘要是原文候选序列的有序子集。"""
+    fulltext = fulltext_query is not None
+    if not terms or (fulltext and not fulltext_query):
         return []
+    params = {"scope_user": user_id, "scope_session": session_id}
+    if fulltext:
+        params["search_text"] = fulltext_query
+    else:
+        params.update({f"term_{i}": f"%{term}%" for i, term in enumerate(terms)})
 
-    hits: list[VectorSearchHit] = []
-    hits.extend(await _fulltext_persona_hits(session, fulltext_query=fulltext_query, terms=terms, user_id=user_id, limit=limit_by_type.get("persona", 0)))
-    hits.extend(await _fulltext_scenario_hits(session, fulltext_query=fulltext_query, terms=terms, user_id=user_id, limit=limit_by_type.get("scenario", 0)))
-    hits.extend(await _fulltext_memory_hits(session, fulltext_query=fulltext_query, terms=terms, user_id=user_id, limit=limit_by_type.get("memory", 0)))
-    hits.extend(
-        await _fulltext_event_hits(
-            session,
-            fulltext_query=fulltext_query,
-            terms=terms,
-            user_id=user_id,
-            session_id=session_id,
-            limit=limit_by_type.get("conversation_summary", 0),
-            doc_type="conversation_summary",
-        )
-    )
-    hits.extend(
-        await _fulltext_event_hits(
-            session,
-            fulltext_query=fulltext_query,
-            terms=terms,
-            user_id=user_id,
-            session_id=session_id,
-            limit=limit_by_type.get("conversation_chunk", 0),
-            doc_type="conversation_chunk",
-        )
-    )
+    async def read(kind, count):
+        stmt = _keyword_statement(kind, 0 if fulltext else len(terms), fulltext)
+        result = await session.execute(stmt, {**params, "candidate_limit": count})
+        return result.all()
+
+    hits = []
+    for kind, multiplier in (("persona", 2), ("scenario", 3), ("memory", 4)):
+        limit = limit_by_type.get(kind, 0)
+        if limit > 0:
+            rows = await read(kind, limit * multiplier)
+            hits.extend(_keyword_hits(rows, kind, terms, fulltext=fulltext))
+
+    raw_limit = limit_by_type.get("conversation_chunk", 0)
+    raw_count = max(4, raw_limit * 3) if raw_limit > 0 else 0
+    raw = await read("conversation_chunk", raw_count) if raw_count else []
+    summary_count = limit_by_type.get("conversation_summary", 0) * 3
+    if summary_count > 0:
+        summaries = [row for row in raw if row.summary_text is not None][:summary_count]
+        # 原文未填满上限时已经读完所有匹配项；若可能截断，按原条件独立读取摘要。
+        if len(summaries) < summary_count and len(raw) == raw_count:
+            summaries = await read("conversation_summary", summary_count)
+        hits.extend(_keyword_hits(summaries, "conversation_summary", terms, fulltext=fulltext))
+    hits.extend(_keyword_hits(raw, "conversation_chunk", terms, fulltext=fulltext))
     return hits
 
 
@@ -768,24 +467,9 @@ async def search_keyword_hits(
             session_id=session_id,
             limit_by_type=limit_by_type,
         )
-    if backend == "mysql_fulltext":
-        # FULLTEXT 是线上优先方案：候选和初排都在 MySQL 内完成，
-        # 再和向量 lane 做统一融合。
-        return await _search_keyword_hits_mysql_fulltext(
-            session,
-            query=query,
-            terms=terms,
-            user_id=user_id,
-            session_id=session_id,
-            limit_by_type=limit_by_type,
-        )
-    # 默认退回 like_bm25：不依赖额外索引，适合本地开发和兼容环境。
-    return await _search_keyword_hits_like_bm25(
-        session,
-        terms=terms,
-        user_id=user_id,
-        session_id=session_id,
-        limit_by_type=limit_by_type,
+    return await _search_keyword_sql(
+        session, terms=terms, user_id=user_id, session_id=session_id, limit_by_type=limit_by_type,
+        fulltext_query=_fulltext_query(query, terms) if backend == "mysql_fulltext" else None,
     )
 
 
@@ -1322,7 +1006,7 @@ async def _build_l0_recall_views(
     3. 回表读取已持久化的 summary/raw chunk，避免主流程临时切块。
     4. 生成两类轻视图：摘要优先注入，原文 chunk 只做证据补充。
     """
-    all_event_ids = [event.id for event in summary_events + raw_events]
+    all_event_ids = list(dict.fromkeys(event.id for event in summary_events + raw_events))
     attachments_by_event_id = await list_attachments_by_event_ids(session, all_event_ids)
     attachment_refs_by_event_id = _attachment_ref_map(all_event_ids, attachments_by_event_id)
 
@@ -1331,10 +1015,14 @@ async def _build_l0_recall_views(
         event_ids=[event.id for event in summary_events],
         chunk_type="summary",
     )
+    # 原文仅展示命中块和左右各一块。图扩展、最近事件兜底没有精确命中，仍从第 0 块开始。
+    windows = {event.id: set() for event in raw_events}
+    for hit in chunk_hits:
+        if hit.doc_type == "conversation_chunk" and hit.sql_id in windows:
+            windows[hit.sql_id].update(range(max(0, hit.chunk_index - 1), hit.chunk_index + 2))
     raw_chunk_rows = await get_event_chunks(
-        session,
-        event_ids=[event.id for event in raw_events],
-        chunk_type="raw",
+        session, event_ids=list(windows), chunk_type="raw",
+        chunk_indexes={event_id: indexes or {0, 1} for event_id, indexes in windows.items()},
     )
 
     summary_chunks_by_event_id: dict[int, list[EventChunk]] = defaultdict(list)
@@ -3007,18 +2695,14 @@ async def _load_recall_backtable_context(
         scenario_ids=candidates.scenario_ids,
         memory_ids=candidates.memory_ids,
     )
-    summary_events = (
-        await get_memory_events_by_ids(session, candidates.summary_event_ids[:3])
-        if candidates.summary_event_ids and plan.use_summary
-        else []
-    )
-    summary_events = _exclude_current_turn_events(summary_events, exclude_turn_id)
-    raw_events = (
-        await get_memory_events_by_ids(session, candidates.raw_event_ids[:4])
-        if candidates.raw_event_ids and plan.use_raw_chunk
-        else []
-    )
-    raw_events = _exclude_current_turn_events(raw_events, exclude_turn_id)
+    # 摘要和原文可能指向同一篇长文。只回表一次，过滤本轮事件后按各自原排名还原。
+    summary_ids = candidates.summary_event_ids[:3] if plan.use_summary else []
+    raw_ids = candidates.raw_event_ids[:4] if plan.use_raw_chunk else []
+    event_ids = list(dict.fromkeys(summary_ids + raw_ids))
+    events = await get_memory_events_by_ids(session, event_ids) if event_ids else []
+    by_id = {event.id: event for event in _exclude_current_turn_events(events, exclude_turn_id)}
+    summary_events = [by_id[i] for i in summary_ids if i in by_id]
+    raw_events = [by_id[i] for i in raw_ids if i in by_id]
     fallback_result = await _apply_l0_recall_fallback(
         session,
         session_id=session_id,

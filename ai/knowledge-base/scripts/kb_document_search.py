@@ -17,6 +17,9 @@ from kb_sag2 import AlgorithmEvidenceJudge, SAG2Search
 from kb_keywords import SAG2KeywordExpander
 from kb_document_runtime import DOCUMENT_CACHE, restrict_scope, write_statistics
 
+# 区分调用者尚未选版与已确认空间没有发布，防止授权后又读取新版本。
+UNSELECTED_RELEASE = object()
+
 
 def materialize(documents):
     """Concept titles and aliases are lookup aids. Each result is still an original block."""
@@ -89,14 +92,26 @@ def suggest_cross_document_links(store, item, notes, concepts, *, document_ids=N
         index.close()
 
 
+def release_row(store, release_id=None):
+    """An empty channel is valid, but a missing pinned release must never fall back to latest."""
+    if release_id is None:
+        return store.db.execute("SELECT * FROM releases ORDER BY seq DESC LIMIT 1").fetchone()
+    row = store.db.execute("SELECT * FROM releases WHERE id=?", (release_id,)).fetchone()
+    if not row:
+        raise ValueError("Unknown document release")
+    return row
+
+
+def prepare_release(store, release_id=None):
+    """Resolve the channel once, including the case where nothing has been published."""
+    row = release_row(store, release_id)
+    return row, DOCUMENT_CACHE.get(store, row, materialize) if row else None
+
+
 def snapshot(store, release_id=None):
     """Resolve the channel once so a concurrent publish cannot mix original and index versions."""
-    release = store.db.execute("""
-        SELECT * FROM releases WHERE (? IS NULL OR id=?) ORDER BY seq DESC LIMIT 1
-    """, (release_id, release_id)).fetchone()
+    release = release_row(store, release_id)
     if not release:
-        if release_id is not None:
-            raise ValueError("Unknown document release")
         return None, {}
     folder = store.directory / "releases" / release["id"]
     if (file_digest(folder / "bundle.json") != release["bundle_hash"]
@@ -146,7 +161,7 @@ def publish_demo(store, run_id):
 
 
 def search_documents(store, question, *, category=None, release_id=None, candidate_k=None, max_hops=None,
-                     stop_policy=None, document_ids=None):
+                     stop_policy=None, document_ids=None, prepared=UNSELECTED_RELEASE):
     """Search a space with the shared SAG2 loop, taking citations only from the frozen blocks."""
     from kb_config import setting
     candidate_k = setting("kb.retrieval.candidate-k", 20) if candidate_k is None else candidate_k
@@ -154,11 +169,10 @@ def search_documents(store, question, *, category=None, release_id=None, candida
     stop_policy = setting("kb.retrieval.stop-policy", "converged") if stop_policy is None else stop_policy
     if not question.strip() or len(question) > 2000 or not 1 <= candidate_k <= 100 or not 0 <= max_hops <= 2:
         raise ValueError("Invalid question or retrieval budget")
-    row = store.db.execute("SELECT * FROM releases WHERE (? IS NULL OR id=?) ORDER BY seq DESC LIMIT 1",
-                           (release_id, release_id)).fetchone()
-    if not row and release_id is not None:
-        raise ValueError("Unknown document release")
-    prepared = DOCUMENT_CACHE.get(store, row, materialize) if row else None
+    if prepared is UNSELECTED_RELEASE:
+        _, prepared = prepare_release(store, release_id)
+    elif release_id is not None:
+        raise ValueError("Cannot select another release for a prepared snapshot")
     folder = prepared.folder if prepared else None
     result = {
         "question": question, "space": store.directory.name, "channel": "demo",
@@ -203,13 +217,9 @@ def search_documents(store, question, *, category=None, release_id=None, candida
 
 def warm_search(store, release_id=None):
     """Prepare a release before serving requests, including one-time migration of old indexes."""
-    row = store.db.execute("SELECT * FROM releases WHERE (? IS NULL OR id=?) ORDER BY seq DESC LIMIT 1",
-                           (release_id, release_id)).fetchone()
+    row, prepared = prepare_release(store, release_id)
     if not row:
-        if release_id is not None:
-            raise ValueError("Unknown document release")
         return {'release_id': None, 'blocks': 0}
-    prepared = DOCUMENT_CACHE.get(store, row, materialize)
     # Source statistics no longer initialize jieba during queries; warm the question tokenizer too.
     from kb_lexical import tokenizer
     tokenizer()

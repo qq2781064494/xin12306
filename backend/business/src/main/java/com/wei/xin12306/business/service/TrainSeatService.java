@@ -4,8 +4,6 @@ import cn.hutool.core.bean.BeanUtil;
 import cn.hutool.core.date.DateTime;
 import cn.hutool.core.util.ObjectUtil;
 import cn.hutool.core.util.StrUtil;
-import com.github.pagehelper.PageHelper;
-import com.github.pagehelper.PageInfo;
 import com.wei.xin12306.business.domain.TrainCarriage;
 import com.wei.xin12306.business.domain.TrainSeat;
 import com.wei.xin12306.business.domain.TrainSeatExample;
@@ -15,6 +13,7 @@ import com.wei.xin12306.business.req.TrainSeatQueryReq;
 import com.wei.xin12306.business.req.TrainSeatSaveReq;
 import com.wei.xin12306.business.resp.TrainSeatQueryResp;
 import com.wei.xin12306.common.resp.PageResp;
+import com.wei.xin12306.common.util.PageQuery;
 import com.wei.xin12306.common.util.SnowUtil;
 import jakarta.annotation.Resource;
 import org.slf4j.Logger;
@@ -22,6 +21,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Service
@@ -38,15 +38,7 @@ public class TrainSeatService {
     public void save(TrainSeatSaveReq req) {
         DateTime now = DateTime.now();
         TrainSeat trainSeat = BeanUtil.copyProperties(req, TrainSeat.class);
-        if (ObjectUtil.isNull(trainSeat.getId())) {
-            trainSeat.setId(SnowUtil.getSnowflakeNextId());
-            trainSeat.setCreateTime(now);
-            trainSeat.setUpdateTime(now);
-            trainSeatMapper.insert(trainSeat);
-        } else {
-            trainSeat.setUpdateTime(now);
-            trainSeatMapper.updateByPrimaryKey(trainSeat);
-        }
+        AdminRows.save(trainSeat, now, trainSeatMapper::insert, trainSeatMapper::updateByPrimaryKey);
     }
 
     public PageResp<TrainSeatQueryResp> queryList(TrainSeatQueryReq req) {
@@ -57,21 +49,8 @@ public class TrainSeatService {
             criteria.andTrainCodeEqualTo(req.getTrainCode());
         }
 
-        LOG.info("查询页码：{}", req.getPage());
-        LOG.info("每页条数：{}", req.getSize());
-        PageHelper.startPage(req.getPage(), req.getSize());
-        List<TrainSeat> trainSeatList = trainSeatMapper.selectByExample(trainSeatExample);
-
-        PageInfo<TrainSeat> pageInfo = new PageInfo<>(trainSeatList);
-        LOG.info("总行数：{}", pageInfo.getTotal());
-        LOG.info("总页数：{}", pageInfo.getPages());
-
-        List<TrainSeatQueryResp> list = BeanUtil.copyToList(trainSeatList, TrainSeatQueryResp.class);
-
-        PageResp<TrainSeatQueryResp> pageResp = new PageResp<>();
-        pageResp.setTotal(pageInfo.getTotal());
-        pageResp.setList(list);
-        return pageResp;
+        return PageQuery.mapped(req, TrainSeatQueryResp.class,
+                () -> trainSeatMapper.selectForDisplay(trainSeatExample));
     }
 
     public void delete(Long id) {
@@ -91,36 +70,38 @@ public class TrainSeatService {
         List<TrainCarriage> carriageList = trainCarriageService.selectByTrainCode(trainCode);
         LOG.info("当前车次下的车厢数：{}", carriageList.size());
 
-        // 循环生成每个车厢的座位
-        for (TrainCarriage trainCarriage : carriageList) {
-            // 拿到车厢数据：行数、座位类型(得到列数)
-            Integer rowCount = trainCarriage.getRowCount();
-            String seatType = trainCarriage.getSeatType();
+        // 批次可以跨车厢和排；座序只在换车厢时重置，列顺序仍由席别定义。
+        var batch = new ArrayList<TrainSeat>(256);
+        for (var carriage : carriageList) {
+            var columns = SeatColEnum.getColsByType(carriage.getSeatType());
             int seatIndex = 1;
-
-            // 根据车厢的座位类型，筛选出所有的列，比如车箱类型是一等座，则筛选出columnList={ACDF}
-            List<SeatColEnum> colEnumList = SeatColEnum.getColsByType(seatType);
-            LOG.info("根据车厢的座位类型，筛选出所有的列：{}", colEnumList);
-
-            // 循环行数
-            for (int row = 1; row <= rowCount; row++) {
-                // 循环列数
-                for (SeatColEnum seatColEnum : colEnumList) {
-                    // 构造座位数据并保存数据库
+            for (int row = 1; row <= carriage.getRowCount(); row++) {
+                String rowNumber = StrUtil.fillBefore(String.valueOf(row), '0', 2);
+                for (var column : columns) {
                     TrainSeat trainSeat = new TrainSeat();
                     trainSeat.setId(SnowUtil.getSnowflakeNextId());
                     trainSeat.setTrainCode(trainCode);
-                    trainSeat.setCarriageIndex(trainCarriage.getIndex());
-                    trainSeat.setRow(StrUtil.fillBefore(String.valueOf(row), '0', 2));
-                    trainSeat.setCol(seatColEnum.getCode());
-                    trainSeat.setSeatType(seatType);
+                    trainSeat.setCarriageIndex(carriage.getIndex());
+                    trainSeat.setRow(rowNumber);
+                    trainSeat.setCol(column.getCode());
+                    trainSeat.setSeatType(carriage.getSeatType());
                     trainSeat.setCarriageSeatIndex(seatIndex++);
                     trainSeat.setCreateTime(now);
                     trainSeat.setUpdateTime(now);
-                    trainSeatMapper.insert(trainSeat);
+                    batch.add(trainSeat);
+                    if (batch.size() == 256) { insertSeats(batch); }
                 }
             }
         }
+        if (!batch.isEmpty()) { insertSeats(batch); }
+    }
+
+    private void insertSeats(List<TrainSeat> batch) {
+        // 任一批没有完整落库，连同原模板删除一并回滚。
+        if (trainSeatMapper.insertMany(List.copyOf(batch)) != batch.size()) {
+            throw new IllegalStateException("模板座位写入不完整");
+        }
+        batch.clear();
     }
 
     public List<TrainSeat> selectByTrainCode(String trainCode) {

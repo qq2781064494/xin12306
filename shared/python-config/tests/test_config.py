@@ -5,6 +5,7 @@ from pathlib import Path
 import runpy
 import sys
 import tempfile
+from threading import Event
 import unittest
 from unittest.mock import patch
 
@@ -256,6 +257,52 @@ class ConfigurationTest(unittest.TestCase):
             boot.assert_called_once_with(service="agent-worker")
             self.assertEqual(process.call_args.args[0][1:], ["-m", "travel", "worker"])
             self.assertEqual(process.call_args.kwargs["cwd"], Path(directory) / "ai/agents")
+
+    def test_devctl_projects_only_public_fields_from_one_gateway_read(self):
+        # 所有启动、配置和端口操作均为替身，临时目录隔离进程登记与公开投影。
+        script = project_root() / "tools/devctl"
+        gateway = {"services.admin.port": 9002, "services.web.port": 9001, "private": "server-only"}
+        with (tempfile.TemporaryDirectory() as directory,
+              patch.object(sys, "argv", ["devctl", "start", "--services", "frontend,ticketing"]),
+              patch("xin_config.project_root", return_value=Path(directory)),
+              patch("xin_config.load", side_effect=lambda name: gateway if name == "gateway" else {}) as read,
+              patch("xin_config.runtime.bootstrap", side_effect=lambda service: {"NACOS_USERNAME": service}),
+              patch("socket.socket"), patch("subprocess.Popen") as spawn, patch("builtins.print")):
+            spawn.return_value.pid = 123
+            runpy.run_path(str(script), run_name="__main__")
+            names = ["member", "business", "batch", "gateway"]
+            self.assertCountEqual([call.args[0] for call in read.call_args_list], names)
+            envs = [call.kwargs["env"] for call in spawn.call_args_list]
+            self.assertEqual([env.get("NACOS_USERNAME") for env in envs], [*names, None, None])
+            public = json.loads((Path(directory) / "config/local/public.json").read_text())
+            self.assertEqual(public, dict(adminPort=9002, webPort=9001, gatewayUrl=None,
+                                          knowledgeUrl=None, memoUrl=None))
+
+    def test_devctl_reports_first_service_error_before_starting_any_process(self):
+        # 让后启动的服务先失败；并行只改变等待时间，用户仍看到原启动顺序的首个错误。
+        script = project_root() / "tools/devctl"
+        later_failed = Event()
+
+        def read(name):
+            if name == "member":
+                self.assertTrue(later_failed.wait(3))
+                raise ConfigError("member failed")
+            if name == "business":
+                later_failed.set()
+                raise ConfigError("business failed")
+            return {}
+
+        with (tempfile.TemporaryDirectory() as directory,
+              patch.object(sys, "argv", ["devctl", "start", "--services", "ticketing,frontend"]),
+              patch("xin_config.project_root", return_value=Path(directory)),
+              patch("xin_config.load", side_effect=read), patch("xin_config.runtime.bootstrap", return_value={}),
+              patch("socket.socket") as listener, patch("subprocess.Popen") as spawn, patch("builtins.print") as output):
+            with self.assertRaises(SystemExit):
+                runpy.run_path(str(script), run_name="__main__")
+            output.assert_called_once_with("member failed", file=sys.stderr)
+            spawn.assert_not_called()
+            listener.assert_not_called()
+            self.assertFalse((Path(directory) / "config/local/public.json").exists())
 
 
 if __name__ == "__main__":

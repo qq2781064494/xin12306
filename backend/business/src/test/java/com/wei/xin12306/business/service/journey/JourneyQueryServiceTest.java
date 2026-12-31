@@ -8,6 +8,8 @@ import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 import java.math.BigDecimal;
 import java.time.*;
 import java.util.*;
+import java.util.concurrent.Callable;
+import java.util.concurrent.Executors;
 
 import static com.wei.xin12306.business.service.journey.JourneyModel.*;
 import static org.junit.jupiter.api.Assertions.*;
@@ -57,5 +59,75 @@ class JourneyQueryServiceTest {
         assertEquals(day.toString(), result.items().get(0).legs().get(0).runDate());
         verify(index).refresh();
         verify(repository, times(2)).verify(anyCollection());
+    }
+
+    @Test
+    void sameCandidatesStillReadCurrentInventoryForEachRequestAndRebuildPrivateResponses() {
+        var index = mock(TimetableIndexService.class);
+        var repository = mock(JourneyRepository.class);
+        var planner = spy(new CsaJourneyPlanner(20));
+        var service = new JourneyQueryService(index, planner, repository, 3);
+        var day = LocalDate.now(ZoneId.of("Asia/Shanghai")).plusDays(1);
+        long start = JourneyRepository.minute(day, LocalTime.NOON);
+        var original = new Ticket(1, "G1", day, "G1", "G", "A", "B", 1, 2, start, start + 60,
+                List.of(new Offer("2", "Seat", 2, BigDecimal.TEN)));
+        var oneLeft = new Ticket(1, "G1", day, "G1", "G", "A", "B", 1, 2, start, start + 60,
+                List.of(new Offer("2", "Seat", 1, BigDecimal.TEN)));
+        var snapshot = new Snapshot(1, Instant.now(), List.of(original));
+        when(index.snapshot()).thenReturn(snapshot);
+        when(repository.verify(anyCollection())).thenReturn(Map.of(1L, original)).thenReturn(Map.of(1L, oneLeft));
+        var request = new JourneyQueryReq();
+        request.setDate(day);
+        request.setStart("A");
+        request.setEnd("B");
+        var first = service.query(request).items().get(0);
+        request.setLimit(1);
+        var next = service.query(request).items().get(0);
+        assertNotSame(first.legs(), next.legs());
+        assertEquals(2, first.legs().get(0).offers().get(0).remaining());
+        assertEquals(1, next.legs().get(0).offers().get(0).remaining());
+        verify(planner).search(eq(snapshot), any());
+        verify(repository, times(2)).verify(anyCollection());
+
+        // 人数变化需要新搜索；原快照仍有两张而实时仅余一张，触发刷新后不得复用旧候选。
+        when(index.refresh()).thenReturn(new Snapshot(2, Instant.now(), List.of(oneLeft)));
+        request.setPassengers(2);
+        assertTrue(service.query(request).items().isEmpty());
+        verify(planner, times(3)).search(any(), any());
+        verify(index).refresh();
+    }
+
+    @Test
+    void concurrentScansAreSharedButDifferentMinutesAndOversizeResultsAreNot() throws Exception {
+        var snapshot = new Snapshot(1, Instant.now(), List.of());
+        var planner = mock(CsaJourneyPlanner.class);
+        var query = new Query("A", "B", 0, 1440, 4320, TrainCategory.ALL, SeatPolicy.SEATED_ONLY, 1);
+        var pool = Executors.newFixedThreadPool(8);
+        try {
+            Callable<List<Path>> search = () -> snapshot.candidates(planner, query);
+            for (var future : pool.invokeAll(Collections.nCopies(32, search))) {
+                assertTrue(future.get().isEmpty());
+            }
+        } finally {
+            pool.shutdownNow();
+        }
+        verify(planner).search(snapshot, query);
+
+        // 64 条空结果会耗尽总预算。下一分钟的查询仍可执行，但不再保留。
+        for (int minute = 1; minute <= 64; minute++) {
+            var next = new Query("A", "B", minute, 1440, 4320, TrainCategory.ALL, SeatPolicy.SEATED_ONLY, 1);
+            snapshot.candidates(planner, next);
+            snapshot.candidates(planner, next);
+        }
+        verify(planner, times(66)).search(eq(snapshot), any());
+
+        // 首次计算异常可重试；超大结果只返回，不被截断或带入下次请求。
+        var fresh = new Snapshot(2, Instant.now(), List.of());
+        var longPath = new Path(null, null, null, 0, 32_768, BigDecimal.TEN);
+        when(planner.search(fresh, query)).thenThrow(new IllegalStateException()).thenReturn(List.of(longPath));
+        assertThrows(IllegalStateException.class, () -> fresh.candidates(planner, query));
+        assertEquals(List.of(longPath), fresh.candidates(planner, query));
+        assertEquals(List.of(longPath), fresh.candidates(planner, query));
+        verify(planner, times(3)).search(fresh, query);
     }
 }

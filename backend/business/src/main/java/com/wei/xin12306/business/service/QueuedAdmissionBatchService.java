@@ -212,6 +212,8 @@ public class QueuedAdmissionBatchService {
         });
         insert("INSERT INTO queued_order_request(request_id,member_id,status,order_id,message,completed_at) VALUES ",
                 "(?,?,?,?,?,NOW(3))", receipts, 5);
+        // 只有成功扣减的车次需要处理，整批回滚或拆批时不会提前调度。
+        debits.keySet().forEach(train -> single.wakeAfterCommit(TimetableTime.date(train.date()), train.code()));
     }
 
     private Map<String, Train> validIntervals(List<Prepared> rows) {

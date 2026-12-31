@@ -100,8 +100,10 @@ def install_access(app, access):
         try:
             if path == "/kb-api/auth/exchange" and request.method == "POST":
                 return await call_next(request)
-            context = access.authenticate(bearer(request))
-            access.enforce_quota(context)
+            # 仅在同步的认证与配额扣减间复用连接；跨越 await 前必须释放线程局部句柄。
+            with access.request_connection():
+                context = access.authenticate(bearer(request))
+                access.enforce_quota(context)
             request.state.auth = context
             if path.startswith("/mcp"):
                 # The MCP transport independently authenticates each tool/list call as well.

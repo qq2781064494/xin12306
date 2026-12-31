@@ -19,6 +19,7 @@ from .mcp_clients import KnowledgeClient, MemoClient, TicketingClient
 from .model_config import flags, from_config, local_client
 from .storage import Store
 from .worker import Worker
+from .wakeup import local_pipe
 
 
 def migrate(store):
@@ -49,7 +50,7 @@ def main():
                         password=get("agent.database.password"), host=get("agent.database.host"),
                         port=get("agent.database.port"), database=get("agent.database.name"),
                         query={"charset": "utf8mb4"})
-    store = Store(url, lease_seconds=get("agent.lease-seconds"))
+    store = Store(url, lease_seconds=get("agent.lease-seconds"), wake_path=local_pipe(url))
     if args.role == "migrate":
         return migrate(store)
     if not sa.inspect(store.engine).has_table("agent_work"):

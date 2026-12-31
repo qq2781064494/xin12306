@@ -5,7 +5,7 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field
 
 
 class Settings(BaseModel):
@@ -83,6 +83,8 @@ class Settings(BaseModel):
     EMBEDDING_BASE_URL: str = "http://127.0.0.1:8000/v1"
     EMBEDDING_API_KEY: str = ""
     EMBEDDING_TIMEOUT_SECONDS: float = 30.0
+    # 默认沿用单文本协议；确认服务支持数组输入和逐项 index 后再调大。
+    EMBEDDING_BATCH_SIZE: int = Field(default=1, ge=1, le=128)
 
     TARGET_FILE_SANDBOX: str = "/tmp/memo"
 

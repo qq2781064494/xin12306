@@ -595,11 +595,20 @@ async def get_event_chunks(
     *,
     event_ids: list[int],
     chunk_type: str | None = None,
+    chunk_indexes: dict[int, set[int]] | None = None,
 ) -> list[EventChunk]:
-    """批量读取事件派生块。"""
+    """按事件读取指定分块；省略索引时保留完整读取，供摘要与重建流程使用。"""
     if not event_ids:
         return []
-    stmt = select(EventChunk).where(EventChunk.event_id.in_(event_ids))
+    if chunk_indexes is None:
+        scope = EventChunk.event_id.in_(event_ids)
+    else:
+        # 不同文章的命中位置可能相距很远，按每个事件自己的块号走 uq_event_chunks_scope。
+        scope = or_(*(
+            (EventChunk.event_id == event_id) & EventChunk.chunk_index.in_(sorted(chunk_indexes.get(event_id, ())))
+            for event_id in event_ids
+        ))
+    stmt = select(EventChunk).where(scope)
     if chunk_type:
         stmt = stmt.where(EventChunk.chunk_type == chunk_type)
     result = await session.execute(

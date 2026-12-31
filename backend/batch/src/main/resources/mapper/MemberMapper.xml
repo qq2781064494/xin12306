@@ -5,63 +5,34 @@
     <id column="id" jdbcType="BIGINT" property="id" />
     <result column="mobile" jdbcType="VARCHAR" property="mobile" />
   </resultMap>
+  <!-- 两类 Example 参数层级不同；只有属性路径在加载时展开，值仍由 MyBatis 绑定。 -->
   <sql id="Example_Where_Clause">
-    <where>
-      <foreach collection="oredCriteria" item="criteria" separator="or">
-        <if test="criteria.valid">
-          <trim prefix="(" prefixOverrides="and" suffix=")">
-            <foreach collection="criteria.criteria" item="criterion">
-              <choose>
-                <when test="criterion.noValue">
-                  and ${criterion.condition}
-                </when>
-                <when test="criterion.singleValue">
-                  and ${criterion.condition} #{criterion.value}
-                </when>
-                <when test="criterion.betweenValue">
-                  and ${criterion.condition} #{criterion.value} and #{criterion.secondValue}
-                </when>
-                <when test="criterion.listValue">
-                  and ${criterion.condition}
-                  <foreach close=")" collection="criterion.value" item="listItem" open="(" separator=",">
-                    #{listItem}
-                  </foreach>
-                </when>
-              </choose>
-            </foreach>
-          </trim>
-        </if>
-      </foreach>
-    </where>
+    <include refid="Criteria"><property name="groups" value="oredCriteria"/></include>
   </sql>
   <sql id="Update_By_Example_Where_Clause">
-    <where>
-      <foreach collection="example.oredCriteria" item="criteria" separator="or">
-        <if test="criteria.valid">
-          <trim prefix="(" prefixOverrides="and" suffix=")">
-            <foreach collection="criteria.criteria" item="criterion">
-              <choose>
-                <when test="criterion.noValue">
-                  and ${criterion.condition}
-                </when>
-                <when test="criterion.singleValue">
-                  and ${criterion.condition} #{criterion.value}
-                </when>
-                <when test="criterion.betweenValue">
-                  and ${criterion.condition} #{criterion.value} and #{criterion.secondValue}
-                </when>
-                <when test="criterion.listValue">
-                  and ${criterion.condition}
-                  <foreach close=")" collection="criterion.value" item="listItem" open="(" separator=",">
-                    #{listItem}
-                  </foreach>
-                </when>
-              </choose>
-            </foreach>
-          </trim>
-        </if>
-      </foreach>
-    </where>
+    <include refid="Criteria"><property name="groups" value="example.oredCriteria"/></include>
+  </sql>
+  <sql id="Criteria">
+    <if test="_parameter != null">
+      <where>
+        <foreach collection="${groups}" item="criteria" separator="or">
+          <if test="criteria.valid">
+            <trim prefix="(" prefixOverrides="and" suffix=")">
+              <foreach collection="criteria.criteria" item="criterion">
+                <choose>
+                  <when test="criterion.noValue">and ${criterion.condition}</when>
+                  <when test="criterion.singleValue">and ${criterion.condition} #{criterion.value}</when>
+                  <when test="criterion.betweenValue">and ${criterion.condition} #{criterion.value} and #{criterion.secondValue}</when>
+                  <when test="criterion.listValue">and ${criterion.condition}
+                    <foreach collection="criterion.value" item="listItem" open="(" separator="," close=")">#{listItem}</foreach>
+                  </when>
+                </choose>
+              </foreach>
+            </trim>
+          </if>
+        </foreach>
+      </where>
+    </if>
   </sql>
   <sql id="Base_Column_List">
     id, mobile
@@ -73,9 +44,7 @@
     </if>
     <include refid="Base_Column_List" />
     from member
-    <if test="_parameter != null">
-      <include refid="Example_Where_Clause" />
-    </if>
+    <include refid="Example_Where_Clause" />
     <if test="orderByClause != null">
       order by ${orderByClause}
     </if>
@@ -92,68 +61,35 @@
   </delete>
   <delete id="deleteByExample" parameterType="com.wei.xin12306.batch.domain.MemberExample">
     delete from member
-    <if test="_parameter != null">
-      <include refid="Example_Where_Clause" />
-    </if>
+    <include refid="Example_Where_Clause" />
   </delete>
   <insert id="insert" parameterType="com.wei.xin12306.batch.domain.Member">
-    insert into member (id, mobile)
+    insert into member (<include refid="Base_Column_List" />)
     values (#{id,jdbcType=BIGINT}, #{mobile,jdbcType=VARCHAR})
   </insert>
-  <insert id="insertSelective" parameterType="com.wei.xin12306.batch.domain.Member">
+  <insert id="insertSelective" lang="com.wei.xin12306.common.util.WriteLanguageDriver" parameterType="com.wei.xin12306.batch.domain.Member">
     insert into member
-    <trim prefix="(" suffix=")" suffixOverrides=",">
-      <if test="id != null">
-        id,
-      </if>
-      <if test="mobile != null">
-        mobile,
-      </if>
-    </trim>
-    <trim prefix="values (" suffix=")" suffixOverrides=",">
-      <if test="id != null">
-        #{id,jdbcType=BIGINT},
-      </if>
-      <if test="mobile != null">
-        #{mobile,jdbcType=VARCHAR},
-      </if>
-    </trim>
+    <trim prefix="(" suffix=")" suffixOverrides="," />
+    <trim prefix="values (" suffix=")" suffixOverrides="," />
   </insert>
   <select id="countByExample" parameterType="com.wei.xin12306.batch.domain.MemberExample" resultType="java.lang.Long">
     select count(*) from member
-    <if test="_parameter != null">
-      <include refid="Example_Where_Clause" />
-    </if>
+    <include refid="Example_Where_Clause" />
   </select>
-  <update id="updateByExampleSelective" parameterType="map">
+  <update id="updateByExampleSelective" lang="com.wei.xin12306.common.util.WriteLanguageDriver" parameterType="map">
     update member
-    <set>
-      <if test="record.id != null">
-        id = #{record.id,jdbcType=BIGINT},
-      </if>
-      <if test="record.mobile != null">
-        mobile = #{record.mobile,jdbcType=VARCHAR},
-      </if>
-    </set>
-    <if test="_parameter != null">
-      <include refid="Update_By_Example_Where_Clause" />
-    </if>
+    <set />
+    <include refid="Update_By_Example_Where_Clause" />
   </update>
   <update id="updateByExample" parameterType="map">
     update member
     set id = #{record.id,jdbcType=BIGINT},
       mobile = #{record.mobile,jdbcType=VARCHAR}
-    <if test="_parameter != null">
-      <include refid="Update_By_Example_Where_Clause" />
-    </if>
+    <include refid="Update_By_Example_Where_Clause" />
   </update>
-  <update id="updateByPrimaryKeySelective" parameterType="com.wei.xin12306.batch.domain.Member">
+  <update id="updateByPrimaryKeySelective" lang="com.wei.xin12306.common.util.WriteLanguageDriver" parameterType="com.wei.xin12306.batch.domain.Member">
     update member
-    <set>
-      <if test="mobile != null">
-        mobile = #{mobile,jdbcType=VARCHAR},
-      </if>
-    </set>
+    <set />
     where id = #{id,jdbcType=BIGINT}
   </update>
   <update id="updateByPrimaryKey" parameterType="com.wei.xin12306.batch.domain.Member">

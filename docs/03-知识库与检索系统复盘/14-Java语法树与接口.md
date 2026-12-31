@@ -29,6 +29,8 @@ program
 2. `annotations` 从修饰节点收集注解，支持常见的 `value`、`path` 和字符串字面量。只有识别成 `Controller` 或 `RestController` 的类型才组合端点。`GetMapping` 等提供固定方法；普通 `RequestMapping` 未声明方法时可标成 ANY。
 3. 拼接类级与方法级路径，去掉连接处多余的斜杠。类映射 `/confirm-order/requests` 加无路径的 POST 仍是这个地址，加 GET 的 `/{requestId}` 得到状态查询。
 
+**为什么 Mapper 里的 SQL 会影响控制器索引？** 旧扫描器把注解里的字符串都交给 JSON 解码，遇到 [TicketMapper 的多行文本块](../../backend/member/src/main/java/com/wei/xin12306/member/mapper/TicketMapper.java)就可能中止整次发布。现只解码路由注解参数，无法解码的路由字面量记录警告，不猜 URL。`@Insert` 本身不会生成 Web 端点。可运行[多行 SQL 回归](../../ai/knowledge-base/scripts/test_code_sources.py)验证同批控制器仍可查。
+
 ## 当前源码实读
 
 本次编写时直接用根目录虚拟环境调用 `java_facts` 读取上述控制器，得到 1 个类型、1 个构造器、2 个业务方法、2 条端点，解析警告为空。

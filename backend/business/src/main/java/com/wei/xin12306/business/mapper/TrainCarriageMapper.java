@@ -2,6 +2,7 @@ package com.wei.xin12306.business.mapper;
 
 import com.wei.xin12306.business.domain.TrainCarriage;
 import com.wei.xin12306.business.domain.TrainCarriageExample;
+import com.wei.xin12306.business.resp.TrainCarriageQueryResp;
 import java.util.List;
 import org.apache.ibatis.annotations.Param;
 
@@ -17,6 +18,8 @@ public interface TrainCarriageMapper {
     int insertSelective(TrainCarriage record);
 
     List<TrainCarriage> selectByExample(TrainCarriageExample example);
+
+    List<TrainCarriageQueryResp> selectForDisplay(TrainCarriageExample example);
 
     TrainCarriage selectByPrimaryKey(Long id);
 

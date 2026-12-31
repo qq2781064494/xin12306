@@ -1,8 +1,12 @@
 package com.wei.xin12306.business.req;
 
+import lombok.Getter;
+import lombok.Setter;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 
+@Getter
+@Setter
 public class ConfirmOrderTicketReq {
 
     /**
@@ -43,54 +47,6 @@ public class ConfirmOrderTicketReq {
      */
     @jakarta.validation.constraints.Pattern(regexp = "(?:[A-F][12])?", message = "选座格式非法")
     private String seat;
-
-    public Long getPassengerId() {
-        return passengerId;
-    }
-
-    public void setPassengerId(Long passengerId) {
-        this.passengerId = passengerId;
-    }
-
-    public String getPassengerType() {
-        return passengerType;
-    }
-
-    public void setPassengerType(String passengerType) {
-        this.passengerType = passengerType;
-    }
-
-    public String getPassengerName() {
-        return passengerName;
-    }
-
-    public void setPassengerName(String passengerName) {
-        this.passengerName = passengerName;
-    }
-
-    public String getPassengerIdCard() {
-        return passengerIdCard;
-    }
-
-    public void setPassengerIdCard(String passengerIdCard) {
-        this.passengerIdCard = passengerIdCard;
-    }
-
-    public String getSeatTypeCode() {
-        return seatTypeCode;
-    }
-
-    public void setSeatTypeCode(String seatTypeCode) {
-        this.seatTypeCode = seatTypeCode;
-    }
-
-    public String getSeat() {
-        return seat;
-    }
-
-    public void setSeat(String seat) {
-        this.seat = seat;
-    }
 
     @Override
     public String toString() {

@@ -336,6 +336,12 @@ def test_build_safe_config_summary_hides_all_keys(monkeypatch):
         RQ_QUEUE_NAME="memo",
         MILVUS_HOST="127.0.0.1",
         MILVUS_PORT=19530,
+        # 图数据库也只允许展示是否已配置密码。
+        NEO4J_ENABLED=True,
+        NEO4J_URI="neo4j://localhost:7687",
+        NEO4J_DATABASE="neo4j",
+        NEO4J_PASSWORD="graph-secret",
+        GRAPH_RECALL_ENABLED=True,
         TARGET_FILE_SANDBOX="/tmp/memo",
         EMBEDDING_PROVIDER="mlx",
         EMBEDDING_MODEL="Qwen3",
@@ -363,6 +369,8 @@ def test_build_safe_config_summary_hides_all_keys(monkeypatch):
 
     assert summary["text_models"]["agent_chat"]["api_key_configured"] is True
     assert summary["embedding"]["api_key_configured"] is True
+    assert summary["neo4j"]["password_configured"] is True
+    assert "graph-secret" not in str(summary)
     assert "sk-secret" not in str(summary)
     assert "root:secret" not in str(summary)
 

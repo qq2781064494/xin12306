@@ -1,22 +1,16 @@
-import { createApp } from 'vue'
-import App from './App.vue'
+import '../../browser-tools';
+import app from './app'
 import router from './router'
 import store from './store'
-import Antd, {notification} from 'ant-design-vue';
-import 'ant-design-vue/dist/antd.css';
-import * as Icons from '@ant-design/icons-vue';
-import axios from 'axios';
+import { notification } from 'ant-design-vue';
+import * as icons from './icons';
 import './assets/js/enums';
-import { loadPublicConfig } from '../../runtime-config';
+import { startApp } from '../../start-app';
+import axios from 'axios';
 
-const app = createApp(App);
-app.use(Antd).use(store).use(router);
-
-// 全局使用图标
-const icons = Icons;
-for (const i in icons) {
-  app.component(i, icons[i]);
-}
+// 保持原会话键名，兼容升级前已打开的标签页。
+window.SESSION_ORDER = 'SESSION_ORDER';
+window.SESSION_TICKET_PARAMS = 'SESSION_TICKET_PARAMS';
 
 /**
  * axios拦截器
@@ -35,8 +29,10 @@ axios.interceptors.response.use(function (response) {
 }, error => {
   const response = error.response;
   const status = response?.status;
-  if (status === 401) {
-    // 判断状态码是401 跳转到登录页
+  // 旧会员的慢响应不得清除之后重新登录的会话。
+  const headers = error.config?.headers;
+  const sentToken = headers?.get?.('token') ?? headers?.token;
+  if (status === 401 && sentToken === store.state.member.token) {
     console.log("未登录或登录超时，跳到登录页");
     store.commit("setMember", {});
     notification.error({ description: "未登录或登录超时" });
@@ -44,11 +40,5 @@ axios.interceptors.response.use(function (response) {
   }
   return Promise.reject(error);
 });
-// Both applications consume the same allowlisted, non-secret runtime projection.
-loadPublicConfig().then(config => {
-  axios.defaults.baseURL = config.apiBase;
-  app.mount('#app');
-}).catch(() => {
-  document.getElementById('app').textContent = '服务配置加载失败，请检查网关';
-});
 
+startApp(app, store, router, icons);

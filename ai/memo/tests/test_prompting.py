@@ -3,6 +3,7 @@
 import asyncio
 import json
 from types import SimpleNamespace
+from unittest.mock import AsyncMock
 
 import pytest
 
@@ -1255,6 +1256,14 @@ def test_rollback_scenario_from_snapshot_restores_current_block(monkeypatch, tmp
         return SimpleNamespace(id=9, version=2, source_scenario_ids=[7])
 
     class FakeSession:
+        # 回滚时版本快照、图投影均先查重再插入；当前事务没有已写入的同版本。
+        async def execute(self, query):
+            return SimpleNamespace(scalar_one_or_none=lambda: None)
+
+        def add(self, item):
+            item.id = len(calls) + 1
+            calls.append(("add", item))
+
         async def flush(self):
             calls.append(("flush",))
 
@@ -1269,6 +1278,8 @@ def test_rollback_scenario_from_snapshot_restores_current_block(monkeypatch, tmp
     monkeypatch.setattr(scenario_ops_module, "list_scenarios_by_user", fake_list_scenarios_by_user)
     monkeypatch.setattr(scenario_ops_module, "insert_scenario_operations", fake_insert_operations)
     monkeypatch.setattr(scenario_module, "list_scenario_operations", fake_list_scenario_operations)
+    # 带历史的投影由 scenario 模块落盘，也需要隔离到当前测试目录。
+    monkeypatch.setattr(scenario_module, "get_settings", lambda: SimpleNamespace(TARGET_FILE_SANDBOX=str(tmp_path)))
     monkeypatch.setattr(scenario_ops_module, "get_active_persona", fake_get_active_persona)
     monkeypatch.setattr(scenario_ops_module, "write_scenario_snapshot", lambda *args, **kwargs: tmp_path / "before-rollback.json")
     monkeypatch.setattr(scenario_ops_module, "write_scenario_markdown_projection", lambda *args, **kwargs: tmp_path / "scenario.md")
@@ -1290,6 +1301,9 @@ def test_rollback_scenario_from_snapshot_restores_current_block(monkeypatch, tmp
     assert scenario.source_memory_ids == [1, 2]
     assert scenario.scenario_type == "preference"
     assert scenario.embedding_status == "pending"
+    snapshot, outbox = [call[1] for call in calls if call[0] == "add"]
+    assert snapshot.version == scenario.current_version
+    assert outbox.event_key == f"scenario:7:v{snapshot.version}"
     assert ("commit",) in calls
     operation = next(item for item in calls if item[0] == "operations")
     assert operation[3][0]["effective_action"] == "rollback"
@@ -1406,7 +1420,8 @@ def test_rollback_persona_from_snapshot_writes_new_active_version(monkeypatch, t
     async def fake_deactivate(session, user_id):
         calls.append(("deactivate", user_id))
 
-    async def fake_insert(session, user_id, version, content, source_scenario_ids):
+    async def fake_insert(session, user_id, version, content, source_scenario_ids, source_scenario_version_ids):
+        assert source_scenario_version_ids == [101, 112]
         calls.append(("insert", user_id, version, content, source_scenario_ids))
         return SimpleNamespace(
             id=12,
@@ -1421,9 +1436,15 @@ def test_rollback_persona_from_snapshot_writes_new_active_version(monkeypatch, t
         return []
 
     class FakeSession:
+        # L3 回滚会读取不可变场景版本的主键，不能用场景 ID 代替。
+        async def scalars(self, query):
+            return SimpleNamespace(all=lambda: [101, 112])
+
         async def commit(self):
             calls.append(("commit",))
 
+    outbox = AsyncMock()
+    monkeypatch.setattr(persona_ops_module, "enqueue_graph_outbox", outbox)
     monkeypatch.setattr(persona_ops_module, "get_active_persona", fake_get_active_persona)
     monkeypatch.setattr(persona_ops_module, "deactivate_active_personas", fake_deactivate)
     monkeypatch.setattr(persona_ops_module, "insert_persona", fake_insert)
@@ -1442,6 +1463,7 @@ def test_rollback_persona_from_snapshot_writes_new_active_version(monkeypatch, t
 
     assert result["status"] == "done"
     assert result["restored_persona_id"] == 12
+    assert outbox.await_args.kwargs["event_key"] == "persona:u1:v4"
     assert ("deactivate", "u1") in calls
     assert ("insert", "u1", 4, "旧 persona：用户偏好中文协作。", [10, 11]) in calls
     assert ("commit",) in calls
@@ -1593,7 +1615,9 @@ def test_refresh_persona_blocks_high_drift_before_overwriting_active(monkeypatch
     monkeypatch.setattr(persona_module, "write_persona_snapshot", lambda *args, **kwargs: tmp_path / "needs-review.json")
     monkeypatch.setattr(persona_module, "write_persona_markdown_projection", lambda *args, **kwargs: tmp_path / "persona.md")
 
-    result = asyncio.run(refresh_persona_for_user(SimpleNamespace(), user_id="u1"))
+    # 漂移检测之前只读当前场景的版本号；不提供写入接口，防止意外持久化。
+    session = SimpleNamespace(execute=AsyncMock(return_value=SimpleNamespace(scalar_one_or_none=lambda: 71)))
+    result = asyncio.run(refresh_persona_for_user(session, user_id="u1"))
 
     assert result.status == "needs_review"
     assert result.persona_id == current.id

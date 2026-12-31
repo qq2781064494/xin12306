@@ -1,21 +1,25 @@
+# 网关模板值来自 SHARED/infrastructure.yaml；按本机投影调整，凭据放 HTTP Client 私有环境。
+@gateway = http://127.0.0.1:8008
+
 ### 网关健康检查
-GET http://localhost:8000/business/hello
+GET {{gateway}}/business/hello
 Accept: application/json
 
-### 会员服务健康检查
-GET http://localhost:8000/member/test/hello
+### 会员服务登录态检查（未登录预期 401；可在下方登录后回到这里）
+GET {{gateway}}/member/test/hello
+token: {{token}}
 Accept: application/json
 
 ### 发送验证码（开发环境固定验证码为 8888）
-POST http://localhost:8000/member/member/send-code
+POST {{gateway}}/member/member/send-code
 Content-Type: application/json
 
 {
   "mobile": "13800000002"
 }
 
-### 登录，响应中的 token 复制到下方变量
-POST http://localhost:8000/member/member/login
+### 登录，把响应中的 token 填入本机 HTTP Client 私有环境
+POST {{gateway}}/member/member/login
 Content-Type: application/json
 
 {
@@ -24,23 +28,24 @@ Content-Type: application/json
 }
 
 ### 查询当前会员的乘车人
-GET http://localhost:8000/member/passenger/query-list
+GET {{gateway}}/member/passenger/query-list?page=1&size=10
 token: {{token}}
 Accept: application/json
 
-### Business 健康检查
-GET http://localhost:8000/business/hello
+### 我的车票（按当前登录会员过滤）
+GET {{gateway}}/member/ticket/query-list?page=1&size=10
+token: {{token}}
 Accept: application/json
 
 ### Batch 健康检查
-GET http://localhost:8000/batch/hello
+GET {{gateway}}/batch/hello
 Accept: application/json
 
-### 查询订单排队状态（替换为真实订单 id）
-GET http://localhost:8000/business/confirm-order/query-line-count/{{confirmOrderId}}
+### 查询订单排队状态（confirmOrderId 为本次登录会员的模拟订单号）
+GET {{gateway}}/business/confirm-order/query-line-count/{{confirmOrderId}}
 token: {{token}}
 Accept: application/json
-### CSA 中转查询：date 为旅客首程实际乘车日，token 沿用登录返回值
-GET http://localhost:8008/business/journey/query?date=2026-12-22&start=北京&end=上海&trainCategory=CONVENTIONAL&seatPolicy=STANDING_ONLY&passengers=1&limit=20
+### CSA 中转查询：travelDate 填窗口内的首程上车日（yyyy-MM-dd），普速无座需对应演示数据
+GET {{gateway}}/business/journey/query?date={{travelDate}}&start=北京&end=上海&trainCategory=CONVENTIONAL&seatPolicy=STANDING_ONLY&passengers=1&limit=20
 token: {{token}}
 

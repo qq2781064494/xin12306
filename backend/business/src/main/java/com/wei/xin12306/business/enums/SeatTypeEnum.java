@@ -6,6 +6,8 @@ import java.util.EnumSet;
 import java.util.HashMap;
 import java.util.List;
 
+@lombok.Getter
+@lombok.AllArgsConstructor
 public enum SeatTypeEnum {
 
     YDZ("1", "一等座", new BigDecimal("0.4")),
@@ -21,29 +23,7 @@ public enum SeatTypeEnum {
     /**
      * 基础票价 N元/公里，0.4即为0.4元/公里
      */
-    private BigDecimal price;
-
-    SeatTypeEnum(String code, String desc, BigDecimal price) {
-        this.code = code;
-        this.desc = desc;
-        this.price = price;
-    }
-
-    public String getCode() {
-        return code;
-    }
-
-    public String getDesc() {
-        return desc;
-    }
-
-    public BigDecimal getPrice() {
-        return price;
-    }
-
-    public void setPrice(BigDecimal price) {
-        this.price = price;
-    }
+    @lombok.Setter private BigDecimal price;
 
     public static List<HashMap<String,String>> getEnumList() {
         List<HashMap<String, String>> list = new ArrayList<>();

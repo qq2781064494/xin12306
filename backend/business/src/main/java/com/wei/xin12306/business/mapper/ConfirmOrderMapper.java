@@ -2,6 +2,7 @@ package com.wei.xin12306.business.mapper;
 
 import com.wei.xin12306.business.domain.ConfirmOrder;
 import com.wei.xin12306.business.domain.ConfirmOrderExample;
+import com.wei.xin12306.business.resp.ConfirmOrderQueryResp;
 import java.util.List;
 import org.apache.ibatis.annotations.Param;
 
@@ -21,6 +22,8 @@ public interface ConfirmOrderMapper {
     List<ConfirmOrder> selectByExampleWithBLOBs(ConfirmOrderExample example);
 
     List<ConfirmOrder> selectByExample(ConfirmOrderExample example);
+
+    List<ConfirmOrderQueryResp> selectForDisplay(ConfirmOrderExample example);
 
     ConfirmOrder selectByPrimaryKey(Long id);
 

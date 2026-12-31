@@ -19,6 +19,25 @@ class JourneyRepositoryTest {
     private final JourneyRepository repository = new JourneyRepository(mock(JdbcTemplate.class));
     private static final LocalDate DAY = LocalDate.of(2027, 1, 1);
 
+    @Test
+    void sparseIntervalsKeepBothCoordinatesAndCannotBeChangedByTheCaller() throws Exception {
+        // 两组站号的异或值相同，仍然必须拿到各自的完整区间，缺失的区间不能拼接。
+        var first = (Ticket) ReflectionTestUtils.invokeMethod(repository, "ticket", row(), Map.of());
+        var other = row();
+        when(other.getInt("start_index")).thenReturn(5);
+        when(other.getInt("end_index")).thenReturn(7);
+        Ticket second = ReflectionTestUtils.invokeMethod(repository, "ticket", other, Map.of());
+        var entries = new java.util.HashMap<Long, Ticket>();
+        entries.put(intervalKey(1, 3), first);
+        entries.put(intervalKey(5, 7), second);
+        var run = new Run("D1", entries);
+        entries.clear();
+        assertSame(first, run.interval(1, 3));
+        assertSame(second, run.interval(5, 7));
+        assertNull(run.interval(1, 7));
+        assertNull(run.interval(2, 3));
+    }
+
     private ResultSet row() throws Exception {
         var row = mock(ResultSet.class);
         when(row.getDate("date")).thenReturn(java.sql.Date.valueOf(DAY));

@@ -11,6 +11,7 @@ import time
 from contextlib import contextmanager
 from dataclasses import dataclass
 from pathlib import Path
+from threading import local
 from uuid import uuid4
 
 ROLE_CAPABILITIES = {
@@ -73,6 +74,7 @@ class AuthContext:
 class AccessStore:
     def __init__(self, root):
         self.root = Path(root)
+        self._request = local()
         self.path = self.root / "runtime" / "control.sqlite"
         self.path.parent.mkdir(parents=True, exist_ok=True)
         with self.connect() as db:
@@ -83,6 +85,19 @@ class AccessStore:
 
     @contextmanager
     def connect(self):
+        idle = getattr(self._request, "idle", None)
+        if idle is not None:
+            db, identity = idle
+            if not os.path.samestat(identity, self.path.stat()):
+                raise AccessDenied("Authorization changed; reconnect", status=401)
+            # 嵌套调用仍独立开库，避免内层退出时提交外层事务。
+            self._request.idle = None
+            try:
+                with db:
+                    yield db
+            finally:
+                self._request.idle = idle
+            return
         db = sqlite3.connect(self.path, timeout=15)
         db.row_factory = sqlite3.Row
         db.execute("PRAGMA foreign_keys=ON")
@@ -91,6 +106,17 @@ class AccessStore:
                 yield db
         finally:
             db.close()
+
+    @contextmanager
+    def request_connection(self):
+        """同步工具调用仅复用句柄，不能跨调用保存事务、凭据或授权结论。"""
+        identity = self.path.stat()
+        with self.connect() as db:
+            self._request.idle = db, identity
+            try:
+                yield
+            finally:
+                del self._request.idle
 
     def create_principal(self, principal_id, *, name=None, member_id=None, roles=("member",)):
         if (not principal_id or len(principal_id) > 100 or not roles
@@ -130,15 +156,17 @@ class AccessStore:
         capabilities = frozenset().union(*(ROLE_CAPABILITIES[r] for r in json.loads(row["roles"])))
         return AuthContext(row["id"], row["credential_id"], row["member_id"], capabilities, row["revision"])
 
-    def revalidate(self, context):
-        # Long-running work and response reads cannot rely on a previously valid bearer token.
+    def revalidate(self, context, *, space=None):
+        # 同一次读取核验凭证、身份版本和可选空间权限；不能复用上次请求的授权。
         with self.connect() as db:
-            row = db.execute("""SELECT p.enabled,p.revision,c.revoked,c.expires
+            row = db.execute("""SELECT p.enabled,p.revision,c.revoked,c.expires,g.access
                 FROM credentials c JOIN principals p ON p.id=c.principal
-                WHERE c.id=? AND p.id=?""", (context.credential_id, context.principal_id)).fetchone()
+                LEFT JOIN space_grants g ON g.principal=p.id AND g.space=?
+                WHERE c.id=? AND p.id=?""", (space, context.credential_id, context.principal_id)).fetchone()
         if (not row or not row["enabled"] or row["revoked"] or row["expires"] <= time.time()
                 or row["revision"] != context.revision):
             raise AccessDenied("Authorization changed; reconnect", status=401)
+        return row["access"]
 
     def context_for_credential(self, credential_id):
         """Internal worker lookup by stored credential ID; it is not an authentication endpoint."""
@@ -181,10 +209,10 @@ class AccessStore:
         return row["access"] if row else None
 
     def require_space(self, context, space, *, write=False, manage=False):
-        self.revalidate(context)
-        level = self.space_level(context, space)
+        level = self.revalidate(context, space=space)
         if not level or (write and level not in {"write", "manage"}) or (manage and level != "manage"):
             raise AccessDenied()
+        return level
 
     def register_document(self, context, space, document):
         self.require_space(context, space, write=True)
@@ -193,8 +221,7 @@ class AccessStore:
                        (space, document, context.principal_id))
 
     def require_document(self, context, space, document, *, write=False):
-        self.require_space(context, space, write=write)
-        if self.space_level(context, space) == "manage":
+        if self.require_space(context, space, write=write) == "manage":
             return
         with self.connect() as db:
             row = db.execute("SELECT owner,visibility FROM document_access WHERE space=? AND document=?",
@@ -203,8 +230,7 @@ class AccessStore:
             raise AccessDenied()
 
     def visible_documents(self, context, space, document_ids):
-        self.require_space(context, space)
-        if self.space_level(context, space) == "manage":
+        if self.require_space(context, space) == "manage":
             return frozenset(document_ids)
         with self.connect() as db:
             rows = db.execute("SELECT document FROM document_access WHERE space=? AND (owner=? OR visibility='space')",

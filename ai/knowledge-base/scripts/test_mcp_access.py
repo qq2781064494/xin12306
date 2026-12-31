@@ -124,6 +124,34 @@ class MultiUserTest(unittest.TestCase):
         self.access.revoke(self.access.authenticate(self.admin["token"]), self.tokens["bob"]["id"])
         self.assertEqual(self.client.get("/kb-api/auth/me", headers=self.headers(self.tokens["bob"])).status_code, 401)
 
+    def test_parallel_document_tools_keep_private_citations_separate(self):
+        # 同一个发布版本、同一个搜索词，不同调用人只能得到自己的引文。
+        for name, label in [('alice', 'Cedar'), ('bob', 'Elm')]:
+            self.publish(name, self.upload(name, f"# Contact\n\nContact {label} for details."))
+
+        def query(name):
+            reply = self.mcp(name, "tools/call", {
+                "name": "kb_ask", "arguments": {"space": "team", "question": "Contact"}})
+            self.assertFalse(reply["result"]["isError"])
+            return reply["result"]["structuredContent"]["data"]["citations"]
+
+        names = ["alice", "bob"] * 4
+        with ThreadPoolExecutor(max_workers=4) as workers:
+            for name, citations in zip(names, workers.map(query, names)):
+                self.assertIn("Cedar" if name == "alice" else "Elm", str(citations))
+                self.assertNotIn("Elm" if name == "alice" else "Cedar", str(citations))
+
+    def test_nested_access_does_not_commit_a_failed_write_or_reuse_closed_handles(self):
+        with self.assertRaisesRegex(ValueError, 'cancel write'):
+            with self.access.request_connection(), self.access.connect() as db:
+                db.execute("UPDATE principals SET enabled=0 WHERE id='alice'")
+                # 内层从独立连接读取已提交值，退出时不能提前提交外层写入。
+                self.assertEqual(self.context('alice').principal_id, 'alice')
+                raise ValueError('cancel write')
+        with self.assertRaises(sqlite3.ProgrammingError):
+            db.execute('SELECT 1')
+        self.assertEqual(self.context('alice').principal_id, 'alice')
+
     def test_role_downgrade_invalidates_a_previously_visible_mcp_tool(self):
         self.mcp("alice", "tools/list")
         self.client.put("/kb-api/admin/principals/alice/roles", json={"roles": ["operator"]}).raise_for_status()

@@ -1,6 +1,5 @@
 package com.wei.xin12306.business.controller.admin;
 
-import com.wei.xin12306.common.context.LoginMemberContext;
 import com.wei.xin12306.common.resp.CommonResp;
 import com.wei.xin12306.common.resp.PageResp;
 import com.wei.xin12306.business.req.DailyTrainSeatQueryReq;
@@ -26,8 +25,7 @@ public class DailyTrainSeatAdminController {
 
     @GetMapping("/query-list")
     public CommonResp<PageResp<DailyTrainSeatQueryResp>> queryList(@Valid DailyTrainSeatQueryReq req) {
-        PageResp<DailyTrainSeatQueryResp> list = dailyTrainSeatService.queryList(req);
-        return new CommonResp<>(list);
+        return new CommonResp<>(dailyTrainSeatService.queryList(req));
     }
 
     @DeleteMapping("/delete/{id}")

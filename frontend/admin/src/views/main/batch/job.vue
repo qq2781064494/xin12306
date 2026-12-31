@@ -94,11 +94,15 @@
 </template>
 
 <script>
+// 随当前路由加载重型控件，首屏不再统一注册。
+import ATable from 'ant-design-vue/es/table';
+import 'ant-design-vue/es/table/style/css';
 import { defineComponent, onMounted, ref } from 'vue';
 import axios from 'axios';
 import { notification } from 'ant-design-vue';
 
 export default defineComponent({
+  components: {ATable},
   name: 'batch-job-view',
   setup () {
     const jobs = ref([]);

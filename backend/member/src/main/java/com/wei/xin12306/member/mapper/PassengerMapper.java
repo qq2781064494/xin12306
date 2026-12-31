@@ -2,6 +2,7 @@ package com.wei.xin12306.member.mapper;
 
 import com.wei.xin12306.member.domain.Passenger;
 import com.wei.xin12306.member.domain.PassengerExample;
+import com.wei.xin12306.member.resp.PassengerQueryResp;
 import java.util.List;
 import org.apache.ibatis.annotations.Param;
 
@@ -17,6 +18,8 @@ public interface PassengerMapper {
     int insertSelective(Passenger record);
 
     List<Passenger> selectByExample(PassengerExample example);
+
+    List<PassengerQueryResp> selectForDisplay(PassengerExample example);
 
     Passenger selectByPrimaryKey(Long id);
 

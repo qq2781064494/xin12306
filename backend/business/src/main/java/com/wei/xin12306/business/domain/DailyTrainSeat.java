@@ -1,147 +1,65 @@
 package com.wei.xin12306.business.domain;
 
+import lombok.Getter;
+import lombok.Setter;
+import com.wei.xin12306.criteria.QueryColumn;
 import java.util.Date;
 
-public class DailyTrainSeat {
+@Getter
+@Setter
+public class DailyTrainSeat implements Cloneable, AdminRow {
+    /** 选座只替换副本的售卖位图和旧值；共享的日期对象只读。 */
+    public DailyTrainSeat copy() {
+        try {
+            return (DailyTrainSeat) super.clone();
+        } catch (CloneNotSupportedException impossible) {
+            throw new AssertionError(impossible);
+        }
+    }
+
+    @QueryColumn("id")
     private Long id;
 
+    @QueryColumn(value = "`date`", jdbc = QueryColumn.Jdbc.DATE)
     private Date date;
 
+    @QueryColumn("train_code")
     private String trainCode;
 
+    @QueryColumn("carriage_index")
     private Integer carriageIndex;
 
+    @QueryColumn("`row`")
     private String row;
 
+    @QueryColumn("col")
     private String col;
 
+    @QueryColumn("seat_type")
     private String seatType;
 
+    @QueryColumn("carriage_seat_index")
     private Integer carriageSeatIndex;
 
+    @QueryColumn("sell")
     private String sell;
 
     // 仅在出票流程暂存选座时的旧值，用于条件更新，不映射到数据库列。
     private String sellBeforeUpdate;
 
+    @QueryColumn("create_time")
     private Date createTime;
 
+    @QueryColumn("update_time")
     private Date updateTime;
-
-    public Long getId() {
-        return id;
-    }
-
-    public void setId(Long id) {
-        this.id = id;
-    }
-
-    public Date getDate() {
-        return date;
-    }
-
-    public void setDate(Date date) {
-        this.date = date;
-    }
-
-    public String getTrainCode() {
-        return trainCode;
-    }
-
-    public void setTrainCode(String trainCode) {
-        this.trainCode = trainCode;
-    }
-
-    public Integer getCarriageIndex() {
-        return carriageIndex;
-    }
-
-    public void setCarriageIndex(Integer carriageIndex) {
-        this.carriageIndex = carriageIndex;
-    }
-
-    public String getRow() {
-        return row;
-    }
-
-    public void setRow(String row) {
-        this.row = row;
-    }
-
-    public String getCol() {
-        return col;
-    }
-
-    public void setCol(String col) {
-        this.col = col;
-    }
-
-    public String getSeatType() {
-        return seatType;
-    }
-
-    public void setSeatType(String seatType) {
-        this.seatType = seatType;
-    }
-
-    public Integer getCarriageSeatIndex() {
-        return carriageSeatIndex;
-    }
-
-    public void setCarriageSeatIndex(Integer carriageSeatIndex) {
-        this.carriageSeatIndex = carriageSeatIndex;
-    }
-
-    public String getSell() {
-        return sell;
-    }
-
-    public void setSell(String sell) {
-        this.sell = sell;
-    }
-
-    public String getSellBeforeUpdate() {
-        return sellBeforeUpdate;
-    }
-
-    public void setSellBeforeUpdate(String sellBeforeUpdate) {
-        this.sellBeforeUpdate = sellBeforeUpdate;
-    }
-
-    public Date getCreateTime() {
-        return createTime;
-    }
-
-    public void setCreateTime(Date createTime) {
-        this.createTime = createTime;
-    }
-
-    public Date getUpdateTime() {
-        return updateTime;
-    }
-
-    public void setUpdateTime(Date updateTime) {
-        this.updateTime = updateTime;
-    }
 
     @Override
     public String toString() {
-        StringBuilder sb = new StringBuilder();
-        sb.append(getClass().getSimpleName());
-        sb.append(" [");
-        sb.append("Hash = ").append(hashCode());
-        sb.append(", id=").append(id);
-        sb.append(", date=").append(date);
-        sb.append(", trainCode=").append(trainCode);
-        sb.append(", carriageIndex=").append(carriageIndex);
-        sb.append(", row=").append(row);
-        sb.append(", col=").append(col);
-        sb.append(", seatType=").append(seatType);
-        sb.append(", carriageSeatIndex=").append(carriageSeatIndex);
-        sb.append(", sell=").append(sell);
-        sb.append(", createTime=").append(createTime);
-        sb.append(", updateTime=").append(updateTime);
-        sb.append("]");
-        return sb.toString();
+        // 保留原有日志字段，更新前的位图仅用于事务内部。
+        return getClass().getSimpleName() + " [Hash = " + hashCode()
+                + ", id=" + id + ", date=" + date + ", trainCode=" + trainCode
+                + ", carriageIndex=" + carriageIndex + ", row=" + row + ", col=" + col
+                + ", seatType=" + seatType + ", carriageSeatIndex=" + carriageSeatIndex
+                + ", sell=" + sell + ", createTime=" + createTime + ", updateTime=" + updateTime + "]";
     }
 }

@@ -18,6 +18,7 @@ flowchart TD
     D --> E[定时发送车次唤醒]
     E --> M[唤醒主题 CONFIRM_ORDER]
     M --> W[调度占座线程]
+    D -->|提交成功后可选本机通知| W
     D -->|数据库定期扫描兜底| W
 ```
 
@@ -54,7 +55,7 @@ flowchart TD
 
 [OrderRecoveryService.recover](../../backend/business/src/main/java/com/wei/xin12306/business/service/OrderRecoveryService.java) 缺省每 3 秒一轮，最多取 4,000 条未标记发送的受理记录，按日期和车次聚合。一次成功发出唤醒后，才把该组的 `sent_at` 标上。消息只提示“这趟车有事”，不要求一个订单一条消息。
 
-[ConfirmOrderConsumer](../../backend/business/src/main/java/com/wei/xin12306/business/mq/ConfirmOrderConsumer.java) 只调用调度器。即使线程池忙、唤醒被合并，`scanRunnableOrders` 缺省每 250ms 查待处理车次，最多 50 个，再唤醒。两条路径都依赖同一份已提交的订单事实。
+[ConfirmOrderConsumer](../../backend/business/src/main/java/com/wei/xin12306/business/mq/ConfirmOrderConsumer.java) 把车次交给调度器。普通受理、队列单笔和批量受理也可在提交后直接通知本机；这一步不写 `sent_at`，不替代请求主题。`scanRunnableOrders` 缺省每 250 ms 查询一次，最多取 50 个待处理车次。三路通知都要重新读取已提交的订单。[本机唤醒和回退](../模块文档/票务后端/网关购票与出票联调.md#启用和回退)解释了为什么可以重复通知。
 
 ## 3. 两次看似“消息丢了”的实验
 

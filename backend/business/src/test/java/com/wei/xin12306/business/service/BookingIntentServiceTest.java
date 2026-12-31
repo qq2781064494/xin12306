@@ -4,6 +4,8 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.wei.xin12306.business.controller.BookingApi;
 import com.wei.xin12306.business.feign.MemberFeign;
 import com.wei.xin12306.business.mapper.ConfirmOrderMapper;
+import com.wei.xin12306.business.req.ConfirmOrderDoReq;
+import com.wei.xin12306.business.req.ConfirmOrderTicketReq;
 import com.wei.xin12306.business.service.BookingIntentService.*;
 import com.wei.xin12306.business.service.QueuedAdmissionService.Command;
 import com.wei.xin12306.common.context.LoginMemberContext;
@@ -45,12 +47,14 @@ import java.util.List;
 import java.util.UUID;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.Executors;
+import java.util.concurrent.Semaphore;
 import java.util.concurrent.TimeUnit;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.*;
 import static org.mockito.Mockito.*;
 import static org.springframework.test.util.ReflectionTestUtils.setField;
+import static org.springframework.test.util.ReflectionTestUtils.getField;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
@@ -69,6 +73,7 @@ class BookingIntentServiceTest {
     private DataSourceTransactionManager tx;
     private BeforeConfirmOrderService ordinary;
     private ConfirmOrderService orders;
+    private final SeatWorkDispatcher seats = mock(SeatWorkDispatcher.class);
     private BookingIntentService service;
     private QueuedAdmissionBatchService batch;
 
@@ -116,13 +121,16 @@ class BookingIntentServiceTest {
         when(redis.execute(any(RedisScript.class), anyList(), any(), any(), any(), any(), any())).thenReturn(1L);
         when(quota.reservePreferred(any(), anyString(), anyString(), eq(1))).thenReturn("{\"0\":1}");
         when(quota.reservePreferredBatch(any(), anyString(), anyMap())).thenReturn(true);
-        ordinary = new BeforeConfirmOrderService(tx);
+        // 保留一个同步事务位置，以便验证借用、超时和归还；同行确认仍走独立入口。
+        ordinary = new BeforeConfirmOrderService(tx, 2, 1, () -> 0L);
+        setField(ordinary, "seats", seats);
+        setField(ordinary, "wakeSeats", true);
         orders = new ConfirmOrderService();
         for (Object source : List.of(orders, ordinary)) {
             setField(source, "confirmOrderMapper", orderMapper);
             setField(source, "skTokenService", quota);
+            setField(source, "jdbc", jdbc);
         }
-        setField(ordinary, "jdbc", jdbc);
         setField(ordinary, "member", member);
         setField(ordinary, "redis", redis);
         setField(ordinary, "bookings", new BookingReceipt(new BookingLedger(jdbc, json, tx), rail));
@@ -174,6 +182,127 @@ class BookingIntentServiceTest {
     @AfterEach void stop() {
         LoginMemberContext.remove();
         if (jdbc != null) { jdbc.execute("SET DB_CLOSE_DELAY 0"); }
+    }
+
+    private Long purchase(String key) {
+        var req = new ConfirmOrderDoReq();
+        req.setImageCodeToken(key);
+        req.setImageCode("test");
+        req.setDailyTrainTicketId(11L);
+        req.setTrainCode("D11");
+        req.setDate(TimetableTime.date(LocalDate.parse("2099-03-21")));
+        req.setStart("杭州东");
+        req.setEnd("上海虹桥");
+        var ticket = new ConfirmOrderTicketReq();
+        ticket.setPassengerId(909L);
+        ticket.setPassengerName("张甲");
+        ticket.setSeatTypeCode("2");
+        req.setTickets(List.of(ticket));
+        return ordinary.beforeDoConfirm(req);
+    }
+
+    @Test void ordinarySlotCoversOnlyTheTransactionAndSurvivesRollback() {
+        var slots = (Semaphore) getField(ordinary, "ordinarySlots");
+        when(member.validatePassengers(any())).thenAnswer(call -> {
+            assertEquals(1, slots.availablePermits(), "远程乘客校验不占用数据库名额");
+            return new CommonResp<>();
+        });
+        when(quota.reservePreferred(any(), anyString(), anyString(), eq(1))).thenAnswer(call -> {
+            assertEquals(0, slots.availablePermits());
+            throw new IllegalStateException("模拟额度写入失败");
+        }).thenReturn("{\"0\":1}");
+        assertThrows(IllegalStateException.class, () -> purchase("rollback"));
+        assertEquals(0, count("order_acceptance"));
+        verifyNoInteractions(seats);
+        assertNotNull(purchase("after-rollback"));
+        assertEquals(1, count("confirm_order"));
+        assertEquals(1, slots.availablePermits());
+        verify(seats).wake(any());
+    }
+
+    @Test void burstEndsAtTheWindowBoundaryEvenIfEarlierTransactionsAreStillRunning() {
+        // 两条连接，前八笔不触发，第九笔仍在同一个 20 ms 窗口内才识别为突发。
+        var clock = new java.util.concurrent.atomic.AtomicLong();
+        var window = new BeforeConfirmOrderService.ArrivalWindow(2, clock::get);
+        for (int i = 0; i < 8; i++) { assertFalse(window.record()); }
+        clock.set(TimeUnit.MILLISECONDS.toNanos(20) - 1);
+        assertTrue(window.record());
+        clock.incrementAndGet();
+        assertFalse(window.record());
+        clock.addAndGet(TimeUnit.SECONDS.toNanos(1));
+        assertFalse(window.record());
+    }
+
+    @Test void saturatedOrdinaryAdmissionFallsBackWithoutReleasingAnotherRequestsSlot() {
+        var slots = (Semaphore) getField(ordinary, "ordinarySlots");
+        var window = (BeforeConfirmOrderService.ArrivalWindow) getField(ordinary, "arrivals");
+        for (int i = 0; i < 8; i++) { window.record(); }
+        assertTrue(slots.tryAcquire());
+        try {
+            // 模拟唯一名额仍由另一笔持有。超时只取消本机限并发，原订单仍需完整验码、扣款和提交。
+            assertNotNull(purchase("busy"));
+            assertEquals(0, slots.availablePermits());
+            assertEquals(1, count("confirm_order"));
+            verify(redis).execute(any(RedisScript.class), eq(List.of("busy")), eq("test"));
+            verify(quota).reservePreferred(any(), eq("D11"), anyString(), eq(1));
+        } finally {
+            slots.release();
+        }
+    }
+
+    @Test void interruptedWaitPreservesInterruptAndDoesNotConsumeTheChallenge() {
+        var slots = (Semaphore) getField(ordinary, "ordinarySlots");
+        when(member.validatePassengers(any())).thenAnswer(call -> {
+            // 归属核验返回时取消本次请求，等待线程尚未借用数据库连接。
+            Thread.currentThread().interrupt();
+            return new CommonResp<>();
+        });
+        try {
+            var failure = assertThrows(IllegalStateException.class, () -> purchase("interrupted"));
+            assertInstanceOf(InterruptedException.class, failure.getCause());
+            assertTrue(Thread.currentThread().isInterrupted());
+        } finally {
+            Thread.interrupted();
+        }
+        assertEquals(1, slots.availablePermits());
+        assertEquals(0, count("order_acceptance"));
+        verifyNoInteractions(quota, redis, seats);
+    }
+
+    @Test void queueCountsEarlierOrdersAcrossOwnersButOnlyOnTheSameRun() {
+        // 与本人同毫秒的低 ID 不排在前面。另一会员可以在队列中，但不能直接读取其订单。
+        jdbc.update("""
+                INSERT INTO confirm_order(id,member_id,date,train_code,status,create_time) VALUES
+                (1,2,'2099-03-21','D11','I','2099-01-01 11:00:00.001'),
+                (2,2,'2099-03-21','D11','P','2099-01-01 11:00:00.002'),
+                (3,1,'2099-03-21','D11','W','2099-01-01 11:00:00.003'),
+                (4,1,'2099-03-22','D11','I','2099-01-01 11:00:00.004'),
+                (5,1,'2099-03-21','D12','I','2099-01-01 11:00:00.005'),
+                (6,1,'2099-03-21','D11','I','2099-01-01 11:00:00.006'),
+                (7,1,'2099-03-21','D11','I','2099-01-01 11:00:00.006'),
+                (8,1,'2099-03-21','D11','I','2099-01-01 11:00:00.007')
+                """);
+        assertEquals(2, orders.queryLineCount(7L));
+        assertEquals(4, orders.queryLineCount(8L));
+        assertEquals(0, orders.queryLineCount(4L));
+        for (long id : new long[]{1, 99}) {
+            var error = assertThrows(IllegalArgumentException.class, () -> orders.queryLineCount(id));
+            assertEquals("订单不存在", error.getMessage());
+        }
+        // 取消后其他会员的实时计数也必须变化，不能使用过期的排名。
+        assertEquals(1, orders.cancel(6L));
+        assertEquals(3, orders.queryLineCount(8L));
+        assertEquals(-4, orders.queryLineCount(6L));
+    }
+
+    @Test void queueTerminalCodesNeedNoTimestampButInitMustHaveOne() {
+        jdbc.update("INSERT INTO confirm_order(id,member_id,date,train_code,status) VALUES(1,1,'2099-03-21','D11','I')");
+        assertThrows(RuntimeException.class, () -> orders.queryLineCount(1L));
+        // P 与 W 都表示已开始处理，不再计算排在前面的人数。
+        java.util.Map.of("P", 0, "W", 0, "S", -1, "F", -2, "E", -3, "C", -4).forEach((status, expected) -> {
+            jdbc.update("UPDATE confirm_order SET status=? WHERE id=1", status);
+            assertEquals(expected, orders.queryLineCount(1L));
+        });
     }
 
     private Prepare input(String operation, String slot, String passenger) {
@@ -241,6 +370,7 @@ class BookingIntentServiceTest {
         assertEquals(1, count("order_acceptance"));
         assertEquals(1, count("confirm_order"));
         verify(quota, times(1)).reservePreferred(any(), eq("D11"), anyString(), eq(1));
+        verify(seats).wake(any());
         var restarted = service(false);
         var accepted = restarted.status(1, OP);
         assertEquals("ORDINARY", accepted.mode());
@@ -279,6 +409,8 @@ class BookingIntentServiceTest {
         }
         assertEquals(2, count("confirm_order"));
         assertEquals(2, count("order_acceptance"));
+        // 同车合批只通知一次，已经落库的重放不再次通知。
+        verify(seats).wake(argThat(dto -> "D11".equals(dto.getTrainCode())));
     }
 
     @Test void queuedFallbackConsumesOnceAndRejectsUntrustedPayloadsAtomically() {
@@ -291,11 +423,13 @@ class BookingIntentServiceTest {
                 command.requestId(), command.operationId()));
         assertEquals(0, count("confirm_order"));
         assertEquals(0, count("order_acceptance"));
+        verifyNoInteractions(seats);
         item.setPassengerName("张甲");
         when(quota.reservePreferredBatch(any(), anyString(), anyMap())).thenReturn(false);
         batch.accept(messages);
         assertEquals(1, count("confirm_order"));
         assertEquals("WAITING", service.status(1, first.operationId()).businessState());
+        verify(seats).wake(any());
     }
 
     @Test void queuedPriceChangeWritesARejectionBeforeCharging() {
@@ -311,7 +445,34 @@ class BookingIntentServiceTest {
         assertEquals("REJECTED", jdbc.queryForObject("SELECT status FROM queued_order_request WHERE request_id=?",
                 String.class, original.requestId()));
         assertEquals(0, count("confirm_order"));
-        verifyNoInteractions(quota);
+        verifyNoInteractions(quota, seats);
+    }
+
+    @Test void localWakeupRunsAfterCommitAndCannotRejectAnAcceptedOrder() {
+        // 另取独立连接读取：不能依赖提交线程尚未解绑的事务连接。
+        doAnswer(call -> {
+            try (var connection = jdbc.getDataSource().getConnection();
+                 var query = connection.createStatement();
+                 var rs = query.executeQuery("SELECT COUNT(*) FROM confirm_order WHERE status='I'")) {
+                assertTrue(rs.next());
+                assertEquals(1, rs.getInt(1));
+            }
+            throw new IllegalStateException("模拟本地调度失败");
+        }).when(seats).wake(any());
+        assertEquals("WAITING", submit(OP).businessState());
+        verify(seats).wake(any());
+        assertEquals(1, count("order_acceptance"));
+    }
+
+    @Test void rollbackOrDisabledWakeupLeavesRecoveryToTheScanner() {
+        new TransactionTemplate(tx).executeWithoutResult(status -> {
+            ordinary.wakeAfterCommit(new java.util.Date(), "D11");
+            verifyNoInteractions(seats);
+            status.setRollbackOnly();
+        });
+        setField(ordinary, "wakeSeats", false);
+        assertEquals("WAITING", submit(OP).businessState());
+        verifyNoInteractions(seats);
     }
 
     @Test void expiredConfirmationCannotReopenAReleasedSlotOrReuseAChallenge() {

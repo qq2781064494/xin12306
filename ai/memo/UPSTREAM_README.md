@@ -1,4 +1,6 @@
-# memo
+# memo · 上游说明存档
+
+本文保留原项目的命令和端口作历史对照。xin12306 的本机安装、Nacos 引导、七工具内部端和单工具会员端按[当前运行说明](README.md)及[MCP 使用手册](<memo MCP 使用手册.md>)执行。
 
 `memo` 现在的主形态是一个 **上下文记忆内核 + LangGraph 可观察 Demo**。
 
@@ -32,9 +34,11 @@ gateway、cleanup、diagnostic export、runbook 这类能力只是辅助工具�
 
 ## 设计与路线图
 
-- [CAPTURE_DESIGN.md](CAPTURE_DESIGN.md)：说明 event-first capture、附件真源、幂等和审计边界。
-- [RETRIEVAL_DESIGN.md](RETRIEVAL_DESIGN.md)：说明 recall 路由、混合检索、SQL 回表和分层注入。
-- [TENCENTDB_ALIGNMENT_TARGETS.md](TENCENTDB_ALIGNMENT_TARGETS.md)：只记录当前项目要复刻的 Tencent 主功能，不把所有小工具都列成目标。
+下列三份原设计文件未随模块迁入，保留原文件名便于核对；当前仓库对应资料如下：
+
+- `CAPTURE_DESIGN.md`：事件、附件和幂等见[项目手册第 5 节](memo项目总汇与AgentMemory面试手册.md#5-l0事件优先的记忆底座)。
+- `RETRIEVAL_DESIGN.md`：召回和 SQL 回表见[现有实现与对照](../../docs/模块文档/配置与记忆/Memo联合候选与全文召回复测.md)。
+- `TENCENTDB_ALIGNMENT_TARGETS.md`：上游能力对齐目标，不作为本项目验收依据。
 - [OPERATIONS_RUNBOOK.md](OPERATIONS_RUNBOOK.md)：可选排障资料，不属于当前记忆主链。
 
 ## 快速开始

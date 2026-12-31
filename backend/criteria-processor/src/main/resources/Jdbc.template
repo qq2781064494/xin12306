@@ -1,0 +1,25 @@
+        // 日期和时刻均需转换，包括 in 列表和 between 两端。
+        protected void addCriterionForJDBC@Type@(String condition, Date value, String property) {
+            if (value == null) {
+                throw new RuntimeException("Value for " + property + " cannot be null");
+            }
+            addCriterion(condition, new java.sql.@Type@(value.getTime()), property);
+        }
+
+        protected void addCriterionForJDBC@Type@(String condition, List<Date> values, String property) {
+            if (values == null || values.size() == 0) {
+                throw new RuntimeException("Value list for " + property + " cannot be null or empty");
+            }
+            List<java.sql.@Type@> converted = new ArrayList<>();
+            for (Date value : values) {
+                converted.add(new java.sql.@Type@(value.getTime()));
+            }
+            addCriterion(condition, converted, property);
+        }
+
+        protected void addCriterionForJDBC@Type@(String condition, Date value1, Date value2, String property) {
+            if (value1 == null || value2 == null) {
+                throw new RuntimeException("Between values for " + property + " cannot be null");
+            }
+            addCriterion(condition, new java.sql.@Type@(value1.getTime()), new java.sql.@Type@(value2.getTime()), property);
+        }

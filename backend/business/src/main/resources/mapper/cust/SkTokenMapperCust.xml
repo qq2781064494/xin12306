@@ -2,6 +2,19 @@
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.wei.xin12306.business.mapper.cust.SkTokenMapperCust">
 
+  <!-- 只按当前行的 (日期,车次) 匹配分片主键前缀。没有分片时保留旧值，零余额不能回退。 -->
+  <select id="selectPage" resultType="com.wei.xin12306.business.resp.SkTokenQueryResp">
+    SELECT t.id, t.`date`, t.train_code AS trainCode, t.create_time AS createTime, t.update_time AS updateTime,
+           COALESCE((SELECT SUM(s.remaining) FROM sk_token_shard s
+                     WHERE s.`date` = t.`date` AND s.train_code = t.train_code), t.`count`) AS `count`
+    FROM sk_token t ORDER BY t.id DESC
+  </select>
+
+  <!-- PageHelper 按语句名加 _COUNT 查找；总数不连接或统计分片。 -->
+  <select id="selectPage_COUNT" resultType="java.lang.Long">
+    SELECT COUNT(*) FROM sk_token
+  </select>
+
   <update id="decrease">
     update sk_token
     set `count` = `count` - #{decreaseCount}

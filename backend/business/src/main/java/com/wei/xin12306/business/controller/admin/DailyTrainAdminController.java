@@ -43,8 +43,7 @@ public class DailyTrainAdminController {
 
     @GetMapping("/query-list")
     public CommonResp<PageResp<DailyTrainQueryResp>> queryList(@Valid DailyTrainQueryReq req) {
-        PageResp<DailyTrainQueryResp> list = dailyTrainService.queryList(req);
-        return new CommonResp<>(list);
+        return new CommonResp<>(dailyTrainService.queryList(req));
     }
 
     @DeleteMapping("/delete/{id}")

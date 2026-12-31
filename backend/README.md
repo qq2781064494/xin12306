@@ -2,7 +2,7 @@
 
 当前配置和启动已统一到 [Nacos 配置入口](../config/README.md) 与 [Java 接入说明](../docs/模块文档/配置与记忆/Nacos配置接入.md)。`.env.local` 仅保留为本机一次迁移备份；旧的逐终端导出和随机密钥启动方式不再生效。使用根目录 `.venv/bin/python tools/devctl start --services ticketing` 启动，数据库初始化仍需单独执行。
 
-基于 Spring Boot 3、Spring Cloud Alibaba 和 MyBatis 的 Java 多模块工程。本文命令均以 `backend/` 为工作目录；从仓库根目录先执行 `cd backend`。
+基于 Spring Boot 3、Spring Cloud Alibaba 和 MyBatis 的 Java 多模块工程。除标注为仓库根目录的启动器命令外，本文以 `backend/` 为工作目录；从仓库根目录先执行 `cd backend`。
 
 当前项目使用 `com.wei.xin12306` 包名。[本地参考项目](../references/README.md) 使用 `com.jiawa.train` 包名，仅用于对照。两套 Vue 前端位于 [frontend/](../frontend/README.md)，知识库、Memo 和同行 Agent 位于 [ai/](../ai/README.md)。
 
@@ -10,30 +10,11 @@
 
 ## 本地依赖
 
-以下服务使用本机已有实例，不需要再次安装或创建项目专用 Docker 网络：
-
-| 服务 | 地址/账号 |
-| --- | --- |
-| MySQL 5.7 | `localhost:3306`，root 密码从 `MYSQL_PWD` 读取 |
-| Redis | `localhost:6379/6`，密码从 `REDIS_PASSWORD` 读取 |
-| Nacos | `http://127.0.0.1:8848/nacos` |
-| RocketMQ NameServer | `127.0.0.1:9876` |
-| RocketMQ Broker | `127.0.0.1:10911` |
-
-在 `backend/.env.local` 中保存本机环境变量。Git 已忽略该文件。首次配置时填写 MySQL 和 Redis 密码，用 `openssl rand -hex 32` 分别生成两个独立密钥。
-
-```sh
-export MYSQL_PWD='本机 MySQL 密码'
-export REDIS_PASSWORD='本机 Redis 密码'
-export JWT_SECRET='会员服务、业务服务与网关共用的签名密钥'
-export INTERNAL_SERVICE_KEY='会员服务与业务服务共用的内部调用密钥'
-```
-
-每个用于启动后端或运行脚本的终端都在 `backend/` 下执行 `. ./.env.local`。IDEA 启动时在运行配置中设置相同的环境变量。使用 `scripts/railway_local.py` 整体启动时，脚本会为缺省的两个密钥分别生成本次运行的随机值。
+服务依赖 MySQL、Redis、Nacos 和 RocketMQ。按[中间件说明](../infra/README.md)复用已有实例。连接、引导身份和内部调用权限见[Java 配置接入](../docs/模块文档/配置与记忆/Nacos配置接入.md)。不要重复执行旧的环境变量迁移。
 
 ## 初始化数据库
 
-先创建三个数据库，再按顺序导入对应脚本。脚本包含 Quartz 表、订单表、车次基础数据表和每日车次表。
+以下建表 SQL 只用于新建的空白开发库。已有库直接看[固定运行图与增量迁移](#固定真实运行图)。基础脚本含清表语句，建完空库后仍须检查增量表和索引，不能只导三份基础表就启动购票。
 
 ```sql
 CREATE DATABASE IF NOT EXISTS train12306_member DEFAULT CHARACTER SET utf8mb4;
@@ -47,15 +28,9 @@ mysql -uroot train12306_business < sql/business.sql
 mysql -uroot train12306_batch < sql/batch.sql
 ```
 
-如果已有会员数据，不要直接导入会删除表的完整脚本；应只执行 `sql/member.sql` 中新增表的建表语句，避免覆盖现有数据。
+导入基础表后，按下一节运行 `railway_setup.py` 以补齐受理、出票、分片与查询索引等依赖。已有库如缺少硬座、无座表，按 [CSA 迁移](../docs/模块文档/票务后端/CSA中转查询.md#数据库升级)单独升级；启用同行意图还须核对[业务操作表](sql/migrations/20261226-business-booking-operation.sql)。不要重复执行已存在的 ALTER。
 
-首次验收可以导入独立的演示车次数据，然后调用后台接口生成每日车次、车厢、座位、余票和秒杀令牌：
-
-```bash
-mysql -uroot train12306_business < sql/demo-data.sql
-curl 'http://localhost:8000/business/admin/train/gen-seat/G1001'
-curl 'http://localhost:8000/business/admin/daily-train/gen-daily/2026-11-08'
-```
+可选的 `sql/demo-data.sql` 仅供空白演示库导入 G1001 等模板。构建、启动并确认日批状态后，如需手工核对特定始发日，可在管理端生成模板座位并用“每日车次”补跑。详情见[任务与已有运行保护](../docs/模块文档/票务后端/固定运行图接入说明.md#每日生成)。
 
 ## 固定真实运行图
 
@@ -66,8 +41,8 @@ curl 'http://localhost:8000/business/admin/daily-train/gen-daily/2026-11-08'
 已有本机数据库先执行增量迁移与导入，不要重新运行完整建表脚本：
 
 ```bash
-python3 scripts/railway_setup.py
-python3 scripts/railway_data.py import
+../.venv/bin/python scripts/railway_setup.py
+../.venv/bin/python scripts/railway_data.py import
 ```
 
 Business启动和每日00:10会补齐15天乘车窗口，包含跨夜所需的更早始发实例。
@@ -78,39 +53,29 @@ Business启动和每日00:10会补齐15天乘车窗口，包含跨夜所需的�
 ## 编译与启动
 
 ```bash
-sh mvnw -DskipTests clean package
+sh mvnw clean package
 ```
 
-按以下顺序分别启动四个服务：
+使用 JDK 17。单测某模块时使用 `-pl business -am` 一并构建依赖。实体上标有 `@QueryColumn` 的字段由 [criteria-processor](criteria-processor/) 在编译时生成原包名的 `*Example`，产物位于各模块 `target/generated-sources/annotations/`，无需连接数据库。IDE 导入父 POM 并启用注解处理；修改查询列应核对 Mapper 和注解，不能直接编辑生成目录。见[回归命令及结果](../docs/模块文档/配置与记忆/全项目性能与精简验收.md#回归命令与结果)。
 
-```bash
-sh mvnw -pl member spring-boot:run
-sh mvnw -pl business spring-boot:run
-sh mvnw -pl batch spring-boot:run
-sh mvnw -pl gateway spring-boot:run
-```
+非空写入由 common 的 WriteLanguageDriver 在解析 Mapper 时按列清单展开，日批固定批写复用绑定模板，维护规则见[映射与绑定复测](../docs/模块文档/票务后端/映射精简与绑定复测.md)。
 
-服务端口如下：
-
-- Gateway：`8008`（实际值由 Nacos 决定）
-- Member：`8001/member`
-- Business：`8002/business`
-- Batch：`8003/batch`
-
-启动后，四个服务应在 Nacos 注册为 `gateway`、`member`、`business`、`batch`，并显示健康实例。
+编译后回到仓库根目录。按[统一启动说明](../config/README.md#启动)启动 `ticketing` 组，确认 Member、Business、Batch 和 Gateway 各自就绪。`ticketing-mcp` 另行启停。
 
 ## 前端
 
-```bash
-cd ../frontend/admin && npm ci && npm run build-admin-prod
-cd ../web && npm ci && npm run build-web-prod
-```
-
-管理端开发模式执行 `npm run admin-dev`，用户端执行 `npm run web-dev`。生产环境接口地址已配置为 `http://localhost:8000`。
-
-管理端开发配置默认指向本机启动脚本使用的 `8008`。若按上述逐服务命令启动 Gateway 并保留默认 `8000`，启动管理端时用 `VUE_APP_SERVER=http://localhost:8000 npm run admin-dev` 覆盖。任务页 404、无限加载及 Batch 漏启动的修复与验证见[任务管理故障记录](../docs/模块文档/票务后端/任务管理故障修复.md)。
+前端共用一个 npm workspace，安装步骤见[前端入口](../frontend/README.md)。地址投影与开发代理见[配置与部署](../docs/05-系统集成与工程实践/07-配置与部署.md)。任务页 404、无限加载及 Batch 漏启动的复盘见[任务管理故障记录](../docs/模块文档/票务后端/任务管理故障修复.md)。
 
 ## 配套目录
+
+- [查票接口与索引复测](../docs/模块文档/票务后端/查票接口与索引复测.md)：现有库通过上面的增量升级脚本引入查票索引；实测缩短筛选时间，也会增加整日导入成本。
+- [余票分页与深页复测](../docs/模块文档/票务后端/余票分页与深页复测.md)：宽结果集先定位票号，再读取本页实时库存。此次改动不需要额外迁移。
+- [列表映射与座位销售图复测](../docs/模块文档/票务后端/列表映射与座位销售图复测.md)：分页、会员隔离、管理端单行写入与 20 线程 JMeter 并发读，无需迁移。
+- [排队查询与乘客归属](../docs/模块文档/票务后端/排队查询与乘客归属复测.md)和[占座事务](../docs/模块文档/票务后端/占座事务性能复测.md)：排队查询兼容原索引；增量脚本为 `order_runnable` 追加入队时间，保留原有恢复扫描顺序。页面轮询见[购票等待复测](../docs/模块文档/票务后端/购票等待性能复测.md)。
+- [日批重跑](../docs/模块文档/票务后端/日批性能复测.md)和[失败补偿](../docs/模块文档/票务后端/出票路径性能复测.md)：事务、并发与独立复现步骤。
+- [网关购票与出票联调](../docs/模块文档/票务后端/网关购票与出票联调.md)：新建隔离栈执行 52 笔普通与先入队订单、核对库存和回执。另见[准入额度分页](../docs/模块文档/票务后端/准入额度分页复测.md)、[会员出票](../docs/模块文档/票务后端/会员出票性能复测.md)。
+- [并发购票与唤醒复测](../docs/模块文档/票务后端/并发购票与唤醒复测.md)：`benchmark_order_pipeline.py --stages --waves 5` 在临时空库记录订单、待办、回执与确认时刻，校验 148 笔模拟购票。
+- [JMeter 连续抢票与受理等待](../docs/模块文档/票务后端/连续抢票与受理等待.md)：普通入口在突发时为出票保留连接余量。设置 `orders.ordinary-db-reserve: 0` 可关闭；验收同时看 HTTP 返回、最终出票和固定速率的积压。
 
 - 根目录 [票务后端文档](../docs/模块文档/README.md#票务后端)和[票务 MCP 文档](../docs/模块文档/README.md#票务-mcp)：架构、接入、接口和联调验收。高并发演进见[第二卷](../docs/02-高并发购票系统复盘/README.md)。
 - `sql/`：数据库初始化与迁移。
@@ -121,14 +86,10 @@ IntelliJ IDEA 的 Maven 工程入口为本目录的 `pom.xml`。代码生成器�
 
 ## 关键业务链路
 
-1. 用户通过 Gateway 注册、发送验证码并登录，Gateway 使用 JWT 白名单和认证过滤器。
-2. Business 创建确认订单后发送 `CONFIRM_ORDER` RocketMQ 消息。
-3. RocketMQ 消费者按日期和车次抢 Redis 锁，批量处理初始订单。
-4. 出票时校验余票、座位区间和选座偏移；座位、区间余票、会员车票和订单状态在本地事务中提交。
-5. 失败订单进入失败或无票状态，不会永久停留在处理中。
+普通受理和先入队再受理共用后续占座、出票与恢复逻辑。Business 持久化预留和出票待办，Member 在自己的事务中写票和回执。步骤、状态和失败条件统一见[票务技术详解](../docs/模块文档/票务后端/xin12306-项目技术详解.md)和[两条购票路径](../docs/02-高并发购票系统复盘/04-两条购票路径.md)。
 
 ## HTTP 验证
 
 中转查询的接口、增量迁移、模拟数据和验证步骤见 [CSA 中转查询](../docs/模块文档/票务后端/CSA中转查询.md)。
 
-关键接口样例位于 [http/local-smoke.http](http/local-smoke.http)。可以使用 IntelliJ IDEA HTTP Client 执行；先登录获取 token，再替换文件中的变量。
+[网关示例](http/local-smoke.http)与[会员示例](http/member-test.http)共用网关模板 8008；按本机配置调整文件顶部 `@gateway`。先登录，再在本机 HTTP Client 私有环境设置 `token`。排位查询用本人模拟订单的 `confirmOrderId`，中转查询的 `travelDate` 为窗口内首程实际乘车日（`yyyy-MM-dd`）。会员 `/test/hello` 同样要登录，不能以匿名 401 判定进程未启动。

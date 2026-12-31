@@ -6,7 +6,7 @@
 
 ## 数据库升级
 
-已有项目只执行增量脚本，不能重新执行会清表的 `sql/business.sql`：
+以下命令在 `backend/` 执行。新建库的 `sql/business.sql` 已含硬座及无座结构。仅当已有库尚缺这些结构、且固定运行图迁移已完成时，备份后执行下面的增量脚本一次；不要重导完整建表脚本。
 
 ```sh
 mysql --default-character-set=utf8mb4 train12306_business \
@@ -20,7 +20,7 @@ mysql --default-character-set=utf8mb4 train12306_business \
 可选的 `sql/journey-demo-data.sql` 增加 K90001、K90002、K90003 三个**虚构本地普速车次**，
 用于“北京→天津→上海”验收；不将其混入官方冻结快照。
 导入后重启 Business，已有固定运行图任务会补齐每日车次。
-真实普速模板可用 `scripts/railway_data.py --codes ...` 收集；导入支持 G/D/C/K/T/Z 和纯数字车次。
+另行采集模板时，`scripts/railway_data.py collect` 的 `--codes` 用来限定车次；导入支持 G/D/C/K/T/Z 和纯数字车次。
 运行图采集范围不等于全国覆盖，票价、编组、余票和无座容量均为本地模拟。
 
 ## 接口
@@ -46,15 +46,18 @@ runDate、实际到发日期、时刻、等待时间、所选席别和符合条�
 ## 算法和库存
 
 - `JourneyRepository` 批量读取完整区间余票与无座区间数据。
-- `TimetableIndexService` 在后台每两秒生成不可变快照，一次性发布。
+- 构建快照时，对全字段相同的报价和重复的站名、运行标识等复用不可变对象。起站与终站分两层索引，查询缺失区间仍返回无票。见[中转全量加载与数据库复核](中转全量加载与数据库复核.md)。
+- `TimetableIndexService` 在后台构建完整快照，一次性发布。默认每次刷新结束 2 秒后开始下一次。
 - `JourneyModel.Snapshot` 将相邻停靠站连接按出发时间排序，并预先分为三组车种数组。
 - `CsaJourneyPlanner` 反向扫描连接，维护站点时间剖面与车内候选。
   车内状态保留下车站序，使用完整上下车区间判断可售性，避免拼接不同座位。
   站点剖面保留两个不同首程运行实例，用于排除同车重新上车造成的伪换乘。
   搜索排除返回出发站的绕路，避免把离站再返回等待下一班车当作推荐。
 - 扫描循环不访问数据库/Redis；行程链表共享后续路径，减少复制。
-- `JourneyQueryService` 对展示候选批量复核库存；发现售罄时刷新并补搜一次。
-  结果仍为查询瞬时信息，最终座位预留由现有订单事务决定。
+- 同一份 `Snapshot` 可复用只读候选。相同规划器、起终站、首程最早和最晚出发分钟、搜索截止分钟、车种、席别策略及人数才会命中。当天发车的最早分钟随时间推进，`limit` 只影响展示，不改变搜索条件。
+- `JourneyQueryService` 对每次请求都批量复核展示候选的时刻和库存，重建本次响应。复核后的可用结果不足时刷新快照并补搜一次。结果仍为查询瞬时信息，最终座位预留由现有订单事务决定。
+
+每份快照独立保留候选。相同条件并发首次查询合并扫描，计算异常不留存；换快照后重新搜索，正在处理的请求仍可读原版本。每份快照的预算为 32,768 单位，每项占用 512 单位再加上各候选的路段数之和，因此最多保留 64 项，实际数量取决于候选规模。超预算仍完整返回，不留到下次。预算不等于进程内存上限。缓存中没有会员信息、订单、复核后的报价或响应对象。
 
 默认首程限定所选日期；后续连接可跨天，截止边界为该日零点后 72 小时。
 不固定限制换乘次数，实际范围受已生成的可售运行实例和搜索窗口限制。
@@ -77,9 +80,9 @@ runDate、实际到发日期、时刻、等待时间、所选席别和符合条�
 ```sh
 # Maven 工作目录为 backend/
 sh mvnw -pl business -am test -DfailIfNoTests=false
-python3 scripts/journey_smoke.py --base http://127.0.0.1:8008 --iterations 80
+../.venv/bin/python scripts/journey_smoke.py --base http://127.0.0.1:8008 --iterations 80
 # 可选：消耗1张独立虚构 K90001 车次的模拟硬座，核对完整出票链路。
-python3 scripts/journey_smoke.py --book-hard-seat --iterations 80
+../.venv/bin/python scripts/journey_smoke.py --book-hard-seat --iterations 80
 
 # 前端工作目录为 frontend/web/
 npm run test:journey
@@ -88,8 +91,4 @@ npm run build-web-prod
 
 算法测试覆盖 120 组随机小图与独立完整区间图穷举比对、完整区间座位连续性、
 同车续乘、车种/席位过滤、人数、跨天、超过两次换乘及售罄后补搜。
-另有 50000 连接的内存扫描基准；完整 HTTP 验收报告位于
-`backend/log/railway-local/journey-smoke-result.json`，不能将内存扫描耗时冒充接口响应耗时。
-
-全工程扩大测试时，既有 `member/src/test/java/WeiTest.java` 位于默认包且未指定
-Spring Boot 启动类，出现配置定位异常；中转业务模块测试可独立运行。
+原有 50,000 连接基准直接调用规划器，每次都扫描。另见[选座与中转性能复测](选座与中转性能复测.md#中转查询)，从服务层分别测量首次与同一快照重复查询，包含内存仓储复核。两者都不测 HTTP。历史 HTTP 验收报告位于 `backend/log/railway-local/journey-smoke-result.json`，可能仅在原测试机器上保留。

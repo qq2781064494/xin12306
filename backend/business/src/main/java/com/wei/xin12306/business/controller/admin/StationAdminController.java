@@ -27,8 +27,7 @@ public class StationAdminController {
 
     @GetMapping("/query-list")
     public CommonResp<PageResp<StationQueryResp>> queryList(@Valid StationQueryReq req) {
-        PageResp<StationQueryResp> list = stationService.queryList(req);
-        return new CommonResp<>(list);
+        return new CommonResp<>(stationService.queryList(req));
     }
 
     @DeleteMapping("/delete/{id}")
@@ -39,8 +38,7 @@ public class StationAdminController {
 
     @GetMapping("/query-all")
     public CommonResp<List<StationQueryResp>> queryList() {
-        List<StationQueryResp> list = stationService.queryAll();
-        return new CommonResp<>(list);
+        return new CommonResp<>(stationService.queryAll());
     }
 
 }

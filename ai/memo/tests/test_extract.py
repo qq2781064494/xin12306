@@ -1,6 +1,7 @@
 """extract 解析逻辑测试。"""
 
 from types import SimpleNamespace
+from unittest.mock import AsyncMock
 
 import pytest
 
@@ -57,6 +58,10 @@ async def test_extract_skips_vector_similar_memory(monkeypatch):
     async def fake_insert_memory(*args, **kwargs):
         raise AssertionError("命中高相似向量后不应继续插入 memory。")
 
+    # 命中重复记忆仍要记录新事件与原记忆之间的证据关系。
+    link = AsyncMock()
+    monkeypatch.setattr("app.memo.extract.get_memory_by_id", AsyncMock(return_value=SimpleNamespace(id=99)))
+    monkeypatch.setattr("app.memo.extract.add_memory_event_link", link)
     monkeypatch.setattr("app.memo.extract.get_recent_extractable_events", fake_get_recent_extractable_events)
     monkeypatch.setattr("app.memo.extract.get_extraction_client", lambda task: FakeClient())
     monkeypatch.setattr("app.memo.extract.get_extraction_model_config", lambda task: SimpleNamespace(model="extract-test"))
@@ -73,6 +78,7 @@ async def test_extract_skips_vector_similar_memory(monkeypatch):
 
     assert result.inserted_count == 0
     assert result.skipped_count == 1
+    assert link.await_args.kwargs == dict(user_id="u1", memory_id=99, event_id=1, relation_type="reinforces")
     assert result.quality_metrics
     assert result.quality_metrics["raw_candidate_count"] == 1
     assert result.quality_metrics["duplicate_skipped_count"] == 1
@@ -378,9 +384,14 @@ async def test_persist_memory_payloads_reports_scene_hint_summary(monkeypatch):
     async def fake_find_similar_memory(*args, **kwargs):
         return None
 
-    async def fake_insert_memory(*args, **kwargs):
-        return SimpleNamespace(id=123)
+    # 每次插入返回独立主键及实际写入字段，确保图投影不会复用同一个幂等键。
+    ids = iter((123, 124, 125))
+    outbox = AsyncMock()
 
+    async def fake_insert_memory(*args, **kwargs):
+        return SimpleNamespace(id=next(ids), status="active", **kwargs)
+
+    monkeypatch.setattr("app.memo.extract.enqueue_graph_outbox", outbox)
     monkeypatch.setattr("app.memo.extract.search_similar_documents", fake_search_similar_documents)
     monkeypatch.setattr("app.memo.extract.find_similar_memory", fake_find_similar_memory)
     monkeypatch.setattr("app.memo.extract.insert_memory", fake_insert_memory)
@@ -421,6 +432,7 @@ async def test_persist_memory_payloads_reports_scene_hint_summary(monkeypatch):
     )
 
     assert result.inserted_count == 3
+    assert outbox.await_count == 3
     assert result.quality_metrics
     assert result.quality_metrics["scene_hint_summary"] == {
         "total_count": 3,

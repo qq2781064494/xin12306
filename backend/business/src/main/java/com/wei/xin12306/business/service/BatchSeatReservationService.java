@@ -85,17 +85,16 @@ public class BatchSeatReservationService {
         for (int index = 0; index < orders.size(); index++) {
             DailyTrainSeat seat = candidates.get(index);
             String old = seat.getSell();
-            if (old.length() < to || !old.substring(from, to).chars().allMatch(bit -> bit == '0')) {
-                throw new BatchConflict();
+            if (old.length() < to) { throw new BatchConflict(); }
+            for (int i = from; i < to; i++) {
+                if (old.charAt(i) != '0') {
+                    throw new BatchConflict();
+                }
             }
             char[] next = old.toCharArray();
             Arrays.fill(next, from, to, '1');
             changes.add(new SeatChange(seat.getId(), old, new String(next)));
-            // Adjacent occupied segments bound the intervals whose availability actually changes.
-            int minStart = old.lastIndexOf('1', from - 1) + 1;
-            int nextOccupied = old.indexOf('1', to);
-            int maxEnd = nextOccupied < 0 ? old.length() : nextOccupied;
-            quantities.merge(new StockRange(minStart, maxEnd), 1, Integer::sum);
+            quantities.merge(StockRange.affected(old, from, to), 1, Integer::sum);
 
             AutomaticOrder item = orders.get(index);
             var payload = new MemberTicketBatchReq();
@@ -106,24 +105,12 @@ public class BatchSeatReservationService {
 
         // Compare all seat bitmaps with their original values even if a train lock expires or compensation races.
         time("seat.bitmap", orders.size(), () -> updateBitmaps(changes));
-        String stock = stockColumn(seatType);
-        for (var group : quantities.entrySet()) {
-            StockRange range = group.getKey();
-            int quantity = group.getValue();
-            int lowerStart = Math.max(stations.first(), range.minStart());
-            int expected = 0;
-            for (int start = lowerStart; start < to; start++) {
-                expected += Math.max(0, range.maxEnd() - Math.max(from + 1, start + 1) + 1);
-            }
+        quantities.forEach((range, quantity) -> {
+            int expected = range.expected(stations.first(), from, to);
             if (expected == 0) { throw new BatchConflict(); }
-            // A conditional MySQL update locks and decrements in one step. A missing or depleted interval rolls back all changes.
-            int updated = time("seat.inventory.update", quantity, () -> jdbc.update(
-                    "UPDATE daily_train_ticket SET " + stock + "=" + stock + "-? WHERE date=? AND train_code=?"
-                            + " AND start_index BETWEEN ? AND ? AND end_index BETWEEN ? AND ?"
-                            + " AND start_index<end_index AND " + stock + ">=? ORDER BY id",
-                    quantity, route.getDate(), route.getTrainCode(), lowerStart, to - 1, from + 1, range.maxEnd(), quantity));
-            requireComplete(updated, expected);
-        }
+            requireComplete(range.debit(jdbc, route.getDate(), route.getTrainCode(),
+                    seatType, stations.first(), from, to, quantity), expected);
+        });
         time("seat.outbox", orders.size(), () -> {
             requireComplete(jdbc.update("INSERT INTO ticket_outbox(order_id,payload,next_attempt) VALUES "
                     + tuples("(?,?,NOW(3))", orders.size()), outbox.toArray()), orders.size());
@@ -135,7 +122,7 @@ public class BatchSeatReservationService {
     private ReservationMetadata loadMetadata(ConfirmOrder order) {
         // Read the itinerary and station bounds together on the reservation transaction's connection.
         var rows = jdbc.query("""
-                SELECT t.id,t.date,t.train_code,t.start,t.end,t.start_index,t.end_index,t.start_time,t.end_time,
+                SELECT t.id,t.date,t.train_code,t.start,t.end,t.start_index,t.end_index,t.start_time,t.end_time,t.departure_date,t.arrival_date,
                        bounds.first_station,bounds.last_station,bounds.station_count
                 FROM daily_train_ticket t
                 JOIN (
@@ -152,6 +139,9 @@ public class BatchSeatReservationService {
             route.setEnd(rs.getString("end"));
             route.setStartIndex(rs.getInt("start_index"));
             route.setEndIndex(rs.getInt("end_index"));
+            // 批量出票也使用实际上下车日，历史空值由 ticketFor 回退至始发日。
+            route.setDepartureDate(readTicketDate(rs, "departure_date"));
+            route.setArrivalDate(readTicketDate(rs, "arrival_date"));
             route.setStartTime(readTicketDate(rs, "start_time"));
             route.setEndTime(readTicketDate(rs, "end_time"));
             return new ReservationMetadata(route, new StationRange(rs.getInt("first_station"),
@@ -178,8 +168,13 @@ public class BatchSeatReservationService {
             if (indexed.size() == limit) { return indexed; }
         }
         // The general availability check covers partial trips and older noncanonical bitmaps.
-        return time("seat.selection", limit, () -> seats.selectFirstAvailable(route.getDate(), route.getTrainCode(),
-                seatType, from + 1, to - from, List.of(), limit));
+        return selectAvailable(route.getDate(), route.getTrainCode(), seatType, from, to, limit);
+    }
+
+    /** 批订单备援和单笔同席别多人都按车厢、车内座序取前 N 个，SQL 位图切片从 1 开始。 */
+    List<DailyTrainSeat> selectAvailable(Date day, String train, String type, int from, int to, int limit) {
+        return time("seat.selection", limit, () -> seats.selectFirstAvailable(
+                day, train, type, from + 1, to - from, List.of(), limit));
     }
 
     private int updateBitmaps(List<SeatChange> changes) {
@@ -254,7 +249,33 @@ public class BatchSeatReservationService {
         }
     }
 
-    private record StockRange(int minStart, int maxEnd) { }
+    /** 新售 [from,to) 两侧最近的占用位界定受影响区间；只有边界相同才可合并人数。 */
+    record StockRange(int minStart, int maxEnd) {
+        static StockRange affected(String bits, int from, int to) {
+            Objects.checkFromToIndex(from, to, bits.length());
+            int next = bits.indexOf('1', to);
+            return new StockRange(bits.lastIndexOf('1', from - 1) + 1, next < 0 ? bits.length() : next);
+        }
+
+        int expected(int first, int from, int to) {
+            // 每个出发站的合法终点从 max(from,start)+1 到 maxEnd，不枚举站对。
+            int count = 0;
+            for (int start = Math.max(first, minStart); start < to; start++) {
+                count += Math.max(0, maxEnd - Math.max(from, start));
+            }
+            return count;
+        }
+
+        int debit(JdbcTemplate jdbc, Date date, String code, String type, int first, int from, int to, int quantity) {
+            String stock = stockColumn(type);
+            // 条件扣减必须与 expected 精确匹配；任一缺失、余量不足都由调用方回滚整个事务。
+            return time("seat.inventory.update", quantity, () -> jdbc.update(
+                    "UPDATE daily_train_ticket SET " + stock + "=" + stock + "-? WHERE date=? AND train_code=?"
+                            + " AND start_index BETWEEN ? AND ? AND end_index BETWEEN ? AND ?"
+                            + " AND start_index<end_index AND " + stock + ">=? ORDER BY id",
+                    quantity, date, code, Math.max(first, minStart), to - 1, from + 1, maxEnd, quantity));
+        }
+    }
     private record StationRange(int first, int last, int count) { }
     private record ReservationMetadata(DailyTrainTicket route, StationRange stations) { }
     private record SeatChange(long id, String expected, String next) { }

@@ -49,20 +49,34 @@ public class JwtUtil {
     }
 
     public static boolean validate(String token) {
+        return verified(token) != null;
+    }
+
+    /** 只取本次验签且在有效期内的载荷，不在请求之间缓存令牌或身份。 */
+    public static JSONObject verifiedPayload(String token) {
+        JWT jwt = verified(token);
+        return jwt == null ? null : payload(jwt);
+    }
+
+    private static JWT verified(String token) {
         GlobalBouncyCastleProvider.setUseBouncyCastle(false);
         // 配置错误必须单独抛出，只有格式或签名有误的令牌按未登录处理。
         byte[] key = signingKey();
         try {
             JWT jwt = JWTUtil.parseToken(token).setKey(key);
-            return jwt.validate(0);
+            return jwt.validate(0) ? jwt : null;
         } catch (RuntimeException malformed) {
-            return false;
+            return null;
         }
     }
 
+    // 兼容仅解析的旧调用；认证入口必须使用 verifiedPayload。
     public static JSONObject getJSONObject(String token) {
         GlobalBouncyCastleProvider.setUseBouncyCastle(false);
-        JWT jwt = JWTUtil.parseToken(token).setKey(signingKey());
+        return payload(JWTUtil.parseToken(token).setKey(signingKey()));
+    }
+
+    private static JSONObject payload(JWT jwt) {
         JSONObject payloads = jwt.getPayloads();
         payloads.remove(JWTPayload.ISSUED_AT);
         payloads.remove(JWTPayload.EXPIRES_AT);

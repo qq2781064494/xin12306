@@ -39,10 +39,12 @@ sequenceDiagram
 
 - **T1 受理。** `order_acceptance` 有两个职责：唯一请求映射和可重发的车次唤醒事件。它的 `sent_at` 表示唤醒消息已获发送确认，绝不表示已写票。
 - **T2 预留。** [AfterConfirmOrderService](../../backend/business/src/main/java/com/wei/xin12306/business/service/AfterConfirmOrderService.java) 将每位乘客对应的实际车厢座位写进交付载荷，连同位图、余票和 W 一起提交。`ticket_outbox.order_id` 唯一。后来加入的批量路径也按每笔订单保存独立载荷。查[两个事件表的区别](../../backend/sql/migrations/20261202-business-reliability.sql)。
-- **T3 出票。** [Member TicketService.saveBatch](../../backend/member/src/main/java/com/wei/xin12306/member/service/TicketService.java) 在会员库先按订单 ID 尝试写回执并锁定读取，检查状态与载荷摘要。同 ID 同内容且已成功直接返回；不同内容拒绝；只有新认领才写本单全部票项。任何一位写失败，回执和此前乘客的票都要回滚。多订单的 `saveOrders` 一次检查多条回执，遇到原本不存在的回执以主键插入仲裁竞争。
+- **T3 出票。** [Member TicketService.saveBatch](../../backend/member/src/main/java/com/wei/xin12306/member/service/TicketService.java) 先 `INSERT IGNORE` 争取订单回执。新单已持有唯一键，在同一事务用一次多值插入写 1–5 张票，缺一张就整体回滚。只有未插入新回执才 `FOR UPDATE` 验证原状态与载荷摘要；已关闭或内容不同均拒绝。多订单 `saveOrders` 另有批量检查与主键仲裁。见[新单与重放对照](../模块文档/票务后端/会员出票性能复测.md)。
 - **T4 确认。** [TicketOutboxService.completeIssued 与 completeBatch](../../backend/business/src/main/java/com/wei/xin12306/business/service/TicketOutboxService.java) 核对订单状态，写 S 和 `delivery_state=SENT`。T3 成功而 T4 失败时，不能反向取消 T3；未确认的交付仍可按原订单号再次核验。
 
 注意 T2 和 T3 之间还有短暂的领取事务，图中省略以突出业务事实。外部 HTTP 等待不需要始终持有占座锁和连接。W 允许用户暂时看不到票，也允许 Member 已有票但 Business 尚未收到确认。
+
+提交 W 和待办后，开启 `orders.ticket-delivery-commit-wakeup` 会请求一次本机派发。开始扫描时释放排队位，扫描期间的多次提醒可合并为一次补扫。工作线程满载或派发失败，仍保留默认 100 ms 周期检查。[通知时序](../模块文档/票务后端/并发购票与唤醒复测.md)和[投递条件](../../backend/business/src/main/java/com/wei/xin12306/business/service/TicketOutboxService.java)要一起读。
 
 ## 3. 为什么“查不到票”仍不足以释放座位
 
@@ -57,6 +59,8 @@ sequenceDiagram
 | 不可达、响应不完整或状态未知 | 维持预留，记录错误，等待后续核验 |
 
 [TicketCompensationService.compensate](../../backend/business/src/main/java/com/wei/xin12306/business/service/TicketCompensationService.java) 只处理等待出票的订单，锁定车次座位、仅清除本单对应区段，再根据所有座位当前位图重建各区间各席别余票，写 F、退原份额并把待办标为 `COMPENSATED`。整车重算开销较重，适合作为异常恢复；它保留相邻订单后来占用的区间，避免直接还原旧位图抹掉别人。
+
+重建时，[`rebuild`](../../backend/business/src/main/java/com/wei/xin12306/business/service/TicketCompensationService.java) 从右向左找每个起点后的首个占用位置 `next`。当 `next ≥ to`，该座可卖 `[from,to)`。按起点、席别累计后缀和，按锁定顺序每批最多写 256 个已有站对。[补偿复测](../模块文档/票务后端/出票路径性能复测.md)覆盖相邻段和整单回滚。
 
 ## 4. 实验与自测
 

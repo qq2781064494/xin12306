@@ -180,7 +180,10 @@ create table `daily_train_ticket` (
   `update_time` datetime(3) comment '修改时间',
   primary key (`id`),
   unique key `date_train_code_start_end_unique` (`date`, `train_code`, `start`, `end`),
-  key `ticket_boarding_route` (`departure_date`, `start`, `end`, `start_time`, `train_code`)
+  -- 兼容旧记录的乘车日为空分支，计数可以直接从索引取得始发日。
+  key `ticket_boarding_route` (`departure_date`, `start`, `end`, `date`),
+  -- 车次和出发站复用上面的日期索引，只有单独按到达站筛选需要新键。
+  key `ticket_end` (`end`)
 ) engine=innodb default charset=utf8mb4 comment='余票信息';
 
 -- 无座只表示本地模拟的独立区间容量，不能由有座库存售罄推断。

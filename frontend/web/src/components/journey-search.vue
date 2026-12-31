@@ -115,6 +115,9 @@
 </template>
 
 <script>
+// 随当前路由加载重型控件，首屏不再统一注册。
+import ADatePicker from 'ant-design-vue/es/date-picker';
+import 'ant-design-vue/es/date-picker/style/css';
 import {defineComponent, onBeforeUnmount, ref} from 'vue';
 import axios from 'axios';
 import dayjs from 'dayjs';
@@ -126,7 +129,7 @@ const STORAGE_KEY = 'CSA_JOURNEY_PARAMS';
 
 export default defineComponent({
   name: 'journey-search-view',
-  components: {StationSelectView},
+  components: {ADatePicker, StationSelectView},
   setup() {
     let saved = {};
     try { saved = JSON.parse(sessionStorage.getItem(STORAGE_KEY) || '{}'); } catch { /* 忽略旧缓存损坏。 */ }

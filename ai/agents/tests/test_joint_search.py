@@ -227,6 +227,42 @@ class JointSearch(unittest.TestCase):
         scope["commitments"] = dict(reversed(scope["commitments"].items()))
         self.assertEqual((plans, reason), solve(scope))
 
+    def test_overlapping_promises_do_not_combine_or_survive_withdrawal(self):
+        # A 需要 10:10–10:20 全程陪同。两段虽有交集，同一人也不能自动续接承诺。
+        scope = self.companion_scope()
+        consent = {"provider": "C", "beneficiary": "A", "place": scope["destination"], "status": "ACCEPTED"}
+        scope["commitments"] = {
+            "early": {**consent, "from": at(5), "until": at(15)},
+            "late": {**consent, "from": at(12), "until": at(25)},
+            "other": {**consent, "place": "上海南", "from": at(5), "until": at(25)},
+        }
+        for status, expected in (("PENDING", ("D", False)), ("ACCEPTED", ("C", True)), ("WITHDRAWN", ("D", False))):
+            scope["commitments"]["exact"] = {**consent, "status": status, "from": at(10), "until": at(20)}
+            plans, _ = solve(scope)
+            item, = plans[0]["conditions"]
+            self.assertEqual((item["provider"], item["accepted"]), expected)
+
+    def test_pending_bound_preserves_visit_order_when_search_is_truncated(self):
+        # 首选要陪同、次选不用。限额下仍先核验原有首选，完整搜索才有机会找到次选。
+        scope = scope_for({"A": [leg("G1", 0)], "B": [leg("D1", 20), leg("D2", 0)],
+                           "C": [leg("D3", 0)]}, gap=20)
+        scope["mandates"]["A"]["solo_wait"] = 0
+        scope["commitments"]["past"] = {"beneficiary": "A", "provider": "C", "place": scope["destination"],
+                                          "status": "EXPIRED", "from": at(0), "until": at(10)}
+        with patch.object(negotiation, "MAX_COMBINATIONS", 1):
+            plans, reason = solve(scope)
+        self.assertIn("上限", reason)
+        self.assertEqual([p["gap"] for p in plans], [20])
+        self.assertEqual([p["gap"] for p in solve(scope)[0]], [0, 20])
+
+    def test_adjacent_intervals_do_not_share_seat_demand(self):
+        # 同一车次可以分段复用座位；提前一分钟上车需要票务复核，不能直接认定余票不足。
+        first = leg("G1", 0, end="苏州北", stock=1)
+        for start, expected in ((0, "UNVERIFIED"), (-1, "UNKNOWN")):
+            second = leg("G1", 20, origin="苏州北", stock=1, start=start)
+            paths = [option("B", [second]), option("A", [first])]
+            self.assertEqual(negotiation.capacity(paths, {}), expected)
+
     def test_actual_reconcile_keeps_paid_prefix_and_filters_stale_alternatives(self):
         prefix = leg("D1", -60, origin="合肥南", end="南京南", stock=0, start=-120)
         suffixes = [leg(f"G{i}", i, start=-40, stock=1) for i in (0, 10, 20, 30)]

@@ -1,26 +1,41 @@
 package com.wei.xin12306.business.domain;
 
+import lombok.Getter;
+import lombok.Setter;
+import com.wei.xin12306.criteria.QueryColumn;
 import java.util.Date;
 
-public class ConfirmOrder {
+@Getter
+@Setter
+public class ConfirmOrder implements AdminRow {
+    @QueryColumn("id")
     private Long id;
 
+    @QueryColumn("member_id")
     private Long memberId;
 
+    @QueryColumn(value = "`date`", jdbc = QueryColumn.Jdbc.DATE)
     private Date date;
 
+    @QueryColumn("train_code")
     private String trainCode;
 
+    @QueryColumn("`start`")
     private String start;
 
+    @QueryColumn("`end`")
     private String end;
 
+    @QueryColumn("daily_train_ticket_id")
     private Long dailyTrainTicketId;
 
+    @QueryColumn("`status`")
     private String status;
 
+    @QueryColumn("create_time")
     private Date createTime;
 
+    @QueryColumn("update_time")
     private Date updateTime;
 
     private String tickets;
@@ -28,120 +43,13 @@ public class ConfirmOrder {
     // JSON keyed by quota shard number. Null and an empty map use legacy admission accounting.
     private String admissionShares;
 
-    public String getAdmissionShares() {
-        return admissionShares;
-    }
-
-    public void setAdmissionShares(String admissionShares) {
-        this.admissionShares = admissionShares;
-    }
-
-    public Long getId() {
-        return id;
-    }
-
-    public void setId(Long id) {
-        this.id = id;
-    }
-
-    public Long getMemberId() {
-        return memberId;
-    }
-
-    public void setMemberId(Long memberId) {
-        this.memberId = memberId;
-    }
-
-    public Date getDate() {
-        return date;
-    }
-
-    public void setDate(Date date) {
-        this.date = date;
-    }
-
-    public String getTrainCode() {
-        return trainCode;
-    }
-
-    public void setTrainCode(String trainCode) {
-        this.trainCode = trainCode;
-    }
-
-    public String getStart() {
-        return start;
-    }
-
-    public void setStart(String start) {
-        this.start = start;
-    }
-
-    public String getEnd() {
-        return end;
-    }
-
-    public void setEnd(String end) {
-        this.end = end;
-    }
-
-    public Long getDailyTrainTicketId() {
-        return dailyTrainTicketId;
-    }
-
-    public void setDailyTrainTicketId(Long dailyTrainTicketId) {
-        this.dailyTrainTicketId = dailyTrainTicketId;
-    }
-
-    public String getStatus() {
-        return status;
-    }
-
-    public void setStatus(String status) {
-        this.status = status;
-    }
-
-    public Date getCreateTime() {
-        return createTime;
-    }
-
-    public void setCreateTime(Date createTime) {
-        this.createTime = createTime;
-    }
-
-    public Date getUpdateTime() {
-        return updateTime;
-    }
-
-    public void setUpdateTime(Date updateTime) {
-        this.updateTime = updateTime;
-    }
-
-    public String getTickets() {
-        return tickets;
-    }
-
-    public void setTickets(String tickets) {
-        this.tickets = tickets;
-    }
-
     @Override
     public String toString() {
-        StringBuilder sb = new StringBuilder();
-        sb.append(getClass().getSimpleName());
-        sb.append(" [");
-        sb.append("Hash = ").append(hashCode());
-        sb.append(", id=").append(id);
-        sb.append(", memberId=").append(memberId);
-        sb.append(", date=").append(date);
-        sb.append(", trainCode=").append(trainCode);
-        sb.append(", start=").append(start);
-        sb.append(", end=").append(end);
-        sb.append(", dailyTrainTicketId=").append(dailyTrainTicketId);
-        sb.append(", status=").append(status);
-        sb.append(", createTime=").append(createTime);
-        sb.append(", updateTime=").append(updateTime);
-        sb.append(", tickets=").append(tickets);
-        sb.append("]");
-        return sb.toString();
+        // 保留原有日志字段，分片分摊仅用于事务内部。
+        return getClass().getSimpleName() + " [Hash = " + hashCode()
+                + ", id=" + id + ", memberId=" + memberId + ", date=" + date
+                + ", trainCode=" + trainCode + ", start=" + start + ", end=" + end
+                + ", dailyTrainTicketId=" + dailyTrainTicketId + ", status=" + status
+                + ", createTime=" + createTime + ", updateTime=" + updateTime + ", tickets=" + tickets + "]";
     }
 }

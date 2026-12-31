@@ -25,6 +25,13 @@ module.exports = function (application) {
       }
     }
   }
-  return { transpileDependencies: true, devServer: { host: '127.0.0.1',
+  // 两个应用共享依赖，但各自隔离构建缓存；配置变动时由 webpack 重新编译。
+  const build = { cache: {
+    type: 'filesystem',
+    name: `${application}-${process.env.NODE_ENV}`,
+    buildDependencies: { config: [__filename, path.resolve(__dirname, application, 'vue.config.js')] },
+  }};
+  // 项目代码仍走 Babel；只转译实际使用的 UI 依赖，避免遍历所有第三方包。
+  return { transpileDependencies: ['ant-design-vue', '@ant-design/icons-vue'], configureWebpack: build, devServer: { host: '127.0.0.1',
     port: settings?.[application + 'Port'], proxy } };
 };

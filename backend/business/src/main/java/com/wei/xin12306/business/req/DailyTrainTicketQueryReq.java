@@ -1,11 +1,15 @@
 package com.wei.xin12306.business.req;
 
+import lombok.Getter;
+import lombok.Setter;
 import com.wei.xin12306.common.req.PageReq;
 import org.springframework.format.annotation.DateTimeFormat;
 
 import java.util.Date;
 import java.util.Objects;
 
+@Getter
+@Setter
 public class DailyTrainTicketQueryReq extends PageReq {
 
     /**
@@ -28,38 +32,6 @@ public class DailyTrainTicketQueryReq extends PageReq {
      * 到达站
      */
     private String end;
-
-    public Date getDate() {
-        return date;
-    }
-
-    public void setDate(Date date) {
-        this.date = date;
-    }
-
-    public String getTrainCode() {
-        return trainCode;
-    }
-
-    public void setTrainCode(String trainCode) {
-        this.trainCode = trainCode;
-    }
-
-    public String getStart() {
-        return start;
-    }
-
-    public void setStart(String start) {
-        this.start = start;
-    }
-
-    public String getEnd() {
-        return end;
-    }
-
-    public void setEnd(String end) {
-        this.end = end;
-    }
 
     @Override
     public boolean equals(Object o) {

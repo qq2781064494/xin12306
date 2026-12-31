@@ -54,6 +54,7 @@ flowchart LR
 | 12 月 2 日 | 如何让一次提交在失败、重试和断连中只产生一次效果？ | [问题日志](../../backend/load-tests/results/known-issues-2026-12-01.md)、[验收矩阵](../../backend/load-tests/results/acceptance-matrix-2026-12-02.md)、[强化验收](../../backend/load-tests/results/result-strict-2026-12-02.md) |
 | 12 月 7 日 | 为何去掉热点锁后吞吐不涨？把同步工作放到后台后谁最慢？ | [按轮次复盘](../../backend/load-tests/results/concurrency-retrospective-2026-12-08.md)、[分片迁移](../../backend/sql/migrations/20261207-business-admission-shards.sql) |
 | 12 月 8 日 | 快速拒绝能削减多少无用工作？同量发压为何等待连接？ | [末座对账](../../backend/load-tests/results/strict-last-seat-2028-08-28-2b4b8c/post-audit.json)、[阶梯结果](../../backend/load-tests/results/strict-full-chain-2028-09-17-7d701f/staircase.json) |
+| 12 月 29 至 30 日 | 提交后立即通知和限制突发受理，分别改变哪段等待？ | [网关对账](../模块文档/票务后端/JMeter网关并发验收.md)、[固定速率与连续突发](../模块文档/票务后端/连续抢票与受理等待.md)、[占座短批](../模块文档/票务后端/占座短批与连接等待.md) |
 
 目录里的 2027、2028 是夹具车次日期，不能当实验日期。较新的[固定运行图](../模块文档/票务后端/固定运行图接入说明.md)、[中转查询](../模块文档/票务后端/CSA中转查询.md)、[同行购票意图](../模块文档/票务MCP/同行购票意图与原单核验.md)补充了日期、席别和入口语义；早期压测没有自动覆盖这些变更。本卷没有把历史 JAR 的成绩重标成当前构建的新成绩。
 

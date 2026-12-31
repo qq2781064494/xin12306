@@ -6,12 +6,11 @@ import cn.hutool.core.date.DateTime;
 import cn.hutool.core.date.DateUtil;
 import cn.hutool.core.util.ObjectUtil;
 import cn.hutool.core.util.StrUtil;
-import com.github.pagehelper.PageHelper;
-import com.github.pagehelper.PageInfo;
 import com.wei.xin12306.business.domain.*;
 import com.wei.xin12306.business.req.SeatSellReq;
 import com.wei.xin12306.business.resp.SeatSellResp;
 import com.wei.xin12306.common.resp.PageResp;
+import com.wei.xin12306.common.util.PageQuery;
 import com.wei.xin12306.common.util.SnowUtil;
 import com.wei.xin12306.business.mapper.DailyTrainSeatMapper;
 import com.wei.xin12306.business.req.DailyTrainSeatQueryReq;
@@ -24,7 +23,9 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Date;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 @Service
 public class DailyTrainSeatService {
@@ -43,15 +44,7 @@ public class DailyTrainSeatService {
     public void save(DailyTrainSeatSaveReq req) {
         DateTime now = DateTime.now();
         DailyTrainSeat dailyTrainSeat = BeanUtil.copyProperties(req, DailyTrainSeat.class);
-        if (ObjectUtil.isNull(dailyTrainSeat.getId())) {
-            dailyTrainSeat.setId(SnowUtil.getSnowflakeNextId());
-            dailyTrainSeat.setCreateTime(now);
-            dailyTrainSeat.setUpdateTime(now);
-            dailyTrainSeatMapper.insert(dailyTrainSeat);
-        } else {
-            dailyTrainSeat.setUpdateTime(now);
-            dailyTrainSeatMapper.updateByPrimaryKey(dailyTrainSeat);
-        }
+        AdminRows.save(dailyTrainSeat, now, dailyTrainSeatMapper::insert, dailyTrainSeatMapper::updateByPrimaryKey);
     }
 
     public PageResp<DailyTrainSeatQueryResp> queryList(DailyTrainSeatQueryReq req) {
@@ -62,21 +55,8 @@ public class DailyTrainSeatService {
             criteria.andTrainCodeEqualTo(req.getTrainCode());
         }
 
-        LOG.info("查询页码：{}", req.getPage());
-        LOG.info("每页条数：{}", req.getSize());
-        PageHelper.startPage(req.getPage(), req.getSize());
-        List<DailyTrainSeat> dailyTrainSeatList = dailyTrainSeatMapper.selectByExample(dailyTrainSeatExample);
-
-        PageInfo<DailyTrainSeat> pageInfo = new PageInfo<>(dailyTrainSeatList);
-        LOG.info("总行数：{}", pageInfo.getTotal());
-        LOG.info("总页数：{}", pageInfo.getPages());
-
-        List<DailyTrainSeatQueryResp> list = BeanUtil.copyToList(dailyTrainSeatList, DailyTrainSeatQueryResp.class);
-
-        PageResp<DailyTrainSeatQueryResp> pageResp = new PageResp<>();
-        pageResp.setTotal(pageInfo.getTotal());
-        pageResp.setList(list);
-        return pageResp;
+        return PageQuery.mapped(req, DailyTrainSeatQueryResp.class,
+                () -> dailyTrainSeatMapper.selectForDisplay(dailyTrainSeatExample));
     }
 
     public void delete(Long id) {
@@ -85,8 +65,13 @@ public class DailyTrainSeatService {
 
     @Transactional
     public void genDaily(Date date, String trainCode) {
-        LOG.info("生成日期【{}】车次【{}】的座位信息开始", DateUtil.formatDate(date), trainCode);
+        genDaily(date, trainCode, trainStationService.selectByTrainCode(trainCode).size(),
+                trainSeatService.selectByTrainCode(trainCode));
+    }
 
+    // 日批和单独生成共用同一套批量写入和受影响行数检查。
+    Map<String, Integer> genDaily(Date date, String trainCode, int stationCount, List<TrainSeat> seatList) {
+        LOG.info("生成日期【{}】车次【{}】的座位信息开始", DateUtil.formatDate(date), trainCode);
         // 删除某日某车次的座位信息
         DailyTrainSeatExample dailyTrainSeatExample = new DailyTrainSeatExample();
         dailyTrainSeatExample.createCriteria()
@@ -94,28 +79,33 @@ public class DailyTrainSeatService {
                 .andTrainCodeEqualTo(trainCode);
         dailyTrainSeatMapper.deleteByExample(dailyTrainSeatExample);
 
-        List<TrainStation> stationList = trainStationService.selectByTrainCode(trainCode);
-        // sell 按车站序号建立位图，结束站序会作为 substring 的 exclusive end 下标，
-        // 因此长度必须覆盖完整站数，不能使用 stationList.size() - 1。
-        String sell = StrUtil.fillBefore("", '0', stationList.size());
-
-        // 查出某车次的所有的座位信息
-        List<TrainSeat> seatList = trainSeatService.selectByTrainCode(trainCode);
+        // 区间终点是位图的排他下标，长度必须覆盖完整站数。
+        String sell = "0".repeat(stationCount);
         if (CollUtil.isEmpty(seatList)) {
             LOG.info("该车次没有座位基础数据，生成该车次的座位信息结束");
-            return;
+            return Map.of();
         }
 
         DateTime now = DateTime.now();
         List<DailyTrainSeat> batch = new java.util.ArrayList<>(256);
+        // 只统计本趟实际写入的席别；任一批短写都会抛错，不向后续库存步骤返回部分计数。
+        var counts = new HashMap<String, Integer>();
         for (TrainSeat trainSeat : seatList) {
-            DailyTrainSeat dailyTrainSeat = BeanUtil.copyProperties(trainSeat, DailyTrainSeat.class);
+            // 模板只提供物理座位六个字段；主键、日期、位图和时间戳属于本次运行。
+            DailyTrainSeat dailyTrainSeat = new DailyTrainSeat();
+            dailyTrainSeat.setTrainCode(trainSeat.getTrainCode());
+            dailyTrainSeat.setCarriageIndex(trainSeat.getCarriageIndex());
+            dailyTrainSeat.setCarriageSeatIndex(trainSeat.getCarriageSeatIndex());
+            dailyTrainSeat.setRow(trainSeat.getRow());
+            dailyTrainSeat.setCol(trainSeat.getCol());
+            dailyTrainSeat.setSeatType(trainSeat.getSeatType());
             dailyTrainSeat.setId(SnowUtil.getSnowflakeNextId());
             dailyTrainSeat.setCreateTime(now);
             dailyTrainSeat.setUpdateTime(now);
             dailyTrainSeat.setDate(date);
             dailyTrainSeat.setSell(sell);
             batch.add(dailyTrainSeat);
+            counts.merge(dailyTrainSeat.getSeatType(), 1, Integer::sum);
             if (batch.size() == 256) {
                 insertGenerationBatch(batch);
                 batch.clear();
@@ -123,6 +113,7 @@ public class DailyTrainSeatService {
         }
         if (!batch.isEmpty()) { insertGenerationBatch(batch); }
         LOG.info("生成日期【{}】车次【{}】的座位信息结束", DateUtil.formatDate(date), trainCode);
+        return counts;
     }
 
     private void insertGenerationBatch(List<DailyTrainSeat> batch) {
@@ -173,10 +164,9 @@ public class DailyTrainSeatService {
         String trainCode = req.getTrainCode();
         LOG.info("查询日期【{}】车次【{}】的座位销售信息", DateUtil.formatDate(date), trainCode);
         DailyTrainSeatExample dailyTrainSeatExample = new DailyTrainSeatExample();
-        dailyTrainSeatExample.setOrderByClause("`carriage_index` asc, carriage_seat_index asc");
         dailyTrainSeatExample.createCriteria()
                 .andDateEqualTo(date)
                 .andTrainCodeEqualTo(trainCode);
-        return BeanUtil.copyToList(dailyTrainSeatMapper.selectByExample(dailyTrainSeatExample), SeatSellResp.class);
+        return dailyTrainSeatMapper.selectForSale(dailyTrainSeatExample);
     }
 }

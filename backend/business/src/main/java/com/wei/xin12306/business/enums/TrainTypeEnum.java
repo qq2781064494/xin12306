@@ -6,6 +6,8 @@ import java.util.EnumSet;
 import java.util.HashMap;
 import java.util.List;
 
+@lombok.Getter
+@lombok.AllArgsConstructor
 public enum TrainTypeEnum {
 
     G("G", "高铁", new BigDecimal("1.2")),
@@ -15,21 +17,13 @@ public enum TrainTypeEnum {
     T("T", "特快", new BigDecimal("0.8")),
     Z("Z", "直达", new BigDecimal("0.8")),
     P("P", "普快", new BigDecimal("0.7"));
-
-    private String code;
-
-    private String desc;
+    @lombok.Setter private String code;
+    @lombok.Setter private String desc;
 
     /**
      * 票价比例，例：1.1，则票价 = 1.1 * 每公里单价（SeatTypeEnum.price） * 公里（station.km）
      */
-    private BigDecimal priceRate;
-
-    TrainTypeEnum(String code, String desc, BigDecimal priceRate) {
-        this.code = code;
-        this.desc = desc;
-        this.priceRate = priceRate;
-    }
+    @lombok.Setter private BigDecimal priceRate;
 
     @Override
     public String toString() {
@@ -38,30 +32,6 @@ public enum TrainTypeEnum {
                 ", desc='" + desc + '\'' +
                 ", priceRate=" + priceRate +
                 "} " + super.toString();
-    }
-
-    public String getCode() {
-        return code;
-    }
-
-    public void setCode(String code) {
-        this.code = code;
-    }
-
-    public void setDesc(String desc) {
-        this.desc = desc;
-    }
-
-    public String getDesc() {
-        return desc;
-    }
-
-    public BigDecimal getPriceRate() {
-        return priceRate;
-    }
-
-    public void setPriceRate(BigDecimal priceRate) {
-        this.priceRate = priceRate;
     }
 
     public static List<HashMap<String,String>> getEnumList() {

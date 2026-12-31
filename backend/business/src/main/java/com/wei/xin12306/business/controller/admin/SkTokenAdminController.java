@@ -1,6 +1,5 @@
 package com.wei.xin12306.business.controller.admin;
 
-import com.wei.xin12306.common.context.LoginMemberContext;
 import com.wei.xin12306.common.resp.CommonResp;
 import com.wei.xin12306.common.resp.PageResp;
 import com.wei.xin12306.business.req.SkTokenQueryReq;
@@ -26,8 +25,7 @@ public class SkTokenAdminController {
 
     @GetMapping("/query-list")
     public CommonResp<PageResp<SkTokenQueryResp>> queryList(@Valid SkTokenQueryReq req) {
-        PageResp<SkTokenQueryResp> list = skTokenService.queryList(req);
-        return new CommonResp<>(list);
+        return new CommonResp<>(skTokenService.queryList(req));
     }
 
     @DeleteMapping("/delete/{id}")

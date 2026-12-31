@@ -1,132 +1,67 @@
 package com.wei.xin12306.generator.gen;
 
-
 import cn.hutool.core.util.StrUtil;
-import java.io.FileOutputStream;
-import java.io.OutputStreamWriter;
-import java.lang.reflect.Field;
-import java.lang.reflect.InvocationTargetException;
+
 import java.lang.reflect.Method;
 import java.lang.reflect.Modifier;
-import java.util.ArrayList;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.StringJoiner;
 
 public class EnumGenerator {
-    // 从 backend 运行，枚举文件写入独立的前端应用。
-    // static String path = "../frontend/web/src/assets/js/enums.js";
+    // 从 backend 运行，输出路径相对于 Maven 工作目录而非 generator 模块。
     static String path = "../frontend/admin/src/assets/js/enums.js";
 
     public static void main(String[] args) {
-        StringBuffer bufferObject = new StringBuffer();
-        StringBuffer bufferArray = new StringBuffer();
         long begin = System.currentTimeMillis();
+        var objects = new StringBuffer();
+        var arrays = new StringBuffer();
         try {
-            // 使用类名反射读取枚举，避免 generator 在 Maven Reactor 中强耦合业务模块的编译产物。
-            // 运行生成器时业务和会员模块仍需出现在运行时 classpath 中。
-            toJson(Class.forName("com.wei.xin12306.member.enums.PassengerTypeEnum"), bufferObject, bufferArray);
-            toJson(Class.forName("com.wei.xin12306.business.enums.TrainTypeEnum"), bufferObject, bufferArray);
-            toJson(Class.forName("com.wei.xin12306.business.enums.SeatTypeEnum"), bufferObject, bufferArray);
-            toJson(Class.forName("com.wei.xin12306.business.enums.SeatColEnum"), bufferObject, bufferArray);
-            toJson(Class.forName("com.wei.xin12306.business.enums.ConfirmOrderStatusEnum"), bufferObject, bufferArray);
-
-            StringBuffer buffer = bufferObject.append("\r\n").append(bufferArray);
-            writeJs(buffer);
+            // 保留运行时加载和原有字典顺序，无需在编译生成器时解析业务类型。
+            for (String name : List.of("member.enums.PassengerTypeEnum", "business.enums.TrainTypeEnum",
+                    "business.enums.SeatTypeEnum", "business.enums.SeatColEnum", "business.enums.ConfirmOrderStatusEnum")) {
+                toJson(Class.forName("com.wei.xin12306." + name), objects, arrays);
+            }
+            writeJs(objects.append("\r\n").append(arrays));
         } catch (Exception e) {
             e.printStackTrace();
         }
-        long end = System.currentTimeMillis();
-        System.out.println("执行耗时:" + (end - begin) + " 毫秒");
+        System.out.println("执行耗时:" + (System.currentTimeMillis() - begin) + " 毫秒");
     }
 
-    private static void toJson(Class clazz, StringBuffer bufferObject, StringBuffer bufferArray) throws Exception {
-        // enumConst：将YesNoEnum变成YES_NO
-        String enumConst = StrUtil.toUnderlineCase(clazz.getSimpleName())
-                .toUpperCase().replace("_ENUM", "");
-        Object[] objects = clazz.getEnumConstants();
-        Method name = clazz.getMethod("name");
-
-        // 排除枚举属性和$VALUES，只获取code desc等
-        List<Field> targetFields = new ArrayList<>();
-        Field[] fields = clazz.getDeclaredFields();
-        for (Field field : fields) {
-            if (!Modifier.isPrivate(field.getModifiers()) || "$VALUES".equals(field.getName())) {
-                continue;
-            }
-            targetFields.add(field);
+    private static void toJson(Class<?> type, StringBuffer objects, StringBuffer arrays) throws ReflectiveOperationException {
+        String key = StrUtil.toUnderlineCase(type.getSimpleName()).toUpperCase().replace("_ENUM", "");
+        // 只读取枚举的实例字段，每个 getter 查找一次，按照原有声明顺序输出。
+        var getters = new LinkedHashMap<String, Method>();
+        for (var field : type.getDeclaredFields()) {
+            if (!Modifier.isPrivate(field.getModifiers()) || Modifier.isStatic(field.getModifiers())) { continue; }
+            String name = field.getName();
+            getters.put(name, type.getMethod("get" + StrUtil.upperFirst(name)));
         }
-
-        // 生成对象
-        bufferObject.append(enumConst).append("={");
-        for (int i = 0; i < objects.length; i++) {
-            Object obj = objects[i];
-            bufferObject.append(name.invoke(obj)).append(":");
-
-            // 将一个枚举值转成JSON对象字符串
-            formatJsonObj(bufferObject, targetFields, clazz, obj);
-
-            if (i < objects.length - 1) {
-                bufferObject.append(",");
+        var byName = new StringJoiner(",", key + "={", "};\r\n");
+        var values = new StringJoiner(",", key + "_ARRAY=[", "];\r\n");
+        for (Object value : type.getEnumConstants()) {
+            var fields = new StringJoiner(",", "{", "}");
+            for (var field : getters.entrySet()) {
+                fields.add(field.getKey() + ":\"" + field.getValue().invoke(value) + "\"");
             }
+            // 两种字典表示共用同一条记录，价格、编码都保留为字符串。
+            String row = fields.toString();
+            byName.add(((Enum<?>) value).name() + ":" + row);
+            values.add(row);
         }
-        bufferObject.append("};\r\n");
-
-        // 生成数组
-        bufferArray.append(enumConst).append("_ARRAY=[");
-        for (int i = 0; i < objects.length; i++) {
-            Object obj = objects[i];
-
-            // 将一个枚举值转成JSON对象字符串
-            formatJsonObj(bufferArray, targetFields, clazz, obj);
-
-            if (i < objects.length - 1) {
-                bufferArray.append(",");
-            }
-        }
-        bufferArray.append("];\r\n");
+        objects.append(byName);
+        arrays.append(values);
     }
 
-    /**
-     * 将一个枚举值转成JSON对象字符串
-     * 比如：SeatColEnum.YDZ_A("A", "A", "1")
-     * 转成：{code:"A",desc:"A",type:"1"}
-     */
-    private static void formatJsonObj(StringBuffer bufferObject, List<Field> targetFields, Class clazz, Object obj) throws IllegalAccessException, InvocationTargetException, NoSuchMethodException {
-        bufferObject.append("{");
-        for (int j = 0; j < targetFields.size(); j++) {
-            Field field = targetFields.get(j);
-            String fieldName = field.getName();
-            String getMethod = "get" + fieldName.substring(0, 1).toUpperCase() + fieldName.substring(1);
-            bufferObject.append(fieldName).append(":\"").append(clazz.getMethod(getMethod).invoke(obj)).append("\"");
-            if (j < targetFields.size() - 1) {
-                bufferObject.append(",");
-            }
-        }
-        bufferObject.append("}");
-    }
-
-    /**
-     * 写文件
-     * @param stringBuffer
-     */
-    public static void writeJs(StringBuffer stringBuffer) {
-        FileOutputStream out = null;
+    public static void writeJs(StringBuffer data) {
         try {
-            out = new FileOutputStream(path);
-            OutputStreamWriter osw = new OutputStreamWriter(out, "UTF-8");
+            Files.writeString(Path.of(path), data);
             System.out.println(path);
-            osw.write(stringBuffer.toString());
-            osw.close();
         } catch (Exception e) {
             e.printStackTrace();
         }
-        finally {
-            try {
-                out.close();
-            } catch (Exception e) {
-                e.printStackTrace();
-            }
-
-        }
     }
-
 }

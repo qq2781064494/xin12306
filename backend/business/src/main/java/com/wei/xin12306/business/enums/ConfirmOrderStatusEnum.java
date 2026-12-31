@@ -1,5 +1,8 @@
 package com.wei.xin12306.business.enums;
 
+// 保留持久化状态码与前端字典使用的列序。
+@lombok.Getter
+@lombok.AllArgsConstructor
 public enum ConfirmOrderStatusEnum {
 
     INIT("I", "初始"),
@@ -9,37 +12,14 @@ public enum ConfirmOrderStatusEnum {
     FAILURE("F", "失败"),
     EMPTY("E", "无票"),
     CANCEL("C", "取消");
+    @lombok.Setter private String code;
+    @lombok.Setter private String desc;
 
-    private String code;
-
-    private String desc;
-
-    ConfirmOrderStatusEnum(String code, String desc) {
-        this.code = code;
-        this.desc = desc;
-    }
-
-    @Override    public String toString() {
+    @Override
+    public String toString() {
         return "ConfirmOrderStatusEnum{" +
                 "code='" + code + '\'' +
                 ", desc='" + desc + '\'' +
                 "} " + super.toString();
     }
-
-    public String getCode() {
-        return code;
-    }
-
-    public void setCode(String code) {
-        this.code = code;
-    }
-
-    public void setDesc(String desc) {
-        this.desc = desc;
-    }
-
-    public String getDesc() {
-        return desc;
-    }
-
 }

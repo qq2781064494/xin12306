@@ -1,22 +1,31 @@
-GET http://localhost:8001/member/test/hello
+# 网关模板值来自 SHARED/infrastructure.yaml；按本机投影调整，凭据放 HTTP Client 私有环境。
+@gateway = http://127.0.0.1:8008
+
+### 直连会员服务；下列受保护接口使用登录返回的 token
+GET http://127.0.0.1:8001/member/test/hello
+token: {{token}}
 Accept: application/json
 
 ###
-GET http://localhost:8000/member/test/hello
+GET {{gateway}}/member/test/hello
+token: {{token}}
 Accept: application/json
 
 ###
 
 # 已移除整表删除调试入口；使用合法登录身份时应返回 404，不得修改会员数据。
-POST http://localhost:8000/member/test/test
+POST {{gateway}}/member/test/test
+token: {{token}}
 Content-Type: application/json
 
 ###
-GET http://localhost:8000/member/member/count
+GET {{gateway}}/member/member/count
+token: {{token}}
 Content-Type: application/json
 
 ###
-POST http://localhost:8000/member/member/register
+# 注册会写入会员库，只使用本机模拟数据。
+POST {{gateway}}/member/member/register
 Content-Type: application/x-www-form-urlencoded
 
 mobile=13800000001

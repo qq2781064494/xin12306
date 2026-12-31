@@ -23,6 +23,13 @@ rocketmq.name-server: ${infra.rocketmq.address}
 rocketmq.producer.group: xin12306-business-producer
 railway.fixed-timetable.enabled: true
 orders.booking-intents.enabled: false
+# 提交后立即通知本机工作线程；保留后台扫描，两个开关可独立回退。
+orders.seat-commit-wakeup: true
+orders.ticket-delivery-commit-wakeup: true
+# 普通下单写事务给占座、出票预留连接余量；设为 0 恢复直接竞争连接池。
+orders.ordinary-db-reserve: 2
+# 同车次短批连续到达时可补足读取间隔（0–20 毫秒）；默认不延长连续抢票等待。
+orders.seat-coalesce-ms: 0
 railway.fixed-timetable.horizon-days: 15
 railway.fixed-timetable.cron: '0 10 0 * * *'
 railway.journey.transfer-minutes: 20

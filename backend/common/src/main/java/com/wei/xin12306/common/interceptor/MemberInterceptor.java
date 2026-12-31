@@ -47,11 +47,11 @@ public class MemberInterceptor implements HandlerInterceptor {
         }
         // 先验证令牌，再将会员身份写入当前请求上下文。
         String token = request.getHeader("token");
-        if (StrUtil.isBlank(token) || !JwtUtil.validate(token)) {
+        JSONObject loginMember = StrUtil.isBlank(token) ? null : JwtUtil.verifiedPayload(token);
+        if (loginMember == null) {
             response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
             return false;
         }
-        JSONObject loginMember = JwtUtil.getJSONObject(token);
         MemberLoginResp member = JSONUtil.toBean(loginMember, MemberLoginResp.class);
         LoginMemberContext.setMember(member);
         LOG.info("MemberInterceptor结束");

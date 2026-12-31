@@ -2,21 +2,14 @@
 
 from __future__ import annotations
 
-import hashlib
 import json
-import logging
 import os
 import re
-import tempfile
 import threading
 from dataclasses import dataclass, field
 from pathlib import Path
 from types import MappingProxyType
 from typing import Any
-
-import yaml
-from dotenv import dotenv_values
-from jsonschema import Draft202012Validator
 
 _ACTIVE: dict[str, "Snapshot"] = {}
 _LOCK = threading.RLock()
@@ -72,6 +65,9 @@ class Snapshot:
 
 
 def bootstrap(path: Path | None = None, *, service=None):
+    # status/stop 只需要项目路径和进程登记，不加载凭据解析和配置校验依赖。
+    from dotenv import dotenv_values
+
     service_path = project_root() / "config/local" / ("bootstrap-" + service + ".env") if service else None
     # Agent 和 Worker 各用独立的只读身份；缺失时不能回落到默认维护账号。
     isolated = service in ("agent", "agent-worker")
@@ -94,7 +90,9 @@ def bootstrap(path: Path | None = None, *, service=None):
 
 
 def nacos_client(settings):
+    import logging
     import nacos
+    import tempfile
     # The SDK supports failover files even with no_snapshot=True. Give each client
     # an empty temporary failover directory; never silently start from stale disk.
     cache = tempfile.TemporaryDirectory(prefix="xin-nacos-")
@@ -139,6 +137,10 @@ def gateway_uses_agent(values):
 
 
 def load(service: str, *, fixture: Path | None = None, client=None, bootstrap_path=None) -> Snapshot:
+    import hashlib
+    import yaml
+    from jsonschema import Draft202012Validator
+
     root = project_root()
     manifest = json.loads((root / "config/nacos/manifest.json").read_text())
     if service not in manifest["services"]:

@@ -7,6 +7,7 @@ import sqlalchemy as sa
 from sqlalchemy.exc import IntegrityError
 
 from .common import digest, require
+from .wakeup import notify
 
 schema = sa.MetaData()
 key = sa.String(64)
@@ -65,6 +66,7 @@ class Tx:
         self.db, self.conn = db, conn
         self.now = db.time(conn)
         self.local_planning = False
+        self.wake = False
 
     def load(self, resource):
         trip = self.conn.scalar(sa.select(links.c.trip).where(links.c.id == resource))
@@ -103,6 +105,7 @@ class Tx:
         jid = digest([trip["id"], scope["id"], kind, target])
         current = self.conn.execute(sa.select(jobs).where(jobs.c.id == jid).with_for_update()).first()
         due = self.now if due is None else due
+        self.wake |= due <= self.now
         if current:
             self.conn.execute(jobs.update().where(jobs.c.id == jid).values(
                 due=due if current.owner else min(current.due, due),
@@ -124,14 +127,17 @@ class Tx:
             return False
         if row.revision != lease.revision:
             self.conn.execute(jobs.update().where(jobs.c.id == lease.id).values(owner=None, until=0))
+            # 新输入提交时旧租约可能仍被占用。放弃旧结果后，再提示一次刚刚可领取的任务。
+            self.wake |= row.due <= self.now
             return False
         self.conn.execute(jobs.delete().where(jobs.c.id == lease.id))
         return True
 
 
 class Store:
-    def __init__(self, url, clock=None, lease_seconds=60):
+    def __init__(self, url, clock=None, lease_seconds=60, *, wake_path=None):
         self.engine = sa.create_engine(url, pool_pre_ping=True, hide_parameters=True)
+        self.wake_path = wake_path
         self.sqlite = self.engine.dialect.name == "sqlite"
         self.clock, self.lease_seconds = clock, lease_seconds
 
@@ -147,7 +153,11 @@ class Store:
             # SQLite 没有 SELECT FOR UPDATE，预先取得写锁保证离线回放有相同串行化语义。
             if self.sqlite:
                 conn.exec_driver_sql("BEGIN IMMEDIATE")
-            yield Tx(self, conn)
+            tx = Tx(self, conn)
+            yield tx
+        # 连接已提交并归还；同事务多个立即任务只发一次，异常回滚不会走到这里。
+        if tx.wake:
+            notify(self.wake_path)
 
     def command(self, subject, operation, payload, apply):
         fingerprint = digest(payload)

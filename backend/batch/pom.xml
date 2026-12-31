@@ -19,6 +19,12 @@
     <dependencies>
         <dependency>
             <groupId>com.wei</groupId>
+            <artifactId>criteria-processor</artifactId>
+            <version>${project.version}</version>
+            <scope>provided</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.wei</groupId>
             <artifactId>common</artifactId>
         </dependency>
 

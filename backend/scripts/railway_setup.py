@@ -12,16 +12,19 @@ from railway_data import ROOT, mysql, sql_value
 
 
 def exists(args, table, column=None, index=None):
-    if column:
-        table_name, key, value = "columns", "COLUMN_NAME", column
-    elif index:
+    if index:
         table_name, key, value = "statistics", "INDEX_NAME", index
+    elif column:
+        table_name, key, value = "columns", "COLUMN_NAME", column
     else:
         table_name, key, value = "tables", None, None
     query = (f"SELECT COUNT(*) FROM information_schema.{table_name} "
              f"WHERE TABLE_SCHEMA={sql_value(args.database)} AND TABLE_NAME={sql_value(table)}")
     if key:
         query += f" AND {key}={sql_value(value)}"
+    # 同名索引扩列时，列必须属于该索引，仅检查表列会跳过升级。
+    if index and column:
+        query += f" AND COLUMN_NAME={sql_value(column)}"
     return int(mysql(args, query=query).strip()) > 0
 
 
@@ -83,6 +86,9 @@ def main():
                                                   ("daily_train_station", "arrival_day_offset"),
                                                   ("daily_train_ticket", "departure_date")]),
         ("20261221-business-timetable-batch.sql", [("timetable_batch_run",)]),
+        # 与乘车日索引的调整在同一个 ALTER 中完成。
+        ("20261229-business-ticket-search.sql", [("daily_train_ticket", None, "ticket_end")]),
+        ("20261229-business-order-queue.sql", [("confirm_order", "create_time", "order_runnable")]),
     ]:
         migrate(args, filename, markers)
     args.database = args.member_database

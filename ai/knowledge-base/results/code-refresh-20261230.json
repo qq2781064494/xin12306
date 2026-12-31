@@ -1,0 +1,988 @@
+{
+  "workspace": {
+    "counts": {
+      "files": 545,
+      "symbols": 1418,
+      "endpoints": 101,
+      "table_mappings": 148,
+      "warnings": 122,
+      "java_parse_warnings": 0,
+      "sql_parse_warnings": 122,
+      "xml_parse_warnings": 0
+    },
+    "shared_digest": [
+      "f412f57c90316696c55f12d2758c759689ebbaf398e32bb1127a69f40ad06735",
+      "88893d3b2b7e11645a570859d7bac2811bf3383f0bf6e7bc2fae75e0f3c42308",
+      "88893d3b2b7e11645a570859d7bac2811bf3383f0bf6e7bc2fae75e0f3c42308",
+      "8ca07d430f214cacfa9ff7ff34b638ca7f055278af5e6dcc6a2f2081b4e87321",
+      "8ca07d430f214cacfa9ff7ff34b638ca7f055278af5e6dcc6a2f2081b4e87321",
+      "0070739c28fddb4ea49ff333b03421ca00fb9fa93b0ddd6f7bfb2dd9dff77a3a",
+      "0070739c28fddb4ea49ff333b03421ca00fb9fa93b0ddd6f7bfb2dd9dff77a3a",
+      "e3401b2204247dc8604f114ad5dc8fcca391d95da15241b300010017adde98a5",
+      "e3401b2204247dc8604f114ad5dc8fcca391d95da15241b300010017adde98a5",
+      "96cf4b8726bfc62e0c77d577ab1c39e2a296ac26c46259391ec8bd8f361d8395",
+      "96cf4b8726bfc62e0c77d577ab1c39e2a296ac26c46259391ec8bd8f361d8395",
+      "eb3e1789dec2c56e5f1e314201013edc033170c8c6fe6447639a91515e6bf1d4",
+      "eb3e1789dec2c56e5f1e314201013edc033170c8c6fe6447639a91515e6bf1d4",
+      "610e6e443489ab2dc34c45b642ceba3c44f6439162db4f05cf8ee4fdd65057e5",
+      "610e6e443489ab2dc34c45b642ceba3c44f6439162db4f05cf8ee4fdd65057e5",
+      "c0851250891cc9bd2db1dedacc42eb44460c090bf84ab5cd5ee3f1f3d82134e6",
+      "c0851250891cc9bd2db1dedacc42eb44460c090bf84ab5cd5ee3f1f3d82134e6",
+      "476ceb2fd65bec58b9be82d8afc9a1b58f2d21bfe7730f93562dfcf1dab0d90c",
+      "476ceb2fd65bec58b9be82d8afc9a1b58f2d21bfe7730f93562dfcf1dab0d90c"
+    ],
+    "before": [
+      {
+        "i": 0,
+        "phase": "initial",
+        "seconds": 0.44246587499947054,
+        "collect": 0.06980600000315462,
+        "git": {},
+        "index_bytes": 9080832
+      },
+      {
+        "i": 1,
+        "phase": "modified",
+        "seconds": 0.4217924580007093,
+        "collect": 0.07722887500131037,
+        "git": {},
+        "index_bytes": 9080832
+      },
+      {
+        "i": 1,
+        "phase": "unchanged",
+        "seconds": 0.05186804099867004,
+        "collect": 0.03940058299849625,
+        "git": {},
+        "index_bytes": 9080832
+      },
+      {
+        "i": 2,
+        "phase": "modified",
+        "seconds": 0.41722683400075766,
+        "collect": 0.06916837500102702,
+        "git": {},
+        "index_bytes": 9080832
+      },
+      {
+        "i": 2,
+        "phase": "unchanged",
+        "seconds": 0.05133741700046812,
+        "collect": 0.03928595800243784,
+        "git": {},
+        "index_bytes": 9080832
+      },
+      {
+        "i": 3,
+        "phase": "modified",
+        "seconds": 0.4149440830005915,
+        "collect": 0.06942987500224262,
+        "git": {},
+        "index_bytes": 9080832
+      },
+      {
+        "i": 3,
+        "phase": "unchanged",
+        "seconds": 0.05344474999947124,
+        "collect": 0.040451541000948055,
+        "git": {},
+        "index_bytes": 9080832
+      },
+      {
+        "i": 4,
+        "phase": "modified",
+        "seconds": 0.4190397499987739,
+        "collect": 0.06879658300022129,
+        "git": {},
+        "index_bytes": 9080832
+      },
+      {
+        "i": 4,
+        "phase": "unchanged",
+        "seconds": 0.05192320800051675,
+        "collect": 0.040002666999498615,
+        "git": {},
+        "index_bytes": 9080832
+      },
+      {
+        "i": 5,
+        "phase": "modified",
+        "seconds": 0.4253772089978156,
+        "collect": 0.07110379200457828,
+        "git": {},
+        "index_bytes": 9080832
+      },
+      {
+        "i": 5,
+        "phase": "unchanged",
+        "seconds": 0.053490207999857375,
+        "collect": 0.04006333299912512,
+        "git": {},
+        "index_bytes": 9080832
+      },
+      {
+        "i": 6,
+        "phase": "modified",
+        "seconds": 0.4175733330012008,
+        "collect": 0.07064554099997622,
+        "git": {},
+        "index_bytes": 9080832
+      },
+      {
+        "i": 6,
+        "phase": "unchanged",
+        "seconds": 0.05203004099894315,
+        "collect": 0.039693916998658096,
+        "git": {},
+        "index_bytes": 9080832
+      },
+      {
+        "i": 7,
+        "phase": "modified",
+        "seconds": 0.41518291700049303,
+        "collect": 0.06884495900158072,
+        "git": {},
+        "index_bytes": 9080832
+      },
+      {
+        "i": 7,
+        "phase": "unchanged",
+        "seconds": 0.05171029199846089,
+        "collect": 0.0392211660000612,
+        "git": {},
+        "index_bytes": 9080832
+      },
+      {
+        "i": 8,
+        "phase": "modified",
+        "seconds": 0.4443649579989142,
+        "collect": 0.06875187500190805,
+        "git": {},
+        "index_bytes": 9080832
+      },
+      {
+        "i": 8,
+        "phase": "unchanged",
+        "seconds": 0.05337150000195834,
+        "collect": 0.04081770799894002,
+        "git": {},
+        "index_bytes": 9080832
+      },
+      {
+        "i": 9,
+        "phase": "modified",
+        "seconds": 0.4151779580024595,
+        "collect": 0.06914075000167941,
+        "git": {},
+        "index_bytes": 9080832
+      },
+      {
+        "i": 9,
+        "phase": "unchanged",
+        "seconds": 0.05236458400031552,
+        "collect": 0.03967687499971362,
+        "git": {},
+        "index_bytes": 9080832
+      }
+    ],
+    "after": [
+      {
+        "i": 0,
+        "phase": "initial",
+        "seconds": 0.32151791599972057,
+        "collect": 0.0704059169984248,
+        "git": {},
+        "index_bytes": 5668864
+      },
+      {
+        "i": 1,
+        "phase": "modified",
+        "seconds": 0.13143612500061863,
+        "collect": 0.07998858399878372,
+        "git": {},
+        "index_bytes": 5668864
+      },
+      {
+        "i": 1,
+        "phase": "unchanged",
+        "seconds": 0.046064583999395836,
+        "collect": 0.04036666600222816,
+        "git": {},
+        "index_bytes": 5668864
+      },
+      {
+        "i": 2,
+        "phase": "modified",
+        "seconds": 0.11905524999747286,
+        "collect": 0.06892612400042708,
+        "git": {},
+        "index_bytes": 5668864
+      },
+      {
+        "i": 2,
+        "phase": "unchanged",
+        "seconds": 0.04499154199947952,
+        "collect": 0.0397870420019899,
+        "git": {},
+        "index_bytes": 5668864
+      },
+      {
+        "i": 3,
+        "phase": "modified",
+        "seconds": 0.118592582999554,
+        "collect": 0.06760337499872549,
+        "git": {},
+        "index_bytes": 5668864
+      },
+      {
+        "i": 3,
+        "phase": "unchanged",
+        "seconds": 0.043581499998254,
+        "collect": 0.03854449999926146,
+        "git": {},
+        "index_bytes": 5668864
+      },
+      {
+        "i": 4,
+        "phase": "modified",
+        "seconds": 0.11732766700151842,
+        "collect": 0.06810583299738937,
+        "git": {},
+        "index_bytes": 5668864
+      },
+      {
+        "i": 4,
+        "phase": "unchanged",
+        "seconds": 0.05512162500235718,
+        "collect": 0.03971024999918882,
+        "git": {},
+        "index_bytes": 5668864
+      },
+      {
+        "i": 5,
+        "phase": "modified",
+        "seconds": 0.11776745899987873,
+        "collect": 0.06866645799891558,
+        "git": {},
+        "index_bytes": 5668864
+      },
+      {
+        "i": 5,
+        "phase": "unchanged",
+        "seconds": 0.04428412500055856,
+        "collect": 0.03898124999977881,
+        "git": {},
+        "index_bytes": 5668864
+      },
+      {
+        "i": 6,
+        "phase": "modified",
+        "seconds": 0.11968058300044504,
+        "collect": 0.070126373997482,
+        "git": {},
+        "index_bytes": 5668864
+      },
+      {
+        "i": 6,
+        "phase": "unchanged",
+        "seconds": 0.044819791000918485,
+        "collect": 0.03927929199926439,
+        "git": {},
+        "index_bytes": 5668864
+      },
+      {
+        "i": 7,
+        "phase": "modified",
+        "seconds": 0.12377374999778112,
+        "collect": 0.07147720899956767,
+        "git": {},
+        "index_bytes": 5668864
+      },
+      {
+        "i": 7,
+        "phase": "unchanged",
+        "seconds": 0.04551825000089593,
+        "collect": 0.04048825000063516,
+        "git": {},
+        "index_bytes": 5668864
+      },
+      {
+        "i": 8,
+        "phase": "modified",
+        "seconds": 0.11988058300266857,
+        "collect": 0.06956095799978357,
+        "git": {},
+        "index_bytes": 5668864
+      },
+      {
+        "i": 8,
+        "phase": "unchanged",
+        "seconds": 0.04387595799926203,
+        "collect": 0.038652291001199046,
+        "git": {},
+        "index_bytes": 5668864
+      },
+      {
+        "i": 9,
+        "phase": "modified",
+        "seconds": 0.11652758300260757,
+        "collect": 0.06763799999680487,
+        "git": {},
+        "index_bytes": 5668864
+      },
+      {
+        "i": 9,
+        "phase": "unchanged",
+        "seconds": 0.04378879199794028,
+        "collect": 0.03842141600034665,
+        "git": {},
+        "index_bytes": 5668864
+      }
+    ]
+  },
+  "project-git": {
+    "counts": {
+      "files": 545,
+      "symbols": 1418,
+      "endpoints": 101,
+      "table_mappings": 148,
+      "warnings": 122,
+      "java_parse_warnings": 0,
+      "sql_parse_warnings": 122,
+      "xml_parse_warnings": 0
+    },
+    "shared_digest": [
+      "453a60a41f2f226b697d999afaf8f2ff4515a6bc8731e4b294d1320c28abec6e",
+      "4d5086904d3507622876deb7797bef76335c6078f8d6550795ccbf29fd376810",
+      "4d5086904d3507622876deb7797bef76335c6078f8d6550795ccbf29fd376810",
+      "4e661afd05f24d7a7049c40de1e44206e25047918569560753d87c6fa05ebf60",
+      "4e661afd05f24d7a7049c40de1e44206e25047918569560753d87c6fa05ebf60",
+      "642df795b34e692f66f3dd5ef7a48bad1345f8ce597c4c4c4f6c5be5bdc401d3",
+      "642df795b34e692f66f3dd5ef7a48bad1345f8ce597c4c4c4f6c5be5bdc401d3",
+      "5c6f9306efe026fc76f1d2da12ba979c7254a2fd8d2226bf6290a353635a359d",
+      "5c6f9306efe026fc76f1d2da12ba979c7254a2fd8d2226bf6290a353635a359d",
+      "aae5d62174cbd271aee7f9156fa77ae9a977a95f6de3e76dfe85290dc02a1452",
+      "aae5d62174cbd271aee7f9156fa77ae9a977a95f6de3e76dfe85290dc02a1452"
+    ],
+    "before": [
+      {
+        "i": 0,
+        "phase": "initial",
+        "seconds": 4.671260333001555,
+        "collect": 4.308016082999529,
+        "git": {
+          "init": 1,
+          "fetch": 1,
+          "rev-parse": 1,
+          "ls-tree": 1,
+          "cat-file": 545,
+          "show": 545
+        },
+        "index_bytes": 9080832
+      },
+      {
+        "i": 1,
+        "phase": "modified",
+        "seconds": 4.98066216600273,
+        "collect": 4.646967874999973,
+        "git": {
+          "fetch": 1,
+          "rev-parse": 1,
+          "ls-tree": 1,
+          "cat-file": 545,
+          "show": 545
+        },
+        "index_bytes": 9080832
+      },
+      {
+        "i": 1,
+        "phase": "unchanged",
+        "seconds": 5.048274832999596,
+        "collect": 5.035134541998559,
+        "git": {
+          "fetch": 1,
+          "rev-parse": 1,
+          "ls-tree": 1,
+          "cat-file": 545,
+          "show": 545
+        },
+        "index_bytes": 9080832
+      },
+      {
+        "i": 2,
+        "phase": "modified",
+        "seconds": 5.838805583000067,
+        "collect": 5.502707832998567,
+        "git": {
+          "fetch": 1,
+          "rev-parse": 1,
+          "ls-tree": 1,
+          "cat-file": 545,
+          "show": 545
+        },
+        "index_bytes": 9080832
+      },
+      {
+        "i": 2,
+        "phase": "unchanged",
+        "seconds": 5.558558583001286,
+        "collect": 5.54559083300046,
+        "git": {
+          "fetch": 1,
+          "rev-parse": 1,
+          "ls-tree": 1,
+          "cat-file": 545,
+          "show": 545
+        },
+        "index_bytes": 9080832
+      },
+      {
+        "i": 3,
+        "phase": "modified",
+        "seconds": 6.225736874999711,
+        "collect": 5.885738875000243,
+        "git": {
+          "fetch": 1,
+          "rev-parse": 1,
+          "ls-tree": 1,
+          "cat-file": 545,
+          "show": 545
+        },
+        "index_bytes": 9080832
+      },
+      {
+        "i": 3,
+        "phase": "unchanged",
+        "seconds": 6.235507457997301,
+        "collect": 6.221823416999541,
+        "git": {
+          "fetch": 1,
+          "rev-parse": 1,
+          "ls-tree": 1,
+          "cat-file": 545,
+          "show": 545
+        },
+        "index_bytes": 9080832
+      },
+      {
+        "i": 4,
+        "phase": "modified",
+        "seconds": 6.521260916000756,
+        "collect": 6.169309542001429,
+        "git": {
+          "fetch": 1,
+          "rev-parse": 1,
+          "ls-tree": 1,
+          "cat-file": 545,
+          "show": 545
+        },
+        "index_bytes": 9080832
+      },
+      {
+        "i": 4,
+        "phase": "unchanged",
+        "seconds": 6.492125708999083,
+        "collect": 6.478172041999642,
+        "git": {
+          "fetch": 1,
+          "rev-parse": 1,
+          "ls-tree": 1,
+          "cat-file": 545,
+          "show": 545
+        },
+        "index_bytes": 9080832
+      },
+      {
+        "i": 5,
+        "phase": "modified",
+        "seconds": 7.139012374998856,
+        "collect": 6.794709666999552,
+        "git": {
+          "fetch": 1,
+          "rev-parse": 1,
+          "ls-tree": 1,
+          "cat-file": 545,
+          "show": 545
+        },
+        "index_bytes": 9080832
+      },
+      {
+        "i": 5,
+        "phase": "unchanged",
+        "seconds": 6.562290166999446,
+        "collect": 6.548399833998701,
+        "git": {
+          "fetch": 1,
+          "rev-parse": 1,
+          "ls-tree": 1,
+          "cat-file": 545,
+          "show": 545
+        },
+        "index_bytes": 9080832
+      }
+    ],
+    "after": [
+      {
+        "i": 0,
+        "phase": "initial",
+        "seconds": 0.40616987500106916,
+        "collect": 0.150903792000463,
+        "git": {
+          "init": 1,
+          "fetch": 1,
+          "rev-parse": 1,
+          "ls-tree": 1,
+          "cat-file": 1
+        },
+        "index_bytes": 5668864
+      },
+      {
+        "i": 1,
+        "phase": "modified",
+        "seconds": 0.10971854200033704,
+        "collect": 0.057248042001447175,
+        "git": {
+          "fetch": 1,
+          "rev-parse": 1,
+          "ls-tree": 1,
+          "cat-file": 1
+        },
+        "index_bytes": 5668864
+      },
+      {
+        "i": 1,
+        "phase": "unchanged",
+        "seconds": 0.05478149999908055,
+        "collect": 0.04928454100081581,
+        "git": {
+          "fetch": 1,
+          "rev-parse": 1,
+          "ls-tree": 1,
+          "cat-file": 1
+        },
+        "index_bytes": 5668864
+      },
+      {
+        "i": 2,
+        "phase": "modified",
+        "seconds": 0.12119049999819254,
+        "collect": 0.06734516700089443,
+        "git": {
+          "fetch": 1,
+          "rev-parse": 1,
+          "ls-tree": 1,
+          "cat-file": 1
+        },
+        "index_bytes": 5668864
+      },
+      {
+        "i": 2,
+        "phase": "unchanged",
+        "seconds": 0.05619687500075088,
+        "collect": 0.05018012499931501,
+        "git": {
+          "fetch": 1,
+          "rev-parse": 1,
+          "ls-tree": 1,
+          "cat-file": 1
+        },
+        "index_bytes": 5668864
+      },
+      {
+        "i": 3,
+        "phase": "modified",
+        "seconds": 0.11675458299941965,
+        "collect": 0.06311416699827532,
+        "git": {
+          "fetch": 1,
+          "rev-parse": 1,
+          "ls-tree": 1,
+          "cat-file": 1
+        },
+        "index_bytes": 5668864
+      },
+      {
+        "i": 3,
+        "phase": "unchanged",
+        "seconds": 0.0567287080011738,
+        "collect": 0.050993249999010004,
+        "git": {
+          "fetch": 1,
+          "rev-parse": 1,
+          "ls-tree": 1,
+          "cat-file": 1
+        },
+        "index_bytes": 5668864
+      },
+      {
+        "i": 4,
+        "phase": "modified",
+        "seconds": 0.11686220800038427,
+        "collect": 0.064127333000215,
+        "git": {
+          "fetch": 1,
+          "rev-parse": 1,
+          "ls-tree": 1,
+          "cat-file": 1
+        },
+        "index_bytes": 5668864
+      },
+      {
+        "i": 4,
+        "phase": "unchanged",
+        "seconds": 0.05756541599839693,
+        "collect": 0.051506208001228515,
+        "git": {
+          "fetch": 1,
+          "rev-parse": 1,
+          "ls-tree": 1,
+          "cat-file": 1
+        },
+        "index_bytes": 5668864
+      },
+      {
+        "i": 5,
+        "phase": "modified",
+        "seconds": 0.1212435830020695,
+        "collect": 0.06682483300028252,
+        "git": {
+          "fetch": 1,
+          "rev-parse": 1,
+          "ls-tree": 1,
+          "cat-file": 1
+        },
+        "index_bytes": 5668864
+      },
+      {
+        "i": 5,
+        "phase": "unchanged",
+        "seconds": 0.05648016600025585,
+        "collect": 0.05100204100017436,
+        "git": {
+          "fetch": 1,
+          "rev-parse": 1,
+          "ls-tree": 1,
+          "cat-file": 1
+        },
+        "index_bytes": 5668864
+      }
+    ]
+  },
+  "git": {
+    "counts": {
+      "files": 1000,
+      "symbols": 2000,
+      "endpoints": 0,
+      "table_mappings": 0,
+      "warnings": 0,
+      "java_parse_warnings": 0,
+      "sql_parse_warnings": 0,
+      "xml_parse_warnings": 0
+    },
+    "shared_digest": [
+      "015b868991400e776f2fa5dd91fb35a85649b3a52acd231c019ab37e52b87835",
+      "17e3c7f42028a85167004d51e1cbdebe0446a23f9b57eb9310af52d3e659d797",
+      "17e3c7f42028a85167004d51e1cbdebe0446a23f9b57eb9310af52d3e659d797",
+      "a3b5ead25d5cb6487a28ad8257470351f75890a42da49826667c640383fc6022",
+      "a3b5ead25d5cb6487a28ad8257470351f75890a42da49826667c640383fc6022",
+      "5606395c5f9746e1622fb15d6c777ebefc872ccb1483aba3a9f3353606ee8ddd",
+      "5606395c5f9746e1622fb15d6c777ebefc872ccb1483aba3a9f3353606ee8ddd",
+      "b0b9812d1803e0579ab0c3f9a567a82fd66fd20c9e2591fc1a6e31a981b8bd81",
+      "b0b9812d1803e0579ab0c3f9a567a82fd66fd20c9e2591fc1a6e31a981b8bd81",
+      "d7569355c6ff4f37c82ef4df87cafb768628606f3e8440c9248a8224866ab20d",
+      "d7569355c6ff4f37c82ef4df87cafb768628606f3e8440c9248a8224866ab20d"
+    ],
+    "before": [
+      {
+        "i": 0,
+        "phase": "initial",
+        "seconds": 8.25293108400001,
+        "collect": 8.217551916997763,
+        "git": {
+          "init": 1,
+          "fetch": 1,
+          "rev-parse": 1,
+          "ls-tree": 1,
+          "cat-file": 1000,
+          "show": 1000
+        }
+      },
+      {
+        "i": 1,
+        "phase": "modified",
+        "seconds": 7.587037000001146,
+        "collect": 7.554896292000194,
+        "git": {
+          "fetch": 1,
+          "rev-parse": 1,
+          "ls-tree": 1,
+          "cat-file": 1000,
+          "show": 1000
+        }
+      },
+      {
+        "i": 1,
+        "phase": "unchanged",
+        "seconds": 7.759433166000235,
+        "collect": 7.755721208999603,
+        "git": {
+          "fetch": 1,
+          "rev-parse": 1,
+          "ls-tree": 1,
+          "cat-file": 1000,
+          "show": 1000
+        }
+      },
+      {
+        "i": 2,
+        "phase": "modified",
+        "seconds": 7.761308666998957,
+        "collect": 7.726619291999668,
+        "git": {
+          "fetch": 1,
+          "rev-parse": 1,
+          "ls-tree": 1,
+          "cat-file": 1000,
+          "show": 1000
+        }
+      },
+      {
+        "i": 2,
+        "phase": "unchanged",
+        "seconds": 7.886034292001568,
+        "collect": 7.8827714170001855,
+        "git": {
+          "fetch": 1,
+          "rev-parse": 1,
+          "ls-tree": 1,
+          "cat-file": 1000,
+          "show": 1000
+        }
+      },
+      {
+        "i": 3,
+        "phase": "modified",
+        "seconds": 7.9104627080014325,
+        "collect": 7.877980249999382,
+        "git": {
+          "fetch": 1,
+          "rev-parse": 1,
+          "ls-tree": 1,
+          "cat-file": 1000,
+          "show": 1000
+        }
+      },
+      {
+        "i": 3,
+        "phase": "unchanged",
+        "seconds": 7.721586416999344,
+        "collect": 7.717970624998998,
+        "git": {
+          "fetch": 1,
+          "rev-parse": 1,
+          "ls-tree": 1,
+          "cat-file": 1000,
+          "show": 1000
+        }
+      },
+      {
+        "i": 4,
+        "phase": "modified",
+        "seconds": 7.738788915998157,
+        "collect": 7.7053536659987,
+        "git": {
+          "fetch": 1,
+          "rev-parse": 1,
+          "ls-tree": 1,
+          "cat-file": 1000,
+          "show": 1000
+        }
+      },
+      {
+        "i": 4,
+        "phase": "unchanged",
+        "seconds": 7.78133191699817,
+        "collect": 7.777636165999866,
+        "git": {
+          "fetch": 1,
+          "rev-parse": 1,
+          "ls-tree": 1,
+          "cat-file": 1000,
+          "show": 1000
+        }
+      },
+      {
+        "i": 5,
+        "phase": "modified",
+        "seconds": 7.967034417000832,
+        "collect": 7.934019084001193,
+        "git": {
+          "fetch": 1,
+          "rev-parse": 1,
+          "ls-tree": 1,
+          "cat-file": 1000,
+          "show": 1000
+        }
+      },
+      {
+        "i": 5,
+        "phase": "unchanged",
+        "seconds": 7.960195542000292,
+        "collect": 7.956567334000283,
+        "git": {
+          "fetch": 1,
+          "rev-parse": 1,
+          "ls-tree": 1,
+          "cat-file": 1000,
+          "show": 1000
+        }
+      }
+    ],
+    "after": [
+      {
+        "i": 0,
+        "phase": "initial",
+        "seconds": 0.08303462500043679,
+        "collect": 0.05213374999948428,
+        "git": {
+          "init": 1,
+          "fetch": 1,
+          "rev-parse": 1,
+          "ls-tree": 1,
+          "cat-file": 1
+        },
+        "index_bytes": 471040
+      },
+      {
+        "i": 1,
+        "phase": "modified",
+        "seconds": 0.05641704200024833,
+        "collect": 0.04104195900072227,
+        "git": {
+          "fetch": 1,
+          "rev-parse": 1,
+          "ls-tree": 1,
+          "cat-file": 1
+        },
+        "index_bytes": 471040
+      },
+      {
+        "i": 1,
+        "phase": "unchanged",
+        "seconds": 0.0561851669990574,
+        "collect": 0.043854499999724794,
+        "git": {
+          "fetch": 1,
+          "rev-parse": 1,
+          "ls-tree": 1,
+          "cat-file": 1
+        },
+        "index_bytes": 471040
+      },
+      {
+        "i": 2,
+        "phase": "modified",
+        "seconds": 0.058232040999428136,
+        "collect": 0.04351308300101664,
+        "git": {
+          "fetch": 1,
+          "rev-parse": 1,
+          "ls-tree": 1,
+          "cat-file": 1
+        },
+        "index_bytes": 471040
+      },
+      {
+        "i": 2,
+        "phase": "unchanged",
+        "seconds": 0.037432708999403985,
+        "collect": 0.034360790999926394,
+        "git": {
+          "fetch": 1,
+          "rev-parse": 1,
+          "ls-tree": 1,
+          "cat-file": 1
+        },
+        "index_bytes": 471040
+      },
+      {
+        "i": 3,
+        "phase": "modified",
+        "seconds": 0.05902675000106683,
+        "collect": 0.04455183299796772,
+        "git": {
+          "fetch": 1,
+          "rev-parse": 1,
+          "ls-tree": 1,
+          "cat-file": 1
+        },
+        "index_bytes": 471040
+      },
+      {
+        "i": 3,
+        "phase": "unchanged",
+        "seconds": 0.03863195899975835,
+        "collect": 0.03539187499700347,
+        "git": {
+          "fetch": 1,
+          "rev-parse": 1,
+          "ls-tree": 1,
+          "cat-file": 1
+        },
+        "index_bytes": 471040
+      },
+      {
+        "i": 4,
+        "phase": "modified",
+        "seconds": 0.05776904100275715,
+        "collect": 0.04304966600102489,
+        "git": {
+          "fetch": 1,
+          "rev-parse": 1,
+          "ls-tree": 1,
+          "cat-file": 1
+        },
+        "index_bytes": 471040
+      },
+      {
+        "i": 4,
+        "phase": "unchanged",
+        "seconds": 0.03886541599786142,
+        "collect": 0.03536499999972875,
+        "git": {
+          "fetch": 1,
+          "rev-parse": 1,
+          "ls-tree": 1,
+          "cat-file": 1
+        },
+        "index_bytes": 471040
+      },
+      {
+        "i": 5,
+        "phase": "modified",
+        "seconds": 0.05932675000076415,
+        "collect": 0.04384833299991442,
+        "git": {
+          "fetch": 1,
+          "rev-parse": 1,
+          "ls-tree": 1,
+          "cat-file": 1
+        },
+        "index_bytes": 471040
+      },
+      {
+        "i": 5,
+        "phase": "unchanged",
+        "seconds": 0.03903266599809285,
+        "collect": 0.03580058299849043,
+        "git": {
+          "fetch": 1,
+          "rev-parse": 1,
+          "ls-tree": 1,
+          "cat-file": 1
+        },
+        "index_bytes": 471040
+      }
+    ]
+  }
+}

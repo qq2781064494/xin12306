@@ -28,7 +28,12 @@ public class TimetableIndexService {
 
     public Snapshot snapshot() {
         Snapshot snapshot = current;
-        if (snapshot == null) { snapshot = refresh(); }
+        if (snapshot == null) {
+            // 等待首次加载的请求复用已发布版本；加载失败仍可重试。显式售罄补搜不走此分支。
+            synchronized (this) {
+                snapshot = current == null ? refresh() : current;
+            }
+        }
         if (Duration.between(snapshot.updatedAt, Instant.now()).toSeconds() > 15) {
             throw new IllegalStateException("余票索引正在恢复，请稍后重试");
         }

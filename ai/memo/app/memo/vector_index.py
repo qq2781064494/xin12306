@@ -13,8 +13,12 @@
 from __future__ import annotations
 
 import hashlib
-from datetime import datetime
+import ssl
+from collections.abc import Iterator
+from dataclasses import replace
 from typing import Any
+
+from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
 from app.db.models.event import MemoryEvent
 from app.db.models.event_chunk import EventChunk
@@ -23,9 +27,7 @@ from app.db.models.persona import Persona
 from app.db.models.scenario import Scenario
 from app.integrations.embedding import get_embedding_client
 from app.integrations.milvus import get_milvus_index
-from app.memo.types import EmbeddingResult
-from app.memo.types import VectorDocument
-from app.memo.types import VectorSearchHit
+from app.memo.types import EmbeddingResult, VectorDocType, VectorDocument, VectorSearchHit
 
 
 MAX_EVENT_CHUNK_CHARS = 500
@@ -95,38 +97,83 @@ def build_summary_event_chunks(event: MemoryEvent) -> list[dict[str, Any]]:
     return chunk_text_content(summary_text, chunk_size=MAX_EVENT_CHUNK_CHARS)
 
 
-async def embed_text(text: str) -> EmbeddingResult:
-    """调用 embedding 服务生成单条文本向量。"""
-    import httpx
+class _EmbeddingRow(BaseModel):
+    # 解析时拒绝布尔值、数字字符串和非有限值，以免写入无效向量。
+    model_config = ConfigDict(strict=True, allow_inf_nan=False)
+    index: int | None = None
+    embedding: list[float] = Field(min_length=1)
 
-    config = get_embedding_client()
-    headers = {"Authorization": f"Bearer {config.api_key}"}
-    async with httpx.AsyncClient(timeout=config.timeout_seconds) as client:
-        # 这里直接走 OpenAI-compatible `/embeddings` 接口，
-        # 保持和 provider 无关的最小协议，避免上层调用关心具体供应商差异。
-        response = await client.post(
-            f"{config.base_url.rstrip('/')}/embeddings",
-            headers=headers,
-            json={"model": config.model, "input": text},
-        )
-        response.raise_for_status()
-        payload = response.json()
-    data = payload.get("data") or []
-    if not data:
-        # embedding 缺 data 时不能静默返回空向量，否则后续写 Milvus 会留下难排查的坏数据。
-        raise ValueError("embedding 接口返回结果中缺少 data 字段。")
-    return EmbeddingResult(vector=data[0]["embedding"], model=payload.get("model") or config.model)
+
+class _EmbeddingBatch(BaseModel):
+    data: list[_EmbeddingRow]
+    model: str | None = None
+
+
+async def embed_text(text: str) -> EmbeddingResult:
+    """单条查询与建索引复用同一套响应校验，单条仍发送字符串。"""
+    vectors, model = await embed_texts([text])
+    return EmbeddingResult(vector=vectors[0], model=model)
 
 
 async def embed_texts(texts: list[str]) -> tuple[list[list[float]], str]:
-    """批量向量化文本。"""
+    """同一批只创建一个客户端，全部校验成功才交给索引。"""
+    if not texts:
+        return [], ""
+    import httpx
+
+    config = get_embedding_client()
+    url = f"{config.base_url.rstrip('/')}/embeddings"
+    headers = {"Authorization": f"Bearer {config.api_key}"}
     vectors: list[list[float]] = []
-    model_name = ""
-    for text in texts:
-        result = await embed_text(text)
-        vectors.append(result.vector)
-        model_name = result.model
-    return vectors, model_name
+    model = ""
+    # 本机明文 HTTP 无需每次加载系统根证书；空信任库仍校验证书，HTTPS 保持原有配置。
+    endpoint = httpx.URL(url)
+    local = endpoint.scheme == "http" and endpoint.host in {"localhost", "127.0.0.1", "::1"}
+    async with httpx.AsyncClient(timeout=config.timeout_seconds, trust_env=not local,
+                                 verify=ssl.SSLContext(ssl.PROTOCOL_TLS_CLIENT) if local else True) as client:
+        for start in range(0, len(texts), config.batch_size):
+            group = texts[start:start + config.batch_size]
+            response = await client.post(url, headers=headers, json={
+                "model": config.model, "input": group if len(group) > 1 else group[0],
+            })
+            response.raise_for_status()
+            # 只复用传输连接，不能把上一次响应的 Cookie 带给后一批。
+            client.cookies.clear()
+            try:
+                payload = _EmbeddingBatch.model_validate_json(response.content)
+            except ValidationError:
+                # 错误信息不包含上游数据。
+                raise ValueError("embedding 接口响应格式错误") from None
+            returned = payload.model or config.model
+            if vectors and returned != model:
+                raise ValueError("同批向量的模型不一致")
+            model = returned
+            if len(payload.data) != len(group):
+                raise ValueError("embedding 接口返回的 data 条数不匹配")
+            # 每个子批从零编号。单条兼容旧服务省略 index；多条不能猜测顺序。
+            ordered: list[list[float]] = [[] for _ in group]
+            for row in payload.data:
+                index = 0 if len(group) == 1 and "index" not in row.model_fields_set else row.index
+                if index is None or not 0 <= index < len(group) or ordered[index]:
+                    raise ValueError("embedding 响应编号缺失、重复或越界")
+                ordered[index] = row.embedding
+            vectors.extend(ordered)
+    if any(len(vector) != len(vectors[0]) for vector in vectors):
+        raise ValueError("同批向量维度不一致")
+    return vectors, model
+
+
+def _stable_document(
+    row: Memory | Scenario | Persona, kind: VectorDocType, content: str, model: str,
+) -> VectorDocument:
+    # L1/L2 保留会话；L3 属于用户整体。哈希必须覆盖实际发送的正文（含场景前缀）。
+    return VectorDocument(
+        doc_id=f"{kind}:{row.id}", doc_type=kind, sql_id=row.id, event_id=None,
+        user_id=row.user_id, session_id=None if kind == "persona" else row.session_id,
+        content=content, chunk_index=0, role=None,
+        created_at=row.created_at.strftime("%Y-%m-%d %H:%M:%S"),
+        content_hash=_content_hash(content), embedding_model=model,
+    )
 
 
 def build_vector_document_for_memory(memory: Memory, embedding_model: str) -> VectorDocument:
@@ -135,20 +182,7 @@ def build_vector_document_for_memory(memory: Memory, embedding_model: str) -> Ve
     if getattr(memory, "scene_hint", None):
         # scene_hint 一并写入向量文本，能让后续搜索更容易命中同主题长期记忆簇。
         content = f"[scene_hint] {memory.scene_hint}\n{content}"
-    return VectorDocument(
-        doc_id=f"memory:{memory.id}",
-        doc_type="memory",
-        sql_id=memory.id,
-        event_id=None,
-        user_id=memory.user_id,
-        session_id=memory.session_id,
-        content=content,
-        chunk_index=0,
-        role=None,
-        created_at=memory.created_at.strftime("%Y-%m-%d %H:%M:%S"),
-        content_hash=_content_hash(content),
-        embedding_model=embedding_model,
-    )
+    return _stable_document(memory, "memory", content, embedding_model)
 
 
 def build_vector_document_for_scenario(scenario: Scenario, embedding_model: str) -> VectorDocument:
@@ -159,149 +193,49 @@ def build_vector_document_for_scenario(scenario: Scenario, embedding_model: str)
         f"[evidence_count] {getattr(scenario, 'evidence_count', 0) or 0}\n"
         f"{scenario.title}\n{scenario.summary}"
     )
-    return VectorDocument(
-        doc_id=f"scenario:{scenario.id}",
-        doc_type="scenario",
-        sql_id=scenario.id,
-        event_id=None,
-        user_id=scenario.user_id,
-        session_id=scenario.session_id,
-        content=content,
-        chunk_index=0,
-        role=None,
-        created_at=scenario.created_at.strftime("%Y-%m-%d %H:%M:%S"),
-        content_hash=_content_hash(content),
-        embedding_model=embedding_model,
-    )
+    return _stable_document(scenario, "scenario", content, embedding_model)
 
 
 def build_vector_document_for_persona(persona: Persona, embedding_model: str) -> VectorDocument:
     """把当前生效的 persona 转换成可写入向量库的文档对象。"""
-    return VectorDocument(
-        doc_id=f"persona:{persona.id}",
-        doc_type="persona",
-        sql_id=persona.id,
-        event_id=None,
-        user_id=persona.user_id,
-        session_id=None,
-        content=persona.content,
-        chunk_index=0,
-        role=None,
-        created_at=persona.created_at.strftime("%Y-%m-%d %H:%M:%S"),
-        content_hash=_content_hash(persona.content),
-        embedding_model=embedding_model,
-    )
+    return _stable_document(persona, "persona", persona.content, embedding_model)
+
+
+def _event_documents(
+    event: MemoryEvent, embedding_model: str, chunk_rows: list[EventChunk] | None, *, summary: bool,
+) -> Iterator[VectorDocument]:
+    # 空列表表示确实没有持久化块；只有未传入行时才能从原文或摘要重新切分。
+    if chunk_rows is None:
+        chunks = build_summary_event_chunks(event) if summary else build_raw_event_chunks(event)
+        data = ((c["chunk_index"], c["content"], c["content_hash"]) for c in chunks)
+    else:
+        data = ((c.chunk_index, c.content, c.content_hash) for c in chunk_rows)
+    prefix, kind = ("event_summary", "conversation_summary") if summary else ("event_chunk", "conversation_chunk")
+    for index, content, digest in data:
+        yield VectorDocument(
+            doc_id=f"{prefix}:{event.id}:{index}", doc_type=kind, sql_id=event.id,
+            event_id=event.event_id, user_id=event.user_id, session_id=event.session_id,
+            content=content, chunk_index=index, role=_event_role_label(event),
+            created_at=event.created_at.strftime("%Y-%m-%d %H:%M:%S"),
+            content_hash=digest, embedding_model=embedding_model,
+        )
 
 
 def build_vector_documents_for_event(
-    event: MemoryEvent,
-    embedding_model: str,
-    *,
-    chunk_rows: list[EventChunk] | None = None,
+    event: MemoryEvent, embedding_model: str, *, chunk_rows: list[EventChunk] | None = None,
 ) -> list[VectorDocument]:
-    """把事件 raw chunk 派生块映射成多条向量文档。"""
-    documents: list[VectorDocument] = []
-    rows = chunk_rows
-    if rows is None:
-        # 没有持久化 chunk 行时允许现算，方便测试和重建流程复用同一套映射逻辑。
-        synthesized = build_raw_event_chunks(event)
-        rows = [
-            EventChunk(
-                event_id=event.id,
-                chunk_index=int(chunk["chunk_index"]),
-                chunk_type="raw",
-                content=str(chunk["content"]),
-                content_hash=str(chunk["content_hash"]),
-                source_span=chunk.get("source_span"),
-            )
-            for chunk in synthesized
-        ]
-    for chunk in rows:
-        # sql_id 指向事件主键，content 则是该事件的一段派生文本；两者需要同时保留。
-        documents.append(
-            VectorDocument(
-                doc_id=f"event_chunk:{event.id}:{chunk.chunk_index}",
-                doc_type="conversation_chunk",
-                sql_id=event.id,
-                event_id=event.event_id,
-                user_id=event.user_id,
-                session_id=event.session_id,
-                content=chunk.content,
-                chunk_index=chunk.chunk_index,
-                role=_event_role_label(event),
-                created_at=event.created_at.strftime("%Y-%m-%d %H:%M:%S"),
-                content_hash=chunk.content_hash,
-                embedding_model=embedding_model,
-            )
-        )
-    return documents
+    return list(_event_documents(event, embedding_model, chunk_rows, summary=False))
 
 
 def build_vector_documents_for_event_summary(
-    event: MemoryEvent,
-    embedding_model: str,
-    *,
-    chunk_rows: list[EventChunk] | None = None,
+    event: MemoryEvent, embedding_model: str, *, chunk_rows: list[EventChunk] | None = None,
 ) -> list[VectorDocument]:
-    """把事件 summary chunk 映射成摘要向量文档。"""
-    rows = chunk_rows
-    if rows is None:
-        # 摘要块和原文块分开建 doc_type，避免 recall 混淆“压缩语义”和“原始证据片段”。
-        synthesized = build_summary_event_chunks(event)
-        rows = [
-            EventChunk(
-                event_id=event.id,
-                chunk_index=int(chunk["chunk_index"]),
-                chunk_type="summary",
-                content=str(chunk["content"]),
-                content_hash=str(chunk["content_hash"]),
-                source_span=chunk.get("source_span"),
-            )
-            for chunk in synthesized
-        ]
-    if not rows:
-        return []
-    documents: list[VectorDocument] = []
-    for chunk in rows:
-        documents.append(
-            VectorDocument(
-                doc_id=f"event_summary:{event.id}:{chunk.chunk_index}",
-                doc_type="conversation_summary",
-                sql_id=event.id,
-                event_id=event.event_id,
-                user_id=event.user_id,
-                session_id=event.session_id,
-                content=chunk.content,
-                chunk_index=chunk.chunk_index,
-                role=_event_role_label(event),
-                created_at=event.created_at.strftime("%Y-%m-%d %H:%M:%S"),
-                content_hash=chunk.content_hash,
-                embedding_model=embedding_model,
-            )
-        )
-    return documents
+    return list(_event_documents(event, embedding_model, chunk_rows, summary=True))
 
 
 def build_vector_document_for_event_summary(event: MemoryEvent, embedding_model: str) -> VectorDocument | None:
-    """兼容旧测试/旧调用：如果只有一个摘要块，仍允许取单文档。"""
-    summary_chunks = build_summary_event_chunks(event)
-    if not summary_chunks:
-        return None
-    row = summary_chunks[0]
-    return VectorDocument(
-        doc_id=f"event_summary:{event.id}:{row['chunk_index']}",
-        doc_type="conversation_summary",
-        sql_id=event.id,
-        event_id=event.event_id,
-        user_id=event.user_id,
-        session_id=event.session_id,
-        content=row["content"],
-        chunk_index=row["chunk_index"],
-        role=_event_role_label(event),
-        created_at=event.created_at.strftime("%Y-%m-%d %H:%M:%S"),
-        content_hash=row["content_hash"],
-        embedding_model=embedding_model,
-    )
+    """兼容旧调用，只返回首个摘要块。"""
+    return next(_event_documents(event, embedding_model, None, summary=True), None)
 
 
 def _upsert_keyword_documents(documents: list[VectorDocument]) -> None:
@@ -318,26 +252,8 @@ async def upsert_documents(documents: list[VectorDocument]) -> None:
         return
     # 先统一做 embedding，再批量 upsert，避免每条文档各自写索引导致吞吐和一致性都变差。
     vectors, embedding_model = await embed_texts([document.content for document in documents])
-    normalized_documents = [
-        VectorDocument(
-            doc_id=document.doc_id,
-            doc_type=document.doc_type,
-            sql_id=document.sql_id,
-            event_id=document.event_id,
-            user_id=document.user_id,
-            session_id=document.session_id,
-            content=document.content,
-            chunk_index=document.chunk_index,
-            role=document.role,
-            created_at=document.created_at,
-            content_hash=document.content_hash,
-            embedding_model=embedding_model,
-            is_active=document.is_active,
-        )
-        for document in documents
-    ]
-    # embedding_model 以后端真实返回值为准回写到 metadata，
-    # 这样诊断时能知道文档到底是用哪个模型编码的。
+    # 只替换模型名，原文和索引的身份、位置、有效状态都保留。
+    normalized_documents = [replace(doc, embedding_model=embedding_model) for doc in documents]
     get_milvus_index().upsert_documents(normalized_documents, vectors)
     # BM25 是独立关键词检索副本，复用同一批文档元数据，便于 reindex 一次同步两条 lane。
     _upsert_keyword_documents(normalized_documents)

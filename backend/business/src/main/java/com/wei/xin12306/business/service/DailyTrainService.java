@@ -5,8 +5,7 @@ import cn.hutool.core.collection.CollUtil;
 import cn.hutool.core.date.DateTime;
 import cn.hutool.core.date.DateUtil;
 import cn.hutool.core.util.ObjectUtil;
-import com.github.pagehelper.PageHelper;
-import com.github.pagehelper.PageInfo;
+import com.wei.xin12306.common.util.PageQuery;
 import com.wei.xin12306.business.domain.DailyTrain;
 import com.wei.xin12306.business.domain.DailyTrainExample;
 import com.wei.xin12306.business.domain.Train;
@@ -23,6 +22,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Date;
+import java.util.HashSet;
 import java.util.List;
 
 @Service
@@ -69,15 +69,7 @@ public class DailyTrainService {
     public void save(DailyTrainSaveReq req) {
         DateTime now = DateTime.now();
         DailyTrain dailyTrain = BeanUtil.copyProperties(req, DailyTrain.class);
-        if (ObjectUtil.isNull(dailyTrain.getId())) {
-            dailyTrain.setId(SnowUtil.getSnowflakeNextId());
-            dailyTrain.setCreateTime(now);
-            dailyTrain.setUpdateTime(now);
-            dailyTrainMapper.insert(dailyTrain);
-        } else {
-            dailyTrain.setUpdateTime(now);
-            dailyTrainMapper.updateByPrimaryKey(dailyTrain);
-        }
+        AdminRows.save(dailyTrain, now, dailyTrainMapper::insert, dailyTrainMapper::updateByPrimaryKey);
     }
 
     public PageResp<DailyTrainQueryResp> queryList(DailyTrainQueryReq req) {
@@ -91,21 +83,8 @@ public class DailyTrainService {
             criteria.andCodeEqualTo(req.getCode());
         }
 
-        LOG.info("查询页码：{}", req.getPage());
-        LOG.info("每页条数：{}", req.getSize());
-        PageHelper.startPage(req.getPage(), req.getSize());
-        List<DailyTrain> dailyTrainList = dailyTrainMapper.selectByExample(dailyTrainExample);
-
-        PageInfo<DailyTrain> pageInfo = new PageInfo<>(dailyTrainList);
-        LOG.info("总行数：{}", pageInfo.getTotal());
-        LOG.info("总页数：{}", pageInfo.getPages());
-
-        List<DailyTrainQueryResp> list = BeanUtil.copyToList(dailyTrainList, DailyTrainQueryResp.class);
-
-        PageResp<DailyTrainQueryResp> pageResp = new PageResp<>();
-        pageResp.setTotal(pageInfo.getTotal());
-        pageResp.setList(list);
-        return pageResp;
+        return PageQuery.mapped(req, DailyTrainQueryResp.class,
+                () -> dailyTrainMapper.selectForDisplay(dailyTrainExample));
     }
 
     public void delete(Long id) {
@@ -123,10 +102,21 @@ public class DailyTrainService {
             return;
         }
 
+        if (completeDay(date, trainList)) { return; }
         for (Train train : trainList) {
             // Self-invocation bypasses @Transactional, so open a transaction for each timetable explicitly.
             transactionTemplate.executeWithoutResult(status -> genDailyTrain(date, train));
         }
+    }
+
+    private boolean completeDay(Date date, List<Train> trains) {
+        // 只把整日齐备视为一次只读判定，不用总数猜测覆盖；缺一趟仍逐趟加锁重查。
+        // 锁定读取会等待正在删除或重建的运行提交，随即释放，不跨越进度回调或生成事务。
+        return Boolean.TRUE.equals(transactionTemplate.execute(status -> {
+            var codes = new HashSet<>(jdbc.queryForList(
+                    "SELECT code FROM daily_train WHERE date=? FOR UPDATE", String.class, date));
+            return trains.stream().allMatch(train -> codes.contains(train.getCode()));
+        }));
     }
 
     @Transactional
@@ -138,13 +128,17 @@ public class DailyTrainService {
                 "SELECT EXISTS(SELECT 1 FROM daily_train WHERE date=? AND code=?)", Boolean.class, date, train.getCode()))) {
             return false;
         }
-        TimetableTime.validate(trainStationService.selectByTrainCode(train.getCode()));
+        // 仅在本趟事务中复用按站序、座位 ID 排好的模板，下一趟仍在取得锁后重新读取。
+        var stations = trainStationService.selectByTrainCode(train.getCode());
+        TimetableTime.validate(stations);
         trainCarriageService.ensureSimulatedCarriages(train);
-        if (trainSeatService.selectByTrainCode(train.getCode()).isEmpty()) {
+        var seats = trainSeatService.selectByTrainCode(train.getCode());
+        if (seats.isEmpty()) {
             trainSeatService.genTrainSeat(train.getCode());
-        }
-        if (trainSeatService.selectByTrainCode(train.getCode()).isEmpty()) {
-            throw new IllegalArgumentException("车厢没有可用座位，请检查席别和排数");
+            seats = trainSeatService.selectByTrainCode(train.getCode());
+            if (seats.isEmpty()) {
+                throw new IllegalArgumentException("车厢没有可用座位，请检查席别和排数");
+            }
         }
         // Acquire the budget locks before regenerating the associated seat and inventory rows.
         skTokenService.guardRegeneration(date, train.getCode());
@@ -166,19 +160,20 @@ public class DailyTrainService {
         dailyTrainMapper.insert(dailyTrain);
 
         // 生成该车次的车站数据
-        dailyTrainStationService.genDaily(date, train.getCode());
+        dailyTrainStationService.genDaily(date, train.getCode(), stations);
 
         // 生成该车次的车厢数据
         dailyTrainCarriageService.genDaily(date, train.getCode());
 
         // 生成该车次的座位数据
-        dailyTrainSeatService.genDaily(date, train.getCode());
+        var counts = dailyTrainSeatService.genDaily(date, train.getCode(), stations.size(), seats);
 
         // 生成该车次的余票数据
-        dailyTrainTicketService.genDaily(dailyTrain, date, train.getCode());
+        dailyTrainTicketService.genDaily(dailyTrain, date, train.getCode(), stations,
+                type -> counts.getOrDefault(type.getCode(), 0));
 
         // 生成令牌余量数据
-        skTokenService.genDaily(date, train.getCode());
+        skTokenService.genDaily(date, train.getCode(), seats.size(), stations.size());
 
         LOG.info("生成日期【{}】车次【{}】的信息结束", DateUtil.formatDate(date), train.getCode());
         return true;
@@ -212,12 +207,14 @@ public class DailyTrainService {
         observer.accept(new GenerationProgress(total, 0, 0, 0, 0, null, null));
         for (var day = today.minusDays(offset); day.isBefore(today.plusDays(days)); day = day.plusDays(1)) {
             Date date = TimetableTime.date(day);
+            boolean complete = !trains.isEmpty() && completeDay(date, trains);
             for (Train train : trains) {
                 lastTrain = train.getCode();
                 try {
-                    Boolean inserted = transactionTemplate.execute(status -> genDailyTrain(date, train));
-                    if (Boolean.TRUE.equals(inserted)) { created++; }
-                    else { skipped++; }
+                    if (!complete && Boolean.TRUE.equals(transactionTemplate.execute(
+                            status -> genDailyTrain(date, train)))) {
+                        created++;
+                    } else { skipped++; }
                 } catch (IllegalArgumentException incomplete) {
                     failed++;
                     error = train.getCode() + " / " + day + ": " + incomplete.getMessage();

@@ -22,9 +22,11 @@
 
 MCP 入口按 HTTP 请求建立身份，使用 `ContextVar` 保存本次身份，退出时恢复。列表会过滤工具，直调时 `ToolService.call` 仍会查真实注册表、验证能力和参数 Schema。声明 `additionalProperties=false` 拒绝额外身份字段。成功结果结构区分 `data`、`grounding` 与 `execution`，序列化后超过 1,536 KiB 要缩小请求。
 
+[HTTP 中间件](../../ai/knowledge-base/scripts/kb_http_access.py)在认证和配额扣减之间复用连接，进入异步等待前释放。MCP 入口再次认证；[ToolService](../../ai/knowledge-base/scripts/kb_mcp_transport.py) 复用固定参数校验器和来源服务，调用时才核实能力、参数、项目权限。`code_read` 的路径即使不存在，返回前也要重验项目权限。连接复用只发生在同一次同步调用内，权限和查询结果不跨请求复用。
+
 ## 个人资料为什么不能只在最后删掉
 
-假设共享文档 A 显式引用私人文档 B，而公开的 C 又引用 A。即使最后删掉 B 的引文，A 的解释和由 B 得到的关键词仍可能泄露内容。`ToolService.visible` 从当前身份可见的文档集开始，反复移除引用不存在或不可见目标的文档，直到集合不再变化。原始允许集合中若有 A、C 而没有 B，第一轮去掉 A，下一轮去掉 C。保守做法的代价是某些自身无敏感文字的文档也会变得不可查。
+假设 A 引用私人文档 B，C 又引用 A。即便最后删掉 B 的引文，扩展词也可能泄露 B。`SearchRelease` 在加载时建立反向依赖，`visible_documents` 从缺失或不可见的目标开始，沿 B → A → C 传播排除，每个被排除项最多加入一次待处理集合。最后再用本次身份的允许集合减掉它们。这样避免了每一层都扫描整个发布。参见[深链和环的对照](../模块文档/知识库/检索与可见性性能复测.md)。
 
 查询再按允许集合约束初查、补查及提词统计。返回前复验身份、当前可见集合以及逐条文档权限；集合变动时应重试查询，不能继续使用撤权前的结果。`category` 只是选择可查范围中的子集，不能赋予权限。底层 `search_documents` 是内部函数，直接调用它的算法测试不能代替多用户权限验收。
 
@@ -58,6 +60,7 @@ sequenceDiagram
 ```bash
 # 多用户、共享缓存、角色变更、同一工具的并发请求
 .venv/bin/python -B -m unittest discover -s ai/knowledge-base/scripts -p 'test_mcp_access.py' -v
+.venv/bin/python -B -m unittest discover -s ai/knowledge-base/scripts -p 'test_code_sources.py' -v
 
 # 跨模块身份握手和撤权，临时文档加进程内协议传输
 .venv/bin/python -B -m unittest discover -s ai/knowledge-base/scripts -p 'test_agent_mcp.py' -v

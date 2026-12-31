@@ -6,9 +6,7 @@ import cn.hutool.core.date.DateTime;
 import cn.hutool.core.date.DateUtil;
 import cn.hutool.core.util.EnumUtil;
 import cn.hutool.core.util.ObjUtil;
-import cn.hutool.core.util.ObjectUtil;
-import com.github.pagehelper.PageHelper;
-import com.github.pagehelper.PageInfo;
+import com.wei.xin12306.common.util.PageQuery;
 import com.wei.xin12306.business.domain.DailyTrain;
 import com.wei.xin12306.business.domain.DailyTrainTicket;
 import com.wei.xin12306.business.domain.DailyTrainTicketExample;
@@ -33,6 +31,7 @@ import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.util.Date;
 import java.util.List;
+import java.util.function.ToIntFunction;
 
 @Service
 public class DailyTrainTicketService {
@@ -54,15 +53,7 @@ public class DailyTrainTicketService {
         // Older admin clients omit travel dates; retain their original same-day interpretation.
         if (dailyTrainTicket.getDepartureDate() == null) { dailyTrainTicket.setDepartureDate(req.getDate()); }
         if (dailyTrainTicket.getArrivalDate() == null) { dailyTrainTicket.setArrivalDate(req.getDate()); }
-        if (ObjectUtil.isNull(dailyTrainTicket.getId())) {
-            dailyTrainTicket.setId(SnowUtil.getSnowflakeNextId());
-            dailyTrainTicket.setCreateTime(now);
-            dailyTrainTicket.setUpdateTime(now);
-            dailyTrainTicketMapper.insert(dailyTrainTicket);
-        } else {
-            dailyTrainTicket.setUpdateTime(now);
-            dailyTrainTicketMapper.updateByPrimaryKey(dailyTrainTicket);
-        }
+        AdminRows.save(dailyTrainTicket, now, dailyTrainTicketMapper::insert, dailyTrainTicketMapper::updateByPrimaryKey);
     }
 
     @Cacheable(value = "DailyTrainTicketService.queryList3")
@@ -76,7 +67,6 @@ public class DailyTrainTicketService {
         return queryList(req);
     }
 
-    // @Cacheable(value = "DailyTrainTicketService.queryList")
     public PageResp<DailyTrainTicketQueryResp> queryList(DailyTrainTicketQueryReq req) {
         return queryList(req, false);
     }
@@ -87,18 +77,6 @@ public class DailyTrainTicketService {
     }
 
     private PageResp<DailyTrainTicketQueryResp> queryList(DailyTrainTicketQueryReq req, boolean boardingDate) {
-        // 常见的缓存过期策略
-        // TTL 超时时间
-        // LRU 最近最少使用
-        // LFU 最近最不经常使用
-        // FIFO 先进先出
-        // Random 随机淘汰策略
-        // 去缓存里取数据，因数据库本身就没数据而造成缓存穿透
-        // if (有数据) { null []
-        //     return
-        // } else {
-        //     去数据库取数据
-        // }
         DailyTrainTicketExample dailyTrainTicketExample = new DailyTrainTicketExample();
         // Different original departure dates can board on the same day; sort those trips by boarding time.
         dailyTrainTicketExample.setOrderByClause((boardingDate ? "COALESCE(departure_date, `date`)" : "`date`")
@@ -119,21 +97,38 @@ public class DailyTrainTicketService {
             if (ObjUtil.isNotEmpty(req.getEnd())) { filter.andEndEqualTo(req.getEnd()); }
         }
 
-        LOG.info("查询页码：{}", req.getPage());
-        LOG.info("每页条数：{}", req.getSize());
-        PageHelper.startPage(req.getPage(), req.getSize());
-        List<DailyTrainTicket> dailyTrainTicketList = dailyTrainTicketMapper.selectByExample(dailyTrainTicketExample);
+        // 宽结果集只排序票号，限定车次或站点时沿用原索引；公众无日期查询仍按实际乘车日排序。
+        boolean train = ObjUtil.isNotEmpty(req.getTrainCode());
+        if (!train && ObjUtil.isEmpty(req.getStart()) && ObjUtil.isEmpty(req.getEnd())
+                && (!boardingDate || req.getDate() != null) && req.getPage() > 0 && req.getSize() > 0) {
+            return broadPage(req, criteria.isValid() ? dailyTrainTicketExample : null);
+        }
+        // 跨日筛选也能利用原始索引；由数据库在同一条语句中枚举日期，不假设固定售票窗口。
+        boolean acrossDays = req.getDate() == null && (train || ObjUtil.isNotEmpty(req.getStart()));
+        if (acrossDays) {
+            return PageQuery.mapped(req, DailyTrainTicketQueryResp.class,
+                    () -> dailyTrainTicketMapper.selectAcrossDays(dailyTrainTicketExample, train));
+        }
+        return PageQuery.select(req, DailyTrainTicketQueryResp.class,
+                () -> dailyTrainTicketMapper.selectByExample(dailyTrainTicketExample));
+    }
 
-        PageInfo<DailyTrainTicket> pageInfo = new PageInfo<>(dailyTrainTicketList);
-        LOG.info("总行数：{}", pageInfo.getTotal());
-        LOG.info("总页数：{}", pageInfo.getPages());
-
-        List<DailyTrainTicketQueryResp> list = BeanUtil.copyToList(dailyTrainTicketList, DailyTrainTicketQueryResp.class);
-
-        PageResp<DailyTrainTicketQueryResp> pageResp = new PageResp<>();
-        pageResp.setTotal(pageInfo.getTotal());
-        pageResp.setList(list);
-        return pageResp;
+    private PageResp<DailyTrainTicketQueryResp> broadPage(DailyTrainTicketQueryReq req, DailyTrainTicketExample filter) {
+        var page = new PageResp<DailyTrainTicketQueryResp>();
+        long total = dailyTrainTicketMapper.countByExample(filter);
+        int size = req.getSize();
+        long offset = (req.getPage() - 1L) * size;
+        page.setTotal(total);
+        if (offset >= total) {
+            page.setList(List.of());
+        } else if (filter == null && offset == 0) {
+            page.setList(dailyTrainTicketMapper.firstPage(size - 1, size));
+        } else {
+            // 仅前四分之一的无筛选页值得从日期索引再走一次偏移；阈值只影响执行计划。
+            Long last = filter == null && offset + size <= total / 4 ? offset + size - 1 : null;
+            page.setList(dailyTrainTicketMapper.pageById(filter, last, offset, size));
+        }
+        return page;
     }
 
     public void delete(Long id) {
@@ -142,6 +137,13 @@ public class DailyTrainTicketService {
 
     @Transactional
     public void genDaily(DailyTrain dailyTrain, Date date, String trainCode) {
+        genDaily(dailyTrain, date, trainCode, trainStationService.selectByTrainCode(trainCode),
+                type -> dailyTrainSeatService.countSeat(date, trainCode, type.getCode()));
+    }
+
+    // 单独重建时查询实际容量；整趟事务则复用同一站序及刚写入的分席别容量。
+    void genDaily(DailyTrain dailyTrain, Date date, String trainCode, List<TrainStation> stationList,
+                  ToIntFunction<SeatTypeEnum> capacity) {
         LOG.info("生成日期【{}】车次【{}】的余票信息开始", DateUtil.formatDate(date), trainCode);
 
         // 删除某日某车次的余票信息
@@ -151,72 +153,63 @@ public class DailyTrainTicketService {
                 .andTrainCodeEqualTo(trainCode);
         dailyTrainTicketMapper.deleteByExample(dailyTrainTicketExample);
 
-        // 查出某车次的所有的车站信息
-        List<TrainStation> stationList = trainStationService.selectByTrainCode(trainCode);
-        if (CollUtil.isEmpty(stationList)) {
-            LOG.info("该车次没有车站基础数据，生成该车次的余票信息结束");
-            return;
-        }
+        if (stationList == null || stationList.size() < 2) { return; }
 
         DateTime now = DateTime.now();
-        // 同一次运行的席别容量和计价系数不随区间变化，只查一次，避免站数平方级重复查询。
-        int ydz = dailyTrainSeatService.countSeat(date, trainCode, SeatTypeEnum.YDZ.getCode());
-        int edz = dailyTrainSeatService.countSeat(date, trainCode, SeatTypeEnum.EDZ.getCode());
-        int rw = dailyTrainSeatService.countSeat(date, trainCode, SeatTypeEnum.RW.getCode());
-        int yw = dailyTrainSeatService.countSeat(date, trainCode, SeatTypeEnum.YW.getCode());
-        int yz = dailyTrainSeatService.countSeat(date, trainCode, SeatTypeEnum.YZ.getCode());
-        BigDecimal priceRate = EnumUtil.getFieldBy(TrainTypeEnum::getPriceRate, TrainTypeEnum::getCode, dailyTrain.getType());
-        List<DailyTrainTicket> batch = new java.util.ArrayList<>(256);
-        for (int i = 0; i < stationList.size(); i++) {
-            // 得到出发站
-            TrainStation trainStationStart = stationList.get(i);
-            BigDecimal sumKM = BigDecimal.ZERO;
-            for (int j = (i + 1); j < stationList.size(); j++) {
-                TrainStation trainStationEnd = stationList.get(j);
-                // Missing official mileage stays NULL in the source. Use elapsed minutes only
-                // as a documented simulated fare basis, never as imported real-world distance.
-                BigDecimal fareDistance = trainStationEnd.getKm();
-                if (fareDistance == null) {
-                    fareDistance = BigDecimal.valueOf(TimetableTime.runningMinutes(stationList.get(j - 1), trainStationEnd))
-                            .multiply(new BigDecimal("0.5"));
-                }
-                sumKM = sumKM.add(fareDistance);
+        // 只计算实际会用到的到发日和相邻段里程，首站无到达、末站无发车也能正常生成。
+        int size = stationList.size();
+        var distances = new BigDecimal[size];
+        var arrivals = new Date[size];
+        for (int j = 1; j < size; j++) {
+            var end = stationList.get(j);
+            arrivals[j] = TimetableTime.atDay(date, end.getArrivalDayOffset());
+            // 仅缺失里程才用运行分钟模拟计价，排除停站时间，保留显式的零里程。
+            distances[j] = end.getKm() != null ? end.getKm()
+                    : BigDecimal.valueOf(TimetableTime.runningMinutes(stationList.get(j - 1), end))
+                            .multiply(BigDecimal.valueOf(5, 1));
+        }
 
-                DailyTrainTicket dailyTrainTicket = new DailyTrainTicket();
-                dailyTrainTicket.setId(SnowUtil.getSnowflakeNextId());
-                dailyTrainTicket.setDate(date);
-                dailyTrainTicket.setDepartureDate(TimetableTime.atDay(date, trainStationStart.getDepartureDayOffset()));
-                dailyTrainTicket.setArrivalDate(TimetableTime.atDay(date, trainStationEnd.getArrivalDayOffset()));
-                dailyTrainTicket.setTrainCode(trainCode);
-                dailyTrainTicket.setStart(trainStationStart.getName());
-                dailyTrainTicket.setStartPinyin(trainStationStart.getNamePinyin());
-                dailyTrainTicket.setStartTime(trainStationStart.getOutTime());
-                dailyTrainTicket.setStartIndex(trainStationStart.getIndex());
-                dailyTrainTicket.setEnd(trainStationEnd.getName());
-                dailyTrainTicket.setEndPinyin(trainStationEnd.getNamePinyin());
-                dailyTrainTicket.setEndTime(trainStationEnd.getInTime());
-                dailyTrainTicket.setEndIndex(trainStationEnd.getIndex());
-                // 票价 = 里程之和 * 座位单价 * 车次类型系数
-                BigDecimal ydzPrice = sumKM.multiply(SeatTypeEnum.YDZ.getPrice()).multiply(priceRate).setScale(2, RoundingMode.HALF_UP);
-                BigDecimal edzPrice = sumKM.multiply(SeatTypeEnum.EDZ.getPrice()).multiply(priceRate).setScale(2, RoundingMode.HALF_UP);
-                BigDecimal rwPrice = sumKM.multiply(SeatTypeEnum.RW.getPrice()).multiply(priceRate).setScale(2, RoundingMode.HALF_UP);
-                BigDecimal ywPrice = sumKM.multiply(SeatTypeEnum.YW.getPrice()).multiply(priceRate).setScale(2, RoundingMode.HALF_UP);
-                // No carriage of a type means zero available seats, never a negative inventory sentinel.
-                dailyTrainTicket.setYdz(Math.max(0, ydz));
-                dailyTrainTicket.setYdzPrice(ydzPrice);
-                dailyTrainTicket.setEdz(Math.max(0, edz));
-                dailyTrainTicket.setEdzPrice(edzPrice);
-                dailyTrainTicket.setRw(Math.max(0, rw));
-                dailyTrainTicket.setRwPrice(rwPrice);
-                dailyTrainTicket.setYw(Math.max(0, yw));
-                dailyTrainTicket.setYwPrice(ywPrice);
-                // 硬座沿用既有的座位位图与完整区间库存，普速预订不另建一套扣减流程。
-                dailyTrainTicket.setYz(Math.max(0, yz));
-                dailyTrainTicket.setYzPrice(sumKM.multiply(SeatTypeEnum.YZ.getPrice()).multiply(priceRate)
-                        .setScale(2, RoundingMode.HALF_UP));
-                dailyTrainTicket.setCreateTime(now);
-                dailyTrainTicket.setUpdateTime(now);
-                batch.add(dailyTrainTicket);
+        BigDecimal rate = EnumUtil.getFieldBy(TrainTypeEnum::getPriceRate, TrainTypeEnum::getCode, dailyTrain.getType());
+        var ydz = new Fare(SeatTypeEnum.YDZ, capacity, rate);
+        var edz = new Fare(SeatTypeEnum.EDZ, capacity, rate);
+        var rw = new Fare(SeatTypeEnum.RW, capacity, rate);
+        var yw = new Fare(SeatTypeEnum.YW, capacity, rate);
+        var yz = new Fare(SeatTypeEnum.YZ, capacity, rate);
+        List<DailyTrainTicket> batch = new java.util.ArrayList<>(256);
+        for (int i = 0; i < size - 1; i++) {
+            var start = stationList.get(i);
+            Date departure = TimetableTime.atDay(date, start.getDepartureDayOffset());
+            BigDecimal distance = BigDecimal.ZERO;
+            for (int j = i + 1; j < size; j++) {
+                var end = stationList.get(j);
+                distance = distance.add(distances[j]);
+                var ticket = new DailyTrainTicket();
+                ticket.setId(SnowUtil.getSnowflakeNextId());
+                ticket.setDate(date);
+                ticket.setDepartureDate(departure);
+                ticket.setArrivalDate(arrivals[j]);
+                ticket.setTrainCode(trainCode);
+                ticket.setStart(start.getName());
+                ticket.setStartPinyin(start.getNamePinyin());
+                ticket.setStartTime(start.getOutTime());
+                ticket.setStartIndex(start.getIndex());
+                ticket.setEnd(end.getName());
+                ticket.setEndPinyin(end.getNamePinyin());
+                ticket.setEndTime(end.getInTime());
+                ticket.setEndIndex(end.getIndex());
+                ticket.setYdz(ydz.seats());
+                ticket.setYdzPrice(ydz.price(distance));
+                ticket.setEdz(edz.seats());
+                ticket.setEdzPrice(edz.price(distance));
+                ticket.setRw(rw.seats());
+                ticket.setRwPrice(rw.price(distance));
+                ticket.setYw(yw.seats());
+                ticket.setYwPrice(yw.price(distance));
+                ticket.setYz(yz.seats());
+                ticket.setYzPrice(yz.price(distance));
+                ticket.setCreateTime(now);
+                ticket.setUpdateTime(now);
+                batch.add(ticket);
                 if (batch.size() == 256) {
                     insertGenerationBatch(batch);
                     batch.clear();
@@ -226,6 +219,17 @@ public class DailyTrainTicketService {
         if (!batch.isEmpty()) { insertGenerationBatch(batch); }
         LOG.info("生成日期【{}】车次【{}】的余票信息结束", DateUtil.formatDate(date), trainCode);
 
+    }
+
+    // 容量和单价只在本趟复用，不跨车缓存；完整区间在最后一次乘法后才舍入到分。
+    private record Fare(int seats, BigDecimal unit) {
+        Fare(SeatTypeEnum type, ToIntFunction<SeatTypeEnum> capacity, BigDecimal rate) {
+            this(Math.max(0, capacity.applyAsInt(type)), type.getPrice().multiply(rate));
+        }
+
+        BigDecimal price(BigDecimal distance) {
+            return distance.multiply(unit).setScale(2, RoundingMode.HALF_UP);
+        }
     }
 
     private void insertGenerationBatch(List<DailyTrainTicket> batch) {

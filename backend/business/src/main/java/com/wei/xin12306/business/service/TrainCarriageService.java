@@ -1,11 +1,8 @@
 package com.wei.xin12306.business.service;
 
 import cn.hutool.core.bean.BeanUtil;
-import cn.hutool.core.collection.CollUtil;
 import cn.hutool.core.date.DateTime;
 import cn.hutool.core.util.ObjectUtil;
-import com.github.pagehelper.PageHelper;
-import com.github.pagehelper.PageInfo;
 import com.wei.xin12306.business.domain.TrainCarriage;
 import com.wei.xin12306.business.domain.TrainCarriageExample;
 import com.wei.xin12306.business.enums.SeatColEnum;
@@ -16,18 +13,14 @@ import com.wei.xin12306.business.resp.TrainCarriageQueryResp;
 import com.wei.xin12306.common.exception.BusinessException;
 import com.wei.xin12306.common.exception.BusinessExceptionEnum;
 import com.wei.xin12306.common.resp.PageResp;
-import com.wei.xin12306.common.util.SnowUtil;
+import com.wei.xin12306.common.util.PageQuery;
 import jakarta.annotation.Resource;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 
 @Service
 public class TrainCarriageService {
-
-    private static final Logger LOG = LoggerFactory.getLogger(TrainCarriageService.class);
 
     @Resource
     private TrainCarriageMapper trainCarriageMapper;
@@ -41,35 +34,14 @@ public class TrainCarriageService {
         req.setSeatCount(req.getColCount() * req.getRowCount());
 
         TrainCarriage trainCarriage = BeanUtil.copyProperties(req, TrainCarriage.class);
-        if (ObjectUtil.isNull(trainCarriage.getId())) {
-
-            // 保存之前，先校验唯一键是否存在
-            TrainCarriage trainCarriageDB = selectByUnique(req.getTrainCode(), req.getIndex());
-            if (ObjectUtil.isNotEmpty(trainCarriageDB)) {
+        if (trainCarriage.getId() == null) {
+            var byIndex = new TrainCarriageExample();
+            byIndex.createCriteria().andTrainCodeEqualTo(req.getTrainCode()).andIndexEqualTo(req.getIndex());
+            if (trainCarriageMapper.countByExample(byIndex) > 0) {
                 throw new BusinessException(BusinessExceptionEnum.BUSINESS_TRAIN_CARRIAGE_INDEX_UNIQUE_ERROR);
             }
-
-            trainCarriage.setId(SnowUtil.getSnowflakeNextId());
-            trainCarriage.setCreateTime(now);
-            trainCarriage.setUpdateTime(now);
-            trainCarriageMapper.insert(trainCarriage);
-        } else {
-            trainCarriage.setUpdateTime(now);
-            trainCarriageMapper.updateByPrimaryKey(trainCarriage);
         }
-    }
-
-    private TrainCarriage selectByUnique(String trainCode, Integer index) {
-        TrainCarriageExample trainCarriageExample = new TrainCarriageExample();
-        trainCarriageExample.createCriteria()
-                .andTrainCodeEqualTo(trainCode)
-                .andIndexEqualTo(index);
-        List<TrainCarriage> list = trainCarriageMapper.selectByExample(trainCarriageExample);
-        if (CollUtil.isNotEmpty(list)) {
-            return list.get(0);
-        } else {
-            return null;
-        }
+        AdminRows.save(trainCarriage, now, trainCarriageMapper::insert, trainCarriageMapper::updateByPrimaryKey);
     }
 
     public PageResp<TrainCarriageQueryResp> queryList(TrainCarriageQueryReq req) {
@@ -80,21 +52,8 @@ public class TrainCarriageService {
             criteria.andTrainCodeEqualTo(req.getTrainCode());
         }
 
-        LOG.info("查询页码：{}", req.getPage());
-        LOG.info("每页条数：{}", req.getSize());
-        PageHelper.startPage(req.getPage(), req.getSize());
-        List<TrainCarriage> trainCarriageList = trainCarriageMapper.selectByExample(trainCarriageExample);
-
-        PageInfo<TrainCarriage> pageInfo = new PageInfo<>(trainCarriageList);
-        LOG.info("总行数：{}", pageInfo.getTotal());
-        LOG.info("总页数：{}", pageInfo.getPages());
-
-        List<TrainCarriageQueryResp> list = BeanUtil.copyToList(trainCarriageList, TrainCarriageQueryResp.class);
-
-        PageResp<TrainCarriageQueryResp> pageResp = new PageResp<>();
-        pageResp.setTotal(pageInfo.getTotal());
-        pageResp.setList(list);
-        return pageResp;
+        return PageQuery.mapped(req, TrainCarriageQueryResp.class,
+                () -> trainCarriageMapper.selectForDisplay(trainCarriageExample));
     }
 
     public void delete(Long id) {

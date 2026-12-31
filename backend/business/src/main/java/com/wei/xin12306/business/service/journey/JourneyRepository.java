@@ -45,8 +45,10 @@ public class JourneyRepository {
     @Transactional(readOnly = true, isolation = Isolation.REPEATABLE_READ)
     public Snapshot load(long version) {
         var standing = standing(null);
+        // 同一快照中多日、多个区间可能有相同的完整报价。仅按全部字段相等共享不可变列表。
+        var values = new SnapshotValues();
         var tickets = jdbc.query(TICKET_SQL + " WHERE COALESCE(t.arrival_date,t.`date`)>=CURRENT_DATE()",
-                (rs, row) -> ticket(rs, standing));
+                (rs, row) -> ticket(rs, standing, values));
         return new Snapshot(version, Instant.now(), tickets);
     }
 
@@ -106,17 +108,43 @@ public class JourneyRepository {
     }
 
     private Ticket ticket(ResultSet rs, Map<String, Map<Integer, Integer>> standing) throws SQLException {
+        return ticket(rs, standing, null);
+    }
+
+    /** 仅在本轮全量读取中共享不可变值，读完即释放去重表。容量限制不截断任何业务记录。 */
+    private static final class SnapshotValues {
+        private final Map<String, String> strings = new HashMap<>();
+        private final Map<List<Offer>, List<Offer>> prices = new HashMap<>();
+
+        String text(String value) {
+            return strings.size() < 32768 ? strings.computeIfAbsent(value, key -> key)
+                    : strings.getOrDefault(value, value);
+        }
+
+        List<Offer> prices(List<Offer> values) {
+            var existing = prices.get(values);
+            if (existing != null) return existing;
+            var immutable = List.copyOf(values);
+            if (prices.size() < 32768) prices.put(immutable, immutable);
+            return immutable;
+        }
+    }
+
+    private Ticket ticket(ResultSet rs, Map<String, Map<Integer, Integer>> standing, SnapshotValues values) throws SQLException {
         LocalDate runDate = rs.getDate("date").toLocalDate();
         String train = rs.getString("train_code");
         String run = runId(runDate, train);
-        LocalDate departureDate = rs.getDate("departure_date") == null ? runDate : rs.getDate("departure_date").toLocalDate();
+        // JDBC 每次读取日期都会做类型转换；每个字段只读一次，仍按旧数据的时钟推断跨夜。
+        var departure = rs.getDate("departure_date");
+        var arrival = rs.getDate("arrival_date");
+        LocalDate departureDate = departure == null ? runDate : departure.toLocalDate();
         LocalTime departureTime = rs.getTime("start_time").toLocalTime();
         LocalTime arrivalTime = rs.getTime("end_time").toLocalTime();
-        LocalDate arrivalDate = rs.getDate("arrival_date") == null
+        LocalDate arrivalDate = arrival == null
                 ? departureDate.plusDays(arrivalTime.isBefore(departureTime) ? 1 : 0)
-                : rs.getDate("arrival_date").toLocalDate();
+                : arrival.toLocalDate();
         int from = rs.getInt("start_index"), to = rs.getInt("end_index");
-        var offers = new ArrayList<Offer>();
+        var offers = new ArrayList<Offer>(COLUMNS.length + 1);
         BigDecimal standingPrice = null;
         for (int i = 0; i < COLUMNS.length; i++) {
             BigDecimal price = rs.getBigDecimal(COLUMNS[i] + "_price");
@@ -127,8 +155,8 @@ public class JourneyRepository {
             }
         }
         // 高铁站票按二等座、普速站票按硬座基础价模拟，不能套用不存在的低价席别。
-        String baseFare = TrainCategory.HIGH_SPEED.accepts(rs.getString("type")) ? "edz_price" : "yz_price";
-        BigDecimal configuredBase = rs.getBigDecimal(baseFare);
+        String type = rs.getString("type");
+        BigDecimal configuredBase = offers.get(TrainCategory.HIGH_SPEED.accepts(type) ? 1 : 4).price();
         if (configuredBase != null && configuredBase.signum() > 0) { standingPrice = configuredBase; }
         int remaining = Integer.MAX_VALUE;
         var segments = standing.getOrDefault(run, Map.of());
@@ -136,8 +164,18 @@ public class JourneyRepository {
             remaining = Math.min(remaining, segments.getOrDefault(segment, 0));
         }
         offers.add(new Offer("WZ", "无座", remaining == Integer.MAX_VALUE ? 0 : remaining, standingPrice));
-        return new Ticket(rs.getLong("id"), run, runDate, train, rs.getString("type"),
-                rs.getString("start"), rs.getString("end"), from, to,
-                minute(departureDate, departureTime), minute(arrivalDate, arrivalTime), offers);
+        String start = rs.getString("start"), end = rs.getString("end");
+        // 逐次库存复核没有去重表，不读取上一版报价。
+        List<Offer> prices = offers;
+        if (values != null) {
+            run = values.text(run);
+            train = values.text(train);
+            type = values.text(type);
+            start = values.text(start);
+            end = values.text(end);
+            prices = values.prices(offers);
+        }
+        return new Ticket(rs.getLong("id"), run, runDate, train, type, start, end, from, to,
+                minute(departureDate, departureTime), minute(arrivalDate, arrivalTime), prices);
     }
 }

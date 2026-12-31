@@ -1,6 +1,6 @@
 # 12306 知识库：ICM 组织知识，SAG2 按问题补齐证据
 
-当前部署配置统一由 Nacos 管理，使用仓库根目录的独立 `.venv` 和依赖锁文件；本目录旧虚拟环境不再是标准入口。启动、配置分组、公开前端代理和中间件复用以 [统一配置入口](../../config/README.md) 为准，下面历史实验中的环境变量方式不作为当前服务的配置来源。
+当前部署配置统一由 Nacos 管理，使用仓库根目录的独立 `.venv` 和依赖锁文件。示例中 `.venv/bin/python` 从仓库根目录运行；在 `ai/` 目录使用 `python3` 前先激活根目录环境。启动、配置分组、公开前端代理和中间件复用以 [统一配置入口](../../config/README.md) 为准，下面历史实验中的环境变量方式不作为当前服务的配置来源。
 
 ## 文档知识库
 
@@ -15,21 +15,15 @@
 
 管理端“知识库”已支持上传、分类、版本、后台加工、ICM 笔记修订、检查、演示发布和检索。TXT、PDF、PPTX、旧 PPT、Markdown 和编号 FAQ 网页均有本地解析路径；扫描页使用离线 OCR。用户资料和草稿保存在 `library/<space>/`，`extractions/` 保存冻结正文和引证单元。此文档流程使用算法加工与算法评分，不调用生成式模型。下文保留原有固定数据集与 JEV 实验记录。
 
+代码来源使用独立的发布快照。升级 `source-snapshot-3` 后下次同步自动全量重建，后续工作区和 Git 来源均可复用未变化文件的解析结果。见[源码同步与快照复测](../../docs/模块文档/知识库/源码同步与快照复测.md)。
+
 ### 启动管理端
 
-在仓库根目录安装独立依赖并启动文档服务：
-
-```bash
-python3 -m venv ai/knowledge-base/.venv
-ai/knowledge-base/.venv/bin/python -m pip install -r ai/knowledge-base/requirements-documents.txt
-ai/knowledge-base/.venv/bin/python ai/knowledge-base/document_server.py --port 8011
-```
-
-另一个终端进入 `frontend/admin/`，运行 `npm run admin-dev`。打开终端打印的地址加 `/knowledge`。默认端口为 9001，被占用时 Vue 会选择其他端口；开发代理把 `/kb-api` 转发到本机 8011。正式部署时需为同一路径配置反向代理。
+当前启动步骤和身份检查见[知识库 MCP 接入](../../docs/模块文档/知识库/MCP实施记录.md#启动与试用)。使用根目录虚拟环境和开发代理，管理端页面为 `/knowledge`，`/kb-api` 由网关转发。
 
 旧 PPT 需要已安装的 LibreOffice（`soffice`）。图片文字优先使用本地 Tesseract 及对应语言包；macOS 未安装 Tesseract 时，使用 Apple Vision，首次运行由 Command Line Tools 编译识字程序。关闭“识别图片文字”即可仅取原生文字。离线 OCR 仍是文字识别算法，与大模型加工分开。
 
-本次机器的独立依赖下载遇到网络错误，当前 `.venv` 通过 `--system-site-packages` 复用已有 `/opt/anaconda3/envs/ailearn` 的解析与服务依赖；没有修改该环境。迁移机器时按上述 requirements 安装，不依赖这个本机路径。实施与验证结果见[实现记录](../../docs/模块文档/知识库/文档知识库设计.md#实施与问题复盘)。
+早期安装限制、格式实测和分类修复统一见[实施与问题复盘](../../docs/模块文档/知识库/文档知识库设计.md#实施与问题复盘)。
 
 ### 检索准备与缓存
 
@@ -38,13 +32,16 @@ ai/knowledge-base/.venv/bin/python ai/knowledge-base/document_server.py --port 8
 API 启动时预热各空间的最新发布，发布接口返回前预热新版本。旧发布不改写原文件，首次准备会把可重建的统计保存在 `library/<space>/search-cache/`，后续进程可复用。可在仓库根目录主动准备最新或历史版本：
 
 ```bash
-ai/knowledge-base/.venv/bin/python ai/knowledge-base/kb.py document --space rail-demo warm-search
-ai/knowledge-base/.venv/bin/python ai/knowledge-base/kb.py document --space rail-demo warm-search --release RELEASE_ID
+# KB_CREDENTIAL 指向当前空间的维护凭据文件。
+.venv/bin/python ai/knowledge-base/kb.py --credential-file "$KB_CREDENTIAL" document --space rail-demo warm-search
+.venv/bin/python ai/knowledge-base/kb.py --credential-file "$KB_CREDENTIAL" document --space rail-demo warm-search --release RELEASE_ID
 ```
 
-默认最多缓存 4 份发布、512 MiB 的保留 Python 对象，可通过 `KB_DOCUMENT_CACHE_ENTRIES` 和 `KB_DOCUMENT_CACHE_MB` 调整。超过容量的版本可查询但不保留在缓存；这个上限不包含正在执行或加载的请求、分词器及 SQLite 自身内存，不是整个进程的 RSS 上限。独立 CLI 命令不共享进程缓存，常驻 API 才能持续复用。
+默认最多缓存 4 份发布、512 MiB 的保留 Python 对象，由 `KNOWLEDGE/runtime.yaml` 的 `kb.cache.entries` 与 `kb.cache.mb` 调整，重启加载。超过容量的版本可查询但不保留在缓存；这个上限不包含正在执行或加载的请求、分词器及 SQLite 自身内存，不是整个进程的 RSS 上限。独立 CLI 命令不共享进程缓存，常驻 API 才能持续复用。
 
 查询仍检查发布文件的大小、修改时间、inode 等属性；文件变化会重新校验摘要，不使用旧缓存。新发布、不同空间和不同分类相互隔离。完整对照和边界见[文档检索性能优化记录](../../docs/模块文档/知识库/文档检索性能优化.md)。
+
+HTTP 认证与配额扣减共用一次同步连接，MCP 工具在各自的同步调用中复用权限库连接。每次验权都读取当时的授权，嵌套操作仍用独立连接。分类内所有原文块都有的词可复用该分类的不可变集合，查询时仍受本次授权范围限制。已有文档发布无需重建。见[权限读取与发布缓存复测](../../docs/模块文档/知识库/知识库权限读取与发布缓存复测.md)与[代码工具复测](../../docs/模块文档/知识库/源码同步与快照复测.md#从-mcp-查询冻结源码)。
 
 ## 12306 数据集
 
@@ -66,9 +63,10 @@ ai/knowledge-base/.venv/bin/python ai/knowledge-base/kb.py document --space rail
 
 ## 一键运行
 
-使用 Python 3.10+ 和支持 FTS5 的 SQLite。本文及本知识库其他文档中的 `knowledge-base/...` 命令均以仓库的 `ai/` 为工作目录，从仓库根目录先执行：
+下列固定语料示例从仓库根激活共享 Python 3.11 环境（SQLite 需支持 FTS5），再进入 `ai/`。`kb.py` 默认从 Nacos 读取知识库配置，独立测试用显式夹具。
 
 ```bash
+source .venv/bin/activate
 cd ai
 ```
 
@@ -96,8 +94,7 @@ python3 knowledge-base/kb.py status
 使用 `--judge jev` 调用 oMLX 中已下载的 `Jev-Style-Qwen3.5-2B-Decision-MLX-bf16`。首轮与每轮补查都进行模型判断。原问题、明确的用户条件和此前证据随轮次保留。默认选项仍是 `--judge rules`。
 
 ```bash
-# 仅 SAG2 词语扩展需要固定版本中文分词器。
-python3 -m pip install -r knowledge-base/requirements-retrieval.txt
+# 分词器在根目录锁定依赖中安装；以下命令会调用已配置的评分模型。
 
 python3 knowledge-base/kb.py ask \
   '小孩没到六岁，单独占个座位，买票时用谁的证件？' \
@@ -111,9 +108,9 @@ python3 knowledge-base/kb.py evaluate --judge jev \
   --cases knowledge-base/retrieval/evaluation-holdout.json
 ```
 
-默认服务地址为 `http://127.0.0.1:8000/v1`，模型 ID 与上文一致。调用侧只使用 Python 标准库，模型生命周期由 oMLX 管理。可通过 `JEV_BASE_URL`、`JEV_MODEL` 和 `JEV_API_KEY` 覆盖配置。仅在连接本机 loopback 且没有显式密钥时，读取本机 `~/.omlx/settings.json` 的鉴权配置。也兼容已提供的 `EMBEDDING_BASE_URL` 与 `EMBEDDING_API_KEY` 作为后备配置；实际调用 `/v1/chat/completions` 获取判断分数。
+[JevConfig](scripts/kb_jev.py) 读取 `kb.jev` 中的 `base_url`、`model` 和预算，地址未指定时取 `models.local.base-url` 或代码默认值。密钥单独由 `kb.jev-api-key` 提供。不会扫描个人 oMLX 配置或借用 Embedding 凭据。发送端点为 `/v1/chat/completions`。
 
-初始预算为每轮最多 20 条评分、3 条种子、4 个扩展词，每词最多 4 个命中，初查后最多补查两轮，每次查询最多 60 次判断。请求并发为 1。`JEV_TIMEOUT_SECONDS` 默认为 30 秒，`JEV_QUERY_TIMEOUT_SECONDS` 为 120 秒，`JEV_MAX_PROMPT_CHARS` 为 16000 字符；超出预算时有明确记录。
+初始预算为每轮最多 20 条评分、3 条种子、4 个扩展词，每词最多 4 个命中，初查后最多补查两轮，每次查询最多 60 次判断。`kb.jev` 的 `timeout_seconds`、`query_timeout_seconds`、`max_prompt_chars` 缺省分别为 30 秒、120 秒和 16,000 字符。
 
 SAG2 保护 BM25 初查前五条和历轮种子，按本轮分数重排，不用固定 0.5 阈值淘汰低分候选，也不取历史最高分。原文分词与 TF-IDF 产生补查线索，前十候选使用 DPP 多样性排序。没有题型专用候选白名单或答案完整规则。
 
@@ -201,12 +198,13 @@ python3 -m unittest discover -s knowledge-base/scripts -p 'test_*.py'
 现有文档 HTTP API 现已要求个人凭证，匿名请求返回 401。启动、维护凭证位置、代码来源周期更新、实际工具和剩余范围见[实施记录](../../docs/模块文档/知识库/MCP实施记录.md)。首次初始化使用 `mcp_admin.py bootstrap`；凭证只写本机私有文件，不在 URL 或日志中传递。
 
 ```bash
-.venv/bin/python -m pip install -r requirements-mcp.txt
-.venv/bin/python mcp_server.py --port 8011
-.venv/bin/python mcp_client_check.py --credential-file runtime/bootstrap-credential.json
+# 回到仓库根目录，已有服务无需重复启动。模板端口 8013，实际地址以配置为准。
+.venv/bin/python tools/devctl start --services knowledge
+# KB_CREDENTIAL 指向本人已获授权的本机凭据文件。
+.venv/bin/python ai/knowledge-base/mcp_client_check.py --credential-file "$KB_CREDENTIAL"
 ```
 
-文档维护 CLI 使用全局 `--credential-file runtime/bootstrap-credential.json` 参数。内部 `search_documents` 是受信任构建/评测接口，外部调用走已认证的 `ToolService` 或 HTTP/MCP 入口。
+文档维护 CLI 在子命令前使用全局 `--credential-file "$KB_CREDENTIAL"`，路径相对调用时的工作目录。内部 `search_documents` 是受信任构建/评测接口，外部调用走已认证的 `ToolService` 或 HTTP/MCP 入口。
 
 ### 同行 Agent 读取证据
 

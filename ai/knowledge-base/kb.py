@@ -8,6 +8,7 @@ import json
 import sqlite3
 import sys
 from pathlib import Path
+from threading import Lock
 
 SCRIPTS = Path(__file__).resolve().parent / "scripts"
 sys.path.insert(0, str(SCRIPTS))
@@ -15,15 +16,20 @@ sys.path.insert(0, str(SCRIPTS))
 from kb_core import ROOT, load, write
 from kb_access import AccessDenied
 from kb_corpus import CORPUS_FORMAT
-from kb_customer_search import CustomerRetriever
+from kb_customer_search import CustomerCatalog, CustomerRetriever
 from kb_document_icm import check_draft, prepare
 from kb_document_search import publish_demo, search_documents, warm_search
+from kb_document_runtime import signature
 from kb_documents import library
 from kb_evaluation import evaluate
 from kb_jev import JevEvidenceJudge
 from kb_retrieval import Retriever
 from kb_sag2 import AlgorithmEvidenceJudge
-from kb_workflow import Pipeline, load_release, save_trace
+from kb_workflow import Pipeline, load_release, release_directory, save_trace
+
+# 只给一问一答的 demo 规则检索保留最近一份全量语料。公开的 open_search 仍返回独立可变会话。
+_DEMO = None
+_DEMO_LOCK = Lock()
 
 
 def run_pipeline(root: Path, run_id=None, channel="demo", review=None, *, sample=False) -> dict:
@@ -52,6 +58,37 @@ def open_search(root: Path, channel="production", release_id=None, *, judge="rul
     return Retriever(bundle, manifest, path)
 
 
+def _demo_search(root, release_id):
+    """Keep validated corpus data, not answers. Every question owns its database connection."""
+    global _DEMO
+    folder = release_directory(root, "demo", release_id).absolute()
+    with _DEMO_LOCK:
+        if _DEMO:
+            previous, paths, stamp, catalog = _DEMO
+            if previous == folder and signature(paths, follow_symlinks=False) == stamp:
+                return CustomerRetriever(catalog.bundle, catalog.manifest, folder / "index.sqlite", catalog=catalog)
+
+        # 只跟踪标准发布结构中的清单、原文、索引及父目录；旧包或符号链接继续逐次完整校验。
+        sources = folder / "sources"
+        paths = (folder, sources, folder / "manifest.json", folder / "bundle.json", folder / "index.sqlite")
+        if sources.is_dir() and not sources.is_symlink():
+            paths += tuple(sources.iterdir())
+        before = signature(paths, follow_symlinks=False)
+        bundle, manifest, _ = load_release(root, "demo", folder.name)
+        if bundle.get("format") != CORPUS_FORMAT:
+            return Retriever(bundle, manifest, folder / "index.sqlite")
+        catalog = CustomerCatalog(bundle, manifest)
+        names = {str(path.relative_to(folder)) for path in paths}
+        if before != signature(paths, follow_symlinks=False):
+            raise ValueError("Release changed while loading")
+        hashes = manifest["file_sha256"].keys()
+        if ({"bundle.json", "index.sqlite"} <= hashes <= names
+                and all(s.get("release_file") in hashes for s in bundle["sources"])
+                and not any(p.is_symlink() for p in paths)):
+            _DEMO = (folder, paths, before, catalog)
+        return CustomerRetriever(bundle, manifest, folder / "index.sqlite", catalog=catalog)
+
+
 def query(root: Path, question: str, *, channel="production", release_id=None,
           context=None, task=None, as_of=None, candidate_k=20, max_hops=2, save=False, judge="rules",
           stop_policy="converged", space=None, category=None):
@@ -68,7 +105,8 @@ def query(root: Path, question: str, *, channel="production", release_id=None,
         return result
     if category is not None:
         raise ValueError("A category filter requires a document space")
-    retriever = open_search(root, channel, release_id, judge=judge)
+    retriever = (_demo_search(root, release_id) if channel == "demo" and judge == "rules"
+                 else open_search(root, channel, release_id, judge=judge))
     try:
         options = {"context": context, "contract_id": task, "as_of": as_of,
                    "candidate_k": candidate_k, "max_hops": max_hops}

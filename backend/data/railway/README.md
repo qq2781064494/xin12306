@@ -25,4 +25,6 @@
 `python3 scripts/railway_data.py expand --limit 500` 可复用采集流程，未发布的响应缓存在
 `.collection-cache/` 以便失败后续跑。日常运行由Business日批从已录入模板生成，不需要每天运行采集脚本。
 
+在 `backend/` 中使用根目录解释器 `../.venv/bin/python` 运行脚本。`railway_setup.py` 负责备份及按结构标记检查迁移，`railway_data.py import` 只导模板；`DailyTrainService.completeDay` 用每天实际运行编号检查覆盖，缺号时才逐趟锁定重查。已有每日运行不会因导入而更新。见[日批生成与重跑](../../../docs/模块文档/票务后端/日批性能复测.md)。
+
 完整操作、日期语义和验证方法见 [固定运行图接入说明](../../../docs/模块文档/票务后端/固定运行图接入说明.md)。

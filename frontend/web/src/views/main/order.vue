@@ -94,32 +94,25 @@
         </div>
         <div style="color: #999999">提示：您可以选择{{tickets.length}}个座位</div>
       </div>
-      <br>
-      <div v-if="!queuedAdmissionEnabled" style="color: red">
-        体验排队购票，加入多人一起排队购票：
-        <a-input-number v-model:value="lineNumber" :min="0" :max="20" />
-      </div>
-      <!--<br/>-->
-      <!--最终购票：{{tickets}}-->
-      <!--最终选座：{{chooseSeatObj}}-->
     </div>
   </a-modal>
 
   <!-- 第二层验证码 后端 -->
-  <a-modal v-model:visible="imageCodeModalVisible" :title="null" :footer="null" :closable="false"
+  <a-modal v-model:visible="imageCodeModalVisible" :mask-closable="!submitting" :keyboard="!submitting" :title="null" :footer="null" :closable="false"
            style="top: 50px; width: 400px">
     <p style="text-align: center; font-weight: bold; font-size: 18px">
       使用服务端验证码削弱瞬时高峰<br/>
       防止机器人刷票
     </p>
     <p>
-      <a-input v-model:value="imageCode" placeholder="图片验证码">
+      <a-input v-model:value="imageCode" :disabled="submitting" placeholder="图片验证码">
         <template #suffix>
-          <img v-show="!!imageCodeSrc" :src="imageCodeSrc" alt="验证码" v-on:click="loadImageCode()"/>
+          <img v-if="imageCodeSrc" :src="imageCodeSrc" alt="验证码" @click="loadImageCode"/>
+          <a-button v-else type="link" :loading="imageLoading" @click="loadImageCode">重新加载</a-button>
         </template>
       </a-input>
     </p>
-    <a-button type="danger" block @click="handleOk">输入验证码后开始购票</a-button>
+    <a-button type="danger" block :loading="submitting" :disabled="!imageCodeSrc" @click="handleOk">输入验证码后开始购票</a-button>
   </a-modal>
 
   <!-- 第一层验证码 纯前端 -->
@@ -139,28 +132,35 @@
     <a-button type="danger" block @click="validFirstImageCode">提交验证码</a-button>
   </a-modal>
 
-  <a-modal v-model:visible="lineModalVisible" title="排队购票" :footer="null" :maskClosable="false" :closable="false"
+  <a-modal v-model:visible="lineModalVisible" title="排队购票" :footer="null" :maskClosable="false" :closable="false" :keyboard="false"
            style="top: 50px; width: 400px">
     <div class="book-line">
-      <div v-show="confirmOrderLineCount < 0">
+      <div v-if="recheck" role="status">暂时无法核对购票结果，请勿重复提交。可重新核对或查看本人车票。</div>
+      <div v-else-if="retrying"><loading-outlined /> 状态暂不可用，正在重试查询...</div>
+      <div v-else-if="confirmOrderLineCount < 0">
         <loading-outlined /> 系统正在处理中...
       </div>
-      <div v-show="confirmOrderLineCount >= 0">
+      <div v-else>
         <loading-outlined /> 您前面还有{{confirmOrderLineCount}}位用户在购票，排队中，请稍候
       </div>
     </div>
     <br/>
-    <a-button type="danger" :disabled="!confirmOrderId" @click="onCancelOrder">取消购票</a-button>
+    <a-space v-if="recheck">
+      <a-button type="primary" :loading="checking" @click="checkAgain">重新核对</a-button>
+      <router-link to="/my-ticket">我的车票</router-link>
+    </a-space>
+    <a-button v-else type="danger" :disabled="!confirmOrderId" :loading="cancelling" @click="onCancelOrder">取消购票</a-button>
   </a-modal>
 </template>
 
 <script>
 
 import {defineComponent, ref, onMounted, onBeforeUnmount, watch, computed} from 'vue';
+import {useStore} from 'vuex';
 import axios from "axios";
 import {notification} from "ant-design-vue";
 import {boardingDate, arrivalDate} from "@/utils/railway-time.mjs";
-import {captchaBlob, captchaPath} from "@/utils/ticket-captcha.mjs";
+import {captchaBlob} from "@/utils/ticket-captcha.mjs";
 import {publicConfig} from '../../../../runtime-config';
 
 export default defineComponent({
@@ -170,42 +170,15 @@ export default defineComponent({
     const passengerOptions = ref([]);
     const passengerChecks = ref([]);
     const dailyTrainTicket = SessionStorage.get(SESSION_ORDER) || {};
-    console.log("下单的车次信息", dailyTrainTicket);
 
     const SEAT_TYPE = window.SEAT_TYPE;
-    console.log(SEAT_TYPE)
-    // 本车次提供的座位类型seatTypes，含票价，余票等信息，例：
-    // {
-    //   type: "YDZ",
-    //   code: "1",
-    //   desc: "一等座",
-    //   count: "100",
-    //   price: "50",
-    // }
-    // 关于SEAT_TYPE[KEY]：当知道某个具体的属性xxx时，可以用obj.xxx，当属性名是个变量时，可以使用obj[xxx]
-    const seatTypes = [];
-    for (let KEY in SEAT_TYPE) {
-      let key = KEY.toLowerCase();
-      if (dailyTrainTicket[key] >= 0) {
-        seatTypes.push({
-          type: KEY,
-          code: SEAT_TYPE[KEY]["code"],
-          desc: SEAT_TYPE[KEY]["desc"],
-          count: dailyTrainTicket[key],
-          price: dailyTrainTicket[key + 'Price'],
-        })
-      }
-    }
-    console.log("本车次提供的座位：", seatTypes)
-    // 购票列表，用于界面展示，并传递到后端接口，用来描述：哪个乘客购买什么座位的票
-    // {
-    //   passengerId: 123,
-    //   passengerType: "1",
-    //   passengerName: "张三",
-    //   passengerIdCard: "12323132132",
-    //   seatTypeCode: "1",
-    //   seat: "C1"
-    // }
+
+    const seatTypes = Object.entries(SEAT_TYPE).map(([type, {code, desc}]) => {
+      const key = type.toLowerCase();
+      return {type, code, desc, count: dailyTrainTicket[key], price: dailyTrainTicket[key + 'Price']};
+    }).filter(item => item.count >= 0);
+    // 普速可能只有硬座；默认选择实际有票的席别。
+    const defaultSeat = seatTypes.find(item => item.count > 0)?.code || seatTypes[0]?.code;
     const tickets = ref([]);
     const PASSENGER_TYPE_ARRAY = window.PASSENGER_TYPE_ARRAY;
     const visible = ref(false);
@@ -213,22 +186,13 @@ export default defineComponent({
     const confirmOrderId = ref();
     const queuedAdmissionEnabled = publicConfig.features.queuedAdmission === true;
     const confirmOrderLineCount = ref(-1);
-    const lineNumber = ref(5);
 
-    // 勾选或去掉某个乘客时，在购票列表中加上或去掉一张表
-    watch(() => passengerChecks.value, (newVal, oldVal)=>{
-      console.log("勾选乘客发生变化", newVal, oldVal)
-      // 每次有变化时，把购票列表清空，重新构造列表
-      tickets.value = [];
-      passengerChecks.value.forEach((item) => tickets.value.push({
-        passengerId: item.id,
-        passengerType: item.type,
-        // 普速可能只有硬座；默认选择实际有票的席别，避免落到零库存的一等座。
-        seatTypeCode: seatTypes.find(item => item.count > 0)?.code || seatTypes[0]?.code,
-        passengerName: item.name,
-        passengerIdCard: item.idCard
-      }))
-    }, {immediate: true});
+    watch(passengerChecks, selected => {
+      tickets.value = selected.map(item => ({
+        passengerId: item.id, passengerType: item.type, seatTypeCode: defaultSeat,
+        passengerName: item.name, passengerIdCard: item.idCard
+      }));
+    });
 
     // 0：不支持选座；1：选一等座；2：选二等座
     const chooseSeatType = ref(0);
@@ -249,11 +213,12 @@ export default defineComponent({
           chooseSeatObj.value[item.code + i] = false;
         })
       }
-      console.log("初始化两排座位，都是未选中：", chooseSeatObj.value);
+
     }, {immediate: true});
 
     const handleQueryPassenger = () => {
-      axios.get("/member/passenger/query-mine").then((response) => {
+      axios.get("/member/passenger/query-mine", {signal: session.signal}).then((response) => {
+        if (disposed) return;
         let data = response.data;
         if (data.success) {
           passengers.value = data.content;
@@ -264,244 +229,240 @@ export default defineComponent({
         } else {
           notification.error({description: data.message});
         }
+      }).catch(error => {
+        if (!disposed && error.response?.status !== 401) notification.error({description: '乘车人加载失败'});
       });
     };
 
-    const finishCheckPassenger = () => {
-      console.log("购票列表：", tickets.value);
-
-      if (tickets.value.length > 5) {
-        notification.error({description: '最多只能购买5张车票'});
-        return;
+    function finishCheckPassenger() {
+      if (tickets.value.length > 5) return notification.error({description: '最多只能购买5张车票'});
+      // 预检只累计本次需求，不修改从查票页带来的库存。
+      const demand = new Map();
+      for (const {seatTypeCode: code} of tickets.value) {
+        const count = (demand.get(code) || 0) + 1;
+        const seat = seatTypes.find(item => item.code === code);
+        if (seat && count > seat.count) return notification.error({description: seat.desc + '余票不足'});
+        demand.set(code, count);
       }
-
-      // 校验余票是否充足，购票列表中的每个座位类型，都去车次座位余票信息中，看余票是否充足
-      // 前端校验不一定准，但前端校验可以减轻后端很多压力
-      // 注意：这段只是校验，必须copy出seatTypesTemp变量来扣减，用原始的seatTypes去扣减，会影响真实的库存
-      let seatTypesTemp = Tool.copy(seatTypes);
-      for (let i = 0; i < tickets.value.length; i++) {
-        let ticket = tickets.value[i];
-        for (let j = 0; j < seatTypesTemp.length; j++) {
-          let seatType = seatTypesTemp[j];
-          // 同类型座位余票-1，这里扣减的是临时copy出来的库存，不是真正的库存，只是为了校验
-          if (ticket.seatTypeCode === seatType.code) {
-            seatType.count--;
-            if (seatType.count < 0) {
-              notification.error({description: seatType.desc + '余票不足'});
-              return;
-            }
-          }
-        }
-      }
-      console.log("前端余票校验通过");
-
-      // 判断是否支持选座，只有纯一等座和纯二等座支持选座
-      // 先筛选出购票列表中的所有座位类型，比如四张表：[1, 1, 2, 2]
-      let ticketSeatTypeCodes = [];
-      for (let i = 0; i < tickets.value.length; i++) {
-        let ticket = tickets.value[i];
-        ticketSeatTypeCodes.push(ticket.seatTypeCode);
-      }
-      // 为购票列表中的所有座位类型去重：[1, 2]
-      const ticketSeatTypeCodesSet = Array.from(new Set(ticketSeatTypeCodes));
-      console.log("选好的座位类型：", ticketSeatTypeCodesSet);
-      if (ticketSeatTypeCodesSet.length !== 1) {
-        console.log("选了多种座位，不支持选座");
-        chooseSeatType.value = 0;
-      } else {
-        // ticketSeatTypeCodesSet.length === 1，即只选择了一种座位（不是一个座位，是一种座位）
-        if (ticketSeatTypeCodesSet[0] === SEAT_TYPE.YDZ.code) {
-          console.log("一等座选座");
-          chooseSeatType.value = SEAT_TYPE.YDZ.code;
-        } else if (ticketSeatTypeCodesSet[0] === SEAT_TYPE.EDZ.code) {
-          console.log("二等座选座");
-          chooseSeatType.value = SEAT_TYPE.EDZ.code;
-        } else {
-          console.log("不是一等座或二等座，不支持选座");
-          chooseSeatType.value = 0;
-        }
-
-        // 余票小于20张时，不允许选座，否则选座成功率不高，影响出票
-        if (chooseSeatType.value !== 0) {
-          for (let i = 0; i < seatTypes.length; i++) {
-            let seatType = seatTypes[i];
-            // 找到同类型座位
-            if (ticketSeatTypeCodesSet[0] === seatType.code) {
-              // 判断余票，小于20张就不支持选座
-              if (seatType.count < 20) {
-                console.log("余票小于20张就不支持选座")
-                chooseSeatType.value = 0;
-                break;
-              }
-            }
-          }
-        }
-      }
-
-      // 弹出确认界面
+      const code = tickets.value[0]?.seatTypeCode;
+      const available = seatTypes.find(item => item.code === code)?.count;
+      // 一等或二等单一席别，且选座前至少有 20 张票时才显示座位布局。
+      chooseSeatType.value = demand.size === 1 && available >= 20
+        && [SEAT_TYPE.YDZ.code, SEAT_TYPE.EDZ.code].includes(code) ? code : 0;
       visible.value = true;
+    }
 
+    // 同一次提交的准备和等待互斥，不因双击、读超时或恢复连接而再提交订单。
+    const submitting = ref(false);
+    const cancelling = ref(false);
+    const retrying = ref(false);
+    const checking = ref(false);
+    const recheck = ref();
+    const session = new AbortController();
+    const store = useStore();
+    let disposed = false;
+    let timer, reader;
+    const prefix = '/business/confirm-order/';
+    const terminal = {
+      '-1': ['success', '购票成功！'],
+      '-2': ['error', '购票失败！'],
+      '-3': ['error', '抱歉，没票了！'],
+      '-4': ['success', '订单已取消']
     };
 
-    const handleOk = () => {
+    function stopReading() {
+      clearTimeout(timer);
+      reader?.abort();
+      recheck.value = undefined;
+    }
+
+    // 只复查被拒绝的原 GET；身份和请求号由原调用保留，不接受界面传入其他编号。
+    async function checkAgain() {
+      if (disposed || checking.value || !recheck.value) return;
+      checking.value = true;
+      try { await recheck.value(); } finally { checking.value = false; }
+    }
+
+    function finish(method, description) {
+      stopReading();
+      lineModalVisible.value = false;
+      confirmOrderId.value = undefined;
+      notification[method]({description});
+    }
+
+    function observe(requestId, allowProbe = false) {
+      stopReading();
+      reader = new AbortController();
+      const {signal} = reader;
+      const path = requestId ? 'requests/' + requestId : 'query-line-count/' + confirmOrderId.value;
+      let delay = 0;
+      let deferred = 0;
+      async function check() {
+        if (signal.aborted) return;
+        let probe = false;
+        try {
+          const {data} = await axios.get(prefix + path, {signal, timeout: 10000});
+          if (signal.aborted) return;
+          if (!data.success) throw new Error();
+          const result = data.content;
+          // 同一笔提交只提前一次；首查就受理时，允许把这次机会留给订单查询。
+          probe = allowProbe && !delay && (requestId ? result?.status === 'PENDING_OR_UNKNOWN' : result === 0);
+          if (requestId) {
+            if (result?.status === 'REJECTED') return finish('error', result.message || '购票未受理');
+            if (result?.status === 'ACCEPTED' && result.orderId) {
+              confirmOrderId.value = result.orderId;
+              // 请求号不能当订单号；只在受理成功后，以原订单号立即核验出票状态。
+              return observe(undefined, allowProbe && !delay);
+            }
+            if (result?.status !== 'PENDING_OR_UNKNOWN') throw new Error();
+          } else {
+            if (!Number.isInteger(result)) throw new Error();
+            if (terminal[result]) return finish(...terminal[result]);
+            if (result < 0) throw new Error();
+            confirmOrderLineCount.value = result;
+          }
+          retrying.value = false;
+          recheck.value = undefined;
+        } catch (error) {
+          const status = error.response?.status;
+          if (signal.aborted) return;
+          if (status === 401) return closeSession();
+          if (status === 400 || status === 403) {
+            // 无权读取与原号不可查都不能推断出票失败，也不能借重试探测订单归属。
+            allowProbe = false;
+            recheck.value = check;
+            return;
+          }
+          if (recheck.value) return notification.warning({description: '本次核对未完成，请稍后重试'});
+          retrying.value = true;
+        }
+        // 每次请求完成后才安排下一次。短暂探测后逐步退避，加入抖动分散长队列流量。
+        delay = retrying.value ? Math.max(1000, delay * 2) : delay ? delay * 2 : 300;
+        delay = Math.min(delay, requestId || retrying.value ? 5000 : 2000);
+        const wait = delay + Math.floor(Math.random() * 150);
+        // 只前移第二次读取；若仍未决，下一次补回差值，长队列不增加轮询次数。
+        const next = probe ? 60 + Math.floor(Math.random() * 31) : wait + deferred;
+        deferred = probe ? wait - next : 0;
+        timer = setTimeout(check, next);
+      }
+      check();
+    }
+
+    async function handleOk() {
+      if (disposed || submitting.value || lineModalVisible.value || !imageCodeSrc.value) return;
       if (Tool.isEmpty(imageCode.value)) {
         notification.error({description: '验证码不能为空'});
         return;
       }
-
-      console.log("选好的座位：", chooseSeatObj.value);
-
-      // 设置每张票的座位
-      // 先清空购票列表的座位，有可能之前选了并设置座位了，但选座数不对被拦截了，又重新选一遍
-      for (let i = 0; i < tickets.value.length; i++) {
-        tickets.value[i].seat = null;
-      }
-      let i = -1;
-      // 要么不选座位，要么所选座位应该等于购票数，即i === (tickets.value.length - 1)
-      for (let key in chooseSeatObj.value) {
-        if (chooseSeatObj.value[key]) {
-          i++;
-          if (i > tickets.value.length - 1) {
-            notification.error({description: '所选座位数大于购票数'});
-            return;
-          }
-          tickets.value[i].seat = key;
-        }
-      }
-      if (i > -1 && i < (tickets.value.length - 1)) {
-        notification.error({description: '所选座位数小于购票数'});
+      // 保留原座位顺序；没有指定座位时为每位乘客提交 null。
+      const selected = Object.keys(chooseSeatObj.value).filter(key => chooseSeatObj.value[key]);
+      if (selected.length && selected.length !== tickets.value.length) {
+        const relation = selected.length > tickets.value.length ? '大于' : '小于';
+        notification.error({description: '所选座位数' + relation + '购票数'});
         return;
       }
-
-      console.log("最终购票：", tickets.value);
-
-      const endpoint = queuedAdmissionEnabled ? "/business/confirm-order/requests" : "/business/confirm-order/do";
-      axios.post(endpoint, {
-        dailyTrainTicketId: dailyTrainTicket.id,
-        // Submit the original run date, even when the displayed boarding date is later.
-        date: dailyTrainTicket.date,
-        trainCode: dailyTrainTicket.trainCode,
-        start: dailyTrainTicket.start,
-        end: dailyTrainTicket.end,
-        tickets: tickets.value,
-        imageCodeToken: imageCodeToken.value,
-        imageCode: imageCode.value,
-        lineNumber: queuedAdmissionEnabled ? 0 : lineNumber.value
-      }).then((response) => {
-        let data = response.data;
-        if (data.success) {
-          // notification.success({description: "下单成功！"});
-          visible.value = false;
-          imageCodeModalVisible.value = false;
-          lineModalVisible.value = true;
-          confirmOrderId.value = undefined;
-          if (queuedAdmissionEnabled) {
-            confirmOrderLineCount.value = -1;
-            queryQueuedRequest(data.content.requestId);
-          } else {
-            confirmOrderId.value = data.content;
-            queryLineCount();
-          }
-        } else {
-          notification.error({description: data.message});
+      submitting.value = true;
+      try {
+        const {data} = await axios.post(prefix + (queuedAdmissionEnabled ? 'requests' : 'do'), {
+          dailyTrainTicketId: dailyTrainTicket.id,
+          // 跨夜上车也要用原始发日提交。
+          date: dailyTrainTicket.date,
+          trainCode: dailyTrainTicket.trainCode,
+          start: dailyTrainTicket.start,
+          end: dailyTrainTicket.end,
+          tickets: tickets.value.map((ticket, i) => ({...ticket, seat: selected[i] || null})),
+          imageCodeToken: imageCodeToken.value,
+          imageCode: imageCode.value,
+          // 两个入口都只接受 0，一次确认仅能提交一个订单。
+          lineNumber: 0
+        }, {timeout: 15000, signal: session.signal});
+        if (disposed) return;
+        if (!data.success) return notification.error({description: data.message});
+        const id = queuedAdmissionEnabled ? data.content?.requestId : data.content;
+        if (!id) throw new Error();
+        visible.value = false;
+        imageCodeModalVisible.value = false;
+        lineModalVisible.value = true;
+        confirmOrderLineCount.value = -1;
+        confirmOrderId.value = queuedAdmissionEnabled ? undefined : id;
+        retrying.value = false;
+        observe(queuedAdmissionEnabled ? id : undefined, true);
+      } catch (error) {
+        if (error.response?.status === 401) return closeSession();
+        if (!disposed) {
+          notification.error({description: error.response?.data?.message || '提交未确认，请使用原请求重试'});
         }
-      }).catch(error => notification.error({description: error.response?.data?.message || "提交未确认，请使用原请求重试"}));
+      } finally {
+        submitting.value = false;
+      }
     }
 
-    /* ------------------- 定时查询订单状态 --------------------- */
-    // 确认订单后定时查询
-    let queryLineCountInterval;
-    let queuedRequestTimer;
-    let disposed = false;
-    onBeforeUnmount(() => {
-      disposed = true;
-      clearTimeout(queuedRequestTimer);
-      clearInterval(queryLineCountInterval);
-      if (queuedAdmissionEnabled && imageCodeSrc.value) URL.revokeObjectURL(imageCodeSrc.value);
-    });
+    async function onCancelOrder() {
+      const id = confirmOrderId.value;
+      if (disposed || !id || cancelling.value || recheck.value) return;
+      stopReading();
+      cancelling.value = true;
+      try {
+        const {data} = await axios.get(prefix + 'cancel/' + id, {timeout: 10000, signal: session.signal});
+        if (disposed) return;
+        if (data.success && data.content === 1) return finish('success', '取消成功！');
+        notification.error({description: data.message || '未能取消，正在核对订单状态'});
+      } catch (error) {
+        if (error.response?.status === 401) return closeSession();
+        if (disposed) return;
+        notification.warning({description: '取消未确认，正在核对订单状态'});
+      } finally {
+        cancelling.value = false;
+      }
+      // 取消和出票可能竞争。失败或丢包时只复查原单，不重复调用取消接口。
+      observe();
+    }
 
-    // Poll sequentially with jitter so one burst does not become another synchronized database burst.
-    const queryQueuedRequest = (requestId, delay = 1500) => {
+    function closeSession() {
       if (disposed) return;
-      queuedRequestTimer = setTimeout(async () => {
-        try {
-          const {data} = await axios.get("/business/confirm-order/requests/" + requestId);
-          if (disposed) return;
-          const result = data.content;
-          if (result?.status === "ACCEPTED") {
-            confirmOrderId.value = result.orderId;
-            queryLineCount();
-            return;
-          }
-          if (result?.status === "REJECTED") {
-            notification.error({description: result.message || "购票未受理"});
-            lineModalVisible.value = false;
-            return;
-          }
-        } catch (error) {
-          if (error.response?.status === 401) return;
-        }
-        queryQueuedRequest(requestId, Math.min(5000, delay * 1.5));
-      }, delay + Math.floor(Math.random() * 500));
-    };
-
-    // 定时查询订单结果/排队数量
-    const queryLineCount = () => {
-      confirmOrderLineCount.value = -1;
-      queryLineCountInterval = setInterval(function () {
-        axios.get("/business/confirm-order/query-line-count/" + confirmOrderId.value).then((response) => {
-          let data = response.data;
-          if (data.success) {
-            let result = data.content;
-            switch (result) {
-              case -1 :
-                notification.success({description: "购票成功！"});
-                lineModalVisible.value = false;
-                clearInterval(queryLineCountInterval);
-                break;
-              case -2:
-                notification.error({description: "购票失败！"});
-                lineModalVisible.value = false;
-                clearInterval(queryLineCountInterval);
-                break;
-              case -3:
-                notification.error({description: "抱歉，没票了！"});
-                lineModalVisible.value = false;
-                clearInterval(queryLineCountInterval);
-                break;
-              default:
-                confirmOrderLineCount.value = result;
-            }
-          } else {
-            notification.error({description: data.message});
-          }
-        });
-      }, 500);
-    };
+      disposed = true;
+      session.abort();
+      stopReading();
+      confirmOrderId.value = undefined;
+      lineModalVisible.value = visible.value = imageCodeModalVisible.value = firstImageCodeModalVisible.value = false;
+      passengers.value = [];
+      passengerOptions.value = [];
+      passengerChecks.value = [];
+      tickets.value = [];
+      imageRequest?.abort();
+      if (imageCodeSrc.value) URL.revokeObjectURL(imageCodeSrc.value);
+      imageCodeSrc.value = undefined;
+    }
+    // 登录状态会早于路由更新。切换会员时必须先作废原请求，避免重查携带新身份。
+    watch([() => store.state.member.token, () => store.state.member.id], closeSession, {flush: 'sync'});
+    onBeforeUnmount(closeSession);
 
     /* ------------------- 第二层验证码 --------------------- */
     const imageCodeModalVisible = ref();
     const imageCodeToken = ref();
     const imageCodeSrc = ref();
     const imageCode = ref();
-    /**
-     * 加载图形验证码
-     */
+    const imageLoading = ref(false);
+    let imageRequest;
+    // 两种入口均经会员拦截器取图；仅当前挑战能展示图片或报告错误。
     const loadImageCode = async () => {
+      if (disposed || submitting.value) return;
+      imageRequest?.abort();
+      imageRequest = new AbortController();
+      const {signal} = imageRequest;
+      imageLoading.value = true;
       const challenge = Tool.uuid(8);
       imageCodeToken.value = challenge;
-      if (!queuedAdmissionEnabled) {
-        imageCodeSrc.value = publicConfig.apiBase.replace(/\/$/, '') + captchaPath(challenge);
-        return;
-      }
       if (imageCodeSrc.value) URL.revokeObjectURL(imageCodeSrc.value);
       imageCodeSrc.value = undefined;
       imageCode.value = '';
       try {
-        const data = await captchaBlob(challenge);
-        if (!disposed && imageCodeToken.value === challenge) imageCodeSrc.value = URL.createObjectURL(data);
+        const data = await captchaBlob(challenge, signal);
+        if (!signal.aborted) imageCodeSrc.value = URL.createObjectURL(data);
       } catch (error) {
-        if (!disposed) notification.error({description: '验证码加载失败'});
+        if (!signal.aborted && error.response?.status !== 401) notification.error({description: '验证码加载失败'});
+      } finally {
+        if (!signal.aborted) imageLoading.value = false;
       }
     };
 
@@ -546,28 +507,6 @@ export default defineComponent({
       }
     };
 
-    /**
-     * 取消排队
-     */
-    const onCancelOrder = () => {
-      axios.get("/business/confirm-order/cancel/" + confirmOrderId.value).then((response) => {
-        let data = response.data;
-        if (data.success) {
-          let result = data.content;
-          if (result === 1) {
-            notification.success({description: "取消成功！"});
-            // 取消成功时，不用再轮询排队结果
-            clearInterval(queryLineCountInterval);
-            lineModalVisible.value = false;
-          } else {
-            notification.error({description: "取消失败！"});
-          }
-        } else {
-          notification.error({description: data.message});
-        }
-      });
-    };
-
     onMounted(() => {
       handleQueryPassenger();
     });
@@ -590,6 +529,7 @@ export default defineComponent({
       handleOk,
       imageCodeToken,
       imageCodeSrc,
+      imageLoading,
       imageCode,
       showImageCodeModal,
       imageCodeModalVisible,
@@ -605,7 +545,7 @@ export default defineComponent({
       confirmOrderLineCount,
       queuedAdmissionEnabled,
       onCancelOrder,
-      lineNumber
+      submitting, cancelling, retrying, checking, recheck, checkAgain
     };
   },
 });

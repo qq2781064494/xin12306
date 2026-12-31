@@ -2,6 +2,7 @@
 
 import asyncio
 import json
+import ssl
 import unittest
 from functools import partial
 from unittest.mock import patch
@@ -9,7 +10,7 @@ from unittest.mock import patch
 import httpx
 
 from travel.budget import metered
-from travel.mcp_clients import KnowledgeClient, MemoClient, TicketingClient, ToolError, _code
+from travel.mcp_clients import KnowledgeClient, MemoClient, TicketingClient, ToolError, _code, recheck_leg
 from travel.booking_client import BookingClient
 
 
@@ -55,6 +56,35 @@ def direct():
         "offers": [{"seatType": "2", "unitPriceCents": 12345, "currency": "CNY", "remaining": 2,
                     "canAccommodate": True, "quotable": True}],
     }
+
+
+class TransportTests(unittest.IsolatedAsyncioTestCase):
+    async def test_only_loopback_http_skips_roots_without_disabling_verification(self):
+        # MockTransport 会绕过 HTTPX 的证书加载；这里打开真实客户端但不发请求。
+        with (
+            patch("httpx.AsyncClient", wraps=httpx.AsyncClient) as opened,
+            patch("ssl.create_default_context", wraps=ssl.create_default_context) as defaults,
+        ):
+            contexts = set()
+            for origin, token in ((ORIGIN, RAIL), (ORIGIN, "tmcp_" + "B" * 43),
+                                  ("http://localhost", RAIL), ("http://[::1]", RAIL)):
+                async with TicketingClient(origin)._http(token) as http:
+                    ctx = opened.call_args.kwargs["verify"]
+                self.assertTrue(ctx.check_hostname)
+                self.assertEqual(ctx.verify_mode, ssl.CERT_REQUIRED)
+                self.assertNotIn(ctx, contexts)
+                contexts.add(ctx)
+                self.assertFalse(http.follow_redirects)
+                self.assertFalse(http.trust_env)
+                self.assertTrue(http.is_closed)
+            defaults.assert_not_called()
+            for origin in ("https://rail.example", "https://localhost"):
+                async with TicketingClient(origin)._http(RAIL):
+                    self.assertIs(opened.call_args.kwargs.get("verify", True), True)
+            self.assertEqual(defaults.call_count, 2)
+            with self.assertRaisesRegex(ToolError, "INCOMPATIBLE"):
+                async with TicketingClient("http://localhost.example")._http(RAIL):
+                    self.fail("非回环地址不允许明文 HTTP")
 
 
 class ClientTests(unittest.IsolatedAsyncioTestCase):
@@ -143,6 +173,42 @@ class ClientTests(unittest.IsolatedAsyncioTestCase):
             self.assertNotIn(RAIL.encode(), request.content)
         with self.assertRaisesRegex(ToolError, "INCOMPATIBLE"):
             await self.client.search(RAIL, **QUERY, train_code="D2")
+
+    def signed_leg(self):
+        self.tools.append(tool("check_offer", "offerRef", rail=True))
+        self.results["search_direct"]["data"]["items"][0]["offers"][0].update(
+            offerRef="fresh-offer", capacityRef="fresh-capacity")
+        self.results["check_offer"] = dict(rail([direct()]), data=dict(
+            status="AVAILABLE", quantity=1, unitPriceCents=12345, totalPriceCents=12345,
+            quoteRef="fresh-quote", expiresAt="2031-01-01T12:05:00Z"))
+        return dict(train="D1", run_date="2031-01-01", start="武昌", end="长沙", seat="2", price=12345,
+                    departure="2031-01-02T00:31:00+08:00", arrival="2031-01-02T03:00:00+08:00",
+                    offer_ref="stale-offer")
+
+    async def test_recheck_is_one_session_per_member_but_two_validated_tools(self):
+        leg = self.signed_leg()
+        other = "tmcp_" + "Z" * 43
+        with metered() as budget:
+            replies = await asyncio.gather(*(recheck_leg(self.client, token, leg) for token in [RAIL, other]))
+        for token in [RAIL, other]:
+            methods = [json.loads(r.content)["method"] for r in self.requests
+                       if r.headers["Authorization"] == "Bearer " + token]
+            self.assertEqual(methods, ["initialize", "notifications/initialized", "tools/list", "tools/call", "tools/call"])
+        self.assertEqual([args for method, args in self.calls if method == "check_offer"], [{"offerRef": "fresh-offer"}]*2)
+        self.assertEqual((budget.schema_checks, len(budget.tools)), (4, 4))
+        for actual, quote in replies:
+            self.assertEqual((actual["capacity_ref"], quote["quote_ref"]), ("fresh-capacity", "fresh-quote"))
+
+    async def test_recheck_never_quotes_changed_terms_or_a_different_delegation(self):
+        leg = self.signed_leg()
+        for change in ({"price": 1}, {"run_date": "2031-01-02"}):
+            self.assertEqual(await recheck_leg(self.client, RAIL, dict(leg, **change)), (None, None))
+        with self.assertRaisesRegex(ToolError, "AUTH"):
+            await recheck_leg(self.client, RAIL, leg, current_token=lambda: "another")
+        with metered(mcp_limit=1) as budget, self.assertRaises(ToolError):
+            await recheck_leg(self.client, RAIL, leg)
+        self.assertEqual((budget.tools, budget.rejected), (["search_direct"], 1))
+        self.assertEqual([name for name, args in self.calls], ["search_direct"] * 4)
 
     async def test_window_closed_skips_inventory_and_records_real_schema_denominator(self):
         self.tools.append(tool("get_search_window", "date start end", rail=True))

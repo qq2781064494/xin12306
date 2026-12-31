@@ -1,10 +1,14 @@
 package com.wei.xin12306.business.req;
 
+import lombok.Getter;
+import lombok.Setter;
 import com.wei.xin12306.common.req.PageReq;
 import org.springframework.format.annotation.DateTimeFormat;
 
 import java.util.Date;
 
+@Getter
+@Setter
 public class DailyTrainStationQueryReq extends PageReq {
 
     /**
@@ -17,22 +21,6 @@ public class DailyTrainStationQueryReq extends PageReq {
      * 车次编号
      */
     private String trainCode;
-
-    public Date getDate() {
-        return date;
-    }
-
-    public void setDate(Date date) {
-        this.date = date;
-    }
-
-    public String getTrainCode() {
-        return trainCode;
-    }
-
-    public void setTrainCode(String trainCode) {
-        this.trainCode = trainCode;
-    }
 
     @Override
     public String toString() {

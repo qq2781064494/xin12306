@@ -25,10 +25,26 @@ def literal(text: str) -> str:
     return unicodedata.normalize("NFKC", text).casefold()
 
 
+def lexical_idf(total, matches):
+    """发布统计与请求内可见子集共用同一 IDF 公式，不能借用全库分母。"""
+    return math.log(1 + (total - matches + .5) / (matches + .5))
+
+
+def lexical_statistics(counts, ids):
+    """Build postings and IDF on the exact scope of this release, category or viewer."""
+    postings = defaultdict(list)
+    for key in ids:
+        for term in counts[key]:
+            postings[term].append(key)
+    total = len(ids)
+    return postings, {term: lexical_idf(total, len(keys))
+                      for term, keys in postings.items()}
+
+
 class KeywordExpander:
     """Keep term selection and evidence scoring independent of route-specific rules."""
 
-    def __init__(self, index: BM25Index, records: dict, policy_ids: set[str]):
+    def __init__(self, index: BM25Index | None, records: dict, policy_ids: set[str]):
         self.index = index
         self.records = records
         self.titles = {key: literal(records[key].get("article", records[key]["title"])) for key in policy_ids}
@@ -116,7 +132,7 @@ class KeywordExpander:
                          0.17 * min(1.0, question_match) + 0.10 * bool(term_tokens & terms))
                 seed_score = (seed_scores or {}).get(parent, 0.0)
                 seed_weight = 0.5 + 0.5 * seed_score / maximum_seed if maximum_seed > 0 else 1.0
-                frequency = literal(self.records[parent]["text"]).count(phrase)
+                frequency = self.texts[parent].count(phrase)
                 if seed_scores is not None:
                     # SAG2 weights source terms by frequency and the judged seed's usefulness.
                     score *= seed_weight * (1 + math.log(max(1, frequency)))
@@ -176,56 +192,46 @@ class KeywordExpander:
                 "score": round(score, 6), "rules_accept": grounded and (score >= 0.52 or exact_code),
                 "signals": {key: round(value, 4) for key, value in signals.items()}}
 
+    def _collect(self, shortlist, terms, baseline, candidate_k, *, permissive=False, detailed=False, index=None):
+        """A candidate can match several phrases. Preserve only its highest-ranked source link."""
+        results, searches = [], []
+        for term in shortlist:
+            hits = (index or self.index).search(term["term"], term["allowed"], min(TERM_HIT_LIMIT, candidate_k))
+            searches.append({"term": term["term"], "parent": term["parent"], "candidates": len(hits)})
+            if detailed:
+                searches[-1].update(
+                    priority=round(term["priority"], 6), seed_score=round(term["seed_score"], 6),
+                    seed_weight=round(term["seed_weight"], 6), term_frequency=term["term_frequency"],
+                    document_frequency=term["document_frequency"])
+            best = max((hit["bm25"] for hit in hits), default=0.0) or 1.0
+            for hit in hits:
+                candidate = self._score(hit, term, terms, baseline, best, permissive=permissive)
+                if candidate:
+                    results.append(candidate)
+        results.sort(key=lambda hit: (not hit["rules_accept"], -hit["score"], hit["id"], hit["bridge_term"]))
+        unique = {}
+        for hit in results:
+            unique.setdefault(hit["id"], hit)
+        return list(unique.values()), searches
+
     def candidates(self, parents: list[str], question: str, terms: set[str], allowed: set[str],
                    retained: list[str], candidate_k: int, *, excluded=None,
                    seed_scores=None, used_terms=frozenset(), permissive=False) -> tuple[list[dict], list[dict]]:
         """Retrieve a bounded pool without using the algorithm's acceptance as a JEV gate."""
-        results, searches = [], []
         excluded = set(excluded or ()) | set(retained) | set(parents)
-        shortlist = self._shortlist(
-            parents, question, terms, allowed, excluded, seed_scores=seed_scores,
-            used_terms=used_terms, permissive=permissive,
-        )
-        for term in shortlist:
-            hits = self.index.search(term["term"], term["allowed"], min(TERM_HIT_LIMIT, candidate_k))
-            searches.append({
-                "term": term["term"], "parent": term["parent"], "candidates": len(hits),
-                "priority": round(term["priority"], 6), "seed_score": round(term["seed_score"], 6),
-                "seed_weight": round(term["seed_weight"], 6), "term_frequency": term["term_frequency"],
-                "document_frequency": term["document_frequency"],
-            })
-            best = max((hit["bm25"] for hit in hits), default=0.0) or 1.0
-            for hit in hits:
-                candidate = self._score(hit, term, terms, set(retained), best, permissive=permissive)
-                if candidate:
-                    results.append(candidate)
-        results.sort(key=lambda hit: (not hit["rules_accept"], -hit["score"], hit["id"], hit["bridge_term"]))
-        # The two SAG2 scorers see the same pool when given the same source seeds.
-        unique = {}
-        for hit in results:
-            unique.setdefault(hit["id"], hit)
-        return list(unique.values())[:candidate_k], searches
+        shortlist = self._shortlist(parents, question, terms, allowed, excluded, seed_scores=seed_scores,
+                                    used_terms=used_terms, permissive=permissive)
+        pool, searches = self._collect(shortlist, terms, set(retained), candidate_k,
+                                       permissive=permissive, detailed=True)
+        return pool[:candidate_k], searches
 
     def search(self, parents: list[str], question: str, terms: set[str], allowed: set[str],
                retained: list[str], candidate_k: int, *, judge=None,
-               original_question: str) -> tuple[list[dict], list[dict], dict]:
+               original_question: str, index=None) -> tuple[list[dict], list[dict], dict]:
         """Build the same evidence pool for either scorer and admit at most one result."""
-        results, searches = [], []
         excluded = set(retained) | set(parents)
-        for term in self._shortlist(parents, question, terms, allowed, excluded):
-            hits = self.index.search(term["term"], term["allowed"], min(TERM_HIT_LIMIT, candidate_k))
-            searches.append({"term": term["term"], "parent": term["parent"], "candidates": len(hits)})
-            best = max((hit["bm25"] for hit in hits), default=0.0) or 1.0
-            for hit in hits:
-                candidate = self._score(hit, term, terms, excluded, best)
-                if candidate:
-                    results.append(candidate)
-        results.sort(key=lambda hit: (not hit["rules_accept"], -hit["score"], hit["id"], hit["bridge_term"]))
-        # A candidate can match several phrases. Both scorers use its best existing source link.
-        candidates = {}
-        for hit in results:
-            candidates.setdefault(hit["id"], hit)
-        pool = list(candidates.values())
+        shortlist = self._shortlist(parents, question, terms, allowed, excluded)
+        pool, searches = self._collect(shortlist, terms, excluded, candidate_k, index=index)
         details = {"method": judge.version if judge else "rules", "candidates": pool}
         if judge and pool:
             probabilities, timing = judge.score(original_question, pool, self.records, retained)
@@ -257,13 +263,8 @@ class SAG2KeywordExpander:
         self.texts = {key: records[key].get("article", records[key]["title"]) + "\n" + records[key]["text"]
                       for key in sorted(policy_ids)}
         self.counts = {key: Counter(lexical_terms(text)) for key, text in self.texts.items()}
-        self.postings = defaultdict(set)
-        for key, terms in self.counts.items():
-            for term in terms:
-                self.postings[term].add(key)
-        total = len(self.texts)
-        self.idf = {term: math.log(1 + (total - len(ids) + 0.5) / (len(ids) + 0.5))
-                    for term, ids in self.postings.items()}
+        postings, self.idf = lexical_statistics(self.counts, self.counts)
+        self.postings = {term: frozenset(keys) for term, keys in postings.items()}
 
     def _query_terms(self, question):
         from kb_lexical import lexical_terms
@@ -297,38 +298,36 @@ class SAG2KeywordExpander:
                 match = re.search(re.escape(word), text, re.IGNORECASE)
                 if match is None:
                     continue
-                eligible = (self.postings[word] & allowed) - seen
-                eligible = {key for key in eligible if word in (
-                    self.normalized_texts[key] if self.normalized_texts is not None else literal(self.texts[key]))}
-                if not eligible:
-                    continue
                 priority = ((1 + math.log(frequency)) * self.idf[word]
                             * (1 + context_scores.get(word, 0.0)) * weight)
                 item = {
                     "term": match.group(), "normalized_term": word, "parent": parent,
                     "priority": priority, "seed_score": seed_scores[parent], "seed_weight": weight,
                     "term_frequency": frequency, "document_frequency": len(self.postings[word]),
-                    "query_context_score": context_scores.get(word, 0.0), "eligible": eligible,
+                    "query_context_score": context_scores.get(word, 0.0),
                 }
                 if word not in ranked_terms or priority > ranked_terms[word]["priority"]:
                     ranked_terms[word] = item
-        chosen = []
+        # 同一词的可见目标与父记录无关。排完优先级再取交集；无目标的词不占四个名额。
+        chosen, searches, lists = [], [], []
         for item in sorted(ranked_terms.values(), key=lambda row: (-row["priority"], row["normalized_term"])):
-            if any(item["normalized_term"] in old["normalized_term"]
-                   or old["normalized_term"] in item["normalized_term"] for old in chosen):
+            word = item["normalized_term"]
+            if any(word in old["normalized_term"] or old["normalized_term"] in word for old in chosen):
+                continue
+            eligible = {key for key in self.postings[word] if key in allowed and key not in seen and word in (
+                self.normalized_texts[key] if self.normalized_texts is not None else literal(self.texts[key]))}
+            if not eligible:
                 continue
             chosen.append(item)
-            if len(chosen) == TERM_QUERY_LIMIT:
-                break
-        searches, lists = [], []
-        for item in chosen:
-            hits = self.index.search(item["term"], item["eligible"], TERM_HIT_LIMIT)
+            hits = self.index.search(item["term"], eligible, TERM_HIT_LIMIT)
             searches.append({
                 key: round(value, 6) if isinstance(value, float) else value
-                for key, value in item.items() if key != "eligible"
+                for key, value in item.items()
             })
             searches[-1].update({"candidates": len(hits), "selected_ids": []})
             lists.append(hits)
+            if len(chosen) == TERM_QUERY_LIMIT:
+                break
         results, unique = [], set()
         for rank in range(TERM_HIT_LIMIT):
             for term_rank, (term, hits, query) in enumerate(zip(chosen, lists, searches), 1):

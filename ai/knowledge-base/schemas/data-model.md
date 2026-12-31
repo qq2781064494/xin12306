@@ -83,6 +83,12 @@ FAQ 是下载页面中完整问答的结构化抽取；EvidenceChunk 是检索�
 
 ## 已实现的运行实体
 
+### CodeRelease
+
+代码来源使用独立的 `projects/<project>/sources/<source_id>/releases/<release_id>/`。控制库 `code_releases` 按来源和版本保存清单摘要，清单指向同目录 `index.sqlite` 的摘要。历史发布只读。
+
+`source-snapshot-3` 的 `files` 保存路径和脱敏正文。仅当脱敏前后完全一致时 `clean=1`；`java_warnings`、`xml_warnings` 和 `sql_warnings` 用于跨次同步保留告警数。FTS5 的 `code_fts` 通过同库 `files.rowid` 取原文。每次发布重新建立全文索引，沿用旧项目权限和引用格式。详情见[源码同步复测](../../../docs/模块文档/知识库/源码同步与快照复测.md)。
+
 ### Release
 
 当前文件：`runtime/releases/<release_id>/manifest.json`，包括 `channel`、工作流 ID、快照日期、`policy_status`、启用知识 ID、有效期、包内文件哈希。知识包保存完整来源和条目；正式审核记录另存 `policy-review.json` 并参与完整性校验。

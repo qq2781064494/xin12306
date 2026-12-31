@@ -14,6 +14,8 @@ class EmbeddingClientConfig:
     base_url: str
     api_key: str
     timeout_seconds: float
+    # 每个 HTTP 请求允许的文本数，与索引写入的文档总数无关。
+    batch_size: int = 1
 
 
 def get_embedding_client() -> EmbeddingClientConfig:
@@ -27,4 +29,5 @@ def get_embedding_client() -> EmbeddingClientConfig:
         base_url=settings.EMBEDDING_BASE_URL,
         api_key=settings.EMBEDDING_API_KEY,
         timeout_seconds=settings.EMBEDDING_TIMEOUT_SECONDS,
+        batch_size=settings.EMBEDDING_BATCH_SIZE,
     )

@@ -1,114 +1,46 @@
 package com.wei.xin12306.business.domain;
 
+import lombok.Getter;
+import lombok.Setter;
+import com.wei.xin12306.criteria.QueryColumn;
 import java.util.Date;
 
-public class TrainSeat {
+@Getter
+@Setter
+public class TrainSeat implements AdminRow {
+    @QueryColumn("id")
     private Long id;
 
+    @QueryColumn("train_code")
     private String trainCode;
 
+    @QueryColumn("carriage_index")
     private Integer carriageIndex;
 
+    @QueryColumn("`row`")
     private String row;
 
+    @QueryColumn("col")
     private String col;
 
+    @QueryColumn("seat_type")
     private String seatType;
 
+    @QueryColumn("carriage_seat_index")
     private Integer carriageSeatIndex;
 
+    @QueryColumn("create_time")
     private Date createTime;
 
+    @QueryColumn("update_time")
     private Date updateTime;
-
-    public Long getId() {
-        return id;
-    }
-
-    public void setId(Long id) {
-        this.id = id;
-    }
-
-    public String getTrainCode() {
-        return trainCode;
-    }
-
-    public void setTrainCode(String trainCode) {
-        this.trainCode = trainCode;
-    }
-
-    public Integer getCarriageIndex() {
-        return carriageIndex;
-    }
-
-    public void setCarriageIndex(Integer carriageIndex) {
-        this.carriageIndex = carriageIndex;
-    }
-
-    public String getRow() {
-        return row;
-    }
-
-    public void setRow(String row) {
-        this.row = row;
-    }
-
-    public String getCol() {
-        return col;
-    }
-
-    public void setCol(String col) {
-        this.col = col;
-    }
-
-    public String getSeatType() {
-        return seatType;
-    }
-
-    public void setSeatType(String seatType) {
-        this.seatType = seatType;
-    }
-
-    public Integer getCarriageSeatIndex() {
-        return carriageSeatIndex;
-    }
-
-    public void setCarriageSeatIndex(Integer carriageSeatIndex) {
-        this.carriageSeatIndex = carriageSeatIndex;
-    }
-
-    public Date getCreateTime() {
-        return createTime;
-    }
-
-    public void setCreateTime(Date createTime) {
-        this.createTime = createTime;
-    }
-
-    public Date getUpdateTime() {
-        return updateTime;
-    }
-
-    public void setUpdateTime(Date updateTime) {
-        this.updateTime = updateTime;
-    }
 
     @Override
     public String toString() {
-        StringBuilder sb = new StringBuilder();
-        sb.append(getClass().getSimpleName());
-        sb.append(" [");
-        sb.append("Hash = ").append(hashCode());
-        sb.append(", id=").append(id);
-        sb.append(", trainCode=").append(trainCode);
-        sb.append(", carriageIndex=").append(carriageIndex);
-        sb.append(", row=").append(row);
-        sb.append(", col=").append(col);
-        sb.append(", seatType=").append(seatType);
-        sb.append(", carriageSeatIndex=").append(carriageSeatIndex);
-        sb.append(", createTime=").append(createTime);
-        sb.append(", updateTime=").append(updateTime);
-        sb.append("]");
-        return sb.toString();
+        return getClass().getSimpleName() + " [Hash = " + hashCode()
+                + ", id=" + id + ", trainCode=" + trainCode + ", carriageIndex=" + carriageIndex
+                + ", row=" + row + ", col=" + col + ", seatType=" + seatType
+                + ", carriageSeatIndex=" + carriageSeatIndex + ", createTime=" + createTime
+                + ", updateTime=" + updateTime + "]";
     }
 }

@@ -1,5 +1,9 @@
 package com.wei.xin12306.common.exception;
 
+// 异常枚举按描述、编码的原顺序构造。
+@lombok.NoArgsConstructor
+@lombok.Getter
+@lombok.AllArgsConstructor
 public enum BusinessExceptionEnum {
 
     MEMBER_MOBILE_EXIST("手机号已存在", "10001"),
@@ -15,31 +19,8 @@ public enum BusinessExceptionEnum {
     CONFIRM_ORDER_LOCK_FAIL("当前抢票人数过多，请稍候重试", "30003"),
     CONFIRM_ORDER_FLOW_EXCEPTION("当前抢票人数太多了，请稍候重试", "30004"),
     CONFIRM_ORDER_SK_TOKEN_FAIL("当前抢票人数过多，请5秒后重试", "30005");
-    private String desc;
-    private String code;
-
-    BusinessExceptionEnum(String desc, String code) {
-        this.desc = desc;
-        this.code = code;
-    }
-    BusinessExceptionEnum() {
-    }
-
-    public String getDesc() {
-        return desc;
-    }
-
-    public void setDesc(String desc) {
-        this.desc = desc;
-    }
-
-    public String getCode() {
-        return code;
-    }
-
-    public void setCode(String code) {
-        this.code = code;
-    }
+    @lombok.Setter private String desc;
+    @lombok.Setter private String code;
 
     @Override
     public String toString() {

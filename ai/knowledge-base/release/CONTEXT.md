@@ -4,6 +4,8 @@
 
 默认 `demo` 校验并冻结 `datasets/railway-customer-service-v1/` 的原文快照、FAQ、规程和站点记录。`current-demo.json` 指向通过检查的全量版本。`--sample` 保留旧样本版本供回归。下文继续记录旧知识加工流程的正式发布门禁。
 
+文档空间的发布与代码库的发布各有独立 ID、摘要及切换流程。文档统计随本版索引生成，旧版只写可重建的旁路统计；代码来源由 `source-snapshot-3` 独立生成全文索引，同版本可复用通过校验且未改变的文件事实。两者均不改写下方固定语料清单。见[文档发布缓存](../../../docs/模块文档/知识库/知识库权限读取与发布缓存复测.md)和[CodeRelease](../schemas/data-model.md#coderelease)。
+
 ## 输入
 
 - `../data/manifest.json`：来源和生成数据校验。

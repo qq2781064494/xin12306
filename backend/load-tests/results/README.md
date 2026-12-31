@@ -6,6 +6,11 @@
 
 | 内容 | 报告 |
 | --- | --- |
+| 新建临时栈，JMeter 同步与持续发压 | [网关分档结果](jmeter-gateway-20261230.md) · [分段时间](order-stages-20261229.md) |
+| 100 线程连续抢票，普通入口固定速率复测 | [各批响应、出票与 JTL 校验值](jmeter-ordinary-20261230.md) |
+| 占座短批与连接等待 | [间隔对照与 JFR 诊断批次](jmeter-seat-pages-20261230.md) |
+| 440,895 条区间票翻页 | [分页时间与响应摘要](ticket-pages-20261230.md) |
+| 1,200 座销售图、每日座位第二页 | [20 线程 JMeter 读请求及 H2 对照](jmeter-display-20261230.md) |
 | 并发优化过程与各轮测试索引 | [并发购票复盘](concurrency-retrospective-2026-12-08.md) |
 | 问题定位、修复和对照记录 | [问题记录](known-issues-2026-12-01.md) |
 | 可靠性验收覆盖范围 | [验收矩阵](acceptance-matrix-2026-12-02.md) |

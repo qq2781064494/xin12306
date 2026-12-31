@@ -1,14 +1,19 @@
 # memo MCP 使用手册
 
-本文是当前 `memo` 项目的 MCP 接入说明。它面向要把 memo 当作“外部记忆服务”使用的 Agent 开发者，说明实际暴露的工具、每个参数的语义、返回结果、完整调用顺序和重试规则。
+本项目有两个独立的 Streamable HTTP 入口。本文第 3–9 节的会话、写入与下钻示例面向[受信内部服务](app/adapters/mcp_server.py)，不能用于向普通会员开放数据。
 
-当前实现使用 **Streamable HTTP**，不是 stdio：MCP Server 是一个独立 HTTP 进程，外部 Agent 通过 URL 建立 MCP 会话。
+| 入口 | 模板地址 | 适用范围 |
+|---|---|---|
+| 内部 MCP | `http://127.0.0.1:8012/mcp` | 受信调用方及 Demo，七个工具。调用方负责确认用户身份 |
+| [同行会员只读服务](app/adapters/member_mcp.py) | `http://127.0.0.1:8014/mcp` | 仅 `memo_memory_search`。逐次验证授权、用户和会话，查询有效 L1，最多五条，不调用外部向量化 |
+
+两个服务的同名搜索工具约束不同。会员端必须传授权绑定的 `user_id` 和 `session_id`，`query` 长度 1–1,000，`limit` 为 1–5。启动、签发和撤销见[会员查询说明](README.md#同行-agent-私人查询)。
 
 ---
 
 ## 1. memo MCP 能做什么
 
-当前 MCP Server 只暴露五个面向普通 Agent 的工具：
+内部服务注册以下七个工具：
 
 | 工具 | 类型 | 用途 |
 |---|---|---|
@@ -16,7 +21,9 @@
 | `memo_after_turn` | 写入 + 流水线 | 保存最终助手回答，完成本轮，并触发现有记忆流水线。 |
 | `memo_memory_search` | 只读查询 | 主动搜索 L1 长期记忆。 |
 | `memo_conversation_search` | 只读查询 | 主动搜索 L0 历史对话证据。 |
-| `memo_drill_down_memory` | 只读查询 | 从一条 L1 记忆回溯其 L0 原始事件和附件证据。 |
+| `memo_drill_down_memory` | 只读查询 | 从 L1 回溯 L0 原始事件和附件证据。 |
+| `memo_graph_lineage` | 只读查询 | 查询图投影中指定节点的来源路径。 |
+| `memo_memory_conflicts` | 只读查询 | 查询本人 L1 的自动冲突裁决。 |
 
 它**不**暴露 cleanup、rollback、reindex、pipeline retry、persona review 等管理能力；这些功能不应交给普通 Agent。
 
@@ -24,46 +31,18 @@
 
 ## 2. 启动与连接
 
-先进入项目目录并激活项目环境：
+在仓库根目录按[统一配置](../../config/README.md)安装锁定依赖和服务引导。用 Memo 的连接配置检查数据库迁移状态；仅在确定需要升级且已备份后，从 `ai/memo/` 执行 `../../.venv/bin/python -m alembic upgrade head`。更换模型本身不要求重建数据库。
+
+在仓库根目录启动内部服务：
 
 ```bash
-cd ai/memo
-conda activate mymemo
+.venv/bin/python tools/devctl check --services memo
+.venv/bin/python tools/devctl start --services memo
 ```
 
-首次或模型变更后执行迁移：
+[Settings](app/core/config.py) 从 Nacos 的 `memo.server.host/port/path` 取得监听参数。直接运行模块时显式的 `--host`、`--port`、`--path` 只覆盖这次监听；Demo 的 URL 由 `services.memo.url` 拼接 `memo.server.path` 派生，修改监听端口不会自动改客户端。模板以 8012 为准，不能以旧 CLI 帮助里的 8000 为准。
 
-```bash
-alembic upgrade head
-```
-
-启动 MCP Server：
-
-```bash
-python -m app.adapters.mcp_server --host 127.0.0.1 --port 8765 --path /mcp
-```
-
-此时 MCP URL 为：
-
-```text
-http://127.0.0.1:8765/mcp
-```
-
-Server 监听地址由下列三项组成：
-
-| 参数 | 环境变量 | 默认值 | 作用 |
-|---|---|---|---|
-| `--host` | `MEMO_MCP_HOST` | `127.0.0.1` | 监听网卡地址。 |
-| `--port` | `MEMO_MCP_PORT` | `8000` | 监听端口。 |
-| `--path` | `MEMO_MCP_PATH` | `/mcp` | MCP HTTP 路径。 |
-
-外部 Agent 或 Demo 连接时使用完整 URL。Streamlit Demo 的配置示例：
-
-```bash
-MEMO_MCP_URL=http://127.0.0.1:8765/mcp streamlit run demo/streamlit_app.py
-```
-
-> 当前服务默认只适用于同机可信环境，没有认证机制。不要直接用 `0.0.0.0` 将它暴露到公网；远程部署必须补 HTTPS、认证，并把 `user_id` 绑定到认证身份。
+[启动 Demo](demo/README.md) 前先确认内部 MCP 已就绪。正常进程不读取旧的个人 Conda 配置或目录内 `.env`。
 
 ---
 
@@ -378,6 +357,14 @@ L0 事件写入按以下顺序防重：
 
 ---
 
+### 5.6 `memo_graph_lineage`
+
+传 `user_id`、`node_type`、字符串 `node_id`，可选 `version` 和 `depth`（默认 3）。类型为 `event`、`memory`、`l2` 或 `l3`。后两种未指定版本时使用 1。结果检查 `found`、`key`、`data` 和 `error`；图投影不可用不能证明 SQL 原件不存在。
+
+### 5.7 `memo_memory_conflicts`
+
+传 `user_id`，可按整数 `memory_id` 缩小范围，`limit` 默认 20。查询由 [MemoOpsService](app/ops/service.py) 处理，不执行冲突回滚。
+
 ## 6. Python Agent 最小示例
 
 项目使用官方 MCP Python SDK。以下示例展示真实 Streamable HTTP 协议调用：
@@ -390,7 +377,7 @@ from mcp.client.streamable_http import streamable_http_client
 
 
 async def main() -> None:
-    url = "http://127.0.0.1:8765/mcp"
+    url = "http://127.0.0.1:8012/mcp"
     request_id = "agent-request:9d27"
     turn_id = "agent-turn:9d27"
 
@@ -455,7 +442,7 @@ from mcp.client.streamable_http import streamablehttp_client as streamable_http_
 {
   "mcpServers": {
     "memo": {
-      "url": "http://127.0.0.1:8765/mcp"
+      "url": "http://127.0.0.1:8012/mcp"
     }
   }
 }
@@ -475,18 +462,14 @@ from mcp.client.streamable_http import streamablehttp_client as streamable_http_
 
 | 现象 | 原因 | 处理方式 |
 |---|---|---|
-| `ModuleNotFoundError: No module named 'mcp'` | 当前 Python 环境没有安装 MCP SDK。 | 在启动 Demo/Server 的同一环境执行 `pip install 'mcp>=1.27,<2'`。 |
-| 连接失败或提示无法连接 Server | Server 未启动、端口不对，或 `MEMO_MCP_URL` 与 Server 地址不一致。 | 先启动 Server，核对 `host + port + path` 与 `MEMO_MCP_URL`。 |
+| 缺少 MCP SDK | 使用了其他解释器或依赖不完整 | 从根目录核对 `.venv/bin/python -m pip check` 和 [python.lock](../../config/python.lock)，按统一说明安装。 |
+| 连接失败 | 进程未启动，或监听参数和 Demo 目标不一致 | 核对 `memo.server.*` 与 `services.memo.url`，用 `devctl status` 查看受管进程。 |
 | `unknown or completed context_key` | Key 写错、已成功完成、或 Server 重启后上下文丢失。 | 只使用本轮 before 返回的 key；成功后不要重复 after；Server 重启后重新发起本轮。 |
 | 相同请求重复写入 | 重试时重新生成了业务 Key。 | 重试必须复用原 `request_id / turn_id / run_id / event_id / dedupe_key`。 |
 | 用户连续发送相同文本却没有重复记录 | 外部错误复用了上一轮 Key。 | 每次真正的新消息都生成新的整组业务 Key。 |
 | 搜索没有结果 | 当前用户/会话范围不对，或后台记忆提取尚未完成。 | 先用 `conversation_search` 查 L0 原话；确认 worker 正常运行后再查 L1。 |
 
-后台记忆提取依赖 worker。若你需要观察 L1/L2/L3 是否持续生成，额外启动：
-
-```bash
-python -m app.workers.worker
-```
+L1/L2/L3 后台提取需要独立 Worker。确认允许恢复历史任务后，在根目录运行 `.venv/bin/python tools/devctl start --services memo-worker`。检索后端、索引和嵌入批次的排查见[运维手册](OPERATIONS_RUNBOOK.md)。
 
 ---
 
@@ -495,6 +478,6 @@ python -m app.workers.worker
 - Server 的 `context_key -> HostTurnContext` 仅保存在当前 MCP Server 进程内；不支持跨重启、跨多实例继续 `after_turn`。
 - 当前 MCP Server 没有认证和远程用户身份绑定，仅应服务同机可信 Agent。
 - 首版只面向文本对话；Demo 的 MCP 路径暂未开放附件 capture。
-- 查询工具只暴露 memory、conversation 和 memory 证据下钻；没有开放管理员操作。
+- 内部端额外提供图来源和冲突结果查询，不开放管理员操作。会员只读端没有会话写入、图查询或原文下钻。
 
 后续若要公网或多 worker 部署，应先补齐 HTTPS、认证、`user_id` 绑定和 Redis/数据库化的 `context_key` 状态。

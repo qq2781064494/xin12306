@@ -8,9 +8,11 @@ from datetime import UTC, datetime
 from types import SimpleNamespace
 
 import pytest
-from sqlalchemy import select
+from sqlalchemy import create_engine, select
 from sqlalchemy.dialects import mysql
+from sqlalchemy.orm import Session
 
+from app.db.models.event_chunk import EventChunk
 from app.db.models.memory import Memory
 from app.memo import recall as recall_module
 from app.ops import retrieval_ops as retrieval_ops_module
@@ -59,6 +61,63 @@ def test_bm25_scores_rank_richer_keyword_match_higher():
     # richer match 应明显高于只命中部分关键词的文本，完全无关文本则应回 0。
     assert scores[0] > scores[1] > scores[2]
     assert scores[2] == 0
+
+
+def test_bm25_preserves_duplicate_weights_empty_rows_and_candidate_scope():
+    """同批重复词要重复加权；上一批的文档频率不能泄露到下一批。"""
+    rows = ["北京 BJ bj", "", "北京", "南京"]
+    scores = recall_module._bm25_scores(rows, ["BJ", "bj", " ", "北京"])
+    word = recall_module._bm25_scores(rows, ["bj"])
+    city = recall_module._bm25_scores(rows, ["北京"])
+    assert scores == [2 * word[0] + city[0], 0.0, city[2], 0.0]
+    assert word[0] > 0 and city[2] > city[0] > 0
+    assert recall_module._bm25_scores(["北京"], ["北京"])[0] < city[2]
+
+
+@pytest.mark.asyncio
+async def test_raw_chunk_windows_keep_event_rank_and_summary_with_sparse_neighbors(monkeypatch):
+    """真实执行 SQLite 查询，检查窗口重叠、缺块和没有精确命中时的首块回退。"""
+    engine = create_engine("sqlite://")
+    EventChunk.__table__.create(engine)
+    events = [SimpleNamespace(id=i, event_id=str(i), event_type="user_message", content_text="全文", summary_text="摘要")
+              for i in [7, 2, 9]]
+    hits = [SimpleNamespace(doc_type="conversation_chunk", sql_id=e, chunk_index=i)
+            for e, i in [(2, 0), (7, 4), (7, 3), (7, 3)]]
+    rows = []
+    load = recall_module.get_event_chunks
+
+    async def chunks(*args, **kwargs):
+        result = await load(*args, **kwargs)
+        rows.extend((c.event_id, c.chunk_index) for c in result if c.chunk_type == "raw")
+        return result
+
+    async def attachments(*args):
+        return {}
+
+    monkeypatch.setattr(recall_module, "get_event_chunks", chunks)
+    monkeypatch.setattr(recall_module, "list_attachments_by_event_ids", attachments)
+    with Session(engine) as db:
+        for event in events:
+            for i in range(20):
+                if (event.id, i) != (7, 3):
+                    db.add(EventChunk(event_id=event.id, chunk_type="raw", chunk_index=i,
+                                      content=f"{event.id}:{i}", content_hash="test"))
+        for i in (0, 2, 8):
+            db.add(EventChunk(event_id=2, chunk_type="summary", chunk_index=i, content=str(i), content_hash="test"))
+        db.commit()
+
+        async def execute(statement):
+            return db.execute(statement)
+
+        summary, raw = await recall_module._build_l0_recall_views(
+            SimpleNamespace(execute=execute), summary_events=[events[1]], raw_events=events, chunk_hits=hits,
+        )
+    engine.dispose()
+    assert [s.content for s in summary] == ["0\n2\n8"]
+    assert [(r.id, r.chunk_index, r.content) for r in raw] == [
+        (7, 3, "7:2\n7:4"), (7, 4, "7:4\n7:5"), (2, 0, "2:0\n2:1"), (9, 0, "9:0\n9:1"),
+    ]
+    assert rows == [(2, 0), (2, 1), (7, 2), (7, 4), (7, 5), (9, 0), (9, 1)]
 
 
 def test_build_recall_decision_summary_explains_route_budget_and_lanes():
@@ -943,7 +1002,7 @@ async def test_recall_memory_bundle_prefers_vector_hits_and_backfills_sql(monkey
             42: [SimpleNamespace(attachment_id="att-raw", file_name="raw.txt", file_ext="txt", mime_type="text/plain", file_size=10, storage_path="/tmp/raw.txt", content_hash="rawhash", attachment_type="document")],
         }
 
-    async def fake_get_event_chunks(session, *, event_ids, chunk_type=None):
+    async def fake_get_event_chunks(session, *, event_ids, chunk_type=None, chunk_indexes=None):
         rows = []
         if chunk_type == "summary":
             rows.append(SimpleNamespace(event_id=41, chunk_index=0, content=summary_event.summary_text, content_hash="summary"))
@@ -1042,7 +1101,7 @@ async def test_recall_memory_bundle_backfills_scenario_from_memory_scene_hint(mo
     async def fake_list_attachments_by_event_ids(session, event_ids):
         return {}
 
-    async def fake_get_event_chunks(session, *, event_ids, chunk_type=None):
+    async def fake_get_event_chunks(session, *, event_ids, chunk_type=None, chunk_indexes=None):
         return []
 
     monkeypatch.setattr(recall_module, "search_vectors", fake_search_vectors)
@@ -1106,7 +1165,7 @@ async def test_recall_memory_bundle_does_not_use_recent_event_fallback_for_non_e
     async def fake_list_attachments_by_event_ids(session, event_ids):
         return {}
 
-    async def fake_get_event_chunks(session, *, event_ids, chunk_type=None):
+    async def fake_get_event_chunks(session, *, event_ids, chunk_type=None, chunk_indexes=None):
         if chunk_type == "summary":
             return [SimpleNamespace(event_id=51, chunk_index=0, content=fallback_event.summary_text, content_hash="sum")]
         if chunk_type == "raw":
@@ -1190,7 +1249,7 @@ async def test_recall_memory_bundle_excludes_current_turn_l0_vector_hits(monkeyp
     async def fake_list_attachments_by_event_ids(session, event_ids):
         return {}
 
-    async def fake_get_event_chunks(session, *, event_ids, chunk_type=None):
+    async def fake_get_event_chunks(session, *, event_ids, chunk_type=None, chunk_indexes=None):
         if event_ids and chunk_type == "raw":
             return [SimpleNamespace(event_id=81, chunk_index=0, content=current_event.content_text, content_hash="raw-current")]
         return []
@@ -1271,7 +1330,7 @@ async def test_evidence_query_falls_back_to_recent_raw_events_when_high_level_hi
     async def fake_list_attachments_by_event_ids(session, event_ids):
         return {}
 
-    async def fake_get_event_chunks(session, *, event_ids, chunk_type=None):
+    async def fake_get_event_chunks(session, *, event_ids, chunk_type=None, chunk_indexes=None):
         if chunk_type == "raw":
             return [SimpleNamespace(event_id=71, chunk_index=0, content=fallback_event.content_text, content_hash="raw-71")]
         return []
@@ -1324,6 +1383,8 @@ async def test_recall_memory_bundle_keyword_strategy_skips_vector_lane(monkeypat
     )
     fake_settings = SimpleNamespace(
         recall_strategy="keyword",
+        # 只测关键词路径，不向独立的图扩展服务发送请求。
+        NEO4J_ENABLED=False,
         RECALL_VECTOR_TOP_K=99,
         RECALL_TRACE_ENABLED=False,
         recall_config_snapshot={"strategy": "keyword", "vector_top_k": 99, "limits": {}, "trace_enabled": False},
@@ -1360,7 +1421,7 @@ async def test_recall_memory_bundle_keyword_strategy_skips_vector_lane(monkeypat
     async def fake_list_attachments_by_event_ids(session, event_ids):
         return {}
 
-    async def fake_get_event_chunks(session, *, event_ids, chunk_type=None):
+    async def fake_get_event_chunks(session, *, event_ids, chunk_type=None, chunk_indexes=None):
         return []
 
     monkeypatch.setattr(recall_module, "get_settings", lambda: fake_settings)

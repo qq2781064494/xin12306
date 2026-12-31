@@ -169,13 +169,13 @@ def docker(*args, data=None, timeout=25):
     return run.stdout.strip()
 
 
-def wait(probe, message, seconds=45):
+def wait(probe, message, seconds=45, *, interval=.2):
     until = time.monotonic() + seconds
     while time.monotonic() < until:
         result = probe()
         if result:
             return result
-        time.sleep(0.2)
+        time.sleep(interval)
     caller = sys._getframe(1)
     raise ExperimentFailure(f"WAIT_{caller.f_code.co_name}:{caller.f_lineno}")
 
@@ -304,6 +304,7 @@ class Services:
         migrations = {
             "business": ["20261202-business-reliability", "20261202-business-bounded-retry",
                          "20261207-business-admission-shards", "20261207-business-background-indexes",
+                         "20261229-business-order-queue",
                          "20261207-business-full-route-seat-index", "20261207-business-queued-admission",
                          "20261221-business-timetable-batch", "20261226-business-booking-operation"],
             "member": ["20261202-member-reliability", "20261202-member-ticket-closure"],
@@ -341,7 +342,13 @@ class Services:
             child.stdin.write(json.dumps(stdin).encode())
             child.stdin.close()
 
-    def start_java(self, jars, *, queued=False, booking=False, cancel_window=False, ui_port=None):
+    def prepare_queue(self):
+        # 仅在全新隔离 Broker 上预建主题，避免消费者已启动却要等首单触发路由发现。
+        docker("exec", self.broker, "sh", "mqadmin", "updateTopic", "-n", "namesrv:9876",
+               "-b", f"{LOOP}:{self.broker_port}", "-t", "XIN_ORDER_REQUESTS", "-r", "4", "-w", "4")
+
+    def start_java(self, jars, *, queued=False, booking=False, cancel_window=False, ui_port=None,
+                   poll_only=False, queue_pull_ms=None, ordinary_reserve=None, seat_coalesce_ms=None):
         for name, relative in JARS.items():
             jar = (jars / Path(relative).name) if jars else (BACKEND / relative)
             require(jar.is_file(), f"未构建 {name}")
@@ -363,9 +370,22 @@ class Services:
                 cfg.update({"member.service-url": self.urls["member"], "orders.queue.enabled": queued,
                             "orders.booking-intents.enabled": booking, "orders.booking-intents.bridge-key": self.bridge,
                             "railway.fixed-timetable.horizon-days": 3, "infra.rocketmq.address": f"{LOOP}:{self.namesrv_port}"})
+                if poll_only:
+                    # 新旧包在同一份配置模板下对照时，可以显式还原原版定时派发方式。
+                    cfg.update({"orders.seat-commit-wakeup": False, "orders.ticket-delivery-commit-wakeup": False})
+                if ordinary_reserve is not None:
+                    # 只在当前临时实例做 JMeter 对照，0 表示直接使用连接池。
+                    cfg["orders.ordinary-db-reserve"] = ordinary_reserve
+                if seat_coalesce_ms is not None:
+                    # 同一应用包只替换隔离实例的占座间隔，保留受理开关。
+                    cfg["orders.seat-coalesce-ms"] = seat_coalesce_ms
+                if queue_pull_ms is not None:
+                    # 仅覆盖该隔离进程的合批间隔，不写回公共模板或 Nacos。
+                    cfg["orders.queue.pull-interval-ms"] = queue_pull_ms
                 if cancel_window:
                     # 独立的取消场景给会员预留排队时间。既不改状态，也不绕过票务的原子取消条件。
-                    cfg.update({"orders.recovery-scan-ms": 45000, "orders.recovery-delay-ms": 45000})
+                    cfg.update({"orders.seat-commit-wakeup": False,
+                                "orders.recovery-scan-ms": 45000, "orders.recovery-delay-ms": 45000})
             if name == "ticketing-mcp":
                 cfg.update({"services.gateway.url": self.urls["gateway"], "ticketing.mcp.reference-secret": password(),
                             "ticketing.mcp.queue-status-enabled": queued, "ticketing.mcp.booking-enabled": booking,
@@ -421,7 +441,7 @@ class Services:
                    dict(port=port, target=self.urls["ticketing-mcp"], hold=self.crash_submit,
                         drop_submit=self.drop_submit, fail_prepare_at=2 if self.partial_members else None))
 
-    def start_agents(self, *, booking=False, codex=False):
+    def start_agents(self, *, booking=False, codex=False, poll_seconds=.3):
         from travel.__main__ import migrate
         from travel.storage import Store
 
@@ -435,7 +455,7 @@ class Services:
         endpoint = self.urls["ticketing-proxy" if self.use_proxy else "ticketing-mcp"]
         cfg = dict(url=url.render_as_string(hide_password=False), vault=self.vault,
                    ticketing=endpoint + "/mcp", booking=booking, codex=codex,
-                   lease_seconds=4 if self.crash_submit else 60)
+                   lease_seconds=4 if self.crash_submit else 60, poll_seconds=poll_seconds)
         self.worker_cfg = cfg
         self.spawn("worker", [sys.executable, str(Path(__file__).resolve()), "--child", "worker"], cfg)
         port = self.reserved["agent"].getsockname()[1]
@@ -630,6 +650,9 @@ def agent_child(role):
         from isolated_interpret_replay import RecordedInterpretation
         model = RecordedInterpretation(cfg["interpret_record"])
     store = Store(cfg["url"], lease_seconds=cfg.get("lease_seconds", 60))
+    if not cfg.get("source") and hasattr(os, "mkfifo"):
+        # 临时 API 和 Worker 的父目录相同，退出时由夹具清理；封存的旧包仍按原方式运行。
+        store.wake_path = Path.cwd().parent / "work.fifo"
     tickets = TicketingClient(cfg["ticketing"])
     vault = Vault(cfg["vault"])
     executor = BookingExecution(store, BookingClient(cfg["ticketing"]), vault, enabled=cfg["booking"])
@@ -637,7 +660,7 @@ def agent_child(role):
         async def serve():
             # 让取消传到 ModelClient.finally，连同正在运行的独立 CLI 进程组一起回收。
             asyncio.get_running_loop().add_signal_handler(signal.SIGTERM, asyncio.current_task().cancel)
-            await Worker(store, tickets, vault, booking=executor, model=model).serve(.3)
+            await Worker(store, tickets, vault, booking=executor, model=model).serve(cfg.get("poll_seconds", .3))
         try:
             asyncio.run(serve())
         except asyncio.CancelledError:
@@ -675,7 +698,8 @@ def port_ready(url):
 
 @contextmanager
 def isolated(*, jars=None, queued=False, booking=False, cancel_window=False, codex=False, references=False,
-             drop_submit=False, crash_submit=False, partial_members=False, ui_port=None, report=None):
+             drop_submit=False, crash_submit=False, partial_members=False, ui_port=None, report=None,
+             poll_seconds=.3):
     """复用入口限本脚本临时拓扑；只读验收不打开购票或取消开关。"""
     with tempfile.TemporaryDirectory(prefix="xin-stack-") as path, ExitStack() as cleanup:
         test = Services(Path(path), cleanup)
@@ -685,6 +709,8 @@ def isolated(*, jars=None, queued=False, booking=False, cancel_window=False, cod
         progress("准备独立 MySQL、Redis、RocketMQ")
         try:
             test.middleware()
+            if queued:
+                test.prepare_queue()
             test.reserve(references, drop_submit, crash_submit, partial_members)
             progress("启动 Gateway、Member、Business、ticketing-mcp、Agent API 和 Worker")
             test.start_java(jars, queued=queued, booking=booking, cancel_window=cancel_window, ui_port=ui_port)
@@ -695,7 +721,7 @@ def isolated(*, jars=None, queued=False, booking=False, cancel_window=False, cod
                 http = cleanup.enter_context(httpx.Client(base_url=test.urls["gateway"], timeout=60, trust_env=False))
                 test.members = [(Member(http, "19900001101"), "北京"), (Member(http, "19900001102"), "天津")]
                 test.start_references([user.subject for user, _ in test.members])
-            test.start_agents(booking=booking, codex=codex)
+            test.start_agents(booking=booking, codex=codex, poll_seconds=poll_seconds)
             wait(test.healthy, "临时 Java 或 Python 应用启动超时")
             yield test
         except Exception:
@@ -812,7 +838,7 @@ def private_decision(user, resource, plan, alias):
                 elapsed_ms=choice["elapsed_ms"])
 
 
-def verify_api(group, day, *, codex=False, references=None):
+def verify_api(group, day, *, codex=False, references=None, interval=.2):
     a, b = (entry[0] for entry in group)
     trip = a.call("POST", "/agent-api/trips", dict(alias="甲", title="临时同行", destination="上海",
                                                    date=day, latest="14:00", same_train=True))
@@ -834,7 +860,7 @@ def verify_api(group, day, *, codex=False, references=None):
     def snapshot():
         return a.call("GET", resource)["scopes"][0]
 
-    pending = wait(lambda: snapshot()["pending"], "Worker 未能产生待签方案", 130 if codex else 30)
+    pending = wait(lambda: snapshot()["pending"], "Worker 未能产生待签方案", 130 if codex else 30, interval=interval)
     require(len(pending["paths"]) == 2 and not pending["confirmed"], "待签人数或初始签名不正确")
     observations = {}
     if codex:
@@ -844,7 +870,7 @@ def verify_api(group, day, *, codex=False, references=None):
     for user, _ in group:
         user.call("POST", "/agent-api/proposals/" + pending["id"] + "/decisions",
                   dict(digest=pending["digest"], decision="CONFIRM"))
-    active = wait(lambda: snapshot()["active"], "签字后的逐段核价与容量检查未通过", 30)
+    active = wait(lambda: snapshot()["active"], "签字后的逐段核价与容量检查未通过", 30, interval=interval)
     require(active["id"] == pending["id"] and len(active["confirmed"]) == 2
             and active["capacity"] == "FEASIBLE_AT_CHECK" and active["gap"] == 0, "共同版本复核失败")
     return trip, active["id"], dict(version=active["version"], confirmations=len(active["confirmed"]),

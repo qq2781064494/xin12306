@@ -1,11 +1,15 @@
 package com.wei.xin12306.business.resp;
 
+import lombok.Getter;
+import lombok.Setter;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.fasterxml.jackson.databind.ser.std.ToStringSerializer;
 import java.util.Date;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import java.math.BigDecimal;
 
+@Getter
+@Setter
 public class DailyTrainStationQueryResp {
 
     /**
@@ -81,102 +85,25 @@ public class DailyTrainStationQueryResp {
     /** Day offset relative to the original departure date. */
     private Integer departureDayOffset = 0;
 
-    public Integer getArrivalDayOffset() { return arrivalDayOffset; }
-    public void setArrivalDayOffset(Integer arrivalDayOffset) { this.arrivalDayOffset = arrivalDayOffset; }
-
-    public Integer getDepartureDayOffset() { return departureDayOffset; }
-    public void setDepartureDayOffset(Integer departureDayOffset) { this.departureDayOffset = departureDayOffset; }
-
-    public Long getId() {
-        return id;
-    }
-
-    public void setId(Long id) {
-        this.id = id;
-    }
-
-    public Date getDate() {
-        return date;
-    }
-
+    // 日期格式只标在字段上；保留这些 setter，避免 Lombok 复制 Jackson 注解到方法。
     public void setDate(Date date) {
         this.date = date;
-    }
-
-    public String getTrainCode() {
-        return trainCode;
-    }
-
-    public void setTrainCode(String trainCode) {
-        this.trainCode = trainCode;
-    }
-
-    public Integer getIndex() {
-        return index;
-    }
-
-    public void setIndex(Integer index) {
-        this.index = index;
-    }
-
-    public String getName() {
-        return name;
-    }
-
-    public void setName(String name) {
-        this.name = name;
-    }
-
-    public String getNamePinyin() {
-        return namePinyin;
-    }
-
-    public void setNamePinyin(String namePinyin) {
-        this.namePinyin = namePinyin;
-    }
-
-    public Date getInTime() {
-        return inTime;
     }
 
     public void setInTime(Date inTime) {
         this.inTime = inTime;
     }
 
-    public Date getOutTime() {
-        return outTime;
-    }
-
     public void setOutTime(Date outTime) {
         this.outTime = outTime;
-    }
-
-    public Date getStopTime() {
-        return stopTime;
     }
 
     public void setStopTime(Date stopTime) {
         this.stopTime = stopTime;
     }
 
-    public BigDecimal getKm() {
-        return km;
-    }
-
-    public void setKm(BigDecimal km) {
-        this.km = km;
-    }
-
-    public Date getCreateTime() {
-        return createTime;
-    }
-
     public void setCreateTime(Date createTime) {
         this.createTime = createTime;
-    }
-
-    public Date getUpdateTime() {
-        return updateTime;
     }
 
     public void setUpdateTime(Date updateTime) {
@@ -185,23 +112,10 @@ public class DailyTrainStationQueryResp {
 
     @Override
     public String toString() {
-        StringBuilder sb = new StringBuilder();
-        sb.append(getClass().getSimpleName());
-        sb.append(" [");
-        sb.append("Hash = ").append(hashCode());
-        sb.append(", id=").append(id);
-        sb.append(", date=").append(date);
-        sb.append(", trainCode=").append(trainCode);
-        sb.append(", index=").append(index);
-        sb.append(", name=").append(name);
-        sb.append(", namePinyin=").append(namePinyin);
-        sb.append(", inTime=").append(inTime);
-        sb.append(", outTime=").append(outTime);
-        sb.append(", stopTime=").append(stopTime);
-        sb.append(", km=").append(km);
-        sb.append(", createTime=").append(createTime);
-        sb.append(", updateTime=").append(updateTime);
-        sb.append("]");
-        return sb.toString();
+        return getClass().getSimpleName() + " [Hash = " + hashCode()
+                + ", id=" + id + ", date=" + date + ", trainCode=" + trainCode + ", index=" + index
+                + ", name=" + name + ", namePinyin=" + namePinyin + ", inTime=" + inTime
+                + ", outTime=" + outTime + ", stopTime=" + stopTime + ", km=" + km
+                + ", createTime=" + createTime + ", updateTime=" + updateTime + "]";
     }
 }

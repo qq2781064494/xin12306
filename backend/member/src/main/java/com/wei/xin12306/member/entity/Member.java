@@ -102,19 +102,10 @@ public class Member implements Serializable {
 
     @Override
     public String toString() {
-        StringBuilder sb = new StringBuilder();
-        sb.append(getClass().getSimpleName());
-        sb.append(" [");
-        sb.append("Hash = ").append(hashCode());
-        sb.append(", id=").append(id);
-        sb.append(", mobile=").append(mobile);
-        sb.append(", createTime=").append(createTime);
-        sb.append(", createUser=").append(createUser);
-        sb.append(", updateTime=").append(updateTime);
-        sb.append(", updateUser=").append(updateUser);
-        sb.append(", isDeleted=").append(isDeleted);
-        sb.append(", serialVersionUID=").append(serialVersionUID);
-        sb.append("]");
-        return sb.toString();
+        return getClass().getSimpleName() + " [Hash = " + hashCode()
+                + ", id=" + id + ", mobile=" + mobile + ", createTime=" + createTime
+                + ", createUser=" + createUser + ", updateTime=" + updateTime
+                + ", updateUser=" + updateUser + ", isDeleted=" + isDeleted
+                + ", serialVersionUID=" + serialVersionUID + "]";
     }
 }

@@ -1,41 +1,19 @@
+import '../../browser-tools';
 import { createApp } from 'vue'
 import App from './App.vue'
 import router from './router'
 import store from './store'
-import Antd from 'ant-design-vue';
-import 'ant-design-vue/dist/antd.css';
-import * as Icons from '@ant-design/icons-vue';
-import axios from 'axios';
+import { AutoComplete, Collapse, Drawer, Progress } from 'ant-design-vue';
+import 'ant-design-vue/es/auto-complete/style/css';
+import 'ant-design-vue/es/collapse/style/css';
+import 'ant-design-vue/es/drawer/style/css';
+import 'ant-design-vue/es/progress/style/css';
+import * as icons from './icons';
 import './assets/js/enums';
-import { loadPublicConfig } from '../../runtime-config';
+import controls from '../../rail-controls';
+import { startApp } from '../../start-app';
 
-const app = createApp(App);
-app.use(Antd).use(store).use(router);
+// 保持原会话键名，兼容升级前已打开的标签页。
+window.SESSION_ALL_TRAIN = 'SESSION_ALL_TRAIN';
 
-// 全局使用图标
-const icons = Icons;
-for (const i in icons) {
-  app.component(i, icons[i]);
-}
-
-/**
- * axios拦截器
- */
-axios.interceptors.request.use(function (config) {
-  return config;
-}, error => {
-  return Promise.reject(error);
-});
-axios.interceptors.response.use(function (response) {
-  return response;
-}, error => {
-  return Promise.reject(error);
-});
-// Configure the client before any mounted view can issue its first request.
-loadPublicConfig().then(config => {
-  axios.defaults.baseURL = config.apiBase;
-  app.mount('#app');
-}).catch(() => {
-  document.getElementById('app').textContent = '服务配置加载失败，请检查网关';
-});
-
+startApp(createApp(App), store, router, icons, [...controls, AutoComplete, Collapse, Drawer, Progress]);

@@ -1,8 +1,12 @@
 package com.wei.xin12306.common.resp;
 
+import lombok.Getter;
+import lombok.Setter;
 import java.io.Serializable;
 import java.util.List;
 
+@Getter
+@Setter
 public class PageResp<T> implements Serializable {
 
     /**
@@ -14,22 +18,6 @@ public class PageResp<T> implements Serializable {
      * 当前页的列表
      */
     private List<T> list;
-
-    public Long getTotal() {
-        return total;
-    }
-
-    public void setTotal(Long total) {
-        this.total = total;
-    }
-
-    public List<T> getList() {
-        return list;
-    }
-
-    public void setList(List<T> list) {
-        this.list = list;
-    }
 
     @Override
     public String toString() {

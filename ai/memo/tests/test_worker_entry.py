@@ -83,6 +83,8 @@ def test_enqueue_periodic_reconcile_once_enqueues_reconcile_job(monkeypatch):
     settings = SimpleNamespace(
         RUNNING_TASK_RECONCILE_STALE_SECONDS=120,
         RUNNING_TASK_RECONCILE_LIMIT=33,
+        # 默认未启用 Neo4j，只应入队 running 对账任务。
+        NEO4J_ENABLED=False,
     )
 
     monkeypatch.setattr(worker_module, "_has_active_reconcile_job", lambda queue: False)

@@ -11,6 +11,7 @@ import sqlite3
 import statistics
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 from time import perf_counter
 
@@ -207,9 +208,79 @@ def compare(directory):
         raise ValueError('Retrieval results changed; inspect the frozen experiment')
 
 
+def visibility(directory, phase, repeats):
+    """Benchmark authorized searches on synthetic chains, including both permission checks."""
+    output = directory / f'visibility-{phase}.json'
+    if output.exists() or repeats < 1:
+        raise ValueError('Use a new experiment and a positive repeat count')
+    code = directory / 'baseline' if phase == 'before' else PROJECT
+    # 基线目录缺失时不能让 Python 回退到当前源码，造成两轮实际执行同一份实现。
+    if not (code / 'scripts/kb_mcp_transport.py').is_file():
+        raise ValueError('Missing frozen implementation')
+    sys.path.insert(0, str(code / 'scripts'))
+    from kb_access import AccessStore
+    from kb_document_search import materialize
+    from kb_documents import library
+    from kb_mcp_transport import ToolService
+    from kb_retrieval import BM25Index
+
+    rows = []
+    for depth in (1, 64, 512, 2048):
+        # Document 0 is private; each successor depends on the previous version. One independent
+        # document must still answer the query, so an empty result cannot pass this benchmark.
+        documents = {}
+        for number in range(depth + 2):
+            key = str(number)
+            links = [{'version_id': str(number - 1), 'block': 'a'}] if 0 < number <= depth else []
+            text = 'Warranty ' + key
+            documents[key] = {
+                'source': dict(id=key, document_id=key, number=1, filename=key, title=text,
+                               category='Support', tags=[], source_url=None,
+                               digest=hashlib.sha256(text.encode()).hexdigest()),
+                'blocks': {'a': dict(title=text, text=text, locator={'line': 1})}, 'run_id': key,
+                'concepts': {'note': dict(title=text, boundary='', aliases=[], related=[],
+                                          evidence=[dict(block='a', quote=text)], external_related=links)}}
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            access = AccessStore(root)
+            access.create_principal('reader')
+            access.create_principal('owner')
+            access.grant_space('reader', 'chain')
+            context = access.authenticate(access.issue('reader')['token'])
+            with access.connect() as db:
+                db.executemany("INSERT INTO document_access VALUES ('chain',?,'owner',?)",
+                               ((key, 'private' if key == '0' else 'space') for key in documents))
+            with library(root, 'chain', create=True) as store, store.db:
+                store.db.executemany('INSERT INTO documents(id) VALUES (?)', ((k,) for k in documents))
+                folder = store.directory / 'releases' / 'chain'
+                save(folder / 'bundle.json', documents)
+                BM25Index.build_documents(folder / 'index.sqlite',
+                    ((k, r['title'], r['text']) for k, r in materialize(documents).items()), aliases={})
+                store.db.execute("INSERT INTO releases(id,created_at,bundle_hash,index_hash) VALUES ('chain','fixed',?,?)",
+                                 (digest(folder / 'bundle.json'), digest(folder / 'index.sqlite')))
+            service = ToolService(access)
+            result = canonical(service.search(context, 'chain', 'Warranty'))
+            if [c['document_id'] for c in result['citations']] != [str(depth + 1)]:
+                raise ValueError('Unexpected visibility')
+            times = []
+            for _ in range(repeats):
+                start = perf_counter()
+                actual = service.search(context, 'chain', 'Warranty')
+                times.append((perf_counter() - start) * 1000)
+                if canonical(actual) != result:
+                    raise ValueError('Inconsistent results')
+            rows.append(dict(depth=depth, elapsed_ms=times, result=result))
+            print(depth, statistics.median(times), flush=True)
+    save(output, rows)
+    if phase == 'after':
+        previous = json.loads((directory / 'visibility-before.json').read_text())
+        if [(r['depth'], r['result']) for r in rows] != [(r['depth'], r['result']) for r in previous]:
+            raise ValueError('Visibility results changed')
+
+
 if __name__ == '__main__':
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('operation',choices=['freeze','measure','worker','compare'])
+    parser.add_argument('operation',choices=['freeze','measure','worker','compare','visibility'])
     parser.add_argument('directory',type=Path)
     parser.add_argument('--phase',choices=['before','after'],default='before')
     parser.add_argument('--repeats',type=int,default=3)
@@ -218,6 +289,7 @@ if __name__ == '__main__':
     if args.operation=='freeze': freeze(directory)
     elif args.operation=='measure': measure(directory,args.phase,args.repeats)
     elif args.operation=='compare': compare(directory)
+    elif args.operation=='visibility': visibility(directory,args.phase,args.repeats)
     else:
         source=directory/'baseline' if args.phase=='before' else PROJECT
         print(json.dumps(execute(source,directory/'corpus',json.load(sys.stdin)),ensure_ascii=False))

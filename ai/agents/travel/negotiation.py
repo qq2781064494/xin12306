@@ -1,7 +1,12 @@
 """纯领域求解：以完整路径为选项，保留当前安排、并改以及待履约的分支。"""
 
-from collections import defaultdict
-from dataclasses import dataclass
+from bisect import bisect_left, bisect_right
+from collections import Counter, defaultdict, namedtuple
+from functools import cache
+from heapq import heapify, heappop, heappush
+from itertools import pairwise
+from math import inf
+from operator import attrgetter
 
 from .common import digest, epoch, iso, on_day
 
@@ -35,7 +40,7 @@ def eligible(scope, mandate, legs, fixed, now):
     """已购前缀不能替换；票价、起点、换乘等私人条件始终由本人规则判定。"""
     if not 1 <= len(legs) <= (2 if mandate["transfer"] else 1) or len(legs) < len(fixed):
         return False
-    if list(map(terms, legs[:len(fixed)])) != list(map(terms, fixed)):
+    if fixed and list(map(terms, legs[:len(fixed)])) != list(map(terms, fixed)):
         return False
     if legs[0]["start"] != mandate["start"] or legs[-1]["end"] != scope["destination"]:
         return False
@@ -76,12 +81,15 @@ def capacity(paths, fixed):
             groups[leg["train"], leg["run_date"], leg["seat"]].append(leg)
     overlap = False
     for legs in groups.values():
-        for leg in legs:
-            duplicate = [x for x in legs if (x["start"], x["end"]) == (leg["start"], leg["end"])]
-            if len(duplicate) > leg["stock"]:
-                return "INSUFFICIENT"
-            if sum(epoch(x["departure"]) <= epoch(leg["departure"]) < epoch(x["arrival"]) for x in legs) > 1:
-                overlap = True
+        if len(legs) == 1 and legs[0]["stock"] >= 1:
+            continue
+        counts = Counter((l["start"], l["end"]) for l in legs)
+        if any(counts[l["start"], l["end"]] > l["stock"] for l in legs):
+            return "INSUFFICIENT"
+        # 区间按出发时刻排序，若存在重叠，必有相邻两段重叠。首尾相接仍可复用座位。
+        spans = [(epoch(l["departure"]), epoch(l["arrival"])) for l in legs]
+        ordered = sorted((a, b) for a, b in spans if a < b)
+        overlap |= any(end > start for (_, end), (start, _) in pairwise(ordered))
     return "UNKNOWN" if overlap else "UNVERIFIED"
 
 
@@ -90,31 +98,42 @@ def valid_promise(c, provider, member, place, begin, end):
             and epoch(c["from"]) <= begin and epoch(c["until"]) >= end and c["status"] == "ACCEPTED")
 
 
-def _companion(scope, mid, start, last, times, *, option_id=None):
+def _coverage(scope):
+    # 仅在本次求解内复用。承诺必须由同一人、同一条记录覆盖全程，不能把两段承诺拼起来。
+    intervals = defaultdict(list)
+    for c in scope["commitments"].values():
+        if c["place"] == scope["destination"] and c["status"] in ("ACCEPTED", "DECLINED", "WITHDRAWN", "EXPIRED"):
+            key = (c["beneficiary"], c["provider"], c["status"] == "ACCEPTED")
+            intervals[key].append((epoch(c["from"]), epoch(c["until"])))
+
+    @cache
+    def until(mid, provider, accepted, start):
+        spans = intervals.get((mid, provider, accepted), ())
+        return max((end for begin, end in spans if begin <= start), default=-inf)
+
+    return until
+
+
+def _companion(scope, mid, start, last, times, until, *, option_id=None):
     """先找已承诺者，再找可询问者；多份有效承诺按成员而非消息到达顺序选择。"""
     others = sorted(m for m in times if m != mid and times[m] <= start)
-    place = scope["destination"]
-    promises = scope["commitments"].values()
-    consent = next((m for m in others if any(valid_promise(c, m, mid, place, start, last)
-                                              for c in promises)), None)
+    consent = next((m for m in others if until(mid, m, True, start) >= last), None)
     if consent:
         return consent, True
     # 已拒绝或已撤回的相同请求不能由自动协商再次发给原承担人。
-    refused = {c["provider"] for c in promises if
-               c["beneficiary"] == mid and c["status"] in ("DECLINED", "WITHDRAWN", "EXPIRED")
-               and c["place"] == place and epoch(c["from"]) <= start and epoch(c["until"]) >= last}
+    available = [m for m in others if until(mid, m, False, start) < last]
     # 搜索剪枝只看是否可能找到人；完整路径、本人选项和等待区间全部确定后才采用本轮请求。
     if option_id and scope.get("revision") is not None and scope.get("decision_revision") == scope["revision"]:
         advice = scope.get("decisions", {}).get(mid, {})
         requested = advice.get("requested_provider")
         if (advice.get("action") == "ASK_COMMITMENT" and advice.get("status") in ("MODEL", "CORRECTED")
-                and advice.get("option") == option_id and requested in others and requested not in refused
+                and advice.get("option") == option_id and requested in available
                 and advice.get("wait_from") == iso(start) and advice.get("wait_until") == iso(last)):
             return requested, False
-    return next((m for m in others if m not in refused), None), False
+    return (available[0] if available else None), False
 
 
-def evaluate(scope, paths):
+def evaluate(scope, paths, *, until=None):
     """同一规则同时校验草案、原版可执行性与最后一次切换。"""
     times = {p["member_id"]: arrival(p) for p in paths}
     last = max(times.values())
@@ -139,7 +158,9 @@ def evaluate(scope, paths):
             continue
         if last - start > mandate["accompanied_wait"] * 60:
             return None, "会合时间不满足成员条件"
-        provider, accepted = _companion(scope, mid, start, last, times, option_id=path.get("id"))
+        # 独立复核总是读取本次 scope，不能沿用上轮撤回前的索引。
+        until = until or _coverage(scope)
+        provider, accepted = _companion(scope, mid, start, last, times, until, option_id=path.get("id"))
         if not provider:
             return None, "缺少有效会合承诺，请调整个人条件或更换车次"
         conditions.append(dict(beneficiary=mid, provider=provider, place=scope["destination"],
@@ -153,7 +174,7 @@ def domain(scope, mid, *, full=False):
     if full:
         fixed = list(map(terms, scope["fixed"].get(mid, [])))
         return list({p["id"]: p for p in candidates if p["member_id"] == mid
-                     and list(map(terms, p["legs"][:len(fixed)])) == fixed}.values())
+                     and (not fixed or list(map(terms, p["legs"][:len(fixed)])) == fixed)}.values())
     active = current(scope, mid)
     chosen = scope["choices"].get(mid) or scope.get("counters", {}).get(mid) or (
         scope.get("decisions", {}).get(mid, {}).get("option"))
@@ -180,14 +201,8 @@ def fingerprint(plan):
     return digest([body, plan["conditions"]])
 
 
-@dataclass(frozen=True)
-class _Route:
-    path: dict
-    at: int
-    depart: int
-    limit: int
-    demand: tuple
-    cost: tuple
+_Route = namedtuple("_Route", "path at depart demand cost")
+_at = attrgetter("at")
 
 
 def _rows(scope, mid):
@@ -196,21 +211,22 @@ def _rows(scope, mid):
     active = (current(scope, mid) or {}).get("id")
     preferred = scope.get("decisions", {}).get(mid, {}).get("option")
     paid = len(scope["fixed"].get(mid, []))
-    mandate = scope["mandates"][mid]
-    wait = min(scope["max_gap"], max(mandate["solo_wait"], mandate["accompanied_wait"]))
     for rank, path in enumerate(domain(scope, mid, full=True)):
         ref, at = path["id"], arrival(path)
         # 分别对应未采纳的本人提案、待承诺、修改、模型建议、最差名次和跨度。
         cost = (ref != scope["choices"].get(mid, ref), False, ref != active, -int(ref == preferred), rank, 0)
         demand = tuple(((l["train"], l["run_date"], l["seat"], l["start"], l["end"]), l["stock"])
                        for l in path["legs"][paid:])
-        yield _Route(path, at, epoch(path["legs"][-1]["departure"]), at + wait * 60, demand, cost)
+        yield _Route(path, at, epoch(path["legs"][-1]["departure"]), demand, cost)
 
 
 def _windows(scope, rows):
     """按最晚到站时刻和同车实例分桶。并列最晚时仅最小成员号作锚点，每个组合恰好归一桶。"""
     groups = defaultdict(lambda: defaultdict(list))
+    waits = {}
     for mid, routes in rows.items():
+        mandate = scope["mandates"][mid]
+        waits[mid] = min(scope["max_gap"], max(mandate["solo_wait"], mandate["accompanied_wait"])) * 60
         for route in routes:
             leg = route.path["legs"][-1]
             key = (leg["train"], leg["run_date"], leg["end"]) if scope["same_train"] else None
@@ -218,67 +234,80 @@ def _windows(scope, rows):
     for group in groups.values():
         if len(group) != len(rows):
             continue
+        # 按到达时刻二分取窗；个人名次已保存在 cost 里，搜索顺序仍由完整评分决定。
+        for routes in group.values():
+            routes.sort(key=_at)
         anchors = {(r.at, m) for m, routes in group.items() for r in routes}
         for last, owner in sorted(anchors):
             pools = {}
             for mid, routes in group.items():
-                if mid == owner:
-                    pool = [r for r in routes if r.at == last]
-                else:
-                    pool = [r for r in routes if r.at <= last <= r.limit and (r.at < last or owner < mid)]
-                if not pool:
+                start = bisect_left(routes, last if mid == owner else last - waits[mid], key=_at)
+                stop = (bisect_left if mid < owner else bisect_right)(routes, last, key=_at)
+                if start >= stop:
                     break
-                pools[mid] = pool
+                pools[mid] = routes[start:stop]
             else:
-                yield last, pools
+                yield last, pools, min(r.cost[4] for r in pools[owner])
+
+
+def _minima(costs):
+    # 逐维最优值可来自不同路径；不能直接取字典序最小的一条代替下界。
+    return tuple(map(min, zip(*costs)))
 
 
 def _merge(a, b):
-    # 对每一维都单调。用后缀的逐维最优值估计下界，不能假定各维的最优来自同一条路径。
     return (a[0] + b[0], a[1] or b[1], a[2] + b[2], a[3] + b[3], max(a[4], b[4]), max(a[5], b[5]))
 
 
-def _first_span(scope, last, pools):
+def _first_choices(last, pools, solo):
     # 首到者若不能独等，必须至少还有一名不同成员同时到。相同成员的两条平行候选不算陪同。
-    limit = min(max(r.at for r in routes) for routes in pools.values())
-    floor, ceiling, rank, seen = last, None, float("inf"), {}
+    limit = min(routes[-1].at for routes in pools.values())
+    seen = {}
     for mid, routes in pools.items():
-        solo = scope["mandates"][mid]["solo_wait"] * 60
         for route in routes:
-            if route.at <= limit and (last - route.at <= solo or seen.setdefault(route.at, mid) != mid):
-                if route.at < floor:
-                    floor = route.at
-                if ceiling is None or route.at > ceiling:
-                    ceiling = route.at
-                # 任一组合至少选一条满足首到条件的路径。并列首到时，第二个不同成员必会计入。
-                if route.cost[4] < rank:
-                    rank = route.cost[4]
-    return floor, ceiling, rank
-
-
-def _prioritized(scope, rows):
-    # 仅预存窗口的下界与原路径引用，不为每次入窗复制评分、生成摘要或检查全部承诺。
-    for last, pools in _windows(scope, rows):
-        floor, ceiling, rank = _first_span(scope, last, pools)
-        if ceiling is None:
-            continue
-        bound = (*_ZERO[:4], rank, (last - ceiling + 59) // 60)
-        for mid, routes in pools.items():
-            row = [r for r in routes if r.at >= floor]
-            if not row:
+            if route.at > limit:
                 break
-            pools[mid] = row
-            # 忽略潜在承诺冲突。若连最晚可选班次也要有人陪且没有承诺，则一定至少待一项答复。
-            solo = scope["mandates"][mid]["solo_wait"] * 60
-            pending = not scope["commitments"] and all(last - r.at > solo for r in row)
-            minima = tuple(map(min, zip(*(r.cost for r in row))))
-            bound = _merge(bound, (minima[0], pending, *minima[2:]))
-        else:
+            if last - route.at <= solo[mid] or seen.setdefault(route.at, mid) != mid:
+                yield route.at, route.cost[4]
+
+
+def _prioritized(scope, rows, until, best):
+    # 先按全局最低代价和锚点名次排队，只给还有机会进前三的窗口扫描首到者、精算下界。
+    base = _ZERO
+    for routes in rows.values():
+        base = _merge(base, _minima(r.cost for r in routes))
+    solo = {m: scope["mandates"][m]["solo_wait"] * 60 for m in rows}
+    latest = {m: max((until(m, peer, True, inf) for peer in rows if peer != m), default=-inf) for m in rows}
+    queue = []
+    for seq, (last, pools, rank) in enumerate(_windows(scope, rows)):
+        # 连最晚班次也不能独等，且没有承诺覆盖至会合时刻，则此窗必需额外答复。
+        pending = any(last > latest[m] and last - row[-1].at > solo[m] for m, row in pools.items())
+        # 保留原有排序：存在历史记录时，待答下界只用于剪枝。seq 保证平分和截断顺序相同。
+        bound = (base[0], pending and not scope["commitments"], *base[2:4], rank, 0)
+        queue.append((bound, seq, False, pending, last, pools))
+    heapify(queue)
+    while queue:
+        bound, seq, ready, pending, last, pools = heappop(queue)
+        if len(best) == 3 and (bound[0], pending, *bound[2:]) > best[-1][0][:-1]:
+            continue
+        if ready:
             yield bound, last, pools
+            continue
+        first = list(_first_choices(last, pools, solo))
+        if not first:
+            continue
+        times, ranks = zip(*first)
+        floor = min(times)
+        bound = (0, bound[1], 0, 0, min(ranks), (last - max(times) + 59) // 60)
+        for mid, routes in pools.items():
+            # floor 不晚于所有人的最晚可到时刻，因此裁剪后仍至少留一项。
+            row = pools[mid] = routes[bisect_left(routes, floor, key=_at):]
+            bound = _merge(bound, _minima(r.cost for r in row))
+        heappush(queue, (bound, seq, True, pending, last, pools))
 
 
-def _order(scope, last, pools):
-    earliest = {m: min(r.at for r in routes) for m, routes in pools.items()}
+def _order(scope, last, pools, until):
+    earliest = {m: routes[0].at for m, routes in pools.items()}
     ordered = []
     for mid, routes in pools.items():
         solo = scope["mandates"][mid]["solo_wait"] * 60
@@ -288,7 +317,7 @@ def _order(scope, last, pools):
             accepted = True
             if wait > solo:
                 # 用所有人最早可到时刻作乐观判断。可能有人陪不代表已承诺，完整组合仍由 evaluate 复核。
-                provider, accepted = _companion(scope, mid, route.at, last, earliest)
+                provider, accepted = _companion(scope, mid, route.at, last, earliest, until)
                 if not provider:
                     continue
             cost = route.cost
@@ -312,6 +341,7 @@ def solve(scope):
     if not all(rows.values()):
         return [], "等待其他成员加入或补充候选"
     selected, best, exclusions = {}, [], {}
+    until = _coverage(scope)
     branches = checked = 0
     truncated = False
 
@@ -324,17 +354,14 @@ def solve(scope):
             checked += 1
             # 即使按最窄域先搜索，签字内容和稳定摘要也必须按成员号生成。
             paths = [selected[m] for m in members]
-            plan, _ = evaluate(scope, paths)
+            plan, _ = evaluate(scope, paths, until=until)
             if not plan:
                 return
             key = fingerprint(plan)
-            if key in scope.get("declined_plans", {}):
-                exclusions[DECLINED_REASON] = min(score[0], exclusions.get(DECLINED_REASON, len(members)))
-                return
-            if key in scope.get("unavailable_plans", {}):
-                reason = "组合余票不足，等待库存复查"
-                exclusions[reason] = min(score[0], exclusions.get(reason, len(members)))
-                return
+            for group, reason in (("declined_plans", DECLINED_REASON), ("unavailable_plans", "组合余票不足，等待库存复查")):
+                if key in scope.get(group, {}):
+                    exclusions[reason] = min(score[0], exclusions.get(reason, len(members)))
+                    return
             plan.update(digest=key, changed=[m for m in members
                         if selected[m]["id"] != (current(scope, m) or {}).get("id")])
             conditional = any(not c["accepted"] for c in plan["conditions"])
@@ -346,8 +373,13 @@ def solve(scope):
         for cost, route in row:
             lower = _merge(score, cost)
             # 严格差于第三名才剪枝；平分时仍需用真正的方案摘要决定顺序。
-            if len(best) == 3 and _merge(lower, suffix[index + 1]) > best[-1][0][:-1]:
-                continue
+            if len(best) == 3:
+                bound = _merge(lower, suffix[index + 1])
+                if bound > best[-1][0][:-1]:
+                    # 当前缀和后缀都未锁定待答时，前五维随行内排序单调。跨度可能缩小，不能据此停搜。
+                    if not (score[1] or suffix[index + 1][1]) and bound[:5] > best[-1][0][:5]:
+                        break
+                    continue
             if branches >= MAX_BRANCHES:
                 truncated = True
                 return
@@ -376,21 +408,19 @@ def solve(scope):
                     return
 
     # 全部窗口先比较排序下界。足够好的已有结果能跳过整个时间窗；避免按时刻先后偏向早班车。
-    for bound, last, pools in sorted(_prioritized(scope, rows), key=lambda item: item[0]):
-        if len(best) == 3 and bound > best[-1][0][:-1]:
-            break
-        order = _order(scope, last, pools)
+    for bound, last, pools in _prioritized(scope, rows, until, best):
+        order = _order(scope, last, pools, until)
         if not order:
             continue
         suffix = [_ZERO] * (len(order) + 1)
-        earliest = [float("inf")] * (len(order) + 1)
+        earliest = [inf] * (len(order) + 1)
         for i in reversed(range(len(order))):
-            minima = tuple(map(min, zip(*(cost for cost, _ in order[i][1]))))
+            minima = _minima(cost for cost, _ in order[i][1])
             suffix[i] = _merge(minima, suffix[i + 1])
             earliest[i] = min(earliest[i + 1], min(r.at for _, r in order[i][1]))
         if len(best) < 3 or suffix[0] <= best[-1][0][:-1]:
             # 最差名次和跨度按 max 合并，故可以提前带入窗口下界而不会重复计分。
-            visit(0, (*_ZERO[:4], *bound[4:]), {}, last, float("-inf"), False)
+            visit(0, (*_ZERO[:4], *bound[4:]), {}, last, -inf, False)
         if truncated:
             break
 

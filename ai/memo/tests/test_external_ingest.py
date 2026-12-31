@@ -1,6 +1,7 @@
 """外部提取结果导入 memo 的测试。"""
 
 from types import SimpleNamespace
+from unittest.mock import AsyncMock
 
 import pytest
 
@@ -30,8 +31,11 @@ async def test_ingest_candidates_enriches_source_refs(monkeypatch):
 
     async def fake_insert_memory(*args, **kwargs):
         inserted_payloads.append(kwargs)
-        return SimpleNamespace(id=101)
+        # 新增图投影需要完整 L1 行，包括正文、类型和 claim 字段。
+        return SimpleNamespace(id=101, status="active", **kwargs)
 
+    outbox = AsyncMock()
+    monkeypatch.setattr("app.memo.extract.enqueue_graph_outbox", outbox)
     monkeypatch.setattr("app.memo.extract.search_similar_documents", fake_search_similar_documents)
     monkeypatch.setattr("app.memo.extract.find_similar_memory", fake_find_similar_memory)
     monkeypatch.setattr("app.memo.extract.insert_memory", fake_insert_memory)
@@ -53,6 +57,7 @@ async def test_ingest_candidates_enriches_source_refs(monkeypatch):
 
     # 外部候选导入最核心的是 source_refs 要被补齐成 memo 内部统一溯源格式。
     assert result.inserted_count == 1
+    assert outbox.await_args.kwargs["event_key"] == "memory:101:created"
     assert inserted_payloads
     assert inserted_payloads[0]["source_refs"]["source"] == "custom-extractor"
     assert inserted_payloads[0]["source_refs"]["ingest_mode"] == "candidate"

@@ -4,6 +4,8 @@ import java.util.ArrayList;
 import java.util.EnumSet;
 import java.util.List;
 
+@lombok.Getter
+@lombok.AllArgsConstructor
 public enum SeatColEnum {
 
     YDZ_A("A", "A", "1"),
@@ -21,45 +23,13 @@ public enum SeatColEnum {
     YZ_C("C", "C", "5"),
     YZ_D("D", "D", "5"),
     YZ_F("F", "F", "5");
-
-    private String code;
-
-    private String desc;
+    @lombok.Setter private String code;
+    @lombok.Setter private String desc;
 
     /**
      * 对应SeatTypeEnum.code
      */
-    private String type;
-
-    SeatColEnum(String code, String desc, String type) {
-        this.code = code;
-        this.desc = desc;
-        this.type = type;
-    }
-
-    public String getCode() {
-        return code;
-    }
-
-    public void setCode(String code) {
-        this.code = code;
-    }
-
-    public void setDesc(String desc) {
-        this.desc = desc;
-    }
-
-    public String getDesc() {
-        return desc;
-    }
-
-    public String getType() {
-        return type;
-    }
-
-    public void setType(String type) {
-        this.type = type;
-    }
+    @lombok.Setter private String type;
 
     /**
      * 根据车箱的座位类型，筛选出所有的列，比如车箱类型是一等座，则筛选出columnList={ACDF}
@@ -74,5 +44,4 @@ public enum SeatColEnum {
         }
         return colList;
     }
-
 }

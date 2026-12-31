@@ -2,6 +2,11 @@
 
 from __future__ import annotations
 
+import sqlite3
+from dataclasses import replace
+
+import pytest
+
 from app.integrations.keyword_index import KeywordIndex
 from app.memo import vector_index as vector_index_module
 from app.memo.types import VectorDocument
@@ -70,6 +75,59 @@ def test_keyword_index_upsert_replaces_existing_doc(tmp_path):
 
     assert len(hits) == 1
     assert hits[0].sql_id == 1
+
+
+def test_existing_index_upgrades_without_rebuilding_or_exposing_stale_rows(tmp_path):
+    index = KeywordIndex(tmp_path / "legacy.sqlite")
+    item = _doc("memory:1", content="original")
+    index.upsert_documents([item, _doc("memory:2", sql_id=2, content="elsewhere")])
+    # 仅在合成副本中还原旧版的表和索引；再次打开应就地补齐两个访问路径。
+    with sqlite3.connect(index.path) as db:
+        db.execute("DROP INDEX ix_keyword_terms_doc")
+        db.execute("DROP INDEX ix_keyword_active_lengths")
+    index = KeywordIndex(index.path)
+    assert index.search("original", user_id="u1")[0].sql_id == 1
+    # 一批内重复主键应回滚到旧正文和词项，不能留下只写了一半的新资料。
+    bad = replace(item, content="updated")
+    with pytest.raises(sqlite3.IntegrityError):
+        index.upsert_documents([bad, bad])
+    assert index.search("original", user_id="u1")[0].sql_id == 1
+    assert not index.search("updated", user_id="u1")
+
+
+def test_global_top_k_precedes_type_limits_and_keeps_equal_scores(tmp_path):
+    index = KeywordIndex(tmp_path / "ranking.sqlite")
+    # 同分项跨过回表分批边界，主键字典序与写入顺序相反。
+    index.upsert_documents([_doc(f"item:{i:04d}", sql_id=i, content="common",
+                                 doc_type="persona" if i == 0 else "memory") for i in reversed(range(550))])
+    hits = index.search("common", user_id="u1", top_k=520)
+    assert [hit.sql_id for hit in hits] == list(reversed(range(30, 550)))
+    limited = index.search("common", user_id="u1", top_k=520, limit_by_type={"persona": 1, "memory": 1})
+    assert [hit.sql_id for hit in limited] == [549]
+
+
+def test_concurrent_replacement_cannot_mix_another_members_metadata(tmp_path, monkeypatch):
+    reader = KeywordIndex(tmp_path / "change.sqlite")
+    writer = KeywordIndex(reader.path)
+    original = _doc("memory:1", content="original")
+    writer.upsert_documents([original])
+    expected = reader.search("original", user_id="u1")
+    connection = reader._connect()
+    replaced = []
+
+    def update_after_scoring(sql):
+        # 精确卡在选出候选、尚未取回元数据时，由另一个连接换掉同一主键。
+        if "FROM documents WHERE rowid IN" in sql:
+            writer.upsert_documents([replace(original, content="updated", user_id="u2", content_hash="changed")])
+            replaced.append(True)
+
+    connection.set_trace_callback(update_after_scoring)
+    with monkeypatch.context() as changes:
+        changes.setattr(reader, "_connect", lambda: connection)
+        assert reader.search("original", user_id="u1") == expected
+    assert replaced == [True]
+    assert not reader.search("original", user_id="u1")
+    assert reader.search("updated", user_id="u2")[0].content_hash == "changed"
 
 
 def test_keyword_index_limit_by_type_and_delete_scope(tmp_path):

@@ -2,10 +2,9 @@ package com.wei.xin12306.member.service;
 
 import cn.hutool.core.bean.BeanUtil;
 import cn.hutool.core.date.DateTime;
-import com.github.pagehelper.PageHelper;
-import com.github.pagehelper.PageInfo;
 import com.wei.xin12306.common.context.LoginMemberContext;
 import com.wei.xin12306.common.resp.PageResp;
+import com.wei.xin12306.common.util.PageQuery;
 import com.wei.xin12306.common.util.SnowUtil;
 import com.wei.xin12306.member.domain.Passenger;
 import com.wei.xin12306.member.domain.PassengerExample;
@@ -48,20 +47,15 @@ public class PassengerService {
         PassengerExample example = new PassengerExample();
         example.createCriteria().andMemberIdEqualTo(LoginMemberContext.getId());
         example.setOrderByClause("id desc");
-        PageHelper.startPage(req.getPage(), req.getSize());
-        List<Passenger> passengers = passengerMapper.selectByExample(example);
-        PageInfo<Passenger> info = new PageInfo<>(passengers);
-        PageResp<PassengerQueryResp> result = new PageResp<>();
-        result.setTotal(info.getTotal());
-        result.setList(BeanUtil.copyToList(passengers, PassengerQueryResp.class));
-        return result;
+        return PageQuery.mapped(req, PassengerQueryResp.class,
+                () -> passengerMapper.selectForDisplay(example));
     }
 
     public List<PassengerQueryResp> queryMine() {
         PassengerExample example = new PassengerExample();
         example.createCriteria().andMemberIdEqualTo(LoginMemberContext.getId());
         example.setOrderByClause("name asc");
-        return BeanUtil.copyToList(passengerMapper.selectByExample(example), PassengerQueryResp.class);
+        return passengerMapper.selectForDisplay(example);
     }
 
     public void delete(Long id) {

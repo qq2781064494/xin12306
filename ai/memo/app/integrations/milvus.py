@@ -2,11 +2,11 @@
 
 from __future__ import annotations
 
-from collections import defaultdict
 from functools import lru_cache
 from typing import Any
 
 from app.core.config import get_settings
+from app.integrations.hit_limits import limit_hits_by_type as _limit_hits_by_type
 from app.memo.types import VectorDocument
 from app.memo.types import VectorSearchHit
 
@@ -309,26 +309,6 @@ class MemoMilvusIndex:
             return True
         except Exception:
             return False
-
-
-def _limit_hits_by_type(
-    hits: list[VectorSearchHit],
-    limit_by_type: dict[str, int] | None,
-) -> list[VectorSearchHit]:
-    """按 doc_type 单独限额，避免单类结果淹没其他层。"""
-    if not limit_by_type:
-        return hits
-    grouped: dict[str, list[VectorSearchHit]] = defaultdict(list)
-    for hit in hits:
-        if len(grouped[hit.doc_type]) >= limit_by_type.get(hit.doc_type, 0):
-            continue
-        grouped[hit.doc_type].append(hit)
-    ordered: list[VectorSearchHit] = []
-    # 输出顺序固定为 persona -> scenario -> memory -> summary -> raw，
-    # 这样 recall 主链和诊断输出都能保持稳定层优先的阅读顺序。
-    for doc_type in ("persona", "scenario", "memory", "conversation_summary", "conversation_chunk"):
-        ordered.extend(grouped.get(doc_type, []))
-    return ordered
 
 
 @lru_cache(maxsize=1)

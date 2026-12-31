@@ -1,0 +1,350 @@
+{
+  "columns_ms": [
+    "draft",
+    "verify",
+    "total"
+  ],
+  "warmup_rows": 1,
+  "interval_ms": 25,
+  "model": false,
+  "runs": [
+    {
+      "version": "old",
+      "measurements": [
+        [
+          460.37,
+          163.82,
+          751.12
+        ],
+        [
+          108.98,
+          120.06,
+          317.95
+        ],
+        [
+          99.44,
+          112.37,
+          284.65
+        ],
+        [
+          99.75,
+          112.8,
+          276.21
+        ],
+        [
+          98.27,
+          90.38,
+          253.4
+        ],
+        [
+          95.88,
+          91.2,
+          253.21
+        ],
+        [
+          92.41,
+          85.31,
+          242.6
+        ]
+      ],
+      "hot_medians": [
+        98.85499999999999,
+        101.785,
+        264.805
+      ]
+    },
+    {
+      "version": "new",
+      "measurements": [
+        [
+          447.92,
+          159.64,
+          738.58
+        ],
+        [
+          101.46,
+          89.15,
+          262.93
+        ],
+        [
+          95.7,
+          85.07,
+          246.0
+        ],
+        [
+          93.7,
+          84.68,
+          244.5
+        ],
+        [
+          92.89,
+          81.27,
+          237.53
+        ],
+        [
+          90.12,
+          88.85,
+          240.66
+        ],
+        [
+          94.39,
+          84.44,
+          245.46
+        ]
+      ],
+      "hot_medians": [
+        94.045,
+        84.875,
+        244.98000000000002
+      ]
+    },
+    {
+      "version": "new",
+      "measurements": [
+        [
+          422.27,
+          127.24,
+          686.12
+        ],
+        [
+          104.27,
+          98.27,
+          271.47
+        ],
+        [
+          95.52,
+          83.89,
+          249.04
+        ],
+        [
+          93.42,
+          85.46,
+          245.76
+        ],
+        [
+          108.2,
+          82.73,
+          258.38
+        ],
+        [
+          97.11,
+          83.83,
+          245.8
+        ],
+        [
+          94.69,
+          80.74,
+          241.17
+        ]
+      ],
+      "hot_medians": [
+        96.315,
+        83.86,
+        247.42000000000002
+      ]
+    },
+    {
+      "version": "old",
+      "measurements": [
+        [
+          441.38,
+          162.35,
+          722.08
+        ],
+        [
+          98.34,
+          123.53,
+          295.06
+        ],
+        [
+          140.23,
+          119.77,
+          326.93
+        ],
+        [
+          93.4,
+          89.34,
+          252.35
+        ],
+        [
+          98.03,
+          87.57,
+          253.2
+        ],
+        [
+          92.14,
+          115.04,
+          271.72
+        ],
+        [
+          93.85,
+          81.56,
+          239.38
+        ]
+      ],
+      "hot_medians": [
+        95.94,
+        102.19,
+        262.46000000000004
+      ]
+    },
+    {
+      "version": "old",
+      "measurements": [
+        [
+          447.22,
+          158.3,
+          734.61
+        ],
+        [
+          95.35,
+          114.73,
+          281.4
+        ],
+        [
+          103.42,
+          95.22,
+          266.57
+        ],
+        [
+          96.61,
+          91.6,
+          256.03
+        ],
+        [
+          99.66,
+          115.18,
+          279.66
+        ],
+        [
+          100.98,
+          93.85,
+          262.43
+        ],
+        [
+          94.81,
+          88.19,
+          248.89
+        ]
+      ],
+      "hot_medians": [
+        98.13499999999999,
+        94.535,
+        264.5
+      ]
+    },
+    {
+      "version": "new",
+      "measurements": [
+        [
+          445.58,
+          158.53,
+          737.6
+        ],
+        [
+          98.74,
+          88.35,
+          261.49
+        ],
+        [
+          98.35,
+          87.14,
+          258.44
+        ],
+        [
+          93.05,
+          82.2,
+          240.32
+        ],
+        [
+          97.89,
+          86.44,
+          249.42
+        ],
+        [
+          101.36,
+          84.35,
+          250.29
+        ],
+        [
+          94.56,
+          86.63,
+          244.69
+        ]
+      ],
+      "hot_medians": [
+        98.12,
+        86.535,
+        249.855
+      ]
+    }
+  ],
+  "checks": {
+    "queued": {
+      "orders": 1,
+      "tickets": 1,
+      "stock": 4,
+      "first_response": "UNKNOWN",
+      "final": "ISSUED",
+      "transport_fault": {
+        "calls": {
+          "get_search_window": 2,
+          "search_direct": 7,
+          "check_offer": 5,
+          "check_group_capacity": 2,
+          "list_my_passengers": 1,
+          "prepare_booking": 1,
+          "submit_booking": 1,
+          "get_booking_status": 2
+        },
+        "dropped_submit_replies": 1,
+        "held_submit_replies": 0,
+        "submitted_operations": 1,
+        "checked_original": true,
+        "injected_prepare_failures": 0,
+        "checked_failed_prepare": false,
+        "schema_checks": 21,
+        "schema_rejected": 0,
+        "schema_unavailable": 0,
+        "unknown_tool_calls": 0
+      },
+      "cleaned": true
+    },
+    "ordinary": {
+      "orders": 2,
+      "tickets": 2,
+      "stock": 3,
+      "first_response": "QUEUED",
+      "final": "ISSUED",
+      "partial_recovery": {
+        "first_fixed_during_failure": 1,
+        "failed_prepare_status": "PREPARING",
+        "reset_after_original_check": "NEEDS_ACCESS",
+        "same_second_operation": true
+      },
+      "transport_fault": {
+        "calls": {
+          "get_search_window": 2,
+          "search_direct": 10,
+          "check_offer": 8,
+          "check_group_capacity": 3,
+          "list_my_passengers": 3,
+          "prepare_booking": 3,
+          "submit_booking": 2,
+          "get_booking_status": 3
+        },
+        "dropped_submit_replies": 0,
+        "held_submit_replies": 0,
+        "submitted_operations": 2,
+        "checked_original": true,
+        "injected_prepare_failures": 1,
+        "checked_failed_prepare": true,
+        "schema_checks": 34,
+        "schema_rejected": 0,
+        "schema_unavailable": 0,
+        "unknown_tool_calls": 0
+      },
+      "cleaned": true
+    }
+  }
+}

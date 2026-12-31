@@ -1,5 +1,10 @@
 package com.wei.xin12306.common.resp;
 
+import lombok.Getter;
+import lombok.Setter;
+
+@Getter
+@Setter
 public class MemberLoginResp {
     private Long id;
 
@@ -7,30 +12,7 @@ public class MemberLoginResp {
 
     private String token;
 
-    public Long getId() {
-        return id;
-    }
-
-    public void setId(Long id) {
-        this.id = id;
-    }
-
-    public String getMobile() {
-        return mobile;
-    }
-
-    public void setMobile(String mobile) {
-        this.mobile = mobile;
-    }
-
-    public String getToken() {
-        return token;
-    }
-
-    public void setToken(String token) {
-        this.token = token;
-    }
-
+    // token 仅供登录响应读取，日志延续原有的字段白名单。
     @Override
     public String toString() {
         final StringBuffer sb = new StringBuffer("MemberLoginResp{");

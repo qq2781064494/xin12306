@@ -47,6 +47,15 @@ __pycache__/
 *.py[cod]
 .pytest_cache/
 .mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+.eslintcache
+# 前端浏览器回放的本机输出；frontend/results/ 中的脱敏对照数据随文档提交。
+/frontend/**/playwright-report/
+/frontend/**/test-results/
+/frontend/**/coverage/
 # Shared configuration artifacts and the local Nacos migration bundle contain credentials.
 /config/local/
 /runtime/
@@ -70,7 +79,8 @@ http-client.cookies
 /references/train/
 /references/ideaAgent
 
-# 本机手工归档不属于源码，避免压缩包绕过文本凭据检查。
+# 本机手工归档不属于源码；保留已核验的版本快照和 Maven Wrapper。
+/docs.zip
 /ai/knowledge-base/scripts/归档.zip
 
 # 仅保留压测结果目录顶层的说明和复盘，排除原始请求、账号及性能采样。

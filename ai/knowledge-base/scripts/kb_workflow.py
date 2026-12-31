@@ -283,8 +283,8 @@ def policy_gate(bundle: dict, review: dict) -> tuple[list[str], dict]:
     return sorted(approved), validity
 
 
-def load_release(root: Path, channel="production", release_id: str | None = None):
-    """Read immutable content, never mutable working notes at query time."""
+def release_directory(root: Path, channel, release_id):
+    """Select one immutable release; always reread an unpinned channel pointer."""
     if channel not in {"demo", "production"}:
         raise ValueError("Unknown release channel")
     releases = root / "runtime/releases"
@@ -293,13 +293,19 @@ def load_release(root: Path, channel="production", release_id: str | None = None
         if not pointer.exists():
             raise ValueError(f"No {channel} release; publish a release first")
         release_id = load(pointer)["release_id"]
-    directory = releases / identifier(release_id)
+    return releases / identifier(release_id)
+
+
+def load_release(root: Path, channel="production", release_id: str | None = None):
+    """Read immutable content, never mutable working notes at query time."""
+    directory = release_directory(root, channel, release_id)
     manifest = load(directory / "manifest.json")
-    if manifest["release_id"] != release_id or manifest["channel"] != channel:
+    if manifest["release_id"] != directory.name or manifest["channel"] != channel:
         raise ValueError("Release identity or channel mismatch")
-    for name, expected in manifest["file_sha256"].items():
+    base, hashes = directory.resolve(), manifest["file_sha256"]
+    for name, expected in hashes.items():
         path = (directory / name).resolve()
-        if not path.is_relative_to(directory.resolve()) or sha(path.read_bytes()) != expected:
+        if not path.is_relative_to(base) or sha(path.read_bytes()) != expected:
             raise ValueError(f"Release integrity check failed: {name}")
     bundle = load(directory / "bundle.json")
     if bundle.get("format") == CORPUS_FORMAT:
@@ -308,8 +314,11 @@ def load_release(root: Path, channel="production", release_id: str | None = None
         validate_bundle(bundle)
     for source in bundle["sources"]:
         relative = source.get("release_file") or f"sources/{source['source_id']}.html"
+        # 文件刚通过清单哈希检查时，只需再核对原文登记的哈希；旧包缺少清单项则逐份读取。
+        if relative in hashes and hashes[relative] == source["sha256"]:
+            continue
         path = (directory / relative).resolve()
-        if not path.is_relative_to(directory.resolve()) or sha(path.read_bytes()) != source["sha256"]:
+        if not path.is_relative_to(base) or sha(path.read_bytes()) != source["sha256"]:
             raise ValueError(f"Release source lineage mismatch: {source['source_id']}")
     return bundle, manifest, directory
 

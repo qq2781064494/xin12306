@@ -506,6 +506,9 @@
 </template>
 
 <script setup>
+// 随当前路由加载重型控件，首屏不再统一注册。
+import ATable from 'ant-design-vue/es/table';
+import 'ant-design-vue/es/table/style/css';
 import { ref, computed, onMounted, onUnmounted } from "vue";
 import axios from "axios";
 import { message } from "ant-design-vue";

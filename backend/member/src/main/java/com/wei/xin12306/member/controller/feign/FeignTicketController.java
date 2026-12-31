@@ -35,15 +35,19 @@ public class FeignTicketController {
 
     @jakarta.annotation.Resource private org.springframework.jdbc.core.JdbcTemplate jdbc;
 
-    /** Every supplied passenger must belong to the authenticated member asserted by the business service. */
+    /** 单笔沿用原错误分类：空集合等属于请求错误，空 ID、缺失或其他会员的乘客属于归属错误。 */
     @PostMapping("/validate-passengers")
-    public CommonResp<Object> validatePassengers(@RequestBody com.wei.xin12306.common.req.PassengerOwnershipReq req) {
+    public CommonResp<Object> validatePassengers(@RequestBody PassengerOwnershipReq req) {
         if (req.memberId() == null || req.passengerIds() == null || req.passengerIds().isEmpty() || req.passengerIds().size() > 5) {
             throw new IllegalArgumentException("Invalid passenger set");
         }
-        for (Long id : req.passengerIds()) {
-            Integer count = jdbc.queryForObject("SELECT COUNT(*) FROM passenger WHERE id=? AND member_id=?", Integer.class, id, req.memberId());
-            if (count == null || count != 1) { throw new IllegalArgumentException("Passenger does not belong to member"); }
+        // 单人保留原主键查询，避免构建批次的集合和映射；多人复用批量归属判断。
+        boolean owned = req.passengerIds().size() == 1
+                ? Integer.valueOf(1).equals(jdbc.queryForObject("SELECT COUNT(*) FROM passenger WHERE id=? AND member_id=?",
+                        Integer.class, req.passengerIds().get(0), req.memberId()))
+                : belongsToMember(req, loadOwners(new LinkedHashSet<>(req.passengerIds())));
+        if (!owned) {
+            throw new IllegalArgumentException("Passenger does not belong to member");
         }
         return new CommonResp<>();
     }
@@ -58,14 +62,27 @@ public class FeignTicketController {
         for (PassengerOwnershipReq request : requests) {
             if (validPassengerSet(request)) { ids.addAll(request.passengerIds()); }
         }
+        Map<Long, Long> owners = loadOwners(ids);
+        return new CommonResp<>(requests.stream().map(request -> validPassengerSet(request)
+                && belongsToMember(request, owners)).toList());
+    }
+
+    // 仅查询时去重；逐单按原输入判断，避免重复 ID、不同会员请求共用同一判定结果。
+    private Map<Long, Long> loadOwners(Set<Long> ids) {
         Map<Long, Long> owners = new HashMap<>();
         if (!ids.isEmpty()) {
             String placeholders = String.join(",", Collections.nCopies(ids.size(), "?"));
             jdbc.query("SELECT id,member_id FROM passenger WHERE id IN (" + placeholders + ")",
                     rs -> { owners.put(rs.getLong("id"), rs.getLong("member_id")); }, ids.toArray());
         }
-        return new CommonResp<>(requests.stream().map(request -> validPassengerSet(request)
-                && request.passengerIds().stream().allMatch(id -> request.memberId().equals(owners.get(id)))).toList());
+        return owners;
+    }
+
+    private static boolean belongsToMember(PassengerOwnershipReq request, Map<Long, Long> owners) {
+        for (Long id : request.passengerIds()) {
+            if (!request.memberId().equals(owners.get(id))) { return false; }
+        }
+        return true;
     }
 
     private static boolean validPassengerSet(PassengerOwnershipReq request) {

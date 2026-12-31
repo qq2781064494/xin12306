@@ -43,9 +43,24 @@ python3.11 -m venv .venv
 
 记忆 worker 通过 `--services memo-worker` 单独启动，避免维护时自动补跑历史提取任务。启动器只管理自己记录且命令身份匹配的进程，端口冲突时不终止其他应用。
 
+`check`、`start` 最多并行读取四个服务的配置；同一服务的配置组仍按清单顺序读取。前端复用网关的公开投影，不继承服务凭据。全部配置和端口检查完成后才按分组顺序启动。`status` 和 `stop` 读取 `runtime/devctl/processes.json`，不重新登录 Nacos。`status/stop --services memo` 同时覆盖受管的 `memo-worker`，但 `start --services memo` 不会启动 Worker。
+
 票务 MCP 通过 `--services ticketing-mcp` 单独启停，默认监听 `127.0.0.1:8005/mcp`。已有私有配置使用 `configctl add-ticketing-mcp` 增量加入新组，不需要重新 migrate；新服务需要单独的 Nacos 读取身份。配置和授权步骤见 [MCP 接入与测试](../docs/模块文档/票务MCP/12306票务MCP接入与测试.md)。
 
 本机知识库当前端口为 **8013**：8011 被其他桌面应用占用，未结束那个应用。管理端通过网关代理 `/kb-api`，MCP 检查客户端也从 Nacos 读取地址。前端挂载前只读取 `/app-config.json` 的公开字段；代理配置不包含 Nacos 凭据。
+
+## 性能相关配置
+
+以下是仓库模板或代码缺省值，已有私有配置不会随检出自动更新。先核对相应组，按现有发布流程更新并重启使用该项的进程。
+
+| 配置位置 | 作用与回退 |
+|---|---|
+| [BUSINESS/runtime.yaml](nacos/BUSINESS/runtime.yaml) | `orders.seat-commit-wakeup`、`orders.ticket-delivery-commit-wakeup` 模板均为 true；未配置时均为 false。关闭本机提示后保留 MQ、持久待办及周期恢复。见[通知边界](../docs/模块文档/票务后端/网关购票与出票联调.md#启用和回退) |
+| BUSINESS | `orders.ordinary-db-reserve` 模板为 2，0 关闭；`orders.seat-coalesce-ms` 为 0，范围 0–20。分别控制普通受理借连接前的等待和短批之间的间隔，详见[并发取舍](../docs/模块文档/配置与记忆/全项目性能与精简验收.md#jmeter-并发与回退项) |
+| [KNOWLEDGE/runtime.yaml](nacos/KNOWLEDGE/runtime.yaml) | `kb.sources` 指定源及范围。扫描器 v3 首次同步自动重建代码索引；不会修改旧发布。见[同步契约](../docs/模块文档/知识库/源码同步与快照复测.md) |
+| [MEMO/runtime.yaml](nacos/MEMO/runtime.yaml) | 可选 `memo.settings.EMBEDDING_BATCH_SIZE` 默认 1，范围 1–128。不支持数组输入时用 1。见[批响应约束](../docs/模块文档/配置与记忆/Memo向量化与分块复测.md) |
+
+配置变更不会替代 SQL 升级。已有业务库核对[查票](../backend/sql/migrations/20261229-business-ticket-search.sql)和[排队](../backend/sql/migrations/20261229-business-order-queue.sql)索引，按[现有库操作](../docs/模块文档/票务后端/固定运行图接入说明.md#本机初始化)先备份再迁移。
 
 ## 同行 Agent
 

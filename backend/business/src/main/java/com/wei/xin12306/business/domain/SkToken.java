@@ -1,81 +1,35 @@
 package com.wei.xin12306.business.domain;
 
+import lombok.Getter;
+import lombok.Setter;
+import com.wei.xin12306.criteria.QueryColumn;
 import java.util.Date;
 
+@Getter
+@Setter
 public class SkToken {
+    @QueryColumn("id")
     private Long id;
 
+    @QueryColumn(value = "`date`", jdbc = QueryColumn.Jdbc.DATE)
     private Date date;
 
+    @QueryColumn("train_code")
     private String trainCode;
 
+    @QueryColumn("`count`")
     private Integer count;
 
+    @QueryColumn("create_time")
     private Date createTime;
 
+    @QueryColumn("update_time")
     private Date updateTime;
-
-    public Long getId() {
-        return id;
-    }
-
-    public void setId(Long id) {
-        this.id = id;
-    }
-
-    public Date getDate() {
-        return date;
-    }
-
-    public void setDate(Date date) {
-        this.date = date;
-    }
-
-    public String getTrainCode() {
-        return trainCode;
-    }
-
-    public void setTrainCode(String trainCode) {
-        this.trainCode = trainCode;
-    }
-
-    public Integer getCount() {
-        return count;
-    }
-
-    public void setCount(Integer count) {
-        this.count = count;
-    }
-
-    public Date getCreateTime() {
-        return createTime;
-    }
-
-    public void setCreateTime(Date createTime) {
-        this.createTime = createTime;
-    }
-
-    public Date getUpdateTime() {
-        return updateTime;
-    }
-
-    public void setUpdateTime(Date updateTime) {
-        this.updateTime = updateTime;
-    }
 
     @Override
     public String toString() {
-        StringBuilder sb = new StringBuilder();
-        sb.append(getClass().getSimpleName());
-        sb.append(" [");
-        sb.append("Hash = ").append(hashCode());
-        sb.append(", id=").append(id);
-        sb.append(", date=").append(date);
-        sb.append(", trainCode=").append(trainCode);
-        sb.append(", count=").append(count);
-        sb.append(", createTime=").append(createTime);
-        sb.append(", updateTime=").append(updateTime);
-        sb.append("]");
-        return sb.toString();
+        return getClass().getSimpleName() + " [Hash = " + hashCode()
+                + ", id=" + id + ", date=" + date + ", trainCode=" + trainCode + ", count=" + count
+                + ", createTime=" + createTime + ", updateTime=" + updateTime + "]";
     }
 }

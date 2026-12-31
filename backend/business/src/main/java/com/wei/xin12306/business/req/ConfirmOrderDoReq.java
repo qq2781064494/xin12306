@@ -1,5 +1,7 @@
 package com.wei.xin12306.business.req;
 
+import lombok.Getter;
+import lombok.Setter;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotEmpty;
@@ -8,6 +10,8 @@ import jakarta.validation.constraints.NotNull;
 import java.util.Date;
 import java.util.List;
 
+@Getter
+@Setter
 public class ConfirmOrderDoReq {
 
     /**
@@ -76,92 +80,18 @@ public class ConfirmOrderDoReq {
      */
     private int lineNumber;
 
-    public Long getMemberId() {
-        return memberId;
-    }
-
-    public void setMemberId(Long memberId) {
-        this.memberId = memberId;
-    }
-
-    public Date getDate() {
-        return date;
-    }
-
+    // 日期格式只标在字段上；保留这些 setter，避免 Lombok 复制 Jackson 注解到方法。
     public void setDate(Date date) {
         this.date = date;
     }
 
-    public String getTrainCode() {
-        return trainCode;
-    }
-
-    public void setTrainCode(String trainCode) {
-        this.trainCode = trainCode;
-    }
-
-    public String getStart() {
-        return start;
-    }
-
-    public void setStart(String start) {
-        this.start = start;
-    }
-
-    public String getEnd() {
-        return end;
-    }
-
-    public void setEnd(String end) {
-        this.end = end;
-    }
-
-    public Long getDailyTrainTicketId() {
-        return dailyTrainTicketId;
-    }
-
-    public void setDailyTrainTicketId(Long dailyTrainTicketId) {
-        this.dailyTrainTicketId = dailyTrainTicketId;
-    }
-
+    // 乘客非空校验仅标在字段元素上，保留原方法签名，避免将类型注解复制到方法。
     public List<ConfirmOrderTicketReq> getTickets() {
         return tickets;
     }
 
     public void setTickets(List<ConfirmOrderTicketReq> tickets) {
         this.tickets = tickets;
-    }
-
-    public String getImageCode() {
-        return imageCode;
-    }
-
-    public void setImageCode(String imageCode) {
-        this.imageCode = imageCode;
-    }
-
-    public String getImageCodeToken() {
-        return imageCodeToken;
-    }
-
-    public void setImageCodeToken(String imageCodeToken) {
-        this.imageCodeToken = imageCodeToken;
-    }
-
-    public String getLogId() {
-        return logId;
-    }
-
-    public void setLogId(String logId) {
-        this.logId = logId;
-    }
-
-    public int getLineNumber() {
-        return lineNumber;
-    }
-
-    public void setLineNumber(int lineNumber) {
-        this.lineNumber = lineNumber;
     }
 
     @Override

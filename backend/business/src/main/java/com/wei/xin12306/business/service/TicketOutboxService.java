@@ -37,7 +37,7 @@ public class TicketOutboxService {
     @Resource private ThreadPoolTaskExecutor ticketWorkers;
     @Resource private ThreadPoolTaskExecutor ticketDispatcher;
     private final Set<Long> dispatched = ConcurrentHashMap.newKeySet();
-    private final AtomicBoolean scanScheduled = new AtomicBoolean();
+    private final AtomicBoolean scanQueued = new AtomicBoolean();
     @Value("${orders.max-ticket-attempts:5}")
     private int maxAttempts;
     @Value("${orders.ticket-delivery-commit-wakeup:false}")
@@ -72,22 +72,21 @@ public class TicketOutboxService {
     }
 
     void requestScan() {
-        // The commit hook only signals an async scan. The durable outbox covers missed signals,
-        // busy workers, future retries and process restarts.
+        // 派发器只有一个工作线程和一个排队位；工作线程满载时仍由定时任务兜底。
         if (ticketWorkers.getActiveCount() >= ticketWorkers.getMaxPoolSize()
-                || !scanScheduled.compareAndSet(false, true)) { return; }
+                || !scanQueued.compareAndSet(false, true)) { return; }
         try {
             ticketDispatcher.execute(() -> {
+                // 开始扫描即释放排队位。读取快照后提交的新票可以触发一次补扫，多次通知仍合并。
+                scanQueued.set(false);
                 try {
                     deliver();
                 } catch (RuntimeException error) {
                     LOG.warn("Ticket outbox scan will be retried", error);
-                } finally {
-                    scanScheduled.set(false);
                 }
             });
         } catch (RejectedExecutionException shuttingDown) {
-            scanScheduled.set(false);
+            scanQueued.set(false);
         }
     }
 
@@ -243,9 +242,14 @@ public class TicketOutboxService {
     /** Only an issued receipt can reach this transaction; protect against overwriting an unrelated terminal state. */
     private void completeIssued(long orderId) {
         tx.executeWithoutResult(status -> {
-            String current = jdbc.queryForObject("SELECT status FROM confirm_order WHERE id=? FOR UPDATE", String.class, orderId);
-            if (!"W".equals(current) && !"S".equals(current)) { throw new IllegalStateException("Order cannot accept issuance confirmation"); }
-            jdbc.update("UPDATE confirm_order SET status='S',update_time=NOW(3) WHERE id=? AND status='W'", orderId);
+            // 主键更新成功即已持锁。状态为 CHAR(1)，避免 MySQL 忽略大小写而误认小写 w。
+            int updated = jdbc.update("UPDATE confirm_order SET status='S',update_time=NOW(3) "
+                    + "WHERE id=? AND ASCII(status)=ASCII('W')", orderId);
+            if (updated != 1) {
+                // 仅已成功的原单可重放；不刷新原出票时间，其他状态不能确认待办。
+                String current = jdbc.queryForObject("SELECT status FROM confirm_order WHERE id=? FOR UPDATE", String.class, orderId);
+                if (!"S".equals(current)) { throw new IllegalStateException("Order cannot accept issuance confirmation"); }
+            }
             jdbc.update("UPDATE ticket_outbox SET sent_at=NOW(3),delivery_state='SENT',last_error=NULL WHERE order_id=?", orderId);
         });
     }

@@ -2,7 +2,9 @@
 
 import json
 import time
+from contextlib import contextmanager
 from contextvars import ContextVar
+from functools import cached_property
 
 import anyio
 import jsonschema
@@ -14,8 +16,8 @@ from starlette.routing import Route
 
 from kb_access import AccessDenied
 from kb_business_queries import DependencyUnavailable, self_query
-from kb_document_search import materialize, search_documents
-from kb_document_runtime import DOCUMENT_CACHE
+from kb_document_search import UNSELECTED_RELEASE, prepare_release, release_row, search_documents
+from kb_document_runtime import signature
 from kb_documents import library
 
 CURRENT_IDENTITY = ContextVar("kb_mcp_identity", default=None)
@@ -58,6 +60,18 @@ class ToolService:
             {"source_id": SPACE, "path": TEXT, "release_id": SPACE,
              "line_start": {"type": "integer", "minimum": 1}, "line_end": {"type": "integer", "minimum": 1}},
             ("source_id", "path")))
+        # 工具定义固定，启动时检查定义；调用时仍在身份验证后逐份校验参数。
+        self.validators = {}
+        for name, (_, _, definition) in self.registry.items():
+            validator = jsonschema.validators.validator_for(definition)
+            validator.check_schema(definition)
+            self.validators[name] = validator(definition)
+
+    @cached_property
+    def sources(self):
+        # 服务对象只保存控制库入口，不保留调用者、项目授权或当前发布版本。
+        from kb_sources import SourceService
+        return SourceService(self.access)
 
     def visible_spaces(self, context):
         self.access.revalidate(context)
@@ -72,58 +86,59 @@ class ToolService:
                 if name != "kb_identity" or context.member_id is not None
                 if capability is None or capability in context.capabilities]
 
-    def visible(self, context, catalog):
+    def visible(self, context, catalog, prepared=UNSELECTED_RELEASE):
         allowed = self.access.visible_documents(context, catalog.directory.name,
             {r[0] for r in catalog.db.execute("SELECT id FROM documents")})
-        row = catalog.db.execute("SELECT * FROM releases ORDER BY seq DESC LIMIT 1").fetchone()
-        if not row:
-            return allowed
-        records = DOCUMENT_CACHE.get(catalog, row, materialize).scope(None).records
-        # A shared note cannot launder a private dependency's interpretation into public results.
-        while True:
-            blocked = {record["source"]["document_id"] for record in records.values()
-                if record["source"]["document_id"] in allowed and any(
-                    edge["target"] not in records or records[edge["target"]]["source"]["document_id"] not in allowed
-                    for edge in record["references"])}
-            if not blocked:
-                return allowed
-            allowed = allowed - blocked
+        if prepared is UNSELECTED_RELEASE:
+            _, prepared = prepare_release(catalog)
+        return prepared.visible_documents(allowed) if prepared else allowed
+
+    @contextmanager
+    def _read_scope(self, context, space):
+        # 权限传播、检索和统计共用同一份发布。退出前按当前凭据重读授权，再核对选版及文件。
+        with library(self.root, space) as catalog:
+            row, prepared = prepare_release(catalog)
+            allowed = self.visible(context, catalog, prepared)
+            yield catalog, prepared, allowed
+            if self.visible(context, catalog, prepared) != allowed:
+                raise AccessDenied("Document authorization changed; retry the query")
+            if release_row(catalog) != row or (prepared and signature(prepared.paths) != prepared.signature):
+                raise AccessDenied("Document release changed; retry the query")
 
     def search(self, context, space, question, *, category=None):
         context.require("knowledge.read")
         self.access.require_space(context, space)
         self.access.audit(context, "knowledge.search", space=space)
-        with library(self.root, space) as catalog:
-            allowed = self.visible(context, catalog)
-            result = search_documents(catalog, question, category=category, document_ids=allowed)
-            # Recheck object visibility before returning evidence from a long-running query.
-            self.access.revalidate(context)
-            if self.visible(context, catalog) != allowed:
-                raise AccessDenied("Document authorization changed; retry the query")
-            for citation in result["citations"]:
-                self.access.require_document(context, space, citation["document_id"])
+        with self._read_scope(context, space) as (catalog, prepared, allowed):
+            result = search_documents(catalog, question, category=category, document_ids=allowed, prepared=prepared)
+            # 每条引用都必须属于已通过依赖检查的授权集合；_read_scope 退出前整批重新验权。
+            if any(c["document_id"] not in allowed for c in result["citations"]):
+                raise AccessDenied()
             return result
 
     def status(self, context, space):
         self.access.require_space(context, space)
-        with library(self.root, space) as catalog:
-            allowed = self.visible(context, catalog)
-            row = catalog.db.execute("SELECT * FROM releases ORDER BY seq DESC LIMIT 1").fetchone()
-            if not row:
+        with self._read_scope(context, space) as (_, prepared, allowed):
+            if not prepared:
                 return {"space": space, "release_id": None, "documents": 0, "blocks": 0, "coverage": "unverified"}
-            prepared = DOCUMENT_CACHE.get(catalog, row, materialize)
-            records = prepared.scope(None).records
-            visible = [r for r in records.values() if r["source"]["document_id"] in allowed]
-            return {"space": space, "release_id": row["id"], "blocks": len(visible),
-                    "documents": len({r["source"]["document_id"] for r in visible}), "coverage": "unverified"}
+            groups = prepared.scope(None).by_document
+            visible = groups.keys() & allowed
+            return {"space": space, "release_id": prepared.folder.name,
+                    "blocks": sum(len(groups[doc]) for doc in visible),
+                    "documents": len(visible), "coverage": "unverified"}
 
     def call(self, context, name, arguments):
+        # 验权和审计共用本次同步调用的连接，各操作独立提交，跨请求不复用。
+        with self.access.request_connection():
+            return self._call(context, name, arguments)
+
+    def _call(self, context, name, arguments):
         self.access.revalidate(context)
         spec = self.registry.get(name)
         if not spec or (spec[0] and spec[0] not in context.capabilities):
             raise AccessDenied()
         # Validate only after authorization, including when an SDK has a shared schema cache.
-        jsonschema.validate(arguments, spec[2])
+        self.validators[name].validate(arguments)
         if name == "kb_identity":
             # 会员号仅来自本次凭据的受信绑定。身份校验不能扩大文档权限，后续检索仍须独立验权。
             try:
@@ -145,12 +160,10 @@ class ToolService:
         elif name == "health":
             data = {"service": "knowledge-mcp", "status": "ready", "agent": False, "generative_models": False}
         elif name == "kb_projects_list":
-            from kb_sources import SourceService
-            sources = SourceService(self.access).list(context) if context.capabilities & {"code.read", "sources.manage"} else []
+            sources = self.sources.list(context) if context.capabilities & {"code.read", "sources.manage"} else []
             data = {"project": "xin12306", "spaces": self.visible_spaces(context), "code_sources": sources}
         elif spec[0] == "code.read":
-            from kb_sources import SourceService
-            data = SourceService(self.access).query(context, name, arguments)
+            data = self.sources.query(context, name, arguments)
         else:
             data = self.status(context, arguments["space"])
         self.access.revalidate(context)

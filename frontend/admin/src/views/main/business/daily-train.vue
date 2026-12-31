@@ -139,6 +139,13 @@
 </template>
 
 <script>
+// 随当前路由加载重型控件，首屏不再统一注册。
+import ATable, {TableColumn as ATableColumn} from 'ant-design-vue/es/table';
+import 'ant-design-vue/es/table/style/css';
+import ADatePicker from 'ant-design-vue/es/date-picker';
+import 'ant-design-vue/es/date-picker/style/css';
+import ATimePicker from 'ant-design-vue/es/time-picker';
+import 'ant-design-vue/es/time-picker/style/css';
 import { defineComponent, ref, onMounted, onBeforeUnmount } from 'vue';
 import {notification} from "ant-design-vue";
 import axios from "axios";
@@ -147,7 +154,7 @@ import dayjs from 'dayjs';
 
 export default defineComponent({
   name: "daily-train-view",
-  components: {TrainSelectView},
+  components: {ATable, ADatePicker, ATimePicker, ATableColumn, TrainSelectView},
   setup() {
     const batch = ref({});
     const batchLoading = ref(false);
@@ -366,11 +373,11 @@ export default defineComponent({
     };
 
     const onChangeCode = (train) => {
-      console.log("车次下拉组件选择：", train);
-      let t = Tool.copy(train);
-      delete t.id;
-      // 用assign可以合并
-      dailyTrain.value = Object.assign(dailyTrain.value, t);
+      // 清空选择只清除车次号；切换模板时保留当前运行记录的主键。
+      if (!train?.code) return;
+      const template = {...train};
+      delete template.id;
+      Object.assign(dailyTrain.value, template);
     };
 
     const onClickGenDaily = () => {

@@ -1,11 +1,15 @@
 package com.wei.xin12306.common.req;
 
+import lombok.Getter;
+import lombok.Setter;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 
 import java.util.Date;
 
+@Getter
+@Setter
 public class MemberTicketReq {
 
     /**
@@ -97,114 +101,21 @@ public class MemberTicketReq {
     @com.fasterxml.jackson.annotation.JsonFormat(pattern = "yyyy-MM-dd", timezone = "GMT+8")
     private Date arrivalDate;
 
-    public Date getDepartureDate() { return departureDate; }
+    // 日期格式只标在字段上；保留这些 setter，避免 Lombok 复制 Jackson 注解到方法。
     public void setDepartureDate(Date departureDate) { this.departureDate = departureDate; }
 
-    public Date getArrivalDate() { return arrivalDate; }
     public void setArrivalDate(Date arrivalDate) { this.arrivalDate = arrivalDate; }
-
-    public Long getMemberId() {
-        return memberId;
-    }
-
-    public void setMemberId(Long memberId) {
-        this.memberId = memberId;
-    }
-
-    public Long getPassengerId() {
-        return passengerId;
-    }
-
-    public void setPassengerId(Long passengerId) {
-        this.passengerId = passengerId;
-    }
-
-    public String getPassengerName() {
-        return passengerName;
-    }
-
-    public void setPassengerName(String passengerName) {
-        this.passengerName = passengerName;
-    }
-
-    public Date getTrainDate() {
-        return trainDate;
-    }
 
     public void setTrainDate(Date trainDate) {
         this.trainDate = trainDate;
-    }
-
-    public String getTrainCode() {
-        return trainCode;
-    }
-
-    public void setTrainCode(String trainCode) {
-        this.trainCode = trainCode;
-    }
-
-    public Integer getCarriageIndex() {
-        return carriageIndex;
-    }
-
-    public void setCarriageIndex(Integer carriageIndex) {
-        this.carriageIndex = carriageIndex;
-    }
-
-    public String getSeatRow() {
-        return seatRow;
-    }
-
-    public void setSeatRow(String seatRow) {
-        this.seatRow = seatRow;
-    }
-
-    public String getSeatCol() {
-        return seatCol;
-    }
-
-    public void setSeatCol(String seatCol) {
-        this.seatCol = seatCol;
-    }
-
-    public String getStartStation() {
-        return startStation;
-    }
-
-    public void setStartStation(String startStation) {
-        this.startStation = startStation;
-    }
-
-    public String getEndStation() {
-        return endStation;
-    }
-
-    public void setEndStation(String endStation) {
-        this.endStation = endStation;
-    }
-
-    public Date getStartTime() {
-        return startTime;
     }
 
     public void setStartTime(Date startTime) {
         this.startTime = startTime;
     }
 
-    public Date getEndTime() {
-        return endTime;
-    }
-
     public void setEndTime(Date endTime) {
         this.endTime = endTime;
-    }
-
-    public String getSeatType() {
-        return seatType;
-    }
-
-    public void setSeatType(String seatType) {
-        this.seatType = seatType;
     }
 
     @Override

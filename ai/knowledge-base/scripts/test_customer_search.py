@@ -6,6 +6,7 @@ import shutil
 import sys
 import tempfile
 import unittest
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from unittest.mock import patch
 
@@ -51,6 +52,71 @@ class CustomerSearchTest(unittest.TestCase):
         proof = next(cite for cite in result["citations"] if cite["evidence_id"] == "RFAQ-830f3735a09b04ab")
         self.assertIn("半角", proof["sources"][0]["quote"])
         self.assertEqual(len(proof["sources"][0]["source_sha256"]), 64)
+
+    def test_one_call_search_shares_only_release_data_across_threads(self):
+        # 改动返回值后，跨线程的另一轮仍应拿到独立引用和完整检索轨迹。
+        def ask(question):
+            result = search(question, root=self.root, channel="demo")
+            result.pop("elapsed_ms")
+            return result
+
+        expected = ask(CHILD_SEAT)
+        changed = ask(CHILD_SEAT)
+        changed["citations"][0]["sources"][0]["locator"].clear()
+        changed["trace"][0]["candidates"].clear()
+        with patch("kb.load_release", side_effect=AssertionError("reloaded")), ThreadPoolExecutor(4) as pool:
+            results = list(pool.map(ask, [CHILD_SEAT, LINKED_REFUND, CHILD_SEAT]))
+            self.assertEqual(results[0], expected)
+            self.assertEqual(results[2], expected)
+            self.assertEqual(self.articles(results[1]), ["第五十一条", "第四十五条", "第四十六条"])
+
+    def test_cached_release_rechecks_pointer_manifest_source_and_index(self):
+        # 独立副本中修改同长度内容、切换通道指针，不触碰其他测试的已发布版本。
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            releases = root / "runtime/releases"
+            shutil.copytree(self.root / "runtime/releases", releases)
+            release_id = self.publication["release_id"]
+            folder = releases / release_id
+            def query(**options):
+                return search("广州南的电报码", root=root, channel="demo", **options)
+
+            self.assertTrue(query()["citations"])
+            write(releases / "current-demo.json", {"release_id": "missing"})
+            with self.assertRaises(FileNotFoundError):
+                query()
+            self.assertEqual(query(release_id=release_id)["release_id"], release_id)
+            write(releases / "current-demo.json", {"release_id": release_id})
+            for path in (folder / "bundle.json", folder / "index.sqlite", next((folder / "sources").iterdir())):
+                original = path.read_bytes()
+                path.write_bytes(bytes([original[0] ^ 1]) + original[1:])
+                with self.assertRaisesRegex(ValueError, "integrity"):
+                    query()
+                path.write_bytes(original)
+                self.assertTrue(query()["citations"])
+            manifest = load(folder / "manifest.json")
+            write(folder / "manifest.json", {**manifest, "channel": "production"})
+            with self.assertRaisesRegex(ValueError, "channel mismatch"):
+                query()
+
+    def test_open_session_binds_verified_index_before_first_question(self):
+        from kb_retrieval import BM25Index
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            releases = root / "runtime/releases"
+            shutil.copytree(self.root / "runtime/releases", releases)
+            reader = open_search(root, "demo")
+            try:
+                # 验证完成后用另一个有效但空的 SQLite 文件替换同名路径，已打开的会话仍须读原索引。
+                index = releases / self.publication["release_id"] / "index.sqlite"
+                index.rename(index.with_suffix(".old"))
+                BM25Index.build_documents(index, [])
+                self.assertEqual(self.articles(reader.ask(LINKED_REFUND)), ["第五十一条", "第四十五条", "第四十六条"])
+                with self.assertRaisesRegex(ValueError, "integrity"):
+                    search(LINKED_REFUND, root=root, channel="demo")
+            finally:
+                reader.close()
 
     def test_link_expansion_stays_with_the_disruption_and_retains_source(self):
         """Keep the parent and linked refund clauses from one policy version."""

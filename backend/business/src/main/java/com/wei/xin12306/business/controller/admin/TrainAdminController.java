@@ -31,8 +31,7 @@ public class TrainAdminController {
 
     @GetMapping("/query-list")
     public CommonResp<PageResp<TrainQueryResp>> queryList(@Valid TrainQueryReq req) {
-        PageResp<TrainQueryResp> list = trainService.queryList(req);
-        return new CommonResp<>(list);
+        return new CommonResp<>(trainService.queryList(req));
     }
 
     @DeleteMapping("/delete/{id}")
@@ -43,8 +42,7 @@ public class TrainAdminController {
 
     @GetMapping("/query-all")
     public CommonResp<List<TrainQueryResp>> queryList() {
-        List<TrainQueryResp> list = trainService.queryAll();
-        return new CommonResp<>(list);
+        return new CommonResp<>(trainService.queryAll());
     }
 
     @GetMapping("/gen-seat/{trainCode}")

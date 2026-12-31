@@ -2,6 +2,8 @@ package com.wei.xin12306.business.mapper;
 
 import com.wei.xin12306.business.domain.DailyTrainSeat;
 import com.wei.xin12306.business.domain.DailyTrainSeatExample;
+import com.wei.xin12306.business.resp.DailyTrainSeatQueryResp;
+import com.wei.xin12306.business.resp.SeatSellResp;
 import java.util.List;
 import org.apache.ibatis.annotations.Param;
 
@@ -20,6 +22,10 @@ public interface DailyTrainSeatMapper {
     int insertSelective(DailyTrainSeat record);
 
     List<DailyTrainSeat> selectByExample(DailyTrainSeatExample example);
+
+    List<DailyTrainSeatQueryResp> selectForDisplay(DailyTrainSeatExample example);
+
+    List<SeatSellResp> selectForSale(DailyTrainSeatExample example);
 
     DailyTrainSeat selectByPrimaryKey(Long id);
 

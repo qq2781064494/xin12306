@@ -1,29 +1,45 @@
 package com.wei.xin12306.business.domain;
 
+import lombok.Getter;
+import lombok.Setter;
+import com.wei.xin12306.criteria.QueryColumn;
 import java.math.BigDecimal;
 import java.util.Date;
 
-public class TrainStation {
+@Getter
+@Setter
+public class TrainStation implements AdminRow {
+    @QueryColumn("id")
     private Long id;
 
+    @QueryColumn("train_code")
     private String trainCode;
 
+    @QueryColumn("`index`")
     private Integer index;
 
+    @QueryColumn("`name`")
     private String name;
 
+    @QueryColumn("name_pinyin")
     private String namePinyin;
 
+    @QueryColumn(value = "in_time", jdbc = QueryColumn.Jdbc.TIME)
     private Date inTime;
 
+    @QueryColumn(value = "out_time", jdbc = QueryColumn.Jdbc.TIME)
     private Date outTime;
 
+    @QueryColumn(value = "stop_time", jdbc = QueryColumn.Jdbc.TIME)
     private Date stopTime;
 
+    @QueryColumn("km")
     private BigDecimal km;
 
+    @QueryColumn("create_time")
     private Date createTime;
 
+    @QueryColumn("update_time")
     private Date updateTime;
 
     /** Day offset relative to the original departure date. */
@@ -32,118 +48,12 @@ public class TrainStation {
     /** Day offset relative to the original departure date. */
     private Integer departureDayOffset = 0;
 
-    public Integer getArrivalDayOffset() { return arrivalDayOffset; }
-    public void setArrivalDayOffset(Integer arrivalDayOffset) { this.arrivalDayOffset = arrivalDayOffset; }
-
-    public Integer getDepartureDayOffset() { return departureDayOffset; }
-    public void setDepartureDayOffset(Integer departureDayOffset) { this.departureDayOffset = departureDayOffset; }
-
-    public Long getId() {
-        return id;
-    }
-
-    public void setId(Long id) {
-        this.id = id;
-    }
-
-    public String getTrainCode() {
-        return trainCode;
-    }
-
-    public void setTrainCode(String trainCode) {
-        this.trainCode = trainCode;
-    }
-
-    public Integer getIndex() {
-        return index;
-    }
-
-    public void setIndex(Integer index) {
-        this.index = index;
-    }
-
-    public String getName() {
-        return name;
-    }
-
-    public void setName(String name) {
-        this.name = name;
-    }
-
-    public String getNamePinyin() {
-        return namePinyin;
-    }
-
-    public void setNamePinyin(String namePinyin) {
-        this.namePinyin = namePinyin;
-    }
-
-    public Date getInTime() {
-        return inTime;
-    }
-
-    public void setInTime(Date inTime) {
-        this.inTime = inTime;
-    }
-
-    public Date getOutTime() {
-        return outTime;
-    }
-
-    public void setOutTime(Date outTime) {
-        this.outTime = outTime;
-    }
-
-    public Date getStopTime() {
-        return stopTime;
-    }
-
-    public void setStopTime(Date stopTime) {
-        this.stopTime = stopTime;
-    }
-
-    public BigDecimal getKm() {
-        return km;
-    }
-
-    public void setKm(BigDecimal km) {
-        this.km = km;
-    }
-
-    public Date getCreateTime() {
-        return createTime;
-    }
-
-    public void setCreateTime(Date createTime) {
-        this.createTime = createTime;
-    }
-
-    public Date getUpdateTime() {
-        return updateTime;
-    }
-
-    public void setUpdateTime(Date updateTime) {
-        this.updateTime = updateTime;
-    }
-
     @Override
     public String toString() {
-        StringBuilder sb = new StringBuilder();
-        sb.append(getClass().getSimpleName());
-        sb.append(" [");
-        sb.append("Hash = ").append(hashCode());
-        sb.append(", id=").append(id);
-        sb.append(", trainCode=").append(trainCode);
-        sb.append(", index=").append(index);
-        sb.append(", name=").append(name);
-        sb.append(", namePinyin=").append(namePinyin);
-        sb.append(", inTime=").append(inTime);
-        sb.append(", outTime=").append(outTime);
-        sb.append(", stopTime=").append(stopTime);
-        sb.append(", km=").append(km);
-        sb.append(", createTime=").append(createTime);
-        sb.append(", updateTime=").append(updateTime);
-        sb.append("]");
-        return sb.toString();
+        return getClass().getSimpleName() + " [Hash = " + hashCode()
+                + ", id=" + id + ", trainCode=" + trainCode + ", index=" + index + ", name=" + name
+                + ", namePinyin=" + namePinyin + ", inTime=" + inTime + ", outTime=" + outTime
+                + ", stopTime=" + stopTime + ", km=" + km + ", createTime=" + createTime
+                + ", updateTime=" + updateTime + "]";
     }
 }

@@ -25,12 +25,16 @@ import jakarta.annotation.Resource;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.slf4j.MDC;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.data.redis.core.script.DefaultRedisScript;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.PlatformTransactionManager;
+import org.springframework.transaction.support.TransactionSynchronization;
+import org.springframework.transaction.support.TransactionSynchronizationManager;
 import org.springframework.transaction.support.TransactionTemplate;
 
 import java.sql.SQLException;
@@ -38,6 +42,9 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import java.util.concurrent.Semaphore;
+import java.util.concurrent.TimeUnit;
+import java.util.function.LongSupplier;
 
 import static com.wei.xin12306.business.config.AdmissionProfile.time;
 import static com.wei.xin12306.business.config.AdmissionProfile.trackCommit;
@@ -60,10 +67,30 @@ public class BeforeConfirmOrderService {
     @Resource private JdbcTemplate jdbc;
     @Resource private MemberFeign member;
     @Resource private BookingReceipt bookings;
+    @Resource private SeatWorkDispatcher seats;
+    @Value("${orders.seat-commit-wakeup:false}")
+    private boolean wakeSeats;
     @Resource private StringRedisTemplate redis;
     private final TransactionTemplate orderTx;
+    private final Semaphore ordinarySlots;
+    private final ArrivalWindow arrivals;
 
     public BeforeConfirmOrderService(PlatformTransactionManager transactionManager) {
+        this(transactionManager, 1, 0);
+    }
+
+    @Autowired
+    public BeforeConfirmOrderService(PlatformTransactionManager transactionManager,
+                                     @Value("${spring.datasource.hikari.maximum-pool-size:10}") int poolSize,
+                                     @Value("${orders.ordinary-db-reserve:0}") int reserve) {
+        this(transactionManager, poolSize, reserve, System::nanoTime);
+    }
+
+    BeforeConfirmOrderService(PlatformTransactionManager transactionManager, int poolSize, int reserve, LongSupplier clock) {
+        if (reserve < 0) { throw new IllegalArgumentException("orders.ordinary-db-reserve 不能为负"); }
+        // 仅限制本机普通下单的写事务，小连接池至少允许一笔，未配置时沿用原调度。
+        ordinarySlots = reserve > 0 && poolSize > 1 ? new Semaphore(Math.max(1, poolSize - reserve), true) : null;
+        arrivals = ordinarySlots == null ? null : new ArrivalWindow(poolSize, clock);
         orderTx = new TransactionTemplate(transactionManager);
         // Each attempt owns its transaction. A depleted preferred shard is retried after rollback.
         orderTx.setIsolationLevel(org.springframework.transaction.TransactionDefinition.ISOLATION_READ_COMMITTED);
@@ -113,6 +140,7 @@ public class BeforeConfirmOrderService {
     }
 
     private Long acceptOrder(ConfirmOrderDoReq req, long memberId, String operationId) {
+        boolean burst = arrivals != null && operationId == null && arrivals.record();
         String requestKey = DigestUtil.sha256Hex(req.getImageCodeToken());
         String fingerprint = requestHash(req);
 
@@ -136,11 +164,11 @@ public class BeforeConfirmOrderService {
         String tickets = JSON.toJSONString(req.getTickets());
         try {
             try {
-                submit(req, memberId, requestKey, orderId, payload, tickets, false, operationId);
+                submit(req, memberId, requestKey, orderId, payload, tickets, false, operationId, burst);
             } catch (PreferredShardDepleted depleted) {
                 // The captcha was consumed by this invocation. Keep that proof in memory for this one retry.
                 // The first transaction has rolled back, including any locks taken by the failed UPDATE.
-                submit(req, memberId, requestKey, orderId, payload, tickets, true, operationId);
+                submit(req, memberId, requestKey, orderId, payload, tickets, true, operationId, false);
             }
             return orderId;
         } catch (DataIntegrityViolationException failure) {
@@ -225,13 +253,53 @@ public class BeforeConfirmOrderService {
     }
 
     private void submit(ConfirmOrderDoReq req, long memberId, String requestKey, long orderId, String payload,
-                        String tickets, boolean borrowFromShards, String operationId) {
-        time("transaction.total", () -> orderTx.executeWithoutResult(status -> {
-            trackCommit();
-            if (!currentQuote(memberId, operationId)) { throw new IllegalArgumentException("报价或行程已变更"); }
-            time("transaction.body", () -> persistOrder(req, memberId, requestKey, orderId, payload, tickets, borrowFromShards, false));
-            BookingReceipt.link(jdbc, operationId, memberId, requestKey, req, "ORDINARY", orderId);
-        }));
+                        String tickets, boolean borrowFromShards, String operationId, boolean burst) {
+        // 乘客归属已核验，尚未占用连接。同行确认、外层事务和已验码的跨分片重试不再排队。
+        boolean acquired = ordinarySlots != null && operationId == null && !borrowFromShards
+                && !TransactionSynchronizationManager.isActualTransactionActive()
+                && time("ordinary.db.slot_wait", () -> awaitSlot(burst));
+        try {
+            time("transaction.total", () -> orderTx.executeWithoutResult(status -> {
+                trackCommit();
+                if (!currentQuote(memberId, operationId)) { throw new IllegalArgumentException("报价或行程已变更"); }
+                time("transaction.body", () -> persistOrder(req, memberId, requestKey, orderId, payload, tickets, borrowFromShards, false));
+                BookingReceipt.link(jdbc, operationId, memberId, requestKey, req, "ORDINARY", orderId);
+            }));
+        } finally {
+            if (acquired) { ordinarySlots.release(); }
+        }
+    }
+
+    // 只记录最近四个池容量的到达时刻；等待和执行耗时不影响后续判断。
+    static final class ArrivalWindow {
+        private final long[] starts;
+        private final LongSupplier clock;
+        private int next;
+        private boolean filled;
+
+        ArrivalWindow(int poolSize, LongSupplier clock) {
+            starts = new long[Math.multiplyExact(4, poolSize)];
+            this.clock = clock;
+        }
+
+        synchronized boolean record() {
+            // 锁内读单调时钟，避免两个线程写入顺序与取时顺序相反。
+            long now = clock.getAsLong();
+            boolean burst = filled && now - starts[next] < TimeUnit.MILLISECONDS.toNanos(20);
+            starts[next++] = now;
+            if (next == starts.length) { next = 0; filled = true; }
+            return burst;
+        }
+    }
+
+    private boolean awaitSlot(boolean burst) {
+        try {
+            // 平时只登记占用。突发时才等待，超时直接交回原连接池，不新增拒单。
+            return ordinarySlots.tryAcquire(burst ? 500 : 0, TimeUnit.MILLISECONDS);
+        } catch (InterruptedException interrupted) {
+            Thread.currentThread().interrupt();
+            throw new IllegalStateException("等待受理时被中断", interrupted);
+        }
     }
 
     private Long findAcceptedOrder(long memberId, String requestKey, String fingerprint) {
@@ -314,6 +382,26 @@ public class BeforeConfirmOrderService {
         order.setTickets(tickets);
         order.setAdmissionShares(shares);
         time("sql.order", () -> confirmOrderMapper.insert(order));
+        wakeAfterCommit(req.getDate(), req.getTrainCode());
+    }
+
+    /** 仅通知本机异步工人；MQ 确认、抢锁和失败重试仍按持久化记录执行。 */
+    void wakeAfterCommit(java.util.Date date, String trainCode) {
+        if (!wakeSeats) { return; }
+        var command = new com.wei.xin12306.business.dto.ConfirmOrderMQDto();
+        command.setDate(date);
+        command.setTrainCode(trainCode);
+        command.setLogId(MDC.get("LOG_ID"));
+        TransactionSynchronizationManager.registerSynchronization(new TransactionSynchronization() {
+            @Override public void afterCommit() {
+                try {
+                    seats.wake(command);
+                } catch (RuntimeException failed) {
+                    // 已经提交的受理不能因通知失败而返回拒绝；定时扫描会重新发现订单。
+                    LOG.warn("车次 {} 本地唤醒失败，等待恢复扫描", trainCode, failed);
+                }
+            }
+        });
     }
 
     private static final class PreferredShardDepleted extends RuntimeException {

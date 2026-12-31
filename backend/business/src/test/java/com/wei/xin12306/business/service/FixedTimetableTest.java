@@ -2,6 +2,7 @@ package com.wei.xin12306.business.service;
 
 import com.github.pagehelper.PageHelper;
 import com.wei.xin12306.business.domain.*;
+import com.wei.xin12306.business.mapper.DailyTrainSeatMapper;
 import com.wei.xin12306.business.mapper.DailyTrainTicketMapper;
 import com.wei.xin12306.business.req.ConfirmOrderTicketReq;
 import com.wei.xin12306.business.req.DailyTrainTicketQueryReq;
@@ -102,6 +103,30 @@ class FixedTimetableTest {
     }
 
     @Test
+    void mixedMileageKeepsExplicitZeroAndRoundsOnlyTheFullFare() {
+        var service = new DailyTrainTicketService();
+        var mapper = mock(DailyTrainTicketMapper.class);
+        ReflectionTestUtils.setField(service, "dailyTrainTicketMapper", mapper);
+        when(mapper.insertMany(anyList())).thenAnswer(call -> ((List<?>) call.getArgument(0)).size());
+        var stops = List.of(stop(1, "A", null, 0, "23:52", 0), stop(2, "B", "23:54", 0, "23:59", 0),
+                stop(3, "C", "00:00", 1, "00:02", 1), stop(4, "D", "00:10", 1, null, 1));
+        stops.get(1).setKm(new BigDecimal("0.10"));
+        stops.get(3).setKm(BigDecimal.ZERO);
+        var train = new DailyTrain();
+        train.setType("D");
+        service.genDaily(train, date("2031-12-31"), "D1", stops, type -> -1);
+        @SuppressWarnings("unchecked")
+        ArgumentCaptor<List<DailyTrainTicket>> rows = ArgumentCaptor.forClass(List.class);
+        verify(mapper).insertMany(rows.capture());
+        // AB 为 0.1 km，BC 按 1 分钟折为 0.5 km，CD 明确是零。AC 不能按 0.02+0.08 算。
+        assertEquals(List.of("0.02", "0.09", "0.09", "0.08", "0.08", "0.00"),
+                rows.getValue().stream().map(ticket -> ticket.getYzPrice().toPlainString()).toList());
+        assertTrue(rows.getValue().stream().allMatch(ticket -> ticket.getYz() == 0));
+        assertEquals(date("2032-01-01"), rows.getValue().get(1).getArrivalDate());
+        assertNull(stops.get(2).getKm());
+    }
+
+    @Test
     void longRouteWritesEveryIntervalAcrossBatchBoundaries() {
         var service = new DailyTrainTicketService();
         var mapper = mock(DailyTrainTicketMapper.class);
@@ -130,6 +155,47 @@ class FixedTimetableTest {
         assertTrue(intervals.stream().anyMatch(r -> r.getStartIndex() == 1 && r.getEndIndex() == 24));
         verify(seats, times(5)).countSeat(any(), eq("D1"), anyString());
         verify(mapper, never()).insert(any());
+    }
+
+    @Test
+    void copiedSeatsKeepTemplateOrderAndRejectShortWritesAcrossBatches() {
+        var service = new DailyTrainSeatService();
+        var mapper = mock(DailyTrainSeatMapper.class);
+        ReflectionTestUtils.setField(service, "dailyTrainSeatMapper", mapper);
+        var seats = new java.util.ArrayList<TrainSeat>();
+        // 两节车厢，模板 ID 有间隔；第二批只剩一席，模拟数据库未写入这一行。
+        for (int i = 0; i < 257; i++) {
+            var seat = new TrainSeat();
+            seat.setId(10L * i);
+            seat.setTrainCode("D1");
+            seat.setCarriageIndex(i / 200 + 1);
+            seat.setCarriageSeatIndex(i % 200 + 1);
+            seat.setSeatType(i < 200 ? "2" : "1");
+            int width = i < 200 ? 5 : 4;
+            seat.setRow(String.valueOf(i % 200 / width + 1));
+            seat.setCol(String.valueOf((i < 200 ? "ABCDF" : "ACDF").charAt(i % width)));
+            seats.add(seat);
+        }
+        var day = date("2031-01-01");
+        when(mapper.insertMany(anyList())).thenReturn(256, 0);
+        assertThrows(IllegalStateException.class, () -> service.genDaily(day, "D1", 10, seats));
+        @SuppressWarnings("unchecked")
+        ArgumentCaptor<List<DailyTrainSeat>> writes = ArgumentCaptor.forClass(List.class);
+        verify(mapper, times(2)).insertMany(writes.capture());
+        var rows = writes.getAllValues().stream().flatMap(List::stream).toList();
+        assertEquals(257, rows.size());
+        assertEquals(257, rows.stream().map(DailyTrainSeat::getId).distinct().count());
+        for (int i = 0; i < rows.size(); i++) {
+            var expected = seats.get(i);
+            var actual = rows.get(i);
+            assertEquals(List.of(expected.getTrainCode(), expected.getCarriageIndex(), expected.getCarriageSeatIndex(),
+                            expected.getRow(), expected.getCol(), expected.getSeatType(), day, "0000000000"),
+                    List.of(actual.getTrainCode(), actual.getCarriageIndex(), actual.getCarriageSeatIndex(),
+                            actual.getRow(), actual.getCol(), actual.getSeatType(), actual.getDate(), actual.getSell()));
+        }
+        // 重试成功时容量要涵盖两个批次，不能带入上次失败的部分统计。
+        when(mapper.insertMany(anyList())).thenReturn(256, 1);
+        assertEquals(java.util.Map.of("1", 57, "2", 200), service.genDaily(day, "D1", 10, seats));
     }
 
     @Test

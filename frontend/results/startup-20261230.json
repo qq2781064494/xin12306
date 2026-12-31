@@ -1,0 +1,958 @@
+{
+  "all_file_bytes": {
+    "oldweb": {
+      "js": 1118048,
+      "css": 610454
+    },
+    "oldadmin": {
+      "js": 1482269,
+      "css": 600902
+    },
+    "testedweb": {
+      "js": 1119148,
+      "css": 443848
+    },
+    "testedadmin": {
+      "js": 1484854,
+      "css": 425042
+    }
+  },
+  "cases": [
+    {
+      "delay": 0,
+      "app": "web",
+      "route": "login",
+      "build": "oldweb",
+      "ready_ms": [
+        104,
+        69.6,
+        68.4,
+        68,
+        67.6,
+        68.9,
+        68.2
+      ],
+      "js_css_bytes": 1586079,
+      "gzip_estimate": 369981,
+      "files": 7,
+      "screenshot": "7e9ad558da61e63bbe0d58df32cd883e80019c3463770fdfba459f564badb87e"
+    },
+    {
+      "delay": 0,
+      "app": "web",
+      "route": "login",
+      "build": "testedweb",
+      "ready_ms": [
+        53.8,
+        51.3,
+        49.5,
+        49.2,
+        50.3,
+        50.4,
+        50.1
+      ],
+      "js_css_bytes": 672524,
+      "gzip_estimate": 171716,
+      "files": 5,
+      "screenshot": "7e9ad558da61e63bbe0d58df32cd883e80019c3463770fdfba459f564badb87e"
+    },
+    {
+      "delay": 0,
+      "app": "web",
+      "route": "welcome",
+      "build": "oldweb",
+      "ready_ms": [
+        93.2,
+        86.6,
+        88.6,
+        85.8,
+        87.6,
+        87.6,
+        88.2
+      ],
+      "js_css_bytes": 1597380,
+      "gzip_estimate": 374007,
+      "files": 8,
+      "screenshot": "474471ff1891a6f2aa62b4dd4713f62e6e135f04677bb54542bd7534af8aa08e"
+    },
+    {
+      "delay": 0,
+      "app": "web",
+      "route": "welcome",
+      "build": "testedweb",
+      "ready_ms": [
+        80.3,
+        78.1,
+        75.3,
+        74.5,
+        78.2,
+        75.6,
+        78.2
+      ],
+      "js_css_bytes": 1083206,
+      "gzip_estimate": 272975,
+      "files": 8,
+      "screenshot": "474471ff1891a6f2aa62b4dd4713f62e6e135f04677bb54542bd7534af8aa08e"
+    },
+    {
+      "delay": 0,
+      "app": "web",
+      "route": "ticket",
+      "build": "oldweb",
+      "ready_ms": [
+        108.4,
+        102,
+        101,
+        99.1,
+        99.6,
+        99,
+        100.7
+      ],
+      "js_css_bytes": 1617419,
+      "gzip_estimate": 379872,
+      "files": 9,
+      "screenshot": "c9f19daeeaa584a8fdbba566fa74c2f551eaced49f1ee97b1df148d31cb194dd"
+    },
+    {
+      "delay": 0,
+      "app": "web",
+      "route": "ticket",
+      "build": "testedweb",
+      "ready_ms": [
+        97.3,
+        96,
+        94.6,
+        93.8,
+        95.3,
+        95.1,
+        96.3
+      ],
+      "js_css_bytes": 1451822,
+      "gzip_estimate": 368100,
+      "files": 11,
+      "screenshot": "c9f19daeeaa584a8fdbba566fa74c2f551eaced49f1ee97b1df148d31cb194dd"
+    },
+    {
+      "delay": 0,
+      "app": "web",
+      "route": "trips",
+      "build": "oldweb",
+      "ready_ms": [
+        110.4,
+        107.1,
+        107.8,
+        106.6,
+        109.1,
+        106.3,
+        108.4
+      ],
+      "js_css_bytes": 1662357,
+      "gzip_estimate": 392805,
+      "files": 9,
+      "screenshot": "21c5067ae365725c1f4ef92ae1cf3472a8e13d85a18ee02dbeb39025697e1342"
+    },
+    {
+      "delay": 0,
+      "app": "web",
+      "route": "trips",
+      "build": "testedweb",
+      "ready_ms": [
+        96,
+        95.8,
+        92.9,
+        93.8,
+        97.2,
+        93.5,
+        96.2
+      ],
+      "js_css_bytes": 1148183,
+      "gzip_estimate": 291773,
+      "files": 9,
+      "screenshot": "21c5067ae365725c1f4ef92ae1cf3472a8e13d85a18ee02dbeb39025697e1342"
+    },
+    {
+      "delay": 0,
+      "app": "web",
+      "route": "passenger",
+      "build": "oldweb",
+      "ready_ms": [
+        92,
+        88.4,
+        88.4,
+        88.5,
+        87.9,
+        88.7,
+        87.7
+      ],
+      "js_css_bytes": 1595654,
+      "gzip_estimate": 372838,
+      "files": 8,
+      "screenshot": "43f601049928d4c618156f09e406a957a4470c819336f3e7d88f24a5b79277c4"
+    },
+    {
+      "delay": 0,
+      "app": "web",
+      "route": "passenger",
+      "build": "testedweb",
+      "ready_ms": [
+        81.2,
+        86.2,
+        81.9,
+        79.4,
+        79.7,
+        81.4,
+        81.4
+      ],
+      "js_css_bytes": 1299918,
+      "gzip_estimate": 327666,
+      "files": 10,
+      "screenshot": "43f601049928d4c618156f09e406a957a4470c819336f3e7d88f24a5b79277c4"
+    },
+    {
+      "delay": 0,
+      "app": "web",
+      "route": "my-ticket",
+      "build": "oldweb",
+      "ready_ms": [
+        93.6,
+        90.5,
+        89.9,
+        90.8,
+        91.2,
+        89.6,
+        90.7
+      ],
+      "js_css_bytes": 1594670,
+      "gzip_estimate": 372490,
+      "files": 8,
+      "screenshot": "bb2ed9fb95144fb1276a496f3cc560d609e581f9480a40b7e972525e06e3588e"
+    },
+    {
+      "delay": 0,
+      "app": "web",
+      "route": "my-ticket",
+      "build": "testedweb",
+      "ready_ms": [
+        88.3,
+        82,
+        83.1,
+        84,
+        84.4,
+        83.3,
+        86.5
+      ],
+      "js_css_bytes": 1298935,
+      "gzip_estimate": 327317,
+      "files": 10,
+      "screenshot": "bb2ed9fb95144fb1276a496f3cc560d609e581f9480a40b7e972525e06e3588e"
+    },
+    {
+      "delay": 0,
+      "app": "admin",
+      "route": "welcome",
+      "build": "oldadmin",
+      "ready_ms": [
+        91.6,
+        87,
+        85.3,
+        84.8,
+        89,
+        87.3,
+        88.8
+      ],
+      "js_css_bytes": 1593773,
+      "gzip_estimate": 371455,
+      "files": 8,
+      "screenshot": "5f10c94e7a254c545112d99134ca5afe69acb7af4050850239f0acd8bf2d9a61"
+    },
+    {
+      "delay": 0,
+      "app": "admin",
+      "route": "welcome",
+      "build": "testedadmin",
+      "ready_ms": [
+        80.7,
+        78.9,
+        77.8,
+        73.9,
+        76.2,
+        76.8,
+        79.7
+      ],
+      "js_css_bytes": 1069684,
+      "gzip_estimate": 265438,
+      "files": 6,
+      "screenshot": "5f10c94e7a254c545112d99134ca5afe69acb7af4050850239f0acd8bf2d9a61"
+    },
+    {
+      "delay": 0,
+      "app": "admin",
+      "route": "base/station",
+      "build": "oldadmin",
+      "ready_ms": [
+        110.3,
+        104.1,
+        101.8,
+        103.9,
+        104,
+        107.4,
+        107.9
+      ],
+      "js_css_bytes": 1942652,
+      "gzip_estimate": 521713,
+      "files": 9,
+      "screenshot": "1041ad2d5149b9af29cf8d5ea76b8781e1d3eb77f49969cd1240e66553e575ee"
+    },
+    {
+      "delay": 0,
+      "app": "admin",
+      "route": "base/station",
+      "build": "testedadmin",
+      "ready_ms": [
+        99.3,
+        98.8,
+        96.3,
+        97.4,
+        102.9,
+        98.1,
+        98.2
+      ],
+      "js_css_bytes": 1639859,
+      "gzip_estimate": 472389,
+      "files": 9,
+      "screenshot": "1041ad2d5149b9af29cf8d5ea76b8781e1d3eb77f49969cd1240e66553e575ee"
+    },
+    {
+      "delay": 0,
+      "app": "admin",
+      "route": "business/daily-train-ticket",
+      "build": "oldadmin",
+      "ready_ms": [
+        110,
+        106,
+        104.9,
+        107.4,
+        115.6,
+        106.1,
+        108.4
+      ],
+      "js_css_bytes": 1602269,
+      "gzip_estimate": 374785,
+      "files": 8,
+      "screenshot": "078495eba1e665b43fbf4ca0cab71d9103f6aa4af1ccd9c0a0fb152deac7331f"
+    },
+    {
+      "delay": 0,
+      "app": "admin",
+      "route": "business/daily-train-ticket",
+      "build": "testedadmin",
+      "ready_ms": [
+        104.1,
+        101.6,
+        101.5,
+        101.3,
+        101.3,
+        105.3,
+        103.1
+      ],
+      "js_css_bytes": 1424690,
+      "gzip_estimate": 358395,
+      "files": 10,
+      "screenshot": "078495eba1e665b43fbf4ca0cab71d9103f6aa4af1ccd9c0a0fb152deac7331f"
+    },
+    {
+      "delay": 0,
+      "app": "admin",
+      "route": "business/daily-train",
+      "build": "oldadmin",
+      "ready_ms": [
+        112,
+        110.5,
+        109.8,
+        109.6,
+        111.9,
+        114.7,
+        110.4
+      ],
+      "js_css_bytes": 1609381,
+      "gzip_estimate": 376532,
+      "files": 9,
+      "screenshot": "693287f6c798c8e99adcc413b3d6080201ceeeaf7709a1a22b2ad67b575b4cea"
+    },
+    {
+      "delay": 0,
+      "app": "admin",
+      "route": "business/daily-train",
+      "build": "testedadmin",
+      "ready_ms": [
+        114.2,
+        107.6,
+        109,
+        107.5,
+        106.4,
+        109.2,
+        107.7
+      ],
+      "js_css_bytes": 1435000,
+      "gzip_estimate": 361071,
+      "files": 11,
+      "screenshot": "693287f6c798c8e99adcc413b3d6080201ceeeaf7709a1a22b2ad67b575b4cea"
+    },
+    {
+      "delay": 0,
+      "app": "admin",
+      "route": "member/ticket",
+      "build": "oldadmin",
+      "ready_ms": [
+        99.7,
+        94.9,
+        96.4,
+        96.1,
+        95.8,
+        95.7,
+        97.7
+      ],
+      "js_css_bytes": 1596543,
+      "gzip_estimate": 372483,
+      "files": 8,
+      "screenshot": "e96952439e45bd911bb45342aabd6a731343228ff010ad10aa17f9c78d2be8aa"
+    },
+    {
+      "delay": 0,
+      "app": "admin",
+      "route": "member/ticket",
+      "build": "testedadmin",
+      "ready_ms": [
+        96.3,
+        91.5,
+        95.1,
+        91.9,
+        92.2,
+        94.3,
+        92.1
+      ],
+      "js_css_bytes": 1293784,
+      "gzip_estimate": 323173,
+      "files": 8,
+      "screenshot": "e96952439e45bd911bb45342aabd6a731343228ff010ad10aa17f9c78d2be8aa"
+    },
+    {
+      "delay": 0,
+      "app": "admin",
+      "route": "batch/job",
+      "build": "oldadmin",
+      "ready_ms": [
+        98.1,
+        96.3,
+        96.3,
+        97.7,
+        97,
+        96.5,
+        96
+      ],
+      "js_css_bytes": 1599582,
+      "gzip_estimate": 373554,
+      "files": 8,
+      "screenshot": "66afd4aec3e1509ed8ac5c35d8fd7b608db2ae49d15a7ef470ea4380bf00da5a"
+    },
+    {
+      "delay": 0,
+      "app": "admin",
+      "route": "batch/job",
+      "build": "testedadmin",
+      "ready_ms": [
+        91.7,
+        90.7,
+        91.9,
+        92.7,
+        91.1,
+        91.9,
+        91
+      ],
+      "js_css_bytes": 1296823,
+      "gzip_estimate": 324247,
+      "files": 8,
+      "screenshot": "66afd4aec3e1509ed8ac5c35d8fd7b608db2ae49d15a7ef470ea4380bf00da5a"
+    },
+    {
+      "delay": 0,
+      "app": "admin",
+      "route": "knowledge",
+      "build": "oldadmin",
+      "ready_ms": [
+        115.5,
+        123.3,
+        114.9,
+        112.3,
+        113.6,
+        114.8,
+        113.9
+      ],
+      "js_css_bytes": 1641801,
+      "gzip_estimate": 384083,
+      "files": 9,
+      "screenshot": "529176fd733c311965f5f409ec3ca59cef3175646dbc0d023996de2eb3ba7d69"
+    },
+    {
+      "delay": 0,
+      "app": "admin",
+      "route": "knowledge",
+      "build": "testedadmin",
+      "ready_ms": [
+        108.6,
+        107.6,
+        108.9,
+        116.9,
+        108.8,
+        109.5,
+        109.5
+      ],
+      "js_css_bytes": 1339043,
+      "gzip_estimate": 334745,
+      "files": 9,
+      "screenshot": "529176fd733c311965f5f409ec3ca59cef3175646dbc0d023996de2eb3ba7d69"
+    },
+    {
+      "delay": 60,
+      "app": "web",
+      "route": "login",
+      "build": "oldweb",
+      "ready_ms": [
+        330.4,
+        315.2,
+        332,
+        341.6,
+        340
+      ],
+      "js_css_bytes": 1586079,
+      "gzip_estimate": 369981,
+      "files": 7,
+      "screenshot": "7e9ad558da61e63bbe0d58df32cd883e80019c3463770fdfba459f564badb87e"
+    },
+    {
+      "delay": 60,
+      "app": "web",
+      "route": "login",
+      "build": "testedweb",
+      "ready_ms": [
+        260.4,
+        238.9,
+        248.1,
+        256.4,
+        256.9
+      ],
+      "js_css_bytes": 672524,
+      "gzip_estimate": 171716,
+      "files": 5,
+      "screenshot": "7e9ad558da61e63bbe0d58df32cd883e80019c3463770fdfba459f564badb87e"
+    },
+    {
+      "delay": 60,
+      "app": "web",
+      "route": "welcome",
+      "build": "oldweb",
+      "ready_ms": [
+        362.8,
+        340.8,
+        363,
+        362,
+        366
+      ],
+      "js_css_bytes": 1597380,
+      "gzip_estimate": 374007,
+      "files": 8,
+      "screenshot": "474471ff1891a6f2aa62b4dd4713f62e6e135f04677bb54542bd7534af8aa08e"
+    },
+    {
+      "delay": 60,
+      "app": "web",
+      "route": "welcome",
+      "build": "testedweb",
+      "ready_ms": [
+        286.1,
+        264.8,
+        283.6,
+        287.5,
+        284.9
+      ],
+      "js_css_bytes": 1083206,
+      "gzip_estimate": 272975,
+      "files": 8,
+      "screenshot": "474471ff1891a6f2aa62b4dd4713f62e6e135f04677bb54542bd7534af8aa08e"
+    },
+    {
+      "delay": 60,
+      "app": "web",
+      "route": "ticket",
+      "build": "oldweb",
+      "ready_ms": [
+        374.4,
+        362.4,
+        363.6,
+        376.4,
+        373.4
+      ],
+      "js_css_bytes": 1617419,
+      "gzip_estimate": 379872,
+      "files": 9,
+      "screenshot": "c9f19daeeaa584a8fdbba566fa74c2f551eaced49f1ee97b1df148d31cb194dd"
+    },
+    {
+      "delay": 60,
+      "app": "web",
+      "route": "ticket",
+      "build": "testedweb",
+      "ready_ms": [
+        305.9,
+        281.8,
+        297.7,
+        305.6,
+        305.5
+      ],
+      "js_css_bytes": 1451822,
+      "gzip_estimate": 368100,
+      "files": 11,
+      "screenshot": "c9f19daeeaa584a8fdbba566fa74c2f551eaced49f1ee97b1df148d31cb194dd"
+    },
+    {
+      "delay": 60,
+      "app": "web",
+      "route": "trips",
+      "build": "oldweb",
+      "ready_ms": [
+        370.4,
+        382.2,
+        383.7,
+        377.2,
+        383.9
+      ],
+      "js_css_bytes": 1662357,
+      "gzip_estimate": 392805,
+      "files": 9,
+      "screenshot": "21c5067ae365725c1f4ef92ae1cf3472a8e13d85a18ee02dbeb39025697e1342"
+    },
+    {
+      "delay": 60,
+      "app": "web",
+      "route": "trips",
+      "build": "testedweb",
+      "ready_ms": [
+        305.8,
+        303.4,
+        304.3,
+        301.2,
+        305
+      ],
+      "js_css_bytes": 1148183,
+      "gzip_estimate": 291773,
+      "files": 9,
+      "screenshot": "21c5067ae365725c1f4ef92ae1cf3472a8e13d85a18ee02dbeb39025697e1342"
+    },
+    {
+      "delay": 60,
+      "app": "web",
+      "route": "passenger",
+      "build": "oldweb",
+      "ready_ms": [
+        362.2,
+        360.8,
+        362.4,
+        351.6,
+        363.9
+      ],
+      "js_css_bytes": 1595654,
+      "gzip_estimate": 372838,
+      "files": 8,
+      "screenshot": "43f601049928d4c618156f09e406a957a4470c819336f3e7d88f24a5b79277c4"
+    },
+    {
+      "delay": 60,
+      "app": "web",
+      "route": "passenger",
+      "build": "testedweb",
+      "ready_ms": [
+        290.4,
+        287.4,
+        288.9,
+        292.7,
+        292.8
+      ],
+      "js_css_bytes": 1299918,
+      "gzip_estimate": 327666,
+      "files": 10,
+      "screenshot": "43f601049928d4c618156f09e406a957a4470c819336f3e7d88f24a5b79277c4"
+    },
+    {
+      "delay": 60,
+      "app": "web",
+      "route": "my-ticket",
+      "build": "oldweb",
+      "ready_ms": [
+        365,
+        366.3,
+        366.2,
+        364.5,
+        362.1
+      ],
+      "js_css_bytes": 1594670,
+      "gzip_estimate": 372490,
+      "files": 8,
+      "screenshot": "bb2ed9fb95144fb1276a496f3cc560d609e581f9480a40b7e972525e06e3588e"
+    },
+    {
+      "delay": 60,
+      "app": "web",
+      "route": "my-ticket",
+      "build": "testedweb",
+      "ready_ms": [
+        289.8,
+        291,
+        291.5,
+        293,
+        292.9
+      ],
+      "js_css_bytes": 1298935,
+      "gzip_estimate": 327317,
+      "files": 10,
+      "screenshot": "bb2ed9fb95144fb1276a496f3cc560d609e581f9480a40b7e972525e06e3588e"
+    },
+    {
+      "delay": 60,
+      "app": "admin",
+      "route": "welcome",
+      "build": "oldadmin",
+      "ready_ms": [
+        359.1,
+        357.9,
+        360.6,
+        359.1,
+        357.7
+      ],
+      "js_css_bytes": 1593773,
+      "gzip_estimate": 371455,
+      "files": 8,
+      "screenshot": "5f10c94e7a254c545112d99134ca5afe69acb7af4050850239f0acd8bf2d9a61"
+    },
+    {
+      "delay": 60,
+      "app": "admin",
+      "route": "welcome",
+      "build": "testedadmin",
+      "ready_ms": [
+        286.5,
+        290,
+        286.7,
+        285.5,
+        284.4
+      ],
+      "js_css_bytes": 1069684,
+      "gzip_estimate": 265438,
+      "files": 6,
+      "screenshot": "5f10c94e7a254c545112d99134ca5afe69acb7af4050850239f0acd8bf2d9a61"
+    },
+    {
+      "delay": 60,
+      "app": "admin",
+      "route": "base/station",
+      "build": "oldadmin",
+      "ready_ms": [
+        370.8,
+        380.3,
+        371.2,
+        381.7,
+        379.8
+      ],
+      "js_css_bytes": 1942652,
+      "gzip_estimate": 521713,
+      "files": 9,
+      "screenshot": "1041ad2d5149b9af29cf8d5ea76b8781e1d3eb77f49969cd1240e66553e575ee"
+    },
+    {
+      "delay": 60,
+      "app": "admin",
+      "route": "base/station",
+      "build": "testedadmin",
+      "ready_ms": [
+        309.2,
+        309.8,
+        308.8,
+        307.8,
+        291.6
+      ],
+      "js_css_bytes": 1639859,
+      "gzip_estimate": 472389,
+      "files": 9,
+      "screenshot": "1041ad2d5149b9af29cf8d5ea76b8781e1d3eb77f49969cd1240e66553e575ee"
+    },
+    {
+      "delay": 60,
+      "app": "admin",
+      "route": "business/daily-train-ticket",
+      "build": "oldadmin",
+      "ready_ms": [
+        379.4,
+        378.9,
+        378.6,
+        380,
+        373.3
+      ],
+      "js_css_bytes": 1602269,
+      "gzip_estimate": 374785,
+      "files": 8,
+      "screenshot": "078495eba1e665b43fbf4ca0cab71d9103f6aa4af1ccd9c0a0fb152deac7331f"
+    },
+    {
+      "delay": 60,
+      "app": "admin",
+      "route": "business/daily-train-ticket",
+      "build": "testedadmin",
+      "ready_ms": [
+        309,
+        312,
+        310.7,
+        311.2,
+        310.5
+      ],
+      "js_css_bytes": 1424690,
+      "gzip_estimate": 358395,
+      "files": 10,
+      "screenshot": "078495eba1e665b43fbf4ca0cab71d9103f6aa4af1ccd9c0a0fb152deac7331f"
+    },
+    {
+      "delay": 60,
+      "app": "admin",
+      "route": "business/daily-train",
+      "build": "oldadmin",
+      "ready_ms": [
+        381.8,
+        382.2,
+        382.7,
+        382.7,
+        383.7
+      ],
+      "js_css_bytes": 1609381,
+      "gzip_estimate": 376532,
+      "files": 9,
+      "screenshot": "693287f6c798c8e99adcc413b3d6080201ceeeaf7709a1a22b2ad67b575b4cea"
+    },
+    {
+      "delay": 60,
+      "app": "admin",
+      "route": "business/daily-train",
+      "build": "testedadmin",
+      "ready_ms": [
+        291.8,
+        312.2,
+        318.4,
+        312.6,
+        316.2
+      ],
+      "js_css_bytes": 1435000,
+      "gzip_estimate": 361071,
+      "files": 11,
+      "screenshot": "693287f6c798c8e99adcc413b3d6080201ceeeaf7709a1a22b2ad67b575b4cea"
+    },
+    {
+      "delay": 60,
+      "app": "admin",
+      "route": "member/ticket",
+      "build": "oldadmin",
+      "ready_ms": [
+        340.7,
+        356.7,
+        373,
+        371.4,
+        371
+      ],
+      "js_css_bytes": 1596543,
+      "gzip_estimate": 372483,
+      "files": 8,
+      "screenshot": "e96952439e45bd911bb45342aabd6a731343228ff010ad10aa17f9c78d2be8aa"
+    },
+    {
+      "delay": 60,
+      "app": "admin",
+      "route": "member/ticket",
+      "build": "testedadmin",
+      "ready_ms": [
+        278.3,
+        303,
+        302.2,
+        303.4,
+        299.9
+      ],
+      "js_css_bytes": 1293784,
+      "gzip_estimate": 323173,
+      "files": 8,
+      "screenshot": "e96952439e45bd911bb45342aabd6a731343228ff010ad10aa17f9c78d2be8aa"
+    },
+    {
+      "delay": 60,
+      "app": "admin",
+      "route": "batch/job",
+      "build": "oldadmin",
+      "ready_ms": [
+        341.4,
+        371,
+        368.4,
+        365.9,
+        364.4
+      ],
+      "js_css_bytes": 1599582,
+      "gzip_estimate": 373554,
+      "files": 8,
+      "screenshot": "66afd4aec3e1509ed8ac5c35d8fd7b608db2ae49d15a7ef470ea4380bf00da5a"
+    },
+    {
+      "delay": 60,
+      "app": "admin",
+      "route": "batch/job",
+      "build": "testedadmin",
+      "ready_ms": [
+        276.4,
+        300,
+        304.2,
+        303.1,
+        289.2
+      ],
+      "js_css_bytes": 1296823,
+      "gzip_estimate": 324247,
+      "files": 8,
+      "screenshot": "66afd4aec3e1509ed8ac5c35d8fd7b608db2ae49d15a7ef470ea4380bf00da5a"
+    },
+    {
+      "delay": 60,
+      "app": "admin",
+      "route": "knowledge",
+      "build": "oldadmin",
+      "ready_ms": [
+        355.7,
+        389.7,
+        390.5,
+        390.4,
+        390.3
+      ],
+      "js_css_bytes": 1641801,
+      "gzip_estimate": 384083,
+      "files": 9,
+      "screenshot": "529176fd733c311965f5f409ec3ca59cef3175646dbc0d023996de2eb3ba7d69"
+    },
+    {
+      "delay": 60,
+      "app": "admin",
+      "route": "knowledge",
+      "build": "testedadmin",
+      "ready_ms": [
+        294.9,
+        320.4,
+        322.9,
+        321,
+        318.7
+      ],
+      "js_css_bytes": 1339043,
+      "gzip_estimate": 334745,
+      "files": 9,
+      "screenshot": "529176fd733c311965f5f409ec3ca59cef3175646dbc0d023996de2eb3ba7d69"
+    }
+  ]
+}

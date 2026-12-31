@@ -1,0 +1,22 @@
+// 直接导出模板用到的图标，构建时不必遍历整个 SVG 入口。
+export { default as CheckCircleOutlined } from '@ant-design/icons-vue/es/icons/CheckCircleOutlined';
+export { default as CloudUploadOutlined } from '@ant-design/icons-vue/es/icons/CloudUploadOutlined';
+export { default as CoffeeOutlined } from '@ant-design/icons-vue/es/icons/CoffeeOutlined';
+export { default as CopyOutlined } from '@ant-design/icons-vue/es/icons/CopyOutlined';
+export { default as DeleteOutlined } from '@ant-design/icons-vue/es/icons/DeleteOutlined';
+export { default as DownloadOutlined } from '@ant-design/icons-vue/es/icons/DownloadOutlined';
+export { default as FolderAddOutlined } from '@ant-design/icons-vue/es/icons/FolderAddOutlined';
+export { default as KeyOutlined } from '@ant-design/icons-vue/es/icons/KeyOutlined';
+export { default as LoginOutlined } from '@ant-design/icons-vue/es/icons/LoginOutlined';
+export { default as LogoutOutlined } from '@ant-design/icons-vue/es/icons/LogoutOutlined';
+export { default as MenuUnfoldOutlined } from '@ant-design/icons-vue/es/icons/MenuUnfoldOutlined';
+export { default as PlayCircleOutlined } from '@ant-design/icons-vue/es/icons/PlayCircleOutlined';
+export { default as PlusOutlined } from '@ant-design/icons-vue/es/icons/PlusOutlined';
+export { default as ReadOutlined } from '@ant-design/icons-vue/es/icons/ReadOutlined';
+export { default as ReloadOutlined } from '@ant-design/icons-vue/es/icons/ReloadOutlined';
+export { default as SaveOutlined } from '@ant-design/icons-vue/es/icons/SaveOutlined';
+export { default as SearchOutlined } from '@ant-design/icons-vue/es/icons/SearchOutlined';
+export { default as UnorderedListOutlined } from '@ant-design/icons-vue/es/icons/UnorderedListOutlined';
+export { default as UploadOutlined } from '@ant-design/icons-vue/es/icons/UploadOutlined';
+export { default as UserAddOutlined } from '@ant-design/icons-vue/es/icons/UserAddOutlined';
+export { default as UserOutlined } from '@ant-design/icons-vue/es/icons/UserOutlined';

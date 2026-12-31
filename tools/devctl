@@ -4,7 +4,6 @@
 import argparse
 import json
 import os
-from pathlib import Path
 import shutil
 import signal
 import socket
@@ -15,9 +14,16 @@ from xin_config import ConfigError, load, project_root
 from xin_config.runtime import bootstrap
 
 
-def public_configuration(root, *, local=False):
-    fixture = root / "config/local/services/gateway.yaml" if local else None
-    snapshot = load("gateway", fixture=fixture)
+# 展开顺序就是原有启动顺序。票务 MCP 和两个 Worker 各自独立选择。
+GROUPS = {
+    "ticketing": ("member", "business", "batch", "gateway"),
+    "ticketing-mcp": ("ticketing-mcp",), "knowledge": ("knowledge",),
+    "memo": ("memo",), "memo-worker": ("memo-worker",),
+    "agent": ("agent",), "agent-worker": ("agent-worker",), "frontend": ("admin", "web"),
+}
+
+
+def public_configuration(root, snapshot):
     public = {"gatewayUrl": snapshot.get("services.gateway.url"),
               "knowledgeUrl": snapshot.get("services.knowledge.url"),
               "memoUrl": snapshot.get("services.memo.url"),
@@ -51,6 +57,51 @@ def live_mandate_enabled(root):
     return checked.stdout.strip() == "enabled"
 
 
+def specifications(root, requested):
+    """Only reads may overlap. Keep validation, launch and rollback in service order."""
+    from concurrent.futures import ThreadPoolExecutor
+
+    python = str(root / ".venv/bin/python")
+    names = [name for group, members in GROUPS.items() if group in requested and group != "frontend"
+             for name in members]
+    # 各服务独立登录并按清单顺序校验。前端复用网关快照，不获得其环境；memo-worker 只需 memo 引导。
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        configs = {name: pool.submit(load, name) for name in names if name != "memo-worker"}
+        if "frontend" in requested and "gateway" not in configs:
+            configs["gateway"] = pool.submit(load, "gateway")
+        for name in names:
+            snapshot = configs[name].result() if name in configs else None
+            if name in GROUPS["ticketing"] or name == "ticketing-mcp":
+                directory = root / "backend"
+                # 会员模块直接产出版本号 JAR，其余模块将启动包放在 target/dist/ 下。
+                artifact = "member-0.0.1-SNAPSHOT.jar" if name == "member" else f"dist/{name}.jar"
+                command = ["java", "-Duser.timezone=Asia/Shanghai", "-jar", str(directory / name / "target" / artifact)]
+                port = snapshot.get("server.port")
+            elif name == "knowledge":
+                directory, port = root, snapshot.get("kb.server.port")
+                command = [python, str(root / "ai/knowledge-base/mcp_server.py")]
+            elif name in ("memo", "memo-worker"):
+                directory = root / "ai/memo"
+                port = snapshot.get("memo.server.port") if name == "memo" else None
+                command = [python, "-m", "app.adapters.mcp_server" if name == "memo" else "app.workers.worker"]
+            else:
+                directory = root / "ai/agents"
+                port = snapshot.get("agent.port") if name == "agent" else None
+                command = [python, "-m", "travel", "api" if name == "agent" else "worker"]
+                # 仅 API 检查本机委托，检查命令是否存在不消耗模型配额。
+                live = name == "agent" and live_mandate_enabled(root)
+                if (snapshot.get("agent.model.provider") == "codex" or live) and not shutil.which("codex"):
+                    raise ConfigError("The configured Agent provider requires codex on PATH")
+                if live:
+                    print("agent: 已启用本机 GPRSI 私人委托提取；不改变其他模型配置")
+            yield name, command, directory, port, service_environment("memo" if name == "memo-worker" else name)
+        if "frontend" in requested:
+            public = public_configuration(root, configs["gateway"].result())
+            environment = {key: os.environ[key] for key in ("PATH", "HOME", "LANG", "TMPDIR") if key in os.environ}
+            for name in GROUPS["frontend"]:
+                yield name, ["npm", "run", name + "-dev"], root / "frontend" / name, public[name + "Port"], environment
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("command", choices=["config", "check", "start", "stop", "status"])
@@ -60,14 +111,21 @@ def main():
     root = project_root()
     state = root / "runtime/devctl/processes.json"
     processes = json.loads(state.read_text()) if state.exists() else []
+    if args.command == "config":
+        fixture = root / "config/local/services/gateway.yaml" if args.local else None
+        public_configuration(root, load("gateway", fixture=fixture))
+        print("Public development projection updated; no secrets exported")
+        return
+    if args.local and args.command in ("check", "start"):
+        raise ConfigError("Local fixtures may generate development config; normal services require Nacos")
+    requested = set(args.services.split(","))
+    if requested - GROUPS.keys():
+        raise ConfigError("Unknown service selection")
     if args.command in ("stop", "status"):
-        groups = {"ticketing": {"member", "business", "batch", "gateway"}, "knowledge": {"knowledge"},
-                  "memo": {"memo", "memo-worker"}, "memo-worker": {"memo-worker"}, "frontend": {"admin", "web"},
-                  "ticketing-mcp": {"ticketing-mcp"}, "agent": {"agent"}, "agent-worker": {"agent-worker"}}
-        requested = set(args.services.split(","))
-        if requested - set(groups):
-            raise ConfigError("Unknown service selection")
-        wanted = set().union(*(groups[group] for group in requested))
+        # 兼容原有分组：启动 memo 不隐式启动 Worker，查看和停止时仍覆盖二者。
+        if "memo" in requested:
+            requested.add("memo-worker")
+        wanted = set().union(*(GROUPS[group] for group in requested))
         retained = []
         for item in processes:
             if item["name"] not in wanted:
@@ -88,57 +146,9 @@ def main():
             # A legacy ticketing-only stop must not stop or forget memory/KB processes.
             state.write_text(json.dumps(retained) + "\n")
         return
-    if args.command == "config":
-        public_configuration(root, local=args.local)
-        print("Public development projection updated; no secrets exported")
-        return
-    if args.local:
-        raise ConfigError("Local fixtures may generate development config; normal services require Nacos")
-    selected = set(args.services.split(","))
-    if selected - {"ticketing", "knowledge", "memo", "memo-worker", "frontend", "ticketing-mcp", "agent", "agent-worker"}:
-        raise ConfigError("Unknown service selection")
-    python = root / ".venv/bin/python"
-    specifications = []
-    if "ticketing" in selected:
-        for name in ("member", "business", "batch", "gateway"):
-            jar = root / "backend" / name / "target" / ("member-0.0.1-SNAPSHOT.jar" if name == "member" else "dist/" + name + ".jar")
-            snapshot = load(name)
-            specifications.append((name, ["java", "-Duser.timezone=Asia/Shanghai", "-jar", str(jar)], root / "backend", snapshot.get("server.port"), service_environment(name)))
-    if "ticketing-mcp" in selected:
-        # MCP 是可单独启停的适配器，不跟随旧 ticketing 分组启动或停止。
-        snapshot = load("ticketing-mcp")
-        jar = root / "backend/ticketing-mcp/target/dist/ticketing-mcp.jar"
-        specifications.append(("ticketing-mcp", ["java", "-Duser.timezone=Asia/Shanghai", "-jar", str(jar)],
-                               root / "backend", snapshot.get("server.port"), service_environment("ticketing-mcp")))
-    if "knowledge" in selected:
-        snapshot = load("knowledge")
-        specifications.append(("knowledge", [str(python), str(root / "ai/knowledge-base/mcp_server.py")], root, snapshot.get("kb.server.port"), service_environment("knowledge")))
-    if "memo" in selected:
-        snapshot = load("memo")
-        environment = service_environment("memo")
-        specifications.append(("memo", [str(python), "-m", "app.adapters.mcp_server"], root / "ai/memo", snapshot.get("memo.server.port"), environment))
-    if "memo-worker" in selected:
-        specifications.append(("memo-worker", [str(python), "-m", "app.workers.worker"], root / "ai/memo", None, service_environment("memo")))
-    # 二者独立启停，Worker 不监听端口，也不需要网关配置读取权限。
-    for service, mode in (("agent", "api"), ("agent-worker", "worker")):
-        if service in selected:
-            snapshot = load(service)
-            port = snapshot.get("agent.port") if mode == "api" else None
-            # CLI 的执行文件不可通过请求或配置指定；启动、检查均只验证 PATH，不消耗模型配额。
-            live = mode == "api" and live_mandate_enabled(root)
-            if (snapshot.get("agent.model.provider") == "codex" or live) and not shutil.which("codex"):
-                raise ConfigError("The configured Agent provider requires codex on PATH")
-            if live:
-                print("agent: 已启用本机 GPRSI 私人委托提取；不改变其他模型配置")
-            specifications.append((service, [str(python), "-m", "travel", mode], root / "ai/agents",
-                                   port, service_environment(service)))
-    if "frontend" in selected:
-        # Npm receives no Nacos or other server-side credentials.
-        public = public_configuration(root)
-        environment = {key: os.environ[key] for key in ("PATH", "HOME", "LANG", "TMPDIR") if key in os.environ}
-        for name in ("admin", "web"):
-            specifications.append((name, ["npm", "run", name + "-dev"], root / "frontend" / name, public[name + "Port"], environment))
-    for name, command, directory, port, environment in specifications:
+    # 任何一个服务加载失败时都不能先启动其他进程。
+    plans = list(specifications(root, requested))
+    for name, command, directory, port, environment in plans:
         if port:
             try:
                 with socket.socket() as check:
@@ -152,7 +162,7 @@ def main():
     state.parent.mkdir(parents=True, exist_ok=True)
     started = []
     try:
-        for name, command, directory, port, environment in specifications:
+        for name, command, directory, port, environment in plans:
             with (state.parent / (name + ".log")).open("a") as output:
                 os.chmod(output.name, 0o600)
                 process = subprocess.Popen(command, cwd=directory, env=environment,

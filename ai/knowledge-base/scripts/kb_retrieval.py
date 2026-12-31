@@ -81,12 +81,12 @@ class BM25Index:
         if not terms or not allowed:
             return []
         expression = " OR ".join('"' + term.replace('"', '""') + '"' for term in terms)
-        placeholders = ",".join("?" for _ in allowed)
+        # 连接属于当前检索会话。每轮换成当轮允许集合，先过滤再截断；无需为全库 ID 拼接 SQL。
+        self.connection.create_function("in_scope", 1, allowed.__contains__)
         rows = self.connection.execute(
             "SELECT id,bm25(search,0,3,1) AS distance FROM search "
-            f"WHERE search MATCH ? AND id IN ({placeholders}) "
-            "ORDER BY distance,id LIMIT ?",
-            [expression, *sorted(allowed), limit],
+            "WHERE search MATCH ? AND in_scope(id) ORDER BY distance,id LIMIT ?",
+            (expression, limit),
         ).fetchall()
         return [
             {"id": row["id"], "bm25": -row["distance"], "via": "bm25", "parent": None}
